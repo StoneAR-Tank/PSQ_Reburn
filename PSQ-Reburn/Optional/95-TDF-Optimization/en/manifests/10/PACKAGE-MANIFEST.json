@@ -1,7 +1,7 @@
 {
-  "PSQ PlayerSuccubusQuest.esm": "07c77729a9ba9aa67fdbe455eae09ab61f790ff81a34299087729c6f6027ee77",
-  "README-安装说明.md": "5c6428faca22e00b60d7d4161c4261abfe7b55c6618aa2743ef0d5da33c60874",
-  "VERSION.json": "80e1bd0494f02bd2aca6eaf489fab2edb4cfb62a23a9bad6aef46e68177e6432",
+  "PSQ PlayerSuccubusQuest.esm": "a65bc95b38be5a8a479f636d6bb8975ef8ba569b5fd081f822d7251cb4ff452b",
+  "README-安装说明.md": "f78a0126f6a304132a2af472452b314a580196060562e6c425d7e4006cdcd571",
+  "VERSION.json": "bb2fa9256f1e9e24ac44ce733cad45ba39aa6951d8f2038d71c057961dfddc84",
   "scripts/arousaltransformscript.pex": "3c198a63d6fc5b5a7001b0cdc45633ae725bd2f8e21fb25bb50cf5a71b0c2b1e",
   "scripts/bb_pimpingandplayerquestutil.pex": "eb9c6069f1b558de81a73d8438397b28b746151d65dab8376e83d24a89a44c6e",
   "scripts/bb_pimpingautoquestscript.pex": "e30470b30dbf5ee75ca0d6fec4e56652a756e2db3ba494f5267790196e2eff90",
@@ -11,7 +11,7 @@
   "scripts/dlc1vq04labtriggerscript.pex": "75f25505bcf7188afa2ca9bfce8b3b6495bc2c1bcf95187cec8c5137106019a4",
   "scripts/npcsuccubusquestscript.pex": "3454c37cf95a07809be3a3a81a3abde836603bb8c502e5f6781c4e1ab800b4c8",
   "scripts/playersuccubusmenu.pex": "043c557bc1349218dbee55e5d529ba9b67539f849267731b5937b36321fa29f7",
-  "scripts/playersuccubusquestscript.pex": "28ce82612b20f80bb0e10784f9700180d625fd47966ec213db512b9102336b8c",
+  "scripts/playersuccubusquestscript.pex": "3e779368dc3925a4c5f92c942cf6debc53963e5741f5a05faeae6111c2ad613e",
   "scripts/PSQAppearance.pex": "496d94a7a9821e979b37eab2ab8f8cc35bac9368a1d0c31b288220d1ce124053",
   "scripts/psqaproposrepairscript.pex": "c8531f0419891eed201d899bd27457c2252095b255f301888d46d1264585e221",
   "scripts/psqarousalcloakscript.pex": "71732bc0faeed8bec8cf157cd985096e50e4836b25860a6e0626f075e2ac3305",
@@ -62,7 +62,7 @@
   "scripts/succubusenergybarwidget.pex": "0ad4819ea336be760b8ed37bce9d19a20ae30ecdc0c1ae948de241be61465f27",
   "scripts/succubusfamiliaraliasscript.pex": "3f08799d34f331b522dc57a360593c3b27dd085b9b229d62d69de6996cc348de",
   "scripts/succubusfamiliarquestscript.pex": "4127d11d6b2d312cfac56277d9c92418841a5a1d9cb17b490192b92a1fd3470c",
-  "scripts/succubusfeedscript.pex": "2e126e333a52d25c5656832ebc91061c7109d8bbd6880a744784c39c1ce6ae1a",
+  "scripts/succubusfeedscript.pex": "bb6a1852023805d48ac425c328cead2b02653048c55b94e45dd73591b1700157",
   "scripts/succubusfortifymsgboxscript.pex": "2572796fd5c505218e334aa03b986e34d67f618e987c54811cbe8cf10b042692",
   "scripts/succubusheshinnscript.pex": "167db1a17812f10f20d9f710d450e79bdbd5784e16fe1420adbd4fbe7cc53289",
   "scripts/succubusmasturbationspellscript.pex": "1200ec9bc27473d3ced6d799ed91fb64e2e4bcc39e3831fce86ff0a563d9a3ab",
@@ -709,7 +709,7 @@
   "meshes/PSQ/WeiLongCrowns/Putra/ElveniaSilver/ElveniaEarrings_1.nif": "235b2004845f96e9d1682f1a2ffb6b4a291ad0c780df9a4d84663ed1d024189c",
   "meshes/PSQ/WeiLongCrowns/Shas'/Chains & Silks/Chains & Silks - Veil TR.nif": "1715a582a00229d4c7eb5bb83e3e78f5e22acf3a33e95791e0aee1e313ca94c1",
   "meshes/PSQ/WeiLongCrowns/vtaw/Fiend/circlet.nif": "be5afd1e88927c07905844471afc1475dd524053df43a9529a36b5d3ec15194c",
-  "SKSE/Plugins/PSQAppearance.dll": "c2bfb699e8165bcb16e463d9440921c6358d6b937ade27a50782c8c42d63a4f2",
+  "SKSE/Plugins/PSQAppearance.dll": "941f4968347d72cc272205af4b22bde80762b336882ea766e71aac7cbc3ba852",
   "scripts/PSQSenseScene039.pex": "28f742d2313309bb1a8ca9f807f0a4374ace13221071db6c76d07c99de612378",
   "SKSE/Plugins/PSQTDFCompatibility.dll": "1dd15625e3577f2aa94b8fe885325175022bc54644a7b389fb94ab44fbfad658",
   "scripts/PSQTDFCompat039.pex": "ed57894d2989ca7034a5d026e430d0a8ddca7d8dce2dcb0379556ba9e0926f8f",
@@ -722,5 +722,6 @@
   "SKSE/Plugins/PSQ/TransformBreastScale.txt": "eea8254c7500ba3de996aa8ad6af399183f04e17d4a8102fde539dbc93a90012",
   "textures/PSQ/RoseStorm/HenshinBriarRose.dds": "6396b0f7e3f4ce7aef3a82f3acc42fe586cecef959b63ac6f22021a350e35393",
   "textures/PSQ/RoseStorm/TurnedRoseSilk.dds": "d08513346244fe93fb99a1532ddac6c596b4e7d21aaa2f9da335d4e09ca79123",
-  "Docs/PSQ/Panel-Font-License.txt": "aeae4fec641c96cf3daf77a166c7dcd88af72b9169225e1908d7b4c9d4dc2b89"
+  "Docs/PSQ/Panel-Font-License.txt": "aeae4fec641c96cf3daf77a166c7dcd88af72b9169225e1908d7b4c9d4dc2b89",
+  "scripts/PSQSceneRoles042.pex": "26bc0529e014663f9f92a5d6314bb357b1121905c330d19871afb81f8804b710"
 }

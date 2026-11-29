@@ -3505,14 +3505,12 @@
     </Slider>
   </SliderSet>
 <SliderSet name="PSQ UBE 变身 - 龙之公主 - 靴子">
-    <ReferenceInfo ProjectFile="SliderSets\UBE SE 2.0 Release Feet.osp" ProjectName="UBE SE 2.0 Release Feet" ShapeName="Feet" />
     <DataFolder>PSQ_Package_20261106\UBE\F010</DataFolder>
     <SourceFile>boots.nif</SourceFile>
     <OutputPath>meshes/!UBE/PSQ/ExternalOutfits/DragonPrincess</OutputPath>
     <OutputFile GenWeights="true" PreventMorphFile="false" KeepZappedShapes="false">boots</OutputFile>
     <Shape target="Asi.00_1" DataFolder="PSQ_Package_20261106\UBE\F010">Asi.00_1</Shape>
     <Shape target="Asi.00_2" DataFolder="PSQ_Package_20261106\UBE\F010">Asi.00_2</Shape>
-    <Shape target="Feet" DataFolder="PSQ_Package_20261106\UBE\F019" SmoothSeamNormalsAngle="120">Feet</Shape>
     <Shape target="stock" DataFolder="PSQ_Package_20261106\UBE\F010">stock</Shape>
     <Slider name="NipplesShowUp" invert="false" small="100" big="100">
       <Data name="Asi.00_2NipplesShowUp" target="Asi.00_2">boots.osd\Asi.00_2NipplesShowUp</Data>
@@ -3533,7 +3531,6 @@
       <Data name="stockSkinny2.0" target="stock">boots.osd\stockSkinny2.0</Data>
     </Slider>
     <Slider name="SquarePeg3d" invert="false" small="0" big="0">
-      <Data name="FeetSquarePeg3d" target="Feet">UBE SE 2.0 Release Feet.osd\FeetSquarePeg3d</Data>
       <Data name="Asi.00_2SquarePeg3d" target="Asi.00_2">boots.osd\Asi.00_2SquarePeg3d</Data>
     </Slider>
     <Slider name="TBD  2.0" invert="false" small="0" big="0">
@@ -3542,15 +3539,12 @@
       <Data name="stockTBD  2.0" target="stock">boots.osd\stockTBD  2.0</Data>
     </Slider>
     <Slider name="Donaught" invert="false" small="0" big="0">
-      <Data name="FeetDonaught" target="Feet">UBE SE 2.0 Release Feet.osd\FeetDonaught</Data>
       <Data name="Asi.00_2Donaught" target="Asi.00_2">boots.osd\Asi.00_2Donaught</Data>
     </Slider>
     <Slider name="Juicy_body" invert="false" small="0" big="0">
-      <Data name="FeetJuicy_body" target="Feet">UBE SE 2.0 Release Feet.osd\FeetJuicy_body</Data>
       <Data name="Asi.00_2Juicy_body" target="Asi.00_2">boots.osd\Asi.00_2Juicy_body</Data>
     <Data name="stockJuicy_body" target="stock">boots.osd\stockJuicy_body</Data></Slider>
     <Slider name="Peachy" invert="false" small="0" big="0">
-      <Data name="FeetPeachy" target="Feet">UBE SE 2.0 Release Feet.osd\FeetPeachy</Data>
       <Data name="Asi.00_2Peachy" target="Asi.00_2">boots.osd\Asi.00_2Peachy</Data>
     </Slider>
     <Slider name="Venus" invert="false" small="0" big="0">
@@ -3563,7 +3557,6 @@
       <Data name="stockHipSize p|n" target="stock">boots.osd\stockHipSize p|n</Data>
     </Slider>
     <Slider name="HipsAndLegsDistanceApart p|n" invert="false" small="0" big="0">
-      <Data name="FeetHipsAndLegsDistanceApart p|n" target="Feet">UBE SE 2.0 Release Feet.osd\FeetHipsAndLegsDistanceApart p|n</Data>
       <Data name="Asi.00_2HipsAndLegsDistanceApart p|n" target="Asi.00_2">boots.osd\Asi.00_2HipsAndLegsDistanceApart p|n</Data>
     </Slider>
     <Slider name="Hipbone p|n" invert="false" small="0" big="0">
@@ -3749,27 +3742,21 @@
       <Data name="Asi.00_2CalfUpperSize p|n" target="Asi.00_2">boots.osd\Asi.00_2CalfUpperSize p|n</Data>
     </Slider>
     <Slider name="ShinSize p|n" invert="false" small="0" big="0">
-      <Data name="FeetShinSize p|n" target="Feet">UBE SE 2.0 Release Feet.osd\FeetShinSize p|n</Data>
       <Data name="Asi.00_2ShinSize p|n" target="Asi.00_2">boots.osd\Asi.00_2ShinSize p|n</Data>
     </Slider>
     <Slider name="Shin_Forward" invert="false" small="0" big="0">
-      <Data name="FeetShin_Forward" target="Feet">UBE SE 2.0 Release Feet.osd\FeetShin_Forward</Data>
       <Data name="Asi.00_2Shin_Forward" target="Asi.00_2">boots.osd\Asi.00_2Shin_Forward</Data>
     </Slider>
     <Slider name="Bowed_Calves" invert="false" small="0" big="0">
-      <Data name="FeetBowed_Calves" target="Feet">UBE SE 2.0 Release Feet.osd\FeetBowed_Calves</Data>
       <Data name="Asi.00_2Bowed_Calves" target="Asi.00_2">boots.osd\Asi.00_2Bowed_Calves</Data>
     <Data name="stockBowed_Calves" target="stock">boots.osd\stockBowed_Calves</Data></Slider>
     <Slider name="AnkleThickness p|n" invert="false" small="0" big="0">
-      <Data name="FeetAnkleThickness p|n" target="Feet">UBE SE 2.0 Release Feet.osd\FeetAnkleThickness p|n</Data>
       <Data name="Asi.00_2AnkleThickness p|n" target="Asi.00_2">boots.osd\Asi.00_2AnkleThickness p|n</Data>
     </Slider>
     <Slider name="Thicc_calves" invert="false" small="0" big="0">
-      <Data name="FeetThicc_calves" target="Feet">UBE SE 2.0 Release Feet.osd\FeetThicc_calves</Data>
       <Data name="Asi.00_2Thicc_calves" target="Asi.00_2">boots.osd\Asi.00_2Thicc_calves</Data>
     </Slider>
     <Slider name="FeetSize n|p" invert="false" small="0" big="0">
-      <Data name="FeetFeetSize n|p" target="Feet">UBE SE 2.0 Release Feet.osd\FeetFeetSize n|p</Data>
       <Data name="Asi.00_2FeetSize n|p" target="Asi.00_2">boots.osd\Asi.00_2FeetSize n|p</Data>
     </Slider>
     <Slider name="GluteFlex_L" invert="false" small="0" big="0" hidden="true">
@@ -3789,59 +3776,34 @@
       <Data name="stockThighsFlex_R" target="stock">boots.osd\stockThighsFlex_R</Data>
     </Slider>
     <Slider name="HiHeelz_CBBE" invert="false" small="0" big="0" hidden="true">
-      <Data name="FeetHiHeelz_CBBE" target="Feet">UBE SE 2.0 Release Feet.osd\FeetHiHeelz_CBBE</Data>
       <Data name="Asi.00_2HiHeelz_CBBE" target="Asi.00_2">boots.osd\Asi.00_2HiHeelz_CBBE</Data>
     </Slider>
     <Slider name="HiHeelz_CBBE_to_UBE" invert="false" small="0" big="0" hidden="true">
-      <Data name="FeetHiHeelz_CBBE_to_UBE" target="Feet">UBE SE 2.0 Release Feet.osd\FeetHiHeelz_CBBE_to_UBE</Data>
       <Data name="Asi.00_2HiHeelz_CBBE_to_UBE" target="Asi.00_2">boots.osd\Asi.00_2HiHeelz_CBBE_to_UBE</Data>
     </Slider>
     <Slider name="ToesUp+SpreadR" invert="false" small="0" big="0">
-      <Data name="FeetToesUp+SpreadR" target="Feet">UBE SE 2.0 Release Feet.osd\FeetToesUp+SpreadR</Data>
       <Data name="Asi.00_2ToesUp+SpreadR" target="Asi.00_2">boots.osd\Asi.00_2ToesUp+SpreadR</Data>
     </Slider>
     <Slider name="ToesUp+SpreadL" invert="false" small="0" big="0">
-      <Data name="FeetToesUp+SpreadL" target="Feet">UBE SE 2.0 Release Feet.osd\FeetToesUp+SpreadL</Data>
       <Data name="Asi.00_2ToesUp+SpreadL" target="Asi.00_2">boots.osd\Asi.00_2ToesUp+SpreadL</Data>
     </Slider>
     <Slider name="ToesDownL" invert="false" small="0" big="0">
-      <Data name="FeetToesDownL" target="Feet">UBE SE 2.0 Release Feet.osd\FeetToesDownL</Data>
       <Data name="Asi.00_2ToesDownL" target="Asi.00_2">boots.osd\Asi.00_2ToesDownL</Data>
     </Slider>
     <Slider name="ToesUpL" invert="false" small="0" big="0">
-      <Data name="FeetToesUpL" target="Feet">UBE SE 2.0 Release Feet.osd\FeetToesUpL</Data>
       <Data name="Asi.00_2ToesUpL" target="Asi.00_2">boots.osd\Asi.00_2ToesUpL</Data>
     </Slider>
     <Slider name="ToesRotationL" invert="false" small="0" big="0">
-      <Data name="FeetToesRotationL" target="Feet">UBE SE 2.0 Release Feet.osd\FeetToesRotationL</Data>
       <Data name="Asi.00_2ToesRotationL" target="Asi.00_2">boots.osd\Asi.00_2ToesRotationL</Data>
     </Slider>
     <Slider name="ToesUpR" invert="false" small="0" big="0">
-      <Data name="FeetToesUpR" target="Feet">UBE SE 2.0 Release Feet.osd\FeetToesUpR</Data>
       <Data name="Asi.00_2ToesUpR" target="Asi.00_2">boots.osd\Asi.00_2ToesUpR</Data>
     </Slider>
     <Slider name="ToesDownR" invert="false" small="0" big="0">
-      <Data name="FeetToesDownR" target="Feet">UBE SE 2.0 Release Feet.osd\FeetToesDownR</Data>
       <Data name="Asi.00_2ToesDownR" target="Asi.00_2">boots.osd\Asi.00_2ToesDownR</Data>
     </Slider>
     <Slider name="ToesRotationR" invert="false" small="0" big="0">
-      <Data name="FeetToesRotationR" target="Feet">UBE SE 2.0 Release Feet.osd\FeetToesRotationR</Data>
       <Data name="Asi.00_2ToesRotationR" target="Asi.00_2">boots.osd\Asi.00_2ToesRotationR</Data>
     </Slider>
-    <Slider name="ClaviclesFront" invert="false" small="0" big="0">
-      <Data name="FeetClaviclesFront" target="Feet">UBE SE 2.0 Release Feet.osd\FeetClaviclesFront</Data>
-    </Slider>
-    <Slider name="Normals_recalc" invert="false" small="0" big="0" hidden="true">
-      <Data name="FeetNormals_recalc" target="Feet">UBE SE 2.0 Release Feet.osd\FeetNormals_recalc</Data>
-    </Slider>
-    <Slider name="ToeNailsZap" invert="false" small="0" big="0" zap="true">
-      <Data name="FeetToeNailsZap" target="Feet">UBE SE 2.0 Release Feet.osd\FeetToeNailsZap</Data>
-    </Slider>
-    <Slider name="ToeNails_Length" invert="false" small="0" big="0">
-      <Data name="FeetToeNails_Length" target="Feet">UBE SE 2.0 Release Feet.osd\FeetToeNails_Length</Data>
-    </Slider>
-    <Slider name="Claw_ToeNails" invert="false" small="0" big="0">
-      <Data name="FeetClaw_ToeNails" target="Feet">UBE SE 2.0 Release Feet.osd\FeetClaw_ToeNails</Data>
-    </Slider>
-  </SliderSet>
+    </SliderSet>
 </SliderSetInfo>
