@@ -20,22 +20,10 @@ Claim potions or enable auto-claim in the Succubus Panel, and craft succubus jui
 
 ## Features
 
-- **Succubus progression:** Drain energy, gain ranks, and unlock abilities and attribute bonuses.
-- **Succubus Panel:** View your growth and status and manage selected settings in game. Choose a layout for your screen, including 4K, during installation. Choose the energy bar style directly from the panel.
-- **Potion crafting:** Collect semen potions and craft succubus fluids and venom from the Succubus Panel.
-- **Spell learning:** Browse spells from four schools, check their requirements, and see which spells you already know in the Succubus Panel.
-- **Hotkeys:** Assign keys in the panel for Night Vision, Transform / Revert, and Digest Semen.
-- **Utility powers:** Use Digest Semen and Night Vision from the game’s Powers menu. Digestion requires the corresponding FHU feature.
-- **Transformation outfits:** Change outfits when transforming and restore your equipment when returning to normal. Optional faster outfit changes can be enabled during installation; the original method is the default.
-- **Transformation:** Switch forms, adjust height, breast and hip proportions in the panel, and customize skin and hair colors, markings, and transformation effects.
-- **Outfit customization:** Mix and match tops, boots, gloves, horns, tails, and wings independently.
-- **Body and skin switching:** Use Body Change NG to select a body shape and skin for each form.
-- **Futanari appearance:** Use the TRX futanari mod to choose appearances for your forms.
-- **Succubus spell visuals:** Optionally use pink elemental effects and compatibility components for Mysticism and Strange Runes.
-- **More features:** Succubus tattoos, magic circles, thralls, familiars, and integrations with selected mods.
-- **Succubus merchant and satiation mode:** Buy items from the merchant and optionally let your energy state affect progression.
-
-Adjust settings in the in-game MCM. Available appearances and integrations depend on the mods you have installed.
+- **Grow as a succubus.** Drain energy to reach level 10 and unlock abilities. The panel shows your progress and energy, and lists spell requirements for Destruction, Illusion, Alteration and Restoration.
+- **Set up your transformation.** Pick your top, boots, gloves, horns, tail and wings separately. Set height, breast and hip proportions in the panel, and choose whether PSQ tattoos appear only while transformed. Body Change NG adds body and skin presets for each form.
+- **Put the panel to work.** Set hotkeys for night vision, transformation and FHU digestion. Claim potions manually or automatically, and craft succubus juice and venom. Use the MCM for the rest of the mod settings.
+- **Add what fits your setup.** The mod includes thralls, familiars, a merchant and an optional satiety mode. Extra mods add flight, TRX appearance options and spell effects.
 
 📖 [Succubus rank and ability chart](docs/succubus-ranks.en.md) (v0.29)
 
@@ -43,15 +31,7 @@ Adjust settings in the in-game MCM. Available appearances and integrations depen
 
 ## Requirements
 
-### Required
-
-- *The Elder Scrolls V: Skyrim Special Edition*
-- **SKSE64** matching your game version
-- **Address Library for SKSE Plugins** matching your game version
-- **SkyUI**
-- **PapyrusUtil**
-- **Heels Sound**
-- Either **SexLab SE 1.63** or **P+ 2.19.0**; choose one.
+Install Skyrim Special Edition, SKSE64 and Address Library for your game version, SkyUI, PapyrusUtil and Heels Sound. Choose **one** framework: SexLab SE 1.63 or P+ 2.19.0.
 
 Arousal features also need a compatible arousal mod, such as SLO Aroused NG or OSL Aroused, and its requirements.
 
@@ -69,12 +49,13 @@ Arousal features also need a compatible arousal mod, such as SLO Aroused NG or O
 
 Choose requirements compatible with your game version and check each mod's installation instructions.
 
+For Apropos 2, select the component for either the original version or Patch 1.0023, whichever you use.
+
 ## Installation and upgrading
 
-1. End any scenes, leave transformation and flight, save in a safe location, and back up your save.
-2. Install the requirements and PSQ Reburn v0.43. Disable the old PSQ and its old cumulative patches. On the first FOMOD page choose your language. Enable faster outfit changes if desired, select compatibility options, and choose a panel layout for your resolution. The FOMOD lets you preview outfits and choose the PSQ BodySlide projects you need.
-3. Install outfits, Body Change NG, TRX, or a flight mod as needed, and check your MO2 order as described below.
-4. Restart the game, check settings and compatibility in PSQ's MCM, and then transform.
+1. On an existing save, end interactions, revert your transformation and land. Save and back up the .ess and matching .skse, then exit the game.
+2. Install prerequisites, then install v0.43 through MO2. Disable old PSQ versions and cumulative patches. In FOMOD, choose your language, panel resolution, outfit mode and matching 3BA or UBE projects. The complete ZIP includes instructions for manual selection.
+3. Install the original outfits you want to use and build them for your body in BodySlide. Enable Build Morphs if you use body switching. Restart the game and check the PSQ MCM compatibility page.
 
 Before uninstalling, leave transformation and scenes, retrieve your personal storage, and run the uninstall preparation on the MCM toggle page. Keep a save from before cleanup.
 
@@ -95,19 +76,16 @@ After installing an outfit, check the PSQ MCM compatibility page to see whether 
 
 ## Suggested MO2 order
 
-This is a suggested order for MO2's **left pane**, from top to bottom. Install only the optional content you need:
+Read the **left pane** from top to bottom. When files conflict, the mod lower in the list normally wins.
 
-1. Game requirements, body, skeleton, and physics mods.
-2. SexLab or P+, and any arousal mods you use.
-3. Optional mods such as Body Change NG and TRX, and their requirements.
-4. Standalone outfits you want to use.
-5. **PSQ Reburn**.
-6. Patches for the current PSQ version and newly built BodySlide output.
-7. Separately installed Wingflight or OSYRN and their translations.
+1. Requirements, body, skeleton and physics.
+2. SexLab or P+, plus your arousal mod if used.
+3. Body Change NG, TRX and standalone outfits you use.
+4. **PSQ Reburn**, so its compatibility files override the matching originals.
+5. Current PSQ patches and freshly built BodySlide output.
+6. Wingflight or OSYRN, if used, so its Wingflight.dll overrides the PSQ bridge.
 
-Let PSQ overwrite the relevant Body Change NG and original outfit files. When using a standalone flight mod, let its `Wingflight.dll` win. Check MO2 conflicts so old PSQ patches or BodySlide output do not overwrite the new files.
-
-Check MO2's **right-hand plugin list** separately: enable the necessary outfit plugins and make sure no masters are missing. Do not simply copy the left-pane order.
+In the **right pane**, enable only the plugins for the options you installed and check for missing masters. Use MO2's Conflicts tab to check which files win.
 
 ## More information
 
