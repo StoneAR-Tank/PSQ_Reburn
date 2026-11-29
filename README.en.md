@@ -14,6 +14,10 @@ The release page offers a complete ZIP and a FOMOD installer. Most players shoul
 
 **Game languages:** Choose Simplified Chinese, English, Japanese, or Traditional Chinese during installation. Your choice applies to the PSQ installer and in-game text. To change it, reinstall the mod in MO2 and restart the game. Other mods keep their own languages.
 
+## v0.43 highlights
+
+Claim potions or enable auto-claim in the Succubus Panel, and craft succubus juice and venom there. You can also show PSQ-managed tattoos only while transformed and choose character positions for drain interactions.
+
 ## Features
 
 - **Succubus progression:** Drain energy, gain ranks, and unlock abilities and attribute bonuses.
