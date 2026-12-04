@@ -6,17 +6,17 @@ PSQ Reburn 是《上古卷軸 V：無界天際特別版》的魅魔系統模組�
 
 成為魅魔，在普通形態與魅魔形態之間切換，透過吸取能量成長，並搭配自己喜歡的外觀與服裝。
 
-**目前版本：v0.43**
+**目前版本：v0.45**
 
-[下載 PSQ Reburn](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.43)
+[下載 PSQ Reburn](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.45)
 
 下載頁面提供完整版和 FOMOD 安裝包。一般玩家推薦使用 FOMOD，在安裝時選擇需要的組件；完整版包含可手動選擇的組件。獨立服裝、飛行或其他可選功能仍需另裝對應模組。
 
-**遊戲語言**：安裝時可選擇簡體中文、英文、日文或繁體中文，PSQ 安裝畫面與遊戲內文字會使用所選語言。更換語言時，請在 MO2 重新安裝並重新啟動遊戲。其他模組仍使用各自的語言。
+**遊戲語言**：安裝時可選擇簡體中文、英文、日文、繁體中文或韓文。更換語言時，請在 MO2 重新安裝並重新啟動遊戲。
 
-## v0.43 主要變更
+## v0.45 主要變更
 
-可以在魅魔面板領取藥劑、開啟自動領取，也能合成魅魔汁液和毒液。PSQ 管理的紋身可以設定為只在變身時顯示，也能選擇吸取互動時的角色位置。
+安裝時可選擇 SexLab / P+ 或 OStim Standalone，遊戲內現已支援韓文。OStim 路線包含 NPC 自動吸取；本次也調整了互動結束及多人吸取的處理。
 
 ## 功能介紹
 
@@ -31,7 +31,7 @@ PSQ Reburn 是《上古卷軸 V：無界天際特別版》的魅魔系統模組�
 
 ## 前置需求
 
-基本玩法需要 Skyrim SE、與遊戲版本相符的 SKSE64 和 Address Library，以及 SkyUI、PapyrusUtil、Heels Sound。SexLab SE 1.63 和 P+ 2.19.0 **擇一安裝**。
+基本玩法需要 Skyrim SE、與遊戲版本相符的 SKSE64 和 Address Library，以及 SkyUI、PapyrusUtil、Heels Sound。SexLab SE 1.63、P+ 2.19.0 或 OStim Standalone 7.5.2a（及相容版本）請擇一安裝，並安裝所選框架需要的動作和前置。
 
 使用慾望相關功能還需要相應的慾望模組，例如 SLO Aroused NG 或 OSL Aroused，以及它們各自的前置。
 
@@ -44,17 +44,17 @@ PSQ Reburn 是《上古卷軸 V：無界天際特別版》的魅魔系統模組�
 - **飛行**：Wingflight 或 OSYRN 及其前置，需單獨安裝並使用其選單和按鍵。
 - **魅魔法術外觀相容**：按需安裝 Mysticism 2.4.2 或 Strange Runes 3.7.3；部分特效還需要與遊戲版本相符的 Address Library。
 - **能量感知、眷屬眼睛等功能**：powerofthree's Papyrus Extender 及其前置。
-- **TDF 連動**：使用 TDF Enhanced Prostitution 時，可在安裝器中選擇對應的相容組件。TDF 本體需另行安裝。
+- **TDF 連動**：SexLab / P+ 使用者可為 TDF Enhanced Prostitution 選擇相容組件，TDF 本體需另行安裝。
 - **其他連動**：FHU、SLSO、EFF／NFF、iNeed、Mannaz 等可按需安裝。
 
 所有前置請選擇與自己遊戲版本相符的版本，並查看各自頁面的安裝要求。
 
-使用 Apropos 2 時，依已安裝的版本選擇原版或 Patch 1.0023 的相容組件，擇一安裝。
+使用 SexLab / P+ 和 Apropos 2 時，依已安裝版本擇一安裝原版或 Patch 1.0023 的相容組件。
 
 ## 安裝與升級
 
 1. 舊存檔更新前，先結束互動、解除變身並降落。另存並備份 .ess 和對應的 .skse，再退出遊戲。
-2. 安裝前置後，用 MO2 安裝 v0.43，停用舊 PSQ 和舊累積補丁。在 FOMOD 選擇語言、面板解析度、換裝方式和適合自己身形的 3BA 或 UBE 專案。手動安裝請參閱完整版 ZIP 裡的說明。
+2. 安裝前置後，用 MO2 安裝 v0.45，停用舊 PSQ 和舊累積補丁。在 FOMOD 選擇語言、面板解析度、換裝方式和適合自己身形的 3BA 或 UBE 專案。手動安裝請參閱完整版 ZIP 裡的說明。 安裝時先選擇語言，再選擇符合自己模組配置的框架。
 3. 安裝想用的服裝原作，在 BodySlide 依自己的身形預設建置。使用身形切換時勾選 Build Morphs，啟動遊戲後在 PSQ 的 MCM 相容頁確認辨識狀況。
 
 解除安裝前請先退出變身和互動，取回個人儲物，並在 MCM 開關頁執行解除安裝準備。建議保留清理前的存檔。
@@ -79,7 +79,7 @@ PSQ 本體已包含 Hiroshi／X 魅魔的變身資源。
 **左側模組清單**依下列順序由上往下排列。同名檔案有衝突時，通常是位置較下方的模組生效。
 
 1. 基本前置、身形、骨架和物理模組。
-2. SexLab 或 P+，以及使用的慾望模組。
+2. 所選的 SexLab、P+ 或 OStim，以及使用的動作和慾望模組。
 3. 用到的 Body Change NG、TRX 和獨立服裝。
 4. **PSQ Reburn**，讓 PSQ 的相容檔案覆蓋對應原作。
 5. 目前版本的專用補丁與新建置的 BodySlide 輸出。
@@ -89,7 +89,7 @@ PSQ 本體已包含 Hiroshi／X 魅魔的變身資源。
 
 ## 更多說明
 
-v0.43 的 C++ 原生組件隨本體安裝，用於魅魔面板、變身和獨立服裝接入。請安裝與遊戲版本相符的 SKSE64 和 Address Library。
+v0.45 的 C++ 原生組件隨本體安裝，用於魅魔面板、變身和獨立服裝接入。請安裝與遊戲版本相符的 SKSE64 和 Address Library。
 
 ## 致謝
 

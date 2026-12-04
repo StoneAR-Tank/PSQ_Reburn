@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SliderSetInfo version="1">
+  <SliderSet name="PSQ 3BA 变身 - 龙之公主 - 尾巴">
+    <DataFolder>PSQ_Package_20261106\3BA\F006</DataFolder>
+    <SourceFile>tail.nif</SourceFile>
+    <OutputPath>meshes\PSQ\ExternalOutfits\DragonPrincess</OutputPath>
+    <OutputFile GenWeights="true" PreventMorphFile="false" KeepZappedShapes="false">tail</OutputFile>
+    <Shape target="Tail">Tail</Shape>
+    <Shape target="VirtualGround">VirtualGround</Shape>
+    <Shape target="body_feet">body_feet</Shape>
+    <Shape target="uup">uup</Shape>
+  </SliderSet>
+  <SliderSet name="PSQ 3BA 变身 - 龙之公主 - 翅膀">
+    <DataFolder>PSQ_Package_20261106\3BA\F006</DataFolder>
+    <SourceFile>wings.nif</SourceFile>
+    <OutputPath>meshes\PSQ\ExternalOutfits\DragonPrincess</OutputPath>
+    <OutputFile GenWeights="true" PreventMorphFile="false" KeepZappedShapes="false">wings</OutputFile>
+    <Shape target="Membrane Inside">Membrane Inside</Shape>
+    <Shape target="Membrane Outside">Membrane Outside</Shape>
+    <Shape target="VirtualGround">VirtualGround</Shape>
+    <Shape target="Wings">Wings</Shape>
+    <Shape target="body_feet">body_feet</Shape>
+    <Shape target="uup">uup</Shape>
+  </SliderSet>
+  <SliderSet name="PSQ 3BA 变身 - 龙之公主 - 角饰">
+    <DataFolder>PSQ_Package_20261106\3BA\F006</DataFolder>
+    <SourceFile>horns.nif</SourceFile>
+    <OutputPath>meshes\PSQ\ExternalOutfits\DragonPrincess</OutputPath>
+    <OutputFile GenWeights="true" PreventMorphFile="false" KeepZappedShapes="false">horns</OutputFile>
+    <Shape target="tuno1">tuno1</Shape>
+  </SliderSet>
+</SliderSetInfo>

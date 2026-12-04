@@ -1,0 +1,21 @@
+{
+  "int": {
+    "schema": 1
+  },
+  "stringList": {
+    "names": [
+      "Pei 악마 구석 (완전)",
+      "Pei 악마 구석 (분열 구석)"
+    ],
+    "plugins": [
+      "DPstylehorn.esp",
+      "DPstylehorn.esp"
+    ]
+  },
+  "intList": {
+    "forms": [
+      8941,
+      10322
+    ]
+  }
+}

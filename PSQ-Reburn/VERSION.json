@@ -1,7 +1,7 @@
 {
   "name": "PSQ Reburn",
-  "version": "0.43",
-  "date": "2026-11-29",
+  "version": "0.45",
+  "date": "2026-12-05",
   "channel": "release",
   "optional_modules_separate": [
     "Wingflight",
@@ -134,7 +134,7 @@
     "game_runtime_tested": false
   },
   "package_revision": 66,
-  "display_version": "v0.43",
+  "display_version": "v0.45",
   "version_relabel": {
     "date": "2026-10-26",
     "previous_package_label": "0.22",
@@ -1071,7 +1071,8 @@
     "简体中文",
     "English",
     "日本語",
-    "繁體中文"
+    "繁體中文",
+    "한국어"
   ],
   "v039_consolidation": {
     "base_release": "0.38",

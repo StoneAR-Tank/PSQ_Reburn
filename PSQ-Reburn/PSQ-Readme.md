@@ -1,4 +1,4 @@
-# PSQ Reburn v0.4
+# PSQ Reburn v0.45
 
 ## 变身换装加速
 

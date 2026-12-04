@@ -6,17 +6,17 @@ PSQ Reburn은 《The Elder Scrolls V: Skyrim Special Edition》의 서큐버스 
 
 서큐버스가 되어 일반 모습과 서큐버스 모습 사이를 전환하고, 에너지를 흡수해 성장하며, 원하는 외형과 의상을 조합할 수 있습니다.
 
-**현재 버전: v0.43**
+**현재 버전: v0.45**
 
-[PSQ Reburn 다운로드](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.43)
+[PSQ Reburn 다운로드](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.45)
 
 다운로드 페이지에서 완전판 ZIP과 FOMOD 설치 파일을 제공합니다. 일반적으로 FOMOD를 사용하여 필요한 구성 요소를 선택하는 것을 권장합니다. 완전판에는 수동으로 선택할 수 있는 구성 요소가 들어 있습니다. 독립 의상, 비행 및 기타 선택 기능을 사용하려면 해당 모드를 별도로 설치해야 합니다.
 
-**게임 언어:** 설치할 때 중국어 간체, 영어, 일본어, 중국어 번체 중 하나를 선택할 수 있으며 PSQ 설치 화면과 게임 내 텍스트에 적용됩니다. 이 README는 한국어로 제공되지만 게임 내 한국어는 지원하지 않습니다. 언어를 바꾸려면 MO2에서 다시 설치하고 게임을 재시작하세요. 다른 모드의 언어는 바뀌지 않습니다.
+**게임 언어:** 설치할 때 중국어 간체, 영어, 일본어, 중국어 번체 또는 한국어를 선택할 수 있습니다. 언어를 바꾸려면 MO2에서 다시 설치하고 게임을 재시작하세요.
 
-## v0.43 주요 변경 사항
+## v0.45 주요 변경 사항
 
-서큐버스 패널에서 물약을 받거나 자동 수령을 설정하고, 서큐버스 체액과 독액을 만들 수 있습니다. PSQ 문신을 변신 중에만 표시하거나 흡수 상호작용에서 캐릭터의 위치를 선택할 수도 있습니다.
+설치할 때 SexLab / P+ 또는 OStim Standalone을 선택할 수 있으며 게임 내 한국어를 지원합니다. OStim 경로에는 NPC 자동 흡수가 포함되고, 장면 종료와 다인 흡수 처리도 조정되었습니다.
 
 ## 주요 기능
 
@@ -31,7 +31,7 @@ PSQ Reburn은 《The Elder Scrolls V: Skyrim Special Edition》의 서큐버스 
 
 ## 선행 모드
 
-Skyrim Special Edition, 게임 버전에 맞는 SKSE64와 Address Library, SkyUI, PapyrusUtil, Heels Sound가 필요합니다. SexLab SE 1.63과 P+ 2.19.0 중 **하나만** 설치하세요.
+Skyrim Special Edition, 게임 버전에 맞는 SKSE64와 Address Library, SkyUI, PapyrusUtil, Heels Sound가 필요합니다. SexLab SE 1.63, P+ 2.19.0 또는 OStim Standalone 7.5.2a와 호환 버전 중 하나를 선택하고 필요한 애니메이션과 선행 모드를 별도로 설치하세요.
 
 흥분도 관련 기능에는 SLO Aroused NG 또는 OSL Aroused 같은 호환 모드와 해당 모드의 선행 조건도 필요합니다.
 
@@ -44,17 +44,17 @@ Skyrim Special Edition, 게임 버전에 맞는 SKSE64와 Address Library, SkyUI
 - **비행**: Wingflight 또는 OSYRN 및 그 선행 모드. 별도로 설치하고 해당 모드의 메뉴와 단축키를 사용하세요.
 - **마법 외형 호환성**: 필요에 따라 Mysticism 2.4.2 또는 Strange Runes 3.7.3을 설치하세요. 일부 효과에는 게임 버전에 맞는 Address Library도 필요합니다.
 - **에너지 감지, 권속의 눈 등**: powerofthree's Papyrus Extender 및 그 선행 모드.
-- **TDF 연동**: TDF Enhanced Prostitution을 사용한다면 설치 프로그램에서 호환 항목을 선택할 수 있습니다. TDF 본체는 별도로 설치하세요.
+- **TDF 연동**: SexLab / P+ 사용자는 TDF Enhanced Prostitution 호환 구성 요소를 선택할 수 있습니다. TDF는 별도로 설치하세요.
 - **기타 연동**: FHU, SLSO, EFF/NFF, iNeed, Mannaz 등을 필요에 따라 설치할 수 있습니다.
 
 모든 선행 모드는 게임 버전에 맞는 것을 선택하고 각 페이지의 설치 조건을 확인하세요.
 
-Apropos 2는 사용 중인 버전에 맞춰 원본용 또는 Patch 1.0023용 구성 요소 중 하나를 선택하세요.
+SexLab / P+에서 Apropos 2를 사용한다면 원본 또는 Patch 1.0023에 맞는 구성 요소 하나를 선택하세요.
 
 ## 설치 및 업데이트
 
 1. 기존 세이브를 업데이트할 때는 상호작용을 끝내고 변신을 해제한 뒤 착지합니다. 저장하고 .ess와 짝이 되는 .skse를 백업한 다음 게임을 종료합니다.
-2. 선행 모드를 설치하고 MO2에서 v0.43을 설치합니다. 이전 PSQ와 누적 패치를 끄고, FOMOD에서 언어, 해상도, 의상 교체 방식과 체형에 맞는 3BA 또는 UBE 프로젝트를 고릅니다. 수동 설치는 완전판 ZIP의 설명을 참고하세요.
+2. 선행 모드를 설치하고 MO2에서 v0.45를 설치합니다. 이전 PSQ와 누적 패치를 끄고, FOMOD에서 먼저 언어와 프레임워크를 선택한 뒤 해상도, 의상 교체 방식과 체형에 맞는 3BA 또는 UBE 프로젝트를 고릅니다. 수동 설치는 완전판 ZIP의 설명을 참고하세요.
 3. 사용할 원본 의상을 설치하고 BodySlide에서 체형에 맞춰 빌드합니다. 체형 전환을 쓴다면 Build Morphs를 켜고, 게임을 시작한 뒤 PSQ MCM에서 호환 상태를 확인합니다.
 
 삭제하기 전에는 변신과 상호작용을 종료하고 개인 보관함의 물품을 회수한 다음, MCM 스위치 페이지에서 제거 준비를 실행하세요. 정리 전 세이브를 보관하는 것을 권장합니다.
@@ -79,7 +79,7 @@ Hiroshi/X 서큐버스 변신 리소스는 PSQ 본체에 포함되어 있습니�
 MO2 **왼쪽 목록**을 위에서 아래로 배치합니다. 같은 파일이 있으면 보통 아래쪽 모드가 우선합니다.
 
 1. 선행 모드, 체형, 스켈레톤, 물리 모드.
-2. SexLab 또는 P+와 사용하는 흥분도 모드.
+2. 선택한 SexLab, P+ 또는 OStim, 애니메이션과 사용하는 흥분도 모드.
 3. 사용하는 Body Change NG, TRX와 독립 의상.
 4. **PSQ Reburn**. 관련 파일은 PSQ 쪽이 우선합니다.
 5. 현재 버전에 맞는 패치와 새 BodySlide 출력.
@@ -89,7 +89,7 @@ MO2 **왼쪽 목록**을 위에서 아래로 배치합니다. 같은 파일이 �
 
 ## 추가 정보
 
-v0.43의 필수 C++ 네이티브 구성 요소는 본체와 함께 설치되며 서큐버스 패널, 변신, 독립 의상 연동에 사용됩니다. 게임 버전에 맞는 SKSE64와 Address Library를 설치하세요.
+v0.45의 필수 C++ 네이티브 구성 요소는 본체와 함께 설치되며 서큐버스 패널, 변신, 독립 의상 연동에 사용됩니다. 게임 버전에 맞는 SKSE64와 Address Library를 설치하세요.
 
 ## 크레딧
 

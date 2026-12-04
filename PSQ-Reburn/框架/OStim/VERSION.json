@@ -1,0 +1,8 @@
+{
+  "name": "PSQ Reburn",
+  "version": "0.45",
+  "framework": "OStim Standalone",
+  "tested_game": "Skyrim SE 1.5.97",
+  "runtime_tested": false,
+  "date": "2026-12-05"
+}

@@ -1,0 +1,589 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SliderSetInfo version="1">
+  <SliderSet name="PSQ 3BA 变身 - 凤蝶深渊 - 尾巴">
+    <DataFolder>PSQ_Package_20261106\3BA\F004</DataFolder>
+    <SourceFile>tail.nif</SourceFile>
+    <OutputPath>meshes\PSQ\ExternalOutfits\Ageha</OutputPath>
+    <OutputFile GenWeights="true" PreventMorphFile="false" KeepZappedShapes="false">tail</OutputFile>
+    <Shape target="Tail">Tail</Shape>
+    <Shape target="VirtualGround">VirtualGround</Shape>
+    <Shape target="body_feet">body_feet</Shape>
+    <Shape target="uup">uup</Shape>
+  </SliderSet>
+  <SliderSet name="PSQ 3BA 变身 - 凤蝶深渊 - 手套">
+    <DataFolder>PSQ_Package_20261106\3BA\F004</DataFolder>
+    <SourceFile>gloves.nif</SourceFile>
+    <OutputPath>meshes\PSQ\ExternalOutfits\Ageha</OutputPath>
+    <OutputFile GenWeights="true" PreventMorphFile="false" KeepZappedShapes="false">gloves</OutputFile>
+    <Shape target="Feathers - Gloves">Feathers - Gloves</Shape>
+    <Shape target="Gloves">Gloves</Shape>
+    <Shape target="Pauldrons L">Pauldrons L</Shape>
+    <Shape target="Pauldrons Lower">Pauldrons Lower</Shape>
+    <Shape target="Pauldrons R">Pauldrons R</Shape>
+    <Shape target="Sleeves">Sleeves</Shape>
+    <Slider name="ArmpitShape_v2" invert="false" small="0" big="0">
+      <Data name="SleevesArmpitShape_v2" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesArmpitShape_v2</Data>
+      <Data name="Pauldrons RArmpitShape_v2" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RArmpitShape_v2</Data>
+      <Data name="Pauldrons LArmpitShape_v2" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LArmpitShape_v2</Data>
+    </Slider>
+    <Slider name="Arms" invert="false" small="0" big="0">
+      <Data name="SleevesArms" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesArms</Data>
+      <Data name="Feathers - GlovesArms" target="Feathers - Gloves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Feathers - GlovesArms</Data>
+      <Data name="Pauldrons RArms" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RArms</Data>
+      <Data name="Pauldrons LowerArms" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerArms</Data>
+      <Data name="Pauldrons LArms" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LArms</Data>
+    </Slider>
+    <Slider name="Back" invert="false" small="0" big="0">
+      <Data name="SleevesBack" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesBack</Data>
+      <Data name="Pauldrons RBack" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RBack</Data>
+      <Data name="Pauldrons LowerBack" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerBack</Data>
+      <Data name="Pauldrons LBack" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LBack</Data>
+    </Slider>
+    <Slider name="BackWing_v2" invert="false" small="0" big="0">
+      <Data name="Pauldrons RBackWing_v2" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RBackWing_v2</Data>
+      <Data name="Pauldrons LBackWing_v2" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LBackWing_v2</Data>
+    </Slider>
+    <Slider name="BigTorso" invert="false" small="0" big="0">
+      <Data name="SleevesBigTorso" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesBigTorso</Data>
+      <Data name="Feathers - GlovesBigTorso" target="Feathers - Gloves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Feathers - GlovesBigTorso</Data>
+      <Data name="Pauldrons RBigTorso" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RBigTorso</Data>
+      <Data name="Pauldrons LowerBigTorso" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerBigTorso</Data>
+      <Data name="Pauldrons LBigTorso" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LBigTorso</Data>
+    </Slider>
+    <Slider name="BreastFlatness" invert="false" small="0" big="0">
+      <Data name="SleevesBreastFlatness" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesBreastFlatness</Data>
+      <Data name="Pauldrons RBreastFlatness" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RBreastFlatness</Data>
+      <Data name="Pauldrons LowerBreastFlatness" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerBreastFlatness</Data>
+      <Data name="Pauldrons LBreastFlatness" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LBreastFlatness</Data>
+    </Slider>
+    <Slider name="BreastGravity2" invert="false" small="0" big="0">
+      <Data name="Pauldrons RBreastGravity2" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RBreastGravity2</Data>
+      <Data name="Pauldrons LBreastGravity2" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LBreastGravity2</Data>
+    </Slider>
+    <Slider name="BreastHeight" invert="false" small="0" big="0">
+      <Data name="SleevesBreastHeight" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesBreastHeight</Data>
+      <Data name="Pauldrons RBreastHeight" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RBreastHeight</Data>
+      <Data name="Pauldrons LowerBreastHeight" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerBreastHeight</Data>
+      <Data name="Pauldrons LBreastHeight" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LBreastHeight</Data>
+    </Slider>
+    <Slider name="BreastPerkiness" invert="false" small="0" big="0">
+      <Data name="SleevesBreastPerkiness" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesBreastPerkiness</Data>
+      <Data name="Pauldrons RBreastPerkiness" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RBreastPerkiness</Data>
+      <Data name="Pauldrons LowerBreastPerkiness" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerBreastPerkiness</Data>
+      <Data name="Pauldrons LBreastPerkiness" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LBreastPerkiness</Data>
+    </Slider>
+    <Slider name="Breasts" invert="false" small="0" big="0">
+      <Data name="SleevesBreasts" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesBreasts</Data>
+      <Data name="Pauldrons RBreasts" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RBreasts</Data>
+      <Data name="Pauldrons LowerBreasts" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerBreasts</Data>
+      <Data name="Pauldrons LBreasts" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LBreasts</Data>
+    </Slider>
+    <Slider name="BreastsFantasy" invert="false" small="0" big="0">
+      <Data name="SleevesBreastsFantasy" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesBreastsFantasy</Data>
+      <Data name="Pauldrons RBreastsFantasy" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RBreastsFantasy</Data>
+      <Data name="Pauldrons LowerBreastsFantasy" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerBreastsFantasy</Data>
+      <Data name="Pauldrons LBreastsFantasy" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LBreastsFantasy</Data>
+    </Slider>
+    <Slider name="BreastsGone" invert="false" small="0" big="0">
+      <Data name="SleevesBreastsGone" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesBreastsGone</Data>
+      <Data name="Pauldrons RBreastsGone" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RBreastsGone</Data>
+      <Data name="Pauldrons LowerBreastsGone" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerBreastsGone</Data>
+      <Data name="Pauldrons LBreastsGone" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LBreastsGone</Data>
+    </Slider>
+    <Slider name="BreastsNewSH" invert="false" small="0" big="0">
+      <Data name="SleevesBreastsNewSH" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesBreastsNewSH</Data>
+      <Data name="Pauldrons RBreastsNewSH" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RBreastsNewSH</Data>
+      <Data name="Pauldrons LowerBreastsNewSH" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerBreastsNewSH</Data>
+      <Data name="Pauldrons LBreastsNewSH" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LBreastsNewSH</Data>
+    </Slider>
+    <Slider name="BreastsSmall" invert="false" small="0" big="0">
+      <Data name="SleevesBreastsSmall" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesBreastsSmall</Data>
+      <Data name="Pauldrons RBreastsSmall" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RBreastsSmall</Data>
+      <Data name="Pauldrons LowerBreastsSmall" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerBreastsSmall</Data>
+      <Data name="Pauldrons LBreastsSmall" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LBreastsSmall</Data>
+    </Slider>
+    <Slider name="BreastsSmall2" invert="false" small="0" big="0">
+      <Data name="SleevesBreastsSmall2" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesBreastsSmall2</Data>
+      <Data name="Pauldrons RBreastsSmall2" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RBreastsSmall2</Data>
+      <Data name="Pauldrons LowerBreastsSmall2" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerBreastsSmall2</Data>
+      <Data name="Pauldrons LBreastsSmall2" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LBreastsSmall2</Data>
+    </Slider>
+    <Slider name="BreastsTogether" invert="false" small="0" big="0">
+      <Data name="SleevesBreastsTogether" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesBreastsTogether</Data>
+      <Data name="Pauldrons LowerBreastsTogether" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerBreastsTogether</Data>
+    </Slider>
+    <Slider name="BreastWidth" invert="false" small="0" big="0">
+      <Data name="SleevesBreastWidth" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesBreastWidth</Data>
+      <Data name="Pauldrons RBreastWidth" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RBreastWidth</Data>
+      <Data name="Pauldrons LowerBreastWidth" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerBreastWidth</Data>
+      <Data name="Pauldrons LBreastWidth" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LBreastWidth</Data>
+    </Slider>
+    <Slider name="ChestDepth" invert="false" small="0" big="0">
+      <Data name="SleevesChestDepth" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesChestDepth</Data>
+      <Data name="Pauldrons RChestDepth" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RChestDepth</Data>
+      <Data name="Pauldrons LChestDepth" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LChestDepth</Data>
+    </Slider>
+    <Slider name="ChestWidth" invert="false" small="0" big="0">
+      <Data name="SleevesChestWidth" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesChestWidth</Data>
+      <Data name="Pauldrons RChestWidth" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RChestWidth</Data>
+      <Data name="Pauldrons LowerChestWidth" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerChestWidth</Data>
+      <Data name="Pauldrons LChestWidth" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LChestWidth</Data>
+    </Slider>
+    <Slider name="ChubbyArms" invert="false" small="0" big="0">
+      <Data name="SleevesChubbyArms" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesChubbyArms</Data>
+      <Data name="Feathers - GlovesChubbyArms" target="Feathers - Gloves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Feathers - GlovesChubbyArms</Data>
+      <Data name="Pauldrons RChubbyArms" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RChubbyArms</Data>
+      <Data name="Pauldrons LowerChubbyArms" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerChubbyArms</Data>
+      <Data name="Pauldrons LChubbyArms" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LChubbyArms</Data>
+    </Slider>
+    <Slider name="ChubbyWaist" invert="false" small="0" big="0">
+      <Data name="SleevesChubbyWaist" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesChubbyWaist</Data>
+      <Data name="Pauldrons RChubbyWaist" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RChubbyWaist</Data>
+      <Data name="Pauldrons LChubbyWaist" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LChubbyWaist</Data>
+    </Slider>
+    <Slider name="Clavicle_v2" invert="false" small="0" big="0">
+      <Data name="Pauldrons RClavicle_v2" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RClavicle_v2</Data>
+      <Data name="Pauldrons LClavicle_v2" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LClavicle_v2</Data>
+    </Slider>
+    <Slider name="DoubleMelon" invert="false" small="0" big="0">
+      <Data name="SleevesDoubleMelon" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesDoubleMelon</Data>
+      <Data name="Pauldrons RDoubleMelon" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RDoubleMelon</Data>
+      <Data name="Pauldrons LowerDoubleMelon" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerDoubleMelon</Data>
+      <Data name="Pauldrons LDoubleMelon" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LDoubleMelon</Data>
+    </Slider>
+    <Slider name="ForearmSize" invert="false" small="0" big="0">
+      <Data name="SleevesForearmSize" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesForearmSize</Data>
+      <Data name="Feathers - GlovesForearmSize" target="Feathers - Gloves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Feathers - GlovesForearmSize</Data>
+      <Data name="Pauldrons LowerForearmSize" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerForearmSize</Data>
+    </Slider>
+    <Slider name="MuscleArms" invert="false" small="0" big="0">
+      <Data name="SleevesMuscleArms" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesMuscleArms</Data>
+      <Data name="Feathers - GlovesMuscleArms" target="Feathers - Gloves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Feathers - GlovesMuscleArms</Data>
+      <Data name="Pauldrons RMuscleArms" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RMuscleArms</Data>
+      <Data name="Pauldrons LowerMuscleArms" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerMuscleArms</Data>
+      <Data name="Pauldrons LMuscleArms" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LMuscleArms</Data>
+    </Slider>
+    <Slider name="MuscleBack_v2" invert="false" small="0" big="0">
+      <Data name="SleevesMuscleBack_v2" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesMuscleBack_v2</Data>
+      <Data name="Pauldrons RMuscleBack_v2" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RMuscleBack_v2</Data>
+      <Data name="Pauldrons LMuscleBack_v2" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LMuscleBack_v2</Data>
+    </Slider>
+    <Slider name="MuscleMoreArms_v2" invert="false" small="0" big="0">
+      <Data name="SleevesMuscleMoreArms_v2" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesMuscleMoreArms_v2</Data>
+      <Data name="Feathers - GlovesMuscleMoreArms_v2" target="Feathers - Gloves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Feathers - GlovesMuscleMoreArms_v2</Data>
+      <Data name="Pauldrons RMuscleMoreArms_v2" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RMuscleMoreArms_v2</Data>
+      <Data name="Pauldrons LowerMuscleMoreArms_v2" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerMuscleMoreArms_v2</Data>
+      <Data name="Pauldrons LMuscleMoreArms_v2" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LMuscleMoreArms_v2</Data>
+    </Slider>
+    <Slider name="NeckSeam" invert="false" small="0" big="0">
+      <Data name="Pauldrons RNeckSeam" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RNeckSeam</Data>
+      <Data name="Pauldrons LNeckSeam" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LNeckSeam</Data>
+    </Slider>
+    <Slider name="PushUp" invert="false" small="0" big="0">
+      <Data name="SleevesPushUp" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesPushUp</Data>
+      <Data name="Pauldrons RPushUp" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RPushUp</Data>
+      <Data name="Pauldrons LowerPushUp" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerPushUp</Data>
+      <Data name="Pauldrons LPushUp" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LPushUp</Data>
+    </Slider>
+    <Slider name="ShoulderSmooth" invert="false" small="0" big="0">
+      <Data name="SleevesShoulderSmooth" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesShoulderSmooth</Data>
+      <Data name="Pauldrons RShoulderSmooth" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RShoulderSmooth</Data>
+      <Data name="Pauldrons LowerShoulderSmooth" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerShoulderSmooth</Data>
+      <Data name="Pauldrons LShoulderSmooth" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LShoulderSmooth</Data>
+    </Slider>
+    <Slider name="ShoulderTweak" invert="false" small="0" big="0">
+      <Data name="Pauldrons RShoulderTweak" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RShoulderTweak</Data>
+      <Data name="Pauldrons LowerShoulderTweak" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerShoulderTweak</Data>
+      <Data name="Pauldrons LShoulderTweak" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LShoulderTweak</Data>
+    </Slider>
+    <Slider name="ShoulderWidth" invert="false" small="0" big="0">
+      <Data name="GlovesShoulderWidth" target="Gloves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\GlovesShoulderWidth</Data>
+      <Data name="SleevesShoulderWidth" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesShoulderWidth</Data>
+      <Data name="Feathers - GlovesShoulderWidth" target="Feathers - Gloves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Feathers - GlovesShoulderWidth</Data>
+      <Data name="Pauldrons RShoulderWidth" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RShoulderWidth</Data>
+      <Data name="Pauldrons LowerShoulderWidth" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerShoulderWidth</Data>
+      <Data name="Pauldrons LShoulderWidth" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LShoulderWidth</Data>
+    </Slider>
+    <Slider name="LegSpread_v2" invert="false" small="0" big="0">
+      <Data name="SleevesLegSpread_v2" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesLegSpread_v2</Data>
+      <Data name="Pauldrons RLegSpread_v2" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RLegSpread_v2</Data>
+      <Data name="Pauldrons LowerLegSpread_v2" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerLegSpread_v2</Data>
+      <Data name="Pauldrons LLegSpread_v2" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LLegSpread_v2</Data>
+    </Slider>
+    <Slider name="Waist" invert="false" small="0" big="0">
+      <Data name="SleevesWaist" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesWaist</Data>
+      <Data name="Pauldrons RWaist" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RWaist</Data>
+      <Data name="Pauldrons LWaist" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LWaist</Data>
+    </Slider>
+    <Slider name="7B Upper" invert="false" small="0" big="0">
+      <Data name="Sleeves7B Upper" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Sleeves7B Upper</Data>
+      <Data name="Feathers - Gloves7B Upper" target="Feathers - Gloves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Feathers - Gloves7B Upper</Data>
+      <Data name="Pauldrons R7B Upper" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons R7B Upper</Data>
+      <Data name="Pauldrons Lower7B Upper" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons Lower7B Upper</Data>
+      <Data name="Pauldrons L7B Upper" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons L7B Upper</Data>
+    </Slider>
+    <Slider name="VanillaSSEHi" invert="false" small="0" big="0">
+      <Data name="SleevesVanillaSSEHi" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesVanillaSSEHi</Data>
+      <Data name="Feathers - GlovesVanillaSSEHi" target="Feathers - Gloves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Feathers - GlovesVanillaSSEHi</Data>
+      <Data name="Pauldrons RVanillaSSEHi" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RVanillaSSEHi</Data>
+      <Data name="Pauldrons LowerVanillaSSEHi" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerVanillaSSEHi</Data>
+      <Data name="Pauldrons LVanillaSSEHi" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LVanillaSSEHi</Data>
+    </Slider>
+    <Slider name="VanillaSSELo" invert="false" small="0" big="0">
+      <Data name="SleevesVanillaSSELo" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesVanillaSSELo</Data>
+      <Data name="Feathers - GlovesVanillaSSELo" target="Feathers - Gloves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Feathers - GlovesVanillaSSELo</Data>
+      <Data name="Pauldrons RVanillaSSELo" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RVanillaSSELo</Data>
+      <Data name="Pauldrons LowerVanillaSSELo" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerVanillaSSELo</Data>
+      <Data name="Pauldrons LVanillaSSELo" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LVanillaSSELo</Data>
+    </Slider>
+    <Slider name="OldBaseShape" invert="false" small="0" big="0">
+      <Data name="SleevesOldBaseShape" target="Sleeves" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\SleevesOldBaseShape</Data>
+      <Data name="Pauldrons ROldBaseShape" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons ROldBaseShape</Data>
+      <Data name="Pauldrons LowerOldBaseShape" target="Pauldrons Lower" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LowerOldBaseShape</Data>
+      <Data name="Pauldrons LOldBaseShape" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LOldBaseShape</Data>
+    </Slider>
+    <Slider name="Pauldrons" invert="false" small="0" big="0" zap="true">
+      <Data name="Pauldrons RPauldrons" target="Pauldrons R" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons RPauldrons</Data>
+      <Data name="Pauldrons LPauldrons" target="Pauldrons L" local="true">C5Kev's Ageha Abyss Armor Gloves.osd\Pauldrons LPauldrons</Data>
+    </Slider>
+  </SliderSet>
+  <SliderSet name="PSQ 3BA 变身 - 凤蝶深渊 - 翅膀">
+    <DataFolder>PSQ_Package_20261106\3BA\F004</DataFolder>
+    <SourceFile>wings.nif</SourceFile>
+    <OutputPath>meshes\PSQ\ExternalOutfits\Ageha</OutputPath>
+    <OutputFile GenWeights="true" PreventMorphFile="false" KeepZappedShapes="false">wings</OutputFile>
+    <Shape target="Boot Tops">Boot Tops</Shape>
+    <Slider name="AnkleSize" invert="false" small="100" big="0">
+      <Data name="Boot TopsAnkleSize" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsAnkleSize</Data>
+    </Slider>
+    <Slider name="AppleCheeks" invert="false" small="0" big="0">
+      <Data name="Boot TopsAppleCheeks" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsAppleCheeks</Data>
+    </Slider>
+    <Slider name="BigButt" invert="false" small="0" big="0">
+      <Data name="Boot TopsBigButt" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsBigButt</Data>
+    </Slider>
+    <Slider name="BigTorso" invert="false" small="0" big="0">
+      <Data name="Boot TopsBigTorso" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsBigTorso</Data>
+    </Slider>
+    <Slider name="Butt" invert="false" small="0" big="0">
+      <Data name="Boot TopsButt" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsButt</Data>
+    </Slider>
+    <Slider name="ButtSaggy_v2" invert="false" small="0" big="0">
+      <Data name="Boot TopsButtSaggy_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsButtSaggy_v2</Data>
+    </Slider>
+    <Slider name="ButtClassic" invert="false" small="0" big="0">
+      <Data name="Boot TopsButtClassic" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsButtClassic</Data>
+    </Slider>
+    <Slider name="ButtShape2" invert="false" small="0" big="0">
+      <Data name="Boot TopsButtShape2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsButtShape2</Data>
+    </Slider>
+    <Slider name="ButtSmall" invert="false" small="0" big="0">
+      <Data name="Boot TopsButtSmall" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsButtSmall</Data>
+    </Slider>
+    <Slider name="ButtUnderFold" invert="false" small="0" big="0">
+      <Data name="Boot TopsButtUnderFold" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsButtUnderFold</Data>
+    </Slider>
+    <Slider name="ButtPressed_v2" invert="false" small="0" big="0">
+      <Data name="Boot TopsButtPressed_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsButtPressed_v2</Data>
+    </Slider>
+    <Slider name="ButtNarrow_v2" invert="false" small="0" big="0">
+      <Data name="Boot TopsButtNarrow_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsButtNarrow_v2</Data>
+    </Slider>
+    <Slider name="CalfSize" invert="false" small="0" big="0">
+      <Data name="Boot TopsCalfSize" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsCalfSize</Data>
+    </Slider>
+    <Slider name="CalfSmooth" invert="false" small="0" big="0">
+      <Data name="Boot TopsCalfSmooth" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsCalfSmooth</Data>
+    </Slider>
+    <Slider name="CalfFBThicc_v2" invert="false" small="0" big="0">
+      <Data name="Boot TopsCalfFBThicc_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsCalfFBThicc_v2</Data>
+    </Slider>
+    <Slider name="ChubbyButt" invert="false" small="0" big="0">
+      <Data name="Boot TopsChubbyButt" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsChubbyButt</Data>
+    </Slider>
+    <Slider name="ChubbyLegs" invert="false" small="0" big="0">
+      <Data name="Boot TopsChubbyLegs" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsChubbyLegs</Data>
+    </Slider>
+    <Slider name="ChubbyWaist" invert="false" small="0" big="0">
+      <Data name="Boot TopsChubbyWaist" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsChubbyWaist</Data>
+    </Slider>
+    <Slider name="CrotchBack" invert="false" small="0" big="0">
+      <Data name="Boot TopsCrotchBack" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsCrotchBack</Data>
+    </Slider>
+    <Slider name="HipBone" invert="false" small="0" big="0">
+      <Data name="Boot TopsHipBone" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsHipBone</Data>
+    </Slider>
+    <Slider name="HipForward" invert="false" small="0" big="0">
+      <Data name="Boot TopsHipForward" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsHipForward</Data>
+    </Slider>
+    <Slider name="Hips" invert="false" small="0" big="0">
+      <Data name="Boot TopsHips" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsHips</Data>
+    </Slider>
+    <Slider name="HipNarrow_v2" invert="false" small="0" big="0">
+      <Data name="Boot TopsHipNarrow_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsHipNarrow_v2</Data>
+    </Slider>
+    <Slider name="KneeHeight" invert="false" small="0" big="0">
+      <Data name="Boot TopsKneeHeight" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsKneeHeight</Data>
+    </Slider>
+    <Slider name="KneeShape" invert="false" small="0" big="0">
+      <Data name="Boot TopsKneeShape" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsKneeShape</Data>
+    </Slider>
+    <Slider name="KneeTogether_v2" invert="false" small="0" big="0">
+      <Data name="Boot TopsKneeTogether_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsKneeTogether_v2</Data>
+    </Slider>
+    <Slider name="LegShapeClassic" invert="false" small="0" big="0">
+      <Data name="Boot TopsLegShapeClassic" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsLegShapeClassic</Data>
+    </Slider>
+    <Slider name="LegsThin" invert="false" small="0" big="0">
+      <Data name="Boot TopsLegsThin" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsLegsThin</Data>
+    </Slider>
+    <Slider name="MuscleButt" invert="false" small="0" big="0">
+      <Data name="Boot TopsMuscleButt" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsMuscleButt</Data>
+    </Slider>
+    <Slider name="MuscleLegs" invert="false" small="0" big="0">
+      <Data name="Boot TopsMuscleLegs" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsMuscleLegs</Data>
+    </Slider>
+    <Slider name="MuscleMoreLegs_v2" invert="false" small="0" big="0">
+      <Data name="Boot TopsMuscleMoreLegs_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsMuscleMoreLegs_v2</Data>
+    </Slider>
+    <Slider name="RoundAss" invert="false" small="0" big="0">
+      <Data name="Boot TopsRoundAss" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsRoundAss</Data>
+    </Slider>
+    <Slider name="SlimThighs" invert="false" small="0" big="0">
+      <Data name="Boot TopsSlimThighs" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsSlimThighs</Data>
+    </Slider>
+    <Slider name="Thighs" invert="false" small="0" big="0">
+      <Data name="Boot TopsThighs" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsThighs</Data>
+    </Slider>
+    <Slider name="ThighOutsideThicc_v2" invert="false" small="0" big="0">
+      <Data name="Boot TopsThighOutsideThicc_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsThighOutsideThicc_v2</Data>
+    </Slider>
+    <Slider name="ThighInsideThicc_v2" invert="false" small="0" big="0">
+      <Data name="Boot TopsThighInsideThicc_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsThighInsideThicc_v2</Data>
+    </Slider>
+    <Slider name="ThighFBThicc_v2" invert="false" small="0" big="0">
+      <Data name="Boot TopsThighFBThicc_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsThighFBThicc_v2</Data>
+    </Slider>
+    <Slider name="LegSpread_v2" invert="false" small="0" big="0">
+      <Data name="Boot TopsLegSpread_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsLegSpread_v2</Data>
+    </Slider>
+    <Slider name="UNPHip_v2" invert="false" small="0" big="0">
+      <Data name="Boot TopsUNPHip_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsUNPHip_v2</Data>
+    </Slider>
+    <Slider name="7BLeg_v2" invert="false" small="0" big="0">
+      <Data name="Boot Tops7BLeg_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot Tops7BLeg_v2</Data>
+    </Slider>
+    <Slider name="7B Lower" invert="false" small="0" big="0">
+      <Data name="Boot Tops7B Lower" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot Tops7B Lower</Data>
+    </Slider>
+    <Slider name="VanillaSSEHi" invert="false" small="0" big="0">
+      <Data name="Boot TopsVanillaSSEHi" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsVanillaSSEHi</Data>
+    </Slider>
+    <Slider name="VanillaSSELo" invert="false" small="0" big="0">
+      <Data name="Boot TopsVanillaSSELo" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsVanillaSSELo</Data>
+    </Slider>
+    <Slider name="OldBaseShape" invert="false" small="0" big="0">
+      <Data name="Boot TopsOldBaseShape" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boot Wings.osd\Boot TopsOldBaseShape</Data>
+    </Slider>
+  </SliderSet>
+  <SliderSet name="PSQ 3BA 变身 - 凤蝶深渊 - 角饰">
+    <DataFolder>PSQ_Package_20261106\3BA\F004</DataFolder>
+    <SourceFile>horns.nif</SourceFile>
+    <OutputPath>meshes\PSQ\ExternalOutfits\Ageha</OutputPath>
+    <OutputFile GenWeights="true" PreventMorphFile="false" KeepZappedShapes="false">horns</OutputFile>
+    <Shape target="TR9DMSuccuCle:1">TR9DMSuccuCle:1</Shape>
+    <Shape target="TR9DMSuccuCle:2">TR9DMSuccuCle:2</Shape>
+  </SliderSet>
+  <SliderSet name="PSQ 3BA 变身 - 凤蝶深渊 - 靴子">
+    <DataFolder>PSQ_Package_20261106\3BA\F004</DataFolder>
+    <SourceFile>boots.nif</SourceFile>
+    <OutputPath>meshes\PSQ\ExternalOutfits\Ageha</OutputPath>
+    <OutputFile GenWeights="true" PreventMorphFile="false" KeepZappedShapes="false">boots</OutputFile>
+    <Shape target="Boot Tops">Boot Tops</Shape>
+    <Shape target="Boots">Boots</Shape>
+    <Shape target="Feathers - Boot">Feathers - Boot</Shape>
+    <Shape target="Feathers - Boot R">Feathers - Boot R</Shape>
+    <Shape target="Stockings">Stockings</Shape>
+    <Shape target="boots_metal">boots_metal</Shape>
+    <Slider name="AnkleSize" invert="false" small="100" big="0">
+      <Data name="StockingsAnkleSize" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsAnkleSize</Data>
+      <Data name="BootsAnkleSize" target="Boots" local="true">C5Kev's Ageha Abyss Armor Boots.osd\BootsAnkleSize</Data>
+      <Data name="boots_metalAnkleSize" target="boots_metal" local="true">C5Kev's Ageha Abyss Armor Boots.osd\boots_metalAnkleSize</Data>
+      <Data name="Feathers - BootAnkleSize" target="Feathers - Boot" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Feathers - BootAnkleSize</Data>
+      <Data name="Feathers - Boot RAnkleSize" target="Feathers - Boot R" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Feathers - Boot RAnkleSize</Data>
+      <Data name="Boot TopsAnkleSize" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsAnkleSize</Data>
+    </Slider>
+    <Slider name="AppleCheeks" invert="false" small="0" big="0">
+      <Data name="StockingsAppleCheeks" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsAppleCheeks</Data>
+      <Data name="Boot TopsAppleCheeks" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsAppleCheeks</Data>
+    </Slider>
+    <Slider name="BigButt" invert="false" small="0" big="0">
+      <Data name="StockingsBigButt" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsBigButt</Data>
+      <Data name="Boot TopsBigButt" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsBigButt</Data>
+    </Slider>
+    <Slider name="BigTorso" invert="false" small="0" big="0">
+      <Data name="StockingsBigTorso" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsBigTorso</Data>
+      <Data name="Boot TopsBigTorso" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsBigTorso</Data>
+    </Slider>
+    <Slider name="Butt" invert="false" small="0" big="0">
+      <Data name="StockingsButt" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsButt</Data>
+      <Data name="Boot TopsButt" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsButt</Data>
+    </Slider>
+    <Slider name="ButtSaggy_v2" invert="false" small="0" big="0">
+      <Data name="StockingsButtSaggy_v2" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsButtSaggy_v2</Data>
+      <Data name="Boot TopsButtSaggy_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsButtSaggy_v2</Data>
+    </Slider>
+    <Slider name="ButtClassic" invert="false" small="0" big="0">
+      <Data name="StockingsButtClassic" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsButtClassic</Data>
+      <Data name="Boot TopsButtClassic" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsButtClassic</Data>
+    </Slider>
+    <Slider name="ButtShape2" invert="false" small="0" big="0">
+      <Data name="StockingsButtShape2" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsButtShape2</Data>
+      <Data name="Boot TopsButtShape2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsButtShape2</Data>
+    </Slider>
+    <Slider name="ButtSmall" invert="false" small="0" big="0">
+      <Data name="StockingsButtSmall" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsButtSmall</Data>
+      <Data name="Boot TopsButtSmall" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsButtSmall</Data>
+    </Slider>
+    <Slider name="ButtUnderFold" invert="false" small="0" big="0">
+      <Data name="StockingsButtUnderFold" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsButtUnderFold</Data>
+      <Data name="Boot TopsButtUnderFold" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsButtUnderFold</Data>
+    </Slider>
+    <Slider name="ButtPressed_v2" invert="false" small="0" big="0">
+      <Data name="StockingsButtPressed_v2" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsButtPressed_v2</Data>
+      <Data name="Boot TopsButtPressed_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsButtPressed_v2</Data>
+    </Slider>
+    <Slider name="ButtNarrow_v2" invert="false" small="0" big="0">
+      <Data name="StockingsButtNarrow_v2" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsButtNarrow_v2</Data>
+      <Data name="Boot TopsButtNarrow_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsButtNarrow_v2</Data>
+    </Slider>
+    <Slider name="CalfSize" invert="false" small="0" big="0">
+      <Data name="StockingsCalfSize" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsCalfSize</Data>
+      <Data name="Boot TopsCalfSize" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsCalfSize</Data>
+    </Slider>
+    <Slider name="CalfSmooth" invert="false" small="0" big="0">
+      <Data name="StockingsCalfSmooth" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsCalfSmooth</Data>
+      <Data name="Boot TopsCalfSmooth" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsCalfSmooth</Data>
+    </Slider>
+    <Slider name="CalfFBThicc_v2" invert="false" small="0" big="0">
+      <Data name="StockingsCalfFBThicc_v2" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsCalfFBThicc_v2</Data>
+      <Data name="Boot TopsCalfFBThicc_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsCalfFBThicc_v2</Data>
+    </Slider>
+    <Slider name="ChubbyButt" invert="false" small="0" big="0">
+      <Data name="StockingsChubbyButt" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsChubbyButt</Data>
+      <Data name="Boot TopsChubbyButt" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsChubbyButt</Data>
+    </Slider>
+    <Slider name="ChubbyLegs" invert="false" small="0" big="0">
+      <Data name="StockingsChubbyLegs" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsChubbyLegs</Data>
+      <Data name="Boot TopsChubbyLegs" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsChubbyLegs</Data>
+    </Slider>
+    <Slider name="ChubbyWaist" invert="false" small="0" big="0">
+      <Data name="StockingsChubbyWaist" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsChubbyWaist</Data>
+      <Data name="Boot TopsChubbyWaist" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsChubbyWaist</Data>
+    </Slider>
+    <Slider name="CrotchBack" invert="false" small="0" big="0">
+      <Data name="StockingsCrotchBack" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsCrotchBack</Data>
+      <Data name="Boot TopsCrotchBack" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsCrotchBack</Data>
+    </Slider>
+    <Slider name="HipBone" invert="false" small="0" big="0">
+      <Data name="StockingsHipBone" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsHipBone</Data>
+      <Data name="Boot TopsHipBone" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsHipBone</Data>
+    </Slider>
+    <Slider name="HipForward" invert="false" small="0" big="0">
+      <Data name="StockingsHipForward" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsHipForward</Data>
+      <Data name="Boot TopsHipForward" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsHipForward</Data>
+    </Slider>
+    <Slider name="Hips" invert="false" small="0" big="0">
+      <Data name="StockingsHips" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsHips</Data>
+      <Data name="Boot TopsHips" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsHips</Data>
+    </Slider>
+    <Slider name="HipNarrow_v2" invert="false" small="0" big="0">
+      <Data name="StockingsHipNarrow_v2" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsHipNarrow_v2</Data>
+      <Data name="Boot TopsHipNarrow_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsHipNarrow_v2</Data>
+    </Slider>
+    <Slider name="KneeHeight" invert="false" small="0" big="0">
+      <Data name="StockingsKneeHeight" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsKneeHeight</Data>
+      <Data name="Boot TopsKneeHeight" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsKneeHeight</Data>
+    </Slider>
+    <Slider name="KneeShape" invert="false" small="0" big="0">
+      <Data name="StockingsKneeShape" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsKneeShape</Data>
+      <Data name="Boot TopsKneeShape" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsKneeShape</Data>
+    </Slider>
+    <Slider name="KneeTogether_v2" invert="false" small="0" big="0">
+      <Data name="StockingsKneeTogether_v2" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsKneeTogether_v2</Data>
+      <Data name="Boot TopsKneeTogether_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsKneeTogether_v2</Data>
+    </Slider>
+    <Slider name="LegShapeClassic" invert="false" small="0" big="0">
+      <Data name="StockingsLegShapeClassic" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsLegShapeClassic</Data>
+      <Data name="Boot TopsLegShapeClassic" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsLegShapeClassic</Data>
+    </Slider>
+    <Slider name="LegsThin" invert="false" small="0" big="0">
+      <Data name="StockingsLegsThin" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsLegsThin</Data>
+      <Data name="Boot TopsLegsThin" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsLegsThin</Data>
+    </Slider>
+    <Slider name="MuscleButt" invert="false" small="0" big="0">
+      <Data name="StockingsMuscleButt" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsMuscleButt</Data>
+      <Data name="Boot TopsMuscleButt" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsMuscleButt</Data>
+    </Slider>
+    <Slider name="MuscleLegs" invert="false" small="0" big="0">
+      <Data name="StockingsMuscleLegs" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsMuscleLegs</Data>
+      <Data name="Boot TopsMuscleLegs" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsMuscleLegs</Data>
+    </Slider>
+    <Slider name="MuscleMoreLegs_v2" invert="false" small="0" big="0">
+      <Data name="StockingsMuscleMoreLegs_v2" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsMuscleMoreLegs_v2</Data>
+      <Data name="Boot TopsMuscleMoreLegs_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsMuscleMoreLegs_v2</Data>
+    </Slider>
+    <Slider name="RoundAss" invert="false" small="0" big="0">
+      <Data name="StockingsRoundAss" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsRoundAss</Data>
+      <Data name="Boot TopsRoundAss" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsRoundAss</Data>
+    </Slider>
+    <Slider name="SlimThighs" invert="false" small="0" big="0">
+      <Data name="StockingsSlimThighs" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsSlimThighs</Data>
+      <Data name="Boot TopsSlimThighs" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsSlimThighs</Data>
+    </Slider>
+    <Slider name="Thighs" invert="false" small="0" big="0">
+      <Data name="StockingsThighs" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsThighs</Data>
+      <Data name="Boot TopsThighs" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsThighs</Data>
+    </Slider>
+    <Slider name="ThighOutsideThicc_v2" invert="false" small="0" big="0">
+      <Data name="StockingsThighOutsideThicc_v2" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsThighOutsideThicc_v2</Data>
+      <Data name="Boot TopsThighOutsideThicc_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsThighOutsideThicc_v2</Data>
+    </Slider>
+    <Slider name="ThighInsideThicc_v2" invert="false" small="0" big="0">
+      <Data name="StockingsThighInsideThicc_v2" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsThighInsideThicc_v2</Data>
+      <Data name="Boot TopsThighInsideThicc_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsThighInsideThicc_v2</Data>
+    </Slider>
+    <Slider name="ThighFBThicc_v2" invert="false" small="0" big="0">
+      <Data name="StockingsThighFBThicc_v2" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsThighFBThicc_v2</Data>
+      <Data name="Boot TopsThighFBThicc_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsThighFBThicc_v2</Data>
+    </Slider>
+    <Slider name="LegSpread_v2" invert="false" small="0" big="0">
+      <Data name="StockingsLegSpread_v2" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsLegSpread_v2</Data>
+      <Data name="Boot TopsLegSpread_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsLegSpread_v2</Data>
+    </Slider>
+    <Slider name="UNPHip_v2" invert="false" small="0" big="0">
+      <Data name="StockingsUNPHip_v2" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsUNPHip_v2</Data>
+      <Data name="Boot TopsUNPHip_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsUNPHip_v2</Data>
+    </Slider>
+    <Slider name="7BLeg_v2" invert="false" small="0" big="0">
+      <Data name="Stockings7BLeg_v2" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Stockings7BLeg_v2</Data>
+      <Data name="Boot Tops7BLeg_v2" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot Tops7BLeg_v2</Data>
+    </Slider>
+    <Slider name="7B Lower" invert="false" small="0" big="0">
+      <Data name="Stockings7B Lower" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Stockings7B Lower</Data>
+      <Data name="Boot Tops7B Lower" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot Tops7B Lower</Data>
+    </Slider>
+    <Slider name="VanillaSSEHi" invert="false" small="0" big="0">
+      <Data name="StockingsVanillaSSEHi" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsVanillaSSEHi</Data>
+      <Data name="Boot TopsVanillaSSEHi" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsVanillaSSEHi</Data>
+    </Slider>
+    <Slider name="VanillaSSELo" invert="false" small="0" big="0">
+      <Data name="StockingsVanillaSSELo" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsVanillaSSELo</Data>
+      <Data name="Boot TopsVanillaSSELo" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsVanillaSSELo</Data>
+    </Slider>
+    <Slider name="OldBaseShape" invert="false" small="0" big="0">
+      <Data name="StockingsOldBaseShape" target="Stockings" local="true">C5Kev's Ageha Abyss Armor Boots.osd\StockingsOldBaseShape</Data>
+      <Data name="Boot TopsOldBaseShape" target="Boot Tops" local="true">C5Kev's Ageha Abyss Armor Boots.osd\Boot TopsOldBaseShape</Data>
+    </Slider>
+  </SliderSet>
+</SliderSetInfo>
