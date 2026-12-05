@@ -1,4 +1,4 @@
-# PSQ Reburn v0.45
+# PSQ Reburn v0.46
 
 ## Faster outfit changes
 

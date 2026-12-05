@@ -1,4 +1,4 @@
-# PSQ Reburn v0.45 完整版
+# PSQ Reburn v0.46 完整版
 
 本包提供 SexLab / P+ 与 OStim Standalone 两种路线，请根据自己使用的框架选择一种。推荐大多数玩家使用同版本 FOMOD 安装包选择语言、服装与兼容组件。
 

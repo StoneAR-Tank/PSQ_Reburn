@@ -1,4 +1,4 @@
-# PSQ Reburn v0.45
+# PSQ Reburn v0.46
 
 ## 変身時の着替えを高速化
 

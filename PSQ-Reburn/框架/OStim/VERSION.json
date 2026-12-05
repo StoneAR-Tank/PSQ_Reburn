@@ -1,6 +1,6 @@
 {
   "name": "PSQ Reburn",
-  "version": "0.45",
+  "version": "0.46",
   "framework": "OStim Standalone",
   "tested_game": "Skyrim SE 1.5.97",
   "runtime_tested": false,
