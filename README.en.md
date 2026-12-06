@@ -6,17 +6,17 @@ PSQ Reburn is a succubus gameplay mod for *The Elder Scrolls V: Skyrim Special E
 
 Become a succubus, switch between your ordinary and succubus forms, grow by draining energy, and choose the appearance and outfits you like.
 
-**Current version: v0.46**
+**Current version: v0.47**
 
-[Download PSQ Reburn](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.46)
+[Download PSQ Reburn](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.47)
 
 The release page offers a complete ZIP and a FOMOD installer. Most players should use the FOMOD to select the components they need; the complete ZIP contains components for manual selection. Standalone outfits, flight mods, and other optional features still require their respective mods.
 
 **Game languages:** Choose Simplified Chinese, English, Japanese, Traditional Chinese, or Korean during installation. To change languages, reinstall the mod in MO2 and restart the game.
 
-## v0.46 highlights
+## v0.47 highlights
 
-The installer has been streamlined while retaining both SexLab / P+ and OStim Standalone routes and all five languages. The OStim route includes automatic NPC draining.
+This update adjusts the Succubus Panel, tattoos and ability settings, and improves transformation recovery. The installer now offers separate options for SexLab 1.63, SexLab P+ and OStim Standalone.
 
 ## Features
 
@@ -54,7 +54,7 @@ When using SexLab / P+ with Apropos 2, select the component for either the origi
 ## Installation and upgrading
 
 1. On an existing save, end interactions, revert your transformation and land. Save and back up the .ess and matching .skse, then exit the game.
-2. Install prerequisites, then install v0.46 through MO2. Disable old PSQ versions and cumulative patches. In FOMOD, choose your language, panel resolution, outfit mode and matching 3BA or UBE projects. The complete ZIP includes instructions for manual selection. Choose your language first, then select the framework used by your setup.
+2. Install prerequisites and v0.47 through MO2, then disable old PSQ versions and cumulative patches. In FOMOD, choose your language and your framework—SexLab 1.63, SexLab P+ or OStim—then select your panel and outfit projects. Enable the included PSQ External Resume.esp. The complete ZIP includes manual installation instructions.
 3. Install the original outfits you want to use and build them for your body in BodySlide. Enable Build Morphs if you use body switching. Restart the game and check the PSQ MCM compatibility page.
 
 Before uninstalling, leave transformation and scenes, retrieve your personal storage, and run the uninstall preparation on the MCM toggle page. Keep a save from before cleanup.
@@ -89,7 +89,7 @@ In the **right pane**, enable only the plugins for the options you installed and
 
 ## More information
 
-The required C++ native component is installed with v0.46 and supports the Succubus Panel, transformation, and standalone outfits. Install SKSE64 and Address Library for your game version.
+The required C++ native component is installed with v0.47 and supports the Succubus Panel, transformation, and standalone outfits. Install SKSE64 and Address Library for your game version.
 
 ## Credits
 

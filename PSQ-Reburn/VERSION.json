@@ -1,7 +1,7 @@
 {
   "name": "PSQ Reburn",
-  "version": "0.46",
-  "date": "2026-12-05",
+  "version": "0.47",
+  "date": "2026-12-07",
   "channel": "release",
   "optional_modules_separate": [
     "Wingflight",
