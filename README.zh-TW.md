@@ -2,108 +2,146 @@
 
 [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
-PSQ Reburn 是《上古卷軸 V：無界天際特別版》的魅魔系統模組，基於 PSQ PlayerSuccubusQuest 和既有漢化、整合版本繼續製作。
+![Skyrim SE](https://img.shields.io/badge/Game-Skyrim%20SE-2b2d42?style=flat-square)
+![Version](https://img.shields.io/badge/Release-v0.47-9d4edd?style=flat-square)
+![Frameworks](https://img.shields.io/badge/Frameworks-SexLab%20%7C%20P%2B%20%7C%20OStim-c77dff?style=flat-square)
+![Languages](https://img.shields.io/badge/Languages-简中%20%7C%20繁中%20%7C%20EN%20%7C%20JP%20%7C%20KR-5a189a?style=flat-square)
 
-成為魅魔，在普通形態與魅魔形態之間切換，透過吸取能量成長，並搭配自己喜歡的外觀與服裝。
+**踏入天際的暗夜，喚醒潛藏於血脈中的魅魔之力。**
 
-**目前版本：v0.47**
+**PSQ Reburn** 是《上古卷軸 V：無界天際 特別版》的魅魔系統重製模組，承襲自經典原作 *PSQ PlayerSuccubusQuest* 及社群歷代漢化與整合成果，並在底層架構、變身體驗與多框架相容上進行全面翻新。
 
-[下載 PSQ Reburn](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.47)
+在凡俗之軀與魅魔真身之間自如切換，汲取生命與慾望之力不斷蛻變，自由混搭專屬於你的暗夜姿容與武裝，以全新姿態主宰天際。
 
-下載頁面提供完整版和 FOMOD 安裝包。一般玩家推薦使用 FOMOD，在安裝時選擇需要的組件；完整版包含可手動選擇的組件。獨立服裝、飛行或其他可選功能仍需另裝對應模組。
+---
 
-**遊戲語言**：安裝時可選擇簡體中文、英文、日文、繁體中文或韓文。更換語言時，請在 MO2 重新安裝並重新啟動遊戲。
+## 取得與版本
 
-## v0.47 主要變更
+**目前最新版本：`v0.47`** · 👉 **[前往 Releases 頁面下載 PSQ Reburn](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.47)**
 
-本次更新調整了魅魔面板、紋身和能力設定，並改善變身恢復的處理。安裝器現在分別提供 SexLab 1.63、SexLab P+ 和 OStim Standalone 選項。
+- **FOMOD 安裝包（推薦）**：適合絕大多數玩家。透過 MO2 安裝精靈，依需求勾選語言、互動框架、魅魔面板解析度及相容元件。
+- **完整版 ZIP**：收錄全部路線的基礎檔案與選用元件，適合習慣手動整理檔案的進階玩家。
 
-## 功能介紹
+> [!NOTE]
+> **多語言支援**：安裝時可自由選擇 **简体中文、繁體中文、English、日本語、한국어**。如需切換語言，於 MO2 中重新安裝並覆蓋，隨後重啟遊戲即可。
 
-- **成長和學法術。** 透過互動吸取能量，最高升到 10 級。魅魔面板能查看成長、能量，以及毀滅、幻術、變化和恢復四系法術的學習條件。
-- **搭配變身外觀。** 上衣、靴子、手套、角、尾巴和翅膀可以分開選。身高、胸部和臀部比例能在面板調整，也可以設定 PSQ 管理的紋身只在變身時顯示。安裝 Body Change NG 後，兩種形態可以分別選擇身形和皮膚。
-- **面板裡的常用操作。** 可以為夜視、變身／解除變身和 FHU 消化設定快捷鍵，手動或自動領取藥劑，並合成魅魔汁液和毒液。其餘 PSQ 設定在 MCM 裡調整。
-- **按玩法選裝。** 本體有眷屬、使魔、魅魔商人和可選的飽食模式。需要飛行、TRX 外觀或法術特效時，再安裝對應模組與相容組件。
+### v0.47 更新亮點
 
-📖 [查看魅魔等級與能力圖表](docs/succubus-ranks.zh-TW.md)（v0.29）
+- **三框架獨立路線**：FOMOD 安裝器現已分別提供 **SexLab 1.63**、**SexLab P+** 與 **OStim Standalone** 獨立選項，安裝路線更明確。
+- **魅魔面板與紋身最佳化**：微調面板顯示、紋身規則與能力設定，日常操作更順手。
+- **變身恢復更穩健**：進一步改善變身切回原形時的狀態與外觀恢復處理。
 
-📖 [查看魅魔法術說明圖表](docs/succubus-spells.zh-TW.md)（基於 v0.32；部分能力與法術學習方式在後續版本中已有調整）
+---
+
+## 核心特色
+
+- **汲取與蛻變：十階魅魔成長體系**  
+  透過互動汲取能量，從初生魅魔一路晉升至 10 級「魅魔女神」。在專屬**魅魔面板**中即可隨時檢視成長進度與能量儲備，並直覺查閱毀滅、幻術、變化、恢復四大學派魅魔法術的習得條件。
+- **千面姿容：高自由度變身訂製**  
+  上衣、靴子、手套、犄角、尾巴與雙翼皆可獨立拆選、自由混搭。面板內可直接微調變身後的身高、胸圍與臀部比例，PSQ 管理的魅魔紋身亦可設為「僅於變身時顯現」。搭配 **Body Change NG** 後，更能為普通形態與魅魔形態分別指定專屬身形與皮膚。
+- **掌中魔典：直覺化的魅魔面板**  
+  告別繁瑣的層層選單——直接在面板中為夜視、變身／解除變身與 FHU 消化綁定快捷鍵；支援手動或自動領取藥劑，並調配魅魔汁液與毒液。其餘細項設定仍可隨時於 MCM 中調整。
+- **隨心擴充：豐富的暗夜生態**  
+  本體內建魅魔眷屬、使魔契約、魅魔商人與可選的飽食模式。無論你想振翼高飛、啟用 TRX 扶她外觀，或為法術換上更華麗的視覺特效，皆可依個人玩法按需選裝。
+
+📖 **[查閱魅魔等級與能力圖鑑](docs/succubus-ranks.zh-TW.md)**（基準版本：v0.29）  
+📖 **[查閱魅魔法術與能力指南](docs/succubus-spells.zh-TW.md)**（基準版本：v0.32，部分能力與習得方式已於後續版本微調）
+
+---
 
 ## 前置需求
 
-基本玩法需要 Skyrim SE、與遊戲版本相符的 SKSE64 和 Address Library，以及 SkyUI、PapyrusUtil、Heels Sound。SexLab SE 1.63、P+ 2.19.0 或 OStim Standalone 7.5.2a（及相容版本）請擇一安裝，並安裝所選框架需要的動作和前置。
+### 必備環境
 
-使用慾望相關功能還需要相應的慾望模組，例如 SLO Aroused NG 或 OSL Aroused，以及它們各自的前置。
+- **遊戲與底層**：Skyrim SE、與遊戲版本嚴格匹配的 **SKSE64** 與 **Address Library**、**SkyUI**、**PapyrusUtil**、**Heels Sound**。
+- **互動框架（三選一）**：**SexLab SE 1.63**、**SexLab P+ 2.19.0**，或 **OStim Standalone 7.5.2a**（及相容版本），並另行安裝所選框架所需的動作包與前置。
+- **慾望系統（啟用慾望相關功能時必備）**：如 **SLO Aroused NG** 或 **OSL Aroused** 及其各自前置。
 
-### 按需安裝
+> [!IMPORTANT]
+> `v0.47` 隨本體內建 C++ 原生元件（用於驅動魅魔面板、變身流程與獨立服裝接入），請務必確認已安裝與你目前遊戲版本匹配的 **SKSE64** 與 **Address Library**。
 
-- **身體與服裝**：RaceMenu、CBBE 3BA、XPMSSE、BodySlide，以及服裝要求的 CBPC 或 FSMP。使用 UBE 身體時，請選擇與 UBE 相符的服裝和補丁。
-- **動作**：Open Animation Replacer（OAR）。部分獨立動作需另行安裝。
-- **身形與皮膚切換**：Body Change NG 1.3.8 及其前置。PSQ 提供對應相容檔案，但仍需單獨安裝 Body Change NG 本體。
-- **扶她外觀**：SOS - TRX - Futanari Addon 及其前置。不安裝時，此功能不可用。
-- **飛行**：Wingflight 或 OSYRN 及其前置，需單獨安裝並使用其選單和按鍵。
-- **魅魔法術外觀相容**：按需安裝 Mysticism 2.4.2 或 Strange Runes 3.7.3；部分特效還需要與遊戲版本相符的 Address Library。
-- **能量感知、眷屬眼睛等功能**：powerofthree's Papyrus Extender 及其前置。
-- **TDF 連動**：SexLab / P+ 使用者可為 TDF Enhanced Prostitution 選擇相容組件，TDF 本體需另行安裝。
-- **其他連動**：FHU、SLSO、EFF／NFF、iNeed、Mannaz 等可按需安裝。
+### 按需選裝（獨立擴充與連動）
 
-所有前置請選擇與自己遊戲版本相符的版本，並查看各自頁面的安裝要求。
+獨立服裝、飛行及其他擴充功能需另行安裝對應模組本體，具體請核對各模組原址的版本要求：
 
-使用 SexLab / P+ 和 Apropos 2 時，依已安裝版本擇一安裝原版或 Patch 1.0023 的相容組件。
+| 擴充方向 | 對應模組與說明 |
+| --- | --- |
+| **身體與服裝** | RaceMenu、CBBE 3BA、XPMSSE、BodySlide，以及服裝要求的 CBPC 或 FSMP；UBE 用戶請選用匹配 UBE 的服裝與補丁。 |
+| **動作擴充** | Open Animation Replacer（OAR）；部分獨立動作需另行安裝。 |
+| **雙形態身形與皮膚** | **Body Change NG 1.3.8** 及其前置。PSQ 內含相容檔案，本體需單獨安裝。 |
+| **扶她外觀** | **SOS - TRX - Futanari Addon** 及其前置（未安裝則該功能不可用）。 |
+| **振翼飛行** | **Wingflight** 或 **OSYRN** 及其前置，需單獨安裝並使用其內建選單與按鍵。 |
+| **法術特效相容** | 按需安裝 **Mysticism 2.4.2** 或 **Strange Runes 3.7.3**（部分特效同樣依賴對應版本的 Address Library）。 |
+| **感知與眷屬外觀** | **powerofthree's Papyrus Extender** 及其前置（用於能量感知、眷屬眼睛等功能）。 |
+| **Apropos 2 連動** | SexLab / P+ 用戶請依實際安裝版本，在「原版」或「Patch 1.0023」相容元件中**二選一**。 |
+| **TDF 連動** | SexLab / P+ 用戶可選裝 **TDF Enhanced Prostitution** 相容元件（TDF 本體另裝）。 |
+| **其他生態連動** | FHU、SLSO、EFF／NFF、iNeed、Mannaz 等，依個人整合需求選裝。 |
 
-## 安裝與升級
+---
 
-1. 舊存檔更新前，先結束互動、解除變身並降落。另存並備份 .ess 和對應的 .skse，再退出遊戲。
-2. 安裝前置後，用 MO2 安裝 v0.47，停用舊 PSQ 和舊累積補丁。在 FOMOD 選擇語言，以及自己使用的 SexLab 1.63、SexLab P+ 或 OStim，再選擇面板與服裝專案。啟用隨本體安裝的 PSQ External Resume.esp。手動安裝請參閱完整版 ZIP 裡的說明。
-3. 安裝想用的服裝原作，在 BodySlide 依自己的身形預設建置。使用身形切換時勾選 Build Morphs，啟動遊戲後在 PSQ 的 MCM 相容頁確認辨識狀況。
+## 安裝、升級與卸載
 
-解除安裝前請先退出變身和互動，取回個人儲物，並在 MCM 開關頁執行解除安裝準備。建議保留清理前的存檔。
+> [!WARNING]
+> **舊檔升級前務必做好存檔安全準備**：於遊戲中結束所有互動、解除變身並安全落地 → 另存新檔 → 備份該存檔的 `.ess` 與配套 `.skse` 檔案 → 結束遊戲。
 
-## 服裝下載
+### 安裝與升級步驟
 
-以下服裝可按喜好選擇，不需要全部安裝。部分頁面可能需要登入或開啟成人內容顯示。
+1. **準備前置**：裝好必備環境及你需要的獨立服裝、擴充模組。
+2. **透過 MO2 安裝**：安裝 `v0.47`，並**停用舊版 PSQ 及舊累積補丁**。在 FOMOD 精靈中依序選擇語言、互動框架（SexLab 1.63 / SexLab P+ / OStim）、魅魔面板版面與服裝工程。
+3. **啟用外掛**：確保啟用隨本體安裝的 `PSQ External Resume.esp`。使用完整版 ZIP 手動安裝的玩家，請查閱壓縮包內的《完整版手動安裝說明》。
+4. **建置身形與驗收**：若安裝了獨立變身服裝，在 BodySlide 中選擇與角色一致的身體預設建置對應 PSQ 服裝；**啟用身形切換功能時請務必勾選 `Build Morphs（建立變形）`**。進遊戲後，於 PSQ 的 MCM 相容頁確認各項模組已正確辨識。
 
-| 服裝 | 下載頁面 | 安裝提示 |
+### 安全卸載
+
+卸載前請先退出變身與互動狀態、取回個人儲物空間內的物品，並在 MCM「開關」頁執行**卸載準備**。建議保留清理前的歷史存檔以防萬一。
+
+---
+
+## 變身服裝取得
+
+PSQ 本體已內建 **Hiroshi／X 魅魔** 的變身資源。以下獨立服裝皆可依喜好自由選裝，無須全部下載（部分頁面需登入帳號或開啟成人內容顯示）：
+
+| 服裝名稱 | 下載原址 | 安裝提示 |
 | --- | --- | --- |
-| DX Succubus | [SE 原版](https://www.nexusmods.com/skyrimspecialedition/mods/36642) · [CBBE 版](https://www.nexusmods.com/skyrimspecialedition/mods/36619) · [UBE 版](https://www.nexusmods.com/skyrimspecialedition/mods/116652) | 原版提供基礎資源；CBBE 或 UBE 使用者請按頁面要求安裝相應身形版本。 |
-| Helena Succubus | [服裝頁面](https://rektas.wixsite.com/website/post/helena-succubus) | 選擇適合自己身體的 SE 版本。 |
-| SucubusSister Shinano | [lilyrim 發布頁面](https://www.patreon.com/u11199437/posts/free-shinano-117275572) | 按頁面說明安裝所需身體及物理前置。 |
-| TERA Succubus Armor（Harry TERA） | [作者頁面](https://www.patreon.com/posts/tera-succubus-18130754) · [SE 移植頁面](https://www.daymarrworkshop.com/post/tera-succubus-armor-cbbe-tbd-se) | 按頁面要求安裝對應版本及前置。 |
+| **DX Succubus** | [SE 原版](https://www.nexusmods.com/skyrimspecialedition/mods/36642) · [CBBE 版](https://www.nexusmods.com/skyrimspecialedition/mods/36619) · [UBE 版](https://www.nexusmods.com/skyrimspecialedition/mods/116652) | 原版提供基礎資源；CBBE 或 UBE 用戶請依頁面說明加裝對應身形版。 |
+| **Helena Succubus** | [服裝發布頁](https://rektas.wixsite.com/website/post/helena-succubus) | 下載與你身形匹配的 SE 版本。 |
+| **SucubusSister Shinano** | [lilyrim 發布頁](https://www.patreon.com/u11199437/posts/free-shinano-117275572) | 依頁面說明安裝所需身體與物理前置。 |
+| **TERA Succubus Armor（Harry TERA）** | [作者原址](https://www.patreon.com/posts/tera-succubus-18130754) · [SE 移植頁](https://www.daymarrworkshop.com/post/tera-succubus-armor-cbbe-tbd-se) | 依頁面說明安裝對應版本及前置。 |
 
-PSQ 本體已包含 Hiroshi／X 魅魔的變身資源。
+安裝完成後，可於 PSQ 的 MCM 相容頁檢查辨識狀態，並在 BodySlide 中匹配身體預設建置服裝（勾選 **Build Morphs**）。
 
-裝好服裝後，可在 PSQ 的 MCM 相容頁面查看是否識別。使用 BodySlide 時，選擇與身體相同的預設，構建對應的 PSQ 服裝，並勾選 **Build Morphs（建立變形）**。
+---
 
 ## MO2 推薦排序
 
-**左側模組清單**依下列順序由上往下排列。同名檔案有衝突時，通常是位置較下方的模組生效。
+**左側模組清單**請依下列順序由上至下排列（同名檔案衝突時，位置靠下者覆蓋生效）：
 
-1. 基本前置、身形、骨架和物理模組。
-2. 所選的 SexLab、P+ 或 OStim，以及使用的動作和慾望模組。
-3. 用到的 Body Change NG、TRX 和獨立服裝。
-4. **PSQ Reburn**，讓 PSQ 的相容檔案覆蓋對應原作。
-5. 目前版本的專用補丁與新建置的 BodySlide 輸出。
-6. 使用 Wingflight 或 OSYRN 時，放在 PSQ 下方，讓飛行模組的 Wingflight.dll 覆蓋 PSQ 的相容橋接檔。
+1. 基礎前置、身體模型、骨骼與物理引擎
+2. 所選框架（SexLab / P+ / OStim）、對應動作包及慾望模組
+3. 使用的 Body Change NG、TRX 及獨立變身服裝原作
+4. **PSQ Reburn**（讓 PSQ 的相容檔案覆蓋對應原作）
+5. 目前版本的專用補丁及新生成的 BodySlide 輸出
+6. **Wingflight 或 OSYRN**（若啟用飛行，請置於 PSQ 之後，確保飛行模組的 `Wingflight.dll` 覆蓋 PSQ 內建相容橋）
 
-**右側插件清單**要啟用實際安裝的插件，並檢查有沒有缺少主檔。可以在 MO2 的衝突頁確認實際生效的檔案。
+**右側外掛清單**僅啟用實際安裝元件對應的外掛，並留意是否存在缺失前置。實際生效的覆蓋關係可於 MO2 的「衝突」分頁中核對。
 
-## 更多說明
+---
 
-v0.47 的 C++ 原生組件隨本體安裝，用於魅魔面板、變身和獨立服裝接入。請安裝與遊戲版本相符的 SKSE64 和 Address Library。
+## 致謝（Credits）
 
-## 致謝
-
-- **ojanen** — [PSQ PlayerSuccubusQuest for SexLab](https://www.loverslab.com/files/file/667-psq-playersuccubusquest-for-sexlab/) 原作。
-- **PSQ 漢化與整合版本的作者及貢獻者** — 感謝原有漢化與整合工作。
+- **ojanen** — 經典原作 [PSQ PlayerSuccubusQuest for SexLab](https://www.loverslab.com/files/file/667-psq-playersuccubusquest-for-sexlab/)。
+- **PSQ 歷代漢化與整合版本的作者及貢獻者** — 感謝前人打下的堅實基礎。
 - **零式** — 早期 PSQ 中文翻譯。
-- **[Body Change NG](https://github.com/compilecraftworks/Body-Change-NG) 的作者與貢獻者** — 身形和皮膚管理。
-- **TRX Futanari SOS Addon 的作者與貢獻者** — 扶她裝備和貼圖資源。
-- **服裝、動作、模型、貼圖、音效、框架和其他相容模組的作者與貢獻者** — 感謝各位的創作。
-- **[yuboge](https://github.com/yuboge) 與 [DouerGan](https://github.com/DouerGan)** — 感謝回報問題、提供分析與修復建議。也感謝所有回報問題、協助改進模組的玩家。
-- **StoneAR-Tank** — PSQ Reburn 的修改、整合與發布。進化紋樣採用 AI 輔助設計。
+- **[Body Change NG](https://github.com/compilecraftworks/Body-Change-NG) 作者與貢獻者** — 雙形態身形與皮膚切換框架。
+- **TRX Futanari SOS Addon 作者與貢獻者** — 扶她裝備與貼圖資源。
+- **所有服裝、動作、模型、貼圖、音效、框架及相容模組的創作者** — 感謝各位的精彩作品。
+- **[yuboge](https://github.com/yuboge) 與 [DouerGan](https://github.com/DouerGan)** — 感謝持續回報問題、提供深度分析與修復建議；同樣感謝每一位回報錯誤、協助模組完善的玩家。
+- **StoneAR-Tank** — PSQ Reburn 的重製開發、整合與發布（進化紋樣採用 AI 輔助設計）。
 
-各資源的權利和許可歸其原作者所有。
+*各引用資源的版權與授權均歸其原作者所有。*
+
+---
 
 ## 支持專案
 
-PSQ Reburn 免費發布。如果你喜歡這個專案，歡迎透過 [Patreon](https://www.patreon.com/c/StoneAS) 或 [愛發電](https://afdian.com/a/stonear?utm_source=copylink&utm_medium=link) 贊助支持，感謝！
+PSQ Reburn 永久免費發布。如果你喜歡這場暗夜之旅，歡迎透過 [Patreon](https://www.patreon.com/c/StoneAS) 或 [愛發電](https://afdian.com/a/stonear?utm_source=copylink&utm_medium=link) 請作者喝杯咖啡，感謝每一份支持！

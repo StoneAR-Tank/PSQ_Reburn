@@ -2,108 +2,146 @@
 
 [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
-PSQ Reburn is a succubus gameplay mod for *The Elder Scrolls V: Skyrim Special Edition*. It builds on PSQ PlayerSuccubusQuest and existing Chinese translations and compilations.
+![Skyrim SE](https://img.shields.io/badge/Game-Skyrim%20SE-2b2d42?style=flat-square)
+![Version](https://img.shields.io/badge/Release-v0.47-9d4edd?style=flat-square)
+![Frameworks](https://img.shields.io/badge/Frameworks-SexLab%20%7C%20P%2B%20%7C%20OStim-c77dff?style=flat-square)
+![Languages](https://img.shields.io/badge/Languages-简中%20%7C%20繁中%20%7C%20EN%20%7C%20JP%20%7C%20KR-5a189a?style=flat-square)
 
-Become a succubus, switch between your ordinary and succubus forms, grow by draining energy, and choose the appearance and outfits you like.
+**Step into Skyrim's night and awaken the succubus bloodline within.**
 
-**Current version: v0.47**
+**PSQ Reburn** is a full succubus gameplay rework for *The Elder Scrolls V: Skyrim Special Edition*. Built upon the classic *PSQ PlayerSuccubusQuest* and years of community translations and compilations, it brings a modernized native backbone, smoother transformations, and multi-framework support.
 
-[Download PSQ Reburn](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.47)
+Shift seamlessly between your mortal guise and succubus form, feed on energy to ascend through ten ranks, and tailor every piece of your nocturnal appearance and attire as you claim Skyrim on your own terms.
 
-The release page offers a complete ZIP and a FOMOD installer. Most players should use the FOMOD to select the components they need; the complete ZIP contains components for manual selection. Standalone outfits, flight mods, and other optional features still require their respective mods.
+---
 
-**Game languages:** Choose Simplified Chinese, English, Japanese, Traditional Chinese, or Korean during installation. To change languages, reinstall the mod in MO2 and restart the game.
+## Download & Version
 
-## v0.47 highlights
+**Current Release: `v0.47`** · 👉 **[Download PSQ Reburn on Releases](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.47)**
 
-This update adjusts the Succubus Panel, tattoos and ability settings, and improves transformation recovery. The installer now offers separate options for SexLab 1.63, SexLab P+ and OStim Standalone.
+- **FOMOD Installer (Recommended):** Best for most players. Install via MO2 and pick your language, interaction framework, Succubus Panel resolution, and optional compatibility patches through the guided wizard.
+- **Complete ZIP:** Includes the base files for all framework routes and optional components for advanced users who prefer manual assembly.
 
-## Features
+> [!NOTE]
+> **In-Game Languages:** Choose **Simplified Chinese, Traditional Chinese, English, Japanese, or Korean** during installation. To switch languages later, reinstall the mod in MO2 (replace) and restart the game.
 
-- **Grow as a succubus.** Drain energy to reach level 10 and unlock abilities. The panel shows your progress and energy, and lists spell requirements for Destruction, Illusion, Alteration and Restoration.
-- **Set up your transformation.** Pick your top, boots, gloves, horns, tail and wings separately. Set height, breast and hip proportions in the panel, and choose whether PSQ tattoos appear only while transformed. Body Change NG adds body and skin presets for each form.
-- **Put the panel to work.** Set hotkeys for night vision, transformation and FHU digestion. Claim potions manually or automatically, and craft succubus juice and venom. Use the MCM for the rest of the mod settings.
-- **Add what fits your setup.** The mod includes thralls, familiars, a merchant and an optional satiety mode. Extra mods add flight, TRX appearance options and spell effects.
+### What's New in v0.47
 
-📖 [Succubus rank and ability chart](docs/succubus-ranks.en.md) (v0.29)
+- **Dedicated Framework Routes:** The FOMOD installer now provides separate paths for **SexLab 1.63**, **SexLab P+**, and **OStim Standalone**.
+- **Succubus Panel & Tattoos:** Refined panel display, tattoo rules, and ability settings for smoother everyday use.
+- **More Reliable Recovery:** Improved state and appearance restoration when reverting from transformation.
 
-📖 [Succubus spell guide](docs/succubus-spells.en.md) (based on v0.32; some abilities and spell learning changed in later versions)
+---
+
+## Key Features
+
+- **Drain & Ascend — Ten Ranks of Succubus Progression**  
+  Harvest energy through intimate encounters to rise from a fledgling Novice Succubus to a Rank 10 Succubus Goddess. Track your rank, energy reserves, and spell prerequisites across Destruction, Illusion, Alteration, and Restoration right from the **Succubus Panel**.
+- **Tailored to Tempt — Deep Transformation Customization**  
+  Mix and match your top, boots, gloves, horns, tail, and wings independently. Fine-tune transformed height, bust, and hip proportions directly in the panel, and set PSQ-managed tattoos to reveal themselves only while transformed. Pair with **Body Change NG** to assign distinct body presets and skins to your normal and succubus forms.
+- **Grimoire at Your Fingertips — Intuitive Succubus Panel**  
+  Skip nested menus: bind hotkeys for Night Vision, Transform / Revert, and FHU digestion straight from the panel, claim potions manually or automatically, and brew succubus juice and venom. Additional fine-grained options remain available in the MCM.
+- **Expand Your Night — Modular Gameplay Ecosystem**  
+  Enthrall NPCs, summon familiar spirits, call upon a succubus merchant, or toggle the optional satiety mode out of the box. Add flight, TRX futanari options, or custom spell visuals whenever they fit your load order.
+
+📖 **[Succubus Rank & Ability Chart](docs/succubus-ranks.en.md)** (baseline: v0.29)  
+📖 **[Succubus Spell & Power Guide](docs/succubus-spells.en.md)** (baseline: v0.32; some abilities and spell-learning flows were updated in later releases)
+
+---
 
 ## Requirements
 
-Install Skyrim Special Edition, SKSE64 and Address Library for your game version, SkyUI, PapyrusUtil and Heels Sound. Choose **one** framework: SexLab SE 1.63, P+ 2.19.0, or OStim Standalone 7.5.2a or a compatible release. Install the chosen framework’s animations and requirements separately.
+### Core Requirements
 
-Arousal features also need a compatible arousal mod, such as SLO Aroused NG or OSL Aroused, and its requirements.
+- **Base & Native:** *Skyrim Special Edition*, **SKSE64** and **Address Library** matching your exact game version, **SkyUI**, **PapyrusUtil**, and **Heels Sound**.
+- **Interaction Framework (Choose One):** **SexLab SE 1.63**, **SexLab P+ 2.19.0**, or **OStim Standalone 7.5.2a** (or compatible release), along with the chosen framework's required animations and prerequisites.
+- **Arousal System (Required for arousal features):** A compatible arousal mod such as **SLO Aroused NG** or **OSL Aroused**, plus its requirements.
 
-### Install as needed
+> [!IMPORTANT]
+> `v0.47` ships with built-in C++ native components powering the Succubus Panel, transformation workflow, and standalone outfit hooks. Make sure your **SKSE64** and **Address Library** match your Skyrim SE runtime version.
 
-- **Bodies and outfits:** RaceMenu, CBBE 3BA, XPMSSE, BodySlide, and CBPC or FSMP as required by the outfit. For UBE, choose UBE-compatible outfits and patches.
-- **Animations:** Open Animation Replacer (OAR). Some standalone animations must be installed separately.
-- **Body and skin switching:** Body Change NG 1.3.8 and its requirements. PSQ provides compatibility files; install Body Change NG separately.
-- **Futanari appearance:** SOS - TRX - Futanari Addon and its requirements. The feature is unavailable without them.
-- **Flight:** Wingflight or OSYRN and its requirements; install separately and use its own menu and controls.
-- **Spell visuals:** Mysticism 2.4.2 or Strange Runes 3.7.3 as needed. Some effects also require Address Library matching your game version.
-- **Energy sensing, thrall eyes, and other features:** powerofthree's Papyrus Extender and its requirements.
-- **TDF integration:** SexLab / P+ users can select the compatibility component for TDF Enhanced Prostitution. Install TDF separately.
-- **Other integrations:** FHU, SLSO, EFF/NFF, iNeed, Mannaz, and others may be installed as needed.
+### Optional Integrations & Add-ons
 
-Choose requirements compatible with your game version and check each mod's installation instructions.
+Standalone outfits, flight, and other optional systems require their respective base mods installed separately. Always check each mod's own version requirements:
 
-When using SexLab / P+ with Apropos 2, select the component for either the original version or Patch 1.0023, whichever you use.
+| Category | Mods & Notes |
+| --- | --- |
+| **Bodies & Outfits** | RaceMenu, CBBE 3BA, XPMSSE, BodySlide, plus CBPC or FSMP as required by your outfits. For UBE, use UBE-compatible outfits and patches. |
+| **Animations** | Open Animation Replacer (OAR); some standalone animations must be installed separately. |
+| **Body & Skin Switching** | **Body Change NG 1.3.8** and its requirements. PSQ includes compatibility files; install Body Change NG itself separately. |
+| **Futanari Appearance** | **SOS - TRX - Futanari Addon** and its requirements (feature is unavailable without it). |
+| **Flight** | **Wingflight** or **OSYRN** and their requirements; install separately and use their own menus and controls. |
+| **Spell Visuals** | **Mysticism 2.4.2** or **Strange Runes 3.7.3** as desired (some effects also require a matching Address Library). |
+| **Energy Sense & Thrall Eyes** | **powerofthree's Papyrus Extender** and its requirements. |
+| **Apropos 2 Integration** | SexLab / P+ users: select **either** the original Apropos 2 or Patch 1.0023 component to match your installed version. |
+| **TDF Integration** | SexLab / P+ users may select the **TDF Enhanced Prostitution** compatibility component (install TDF separately). |
+| **Other Integrations** | FHU, SLSO, EFF / NFF, iNeed, Mannaz, and more as needed. |
 
-## Installation and upgrading
+---
 
-1. On an existing save, end interactions, revert your transformation and land. Save and back up the .ess and matching .skse, then exit the game.
-2. Install prerequisites and v0.47 through MO2, then disable old PSQ versions and cumulative patches. In FOMOD, choose your language and your framework—SexLab 1.63, SexLab P+ or OStim—then select your panel and outfit projects. Enable the included PSQ External Resume.esp. The complete ZIP includes manual installation instructions.
-3. Install the original outfits you want to use and build them for your body in BodySlide. Enable Build Morphs if you use body switching. Restart the game and check the PSQ MCM compatibility page.
+## Installation, Upgrading & Uninstalling
 
-Before uninstalling, leave transformation and scenes, retrieve your personal storage, and run the uninstall preparation on the MCM toggle page. Keep a save from before cleanup.
+> [!WARNING]
+> **Upgrading an Existing Save:** End all active scenes, revert from transformation, and land safely → make a new save → back up both the `.ess` and matching `.skse` files → exit the game before updating.
 
-## Outfit downloads
+### Install / Upgrade Steps
 
-Choose the outfits you want; you do not need all of them. Some pages require an account or adult content settings.
+1. **Install Prerequisites:** Set up the core requirements plus any standalone outfits or optional mods you plan to use.
+2. **Install via MO2:** Install `v0.47` and **disable older PSQ versions and legacy cumulative patches**. In the FOMOD wizard, choose your language, framework (SexLab 1.63 / SexLab P+ / OStim), Succubus Panel layout, and outfit projects.
+3. **Enable Plugins:** Ensure the bundled `PSQ External Resume.esp` is enabled. If installing manually from the Complete ZIP, follow the manual installation guide inside the archive.
+4. **Build Outfits & Verify:** Install your chosen original outfits and build the matching PSQ outfits in BodySlide using your body preset — **enable `Build Morphs` if you use body switching**. Launch the game and verify detection on the PSQ MCM Compatibility page.
 
-| Outfit | Download page | Installation note |
+### Safe Uninstallation
+
+Before uninstalling, exit transformation and any active scenes, retrieve items from your personal storage, and run **Uninstall Preparation** on the MCM Toggle page. Keep a pre-cleanup backup save just in case.
+
+---
+
+## Standalone Outfit Downloads
+
+PSQ Reburn already includes the **Hiroshi / X Succubus** transformation assets. The standalone outfits below are entirely optional — pick only the ones you want (some pages require an account or adult-content settings):
+
+| Outfit | Download Page | Installation Note |
 | --- | --- | --- |
-| DX Succubus | [Original SE](https://www.nexusmods.com/skyrimspecialedition/mods/36642) · [CBBE](https://www.nexusmods.com/skyrimspecialedition/mods/36619) · [UBE](https://www.nexusmods.com/skyrimspecialedition/mods/116652) | The original provides the base assets; install the CBBE or UBE version as directed on its page. |
-| Helena Succubus | [Outfit page](https://rektas.wixsite.com/website/post/helena-succubus) | Choose an SE version matching your body. |
-| SucubusSister Shinano | [lilyrim's release page](https://www.patreon.com/u11199437/posts/free-shinano-117275572) | Follow the page's body and physics requirements. |
-| TERA Succubus Armor (Harry TERA) | [Author's page](https://www.patreon.com/posts/tera-succubus-18130754) · [SE port](https://www.daymarrworkshop.com/post/tera-succubus-armor-cbbe-tbd-se) | Follow the page's installation instructions and requirements. |
+| **DX Succubus** | [Original SE](https://www.nexusmods.com/skyrimspecialedition/mods/36642) · [CBBE](https://www.nexusmods.com/skyrimspecialedition/mods/36619) · [UBE](https://www.nexusmods.com/skyrimspecialedition/mods/116652) | Original provides base assets; install the CBBE or UBE conversion as instructed on its page. |
+| **Helena Succubus** | [Outfit Page](https://rektas.wixsite.com/website/post/helena-succubus) | Download the SE version matching your body. |
+| **SucubusSister Shinano** | [lilyrim's Release Page](https://www.patreon.com/u11199437/posts/free-shinano-117275572) | Follow the page's body and physics prerequisites. |
+| **TERA Succubus Armor (Harry TERA)** | [Author's Page](https://www.patreon.com/posts/tera-succubus-18130754) · [SE Port](https://www.daymarrworkshop.com/post/tera-succubus-armor-cbbe-tbd-se) | Follow the page's installation instructions and prerequisites. |
 
-PSQ includes the Hiroshi/X succubus transformation resources.
+After installing an outfit, confirm recognition in the PSQ MCM Compatibility page and build the corresponding PSQ outfit in BodySlide with **Build Morphs** checked.
 
-After installing an outfit, check the PSQ MCM compatibility page to see whether it is recognized. In BodySlide, select the preset matching your body, build the corresponding PSQ outfit, and enable **Build Morphs**.
+---
 
-## Suggested MO2 order
+## Recommended MO2 Load Order
 
-Read the **left pane** from top to bottom. When files conflict, the mod lower in the list normally wins.
+Arrange the **left pane** from top to bottom (when files conflict, the lower mod wins):
 
-1. Requirements, body, skeleton and physics.
-2. Your chosen SexLab, P+, or OStim framework, animations, and arousal mod if used.
-3. Body Change NG, TRX and standalone outfits you use.
-4. **PSQ Reburn**, so its compatibility files override the matching originals.
-5. Current PSQ patches and freshly built BodySlide output.
-6. Wingflight or OSYRN, if used, so its Wingflight.dll overrides the PSQ bridge.
+1. Core requirements, body mesh, skeleton, and physics
+2. Your chosen framework (SexLab / P+ / OStim), animation packs, and arousal mod
+3. Body Change NG, TRX, and standalone original outfits
+4. **PSQ Reburn** (so PSQ compatibility files override the matching originals)
+5. Current-version dedicated patches and freshly built BodySlide output
+6. **Wingflight or OSYRN** (if used, place below PSQ so its `Wingflight.dll` overrides PSQ's compatibility bridge)
 
-In the **right pane**, enable only the plugins for the options you installed and check for missing masters. Use MO2's Conflicts tab to check which files win.
+In the **right pane**, enable only plugins corresponding to your installed options and check for missing masters. Use MO2's Conflicts tab to confirm which files take precedence.
 
-## More information
-
-The required C++ native component is installed with v0.47 and supports the Succubus Panel, transformation, and standalone outfits. Install SKSE64 and Address Library for your game version.
+---
 
 ## Credits
 
-- **ojanen** — original [PSQ PlayerSuccubusQuest for SexLab](https://www.loverslab.com/files/file/667-psq-playersuccubusquest-for-sexlab/).
-- **Authors and contributors of the Chinese PSQ translations and compilations** — thank you for the earlier work.
-- **零式** — the earlier Chinese translation of PSQ.
-- **[Body Change NG](https://github.com/compilecraftworks/Body-Change-NG) authors and contributors** — body and skin management.
-- **TRX Futanari SOS Addon authors and contributors** — futanari equipment and textures.
-- **Authors and contributors of outfits, animations, models, textures, sounds, frameworks, and other compatible mods** — thank you for your work.
-- **[yuboge](https://github.com/yuboge) and [DouerGan](https://github.com/DouerGan)** — thank you for reporting issues, sharing analysis, and suggesting fixes. Thanks also to everyone who reports problems and helps improve the mod.
-- **StoneAR-Tank** — PSQ Reburn modifications, integration, and release. The evolution markings were designed with AI assistance.
+- **ojanen** — creator of the original [PSQ PlayerSuccubusQuest for SexLab](https://www.loverslab.com/files/file/667-psq-playersuccubusquest-for-sexlab/).
+- **Authors and contributors of earlier Chinese PSQ translations and compilations** — thank you for building the foundation.
+- **零式** — early Chinese translation of PSQ.
+- **[Body Change NG](https://github.com/compilecraftworks/Body-Change-NG) authors and contributors** — dual-form body and skin switching framework.
+- **TRX Futanari SOS Addon authors and contributors** — futanari equipment and texture assets.
+- **Creators of all outfits, animations, meshes, textures, sounds, frameworks, and compatible mods** — thank you for your craft.
+- **[yuboge](https://github.com/yuboge) & [DouerGan](https://github.com/DouerGan)** — thank you for bug reports, technical analysis, and fix suggestions, alongside every player who reports issues and helps improve the mod.
+- **StoneAR-Tank** — rework, integration, and release of PSQ Reburn (evolution markings designed with AI assistance).
 
-Rights and licenses belong to the respective creators.
+*All rights and licenses for third-party assets belong to their respective creators.*
 
-## Support the project
+---
 
-PSQ Reburn is free. If you enjoy the project, support on [Patreon](https://www.patreon.com/c/StoneAS) or [Afdian](https://afdian.com/a/stonear?utm_source=copylink&utm_medium=link) is welcome. Thank you!
+## Support the Project
+
+PSQ Reburn is released completely free of charge. If you enjoy this journey into the night, consider supporting development on [Patreon](https://www.patreon.com/c/StoneAS) or [Afdian](https://afdian.com/a/stonear?utm_source=copylink&utm_medium=link) — thank you!
