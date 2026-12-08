@@ -1,4 +1,4 @@
-# PSQ Reburn v0.47 完整版（手动安装说明）
+# PSQ Reburn v0.48 完整版（手动安装说明）
 
 本压缩包完整收录了 **SexLab 1.63**、**SexLab P+** 与 **OStim Standalone** 三套互动框架路线。
 

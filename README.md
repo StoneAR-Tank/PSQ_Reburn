@@ -3,7 +3,7 @@
 [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 ![Skyrim SE](https://img.shields.io/badge/Game-Skyrim%20SE-2b2d42?style=flat-square)
-![Version](https://img.shields.io/badge/Release-v0.47-9d4edd?style=flat-square)
+![Version](https://img.shields.io/badge/Release-v0.48-9d4edd?style=flat-square)
 ![Frameworks](https://img.shields.io/badge/Frameworks-SexLab%20%7C%20P%2B%20%7C%20OStim-c77dff?style=flat-square)
 ![Languages](https://img.shields.io/badge/Languages-简中%20%7C%20繁中%20%7C%20EN%20%7C%20JP%20%7C%20KR-5a189a?style=flat-square)
 
@@ -17,7 +17,7 @@
 
 ## 获取与版本
 
-**当前最新版本：`v0.47`** · 👉 **[前往 Releases 页面下载 PSQ Reburn](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.47)**
+**当前最新版本：`v0.48`** · 👉 **[前往 Releases 页面下载 PSQ Reburn](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.48)**
 
 - **FOMOD 安装包（推荐）**：适合绝大多数玩家。通过 MO2 安装向导，按需勾选语言、互动框架、魅魔面板分辨率及兼容组件。
 - **完整版 ZIP**：包含全部路线的基础文件与可选组件，适合习惯手动整理文件的进阶玩家。
@@ -25,11 +25,11 @@
 > [!NOTE]
 > **多语言支持**：安装时可自由选择 **简体中文、繁體中文、English、日本語、한국어**。如需切换语言，在 MO2 中重新安装并选择覆盖，随后重启游戏即可。
 
-### v0.47 更新亮点
+### v0.48 更新亮点
 
-- **三框架独立路线**：FOMOD 安装器现已分别提供 **SexLab 1.63**、**SexLab P+** 与 **OStim Standalone** 独立选项，安装路线更清晰。
-- **魅魔面板与纹身优化**：微调面板显示、纹身规则与能力设置，日常操作更顺手。
-- **变身恢复更稳健**：进一步改善了变身切回原形时的状态与外观恢复处理。
+- **场景吸取成长**：吸取效果随魅魔等级提升，并可调整吸取效率。
+- **重要关系保护**：可保护恋人、配偶和眷属，避免吸取造成致命伤害。
+- **面板文字优化**：改善多语言面板的文字显示。
 
 ---
 
@@ -58,7 +58,7 @@
 - **欲望系统（启用欲望相关功能时必备）**：如 **SLO Aroused NG** 或 **OSL Aroused** 及其各自前置。
 
 > [!IMPORTANT]
-> `v0.47` 随本体内置了 C++ 原生组件（用于驱动魅魔面板、变身流程与独立服装接入），请务必确认已安装与你当前游戏版本匹配的 **SKSE64** 和 **Address Library**。
+> `v0.48` 随本体内置了 C++ 原生组件（用于驱动魅魔面板、变身流程与独立服装接入），请务必确认已安装与你当前游戏版本匹配的 **SKSE64** 和 **Address Library**。
 
 ### 按需选装（独立扩展与联动）
 
@@ -87,7 +87,7 @@
 ### 安装与升级步骤
 
 1. **准备前置**：装好必备环境及你需要的独立服装、扩展模组。
-2. **通过 MO2 安装**：安装 `v0.47`，并**停用旧版 PSQ 及旧累积补丁**。在 FOMOD 向导中依次选择语言、互动框架（SexLab 1.63 / SexLab P+ / OStim）、魅魔面板布局与服装工程。
+2. **通过 MO2 安装**：安装 `v0.48`，并**停用旧版 PSQ 及旧累积补丁**。在 FOMOD 向导中依次选择语言、互动框架（SexLab 1.63 / SexLab P+ / OStim）、魅魔面板布局与服装工程。
 3. **启用插件**：确保启用随本体安装的 `PSQ External Resume.esp`。使用完整版 ZIP 手动安装的玩家，请查阅压缩包内的《完整版手动安装说明》。
 4. **构建身形与验收**：若安装了独立变身服装，在 BodySlide 中选择与角色一致的身体预设构建对应 PSQ 服装；**启用身形切换功能时请务必勾选 `Build Morphs（建立变形）`**。进游戏后，在 PSQ 的 MCM 兼容页确认各项模组已正确识别。
 

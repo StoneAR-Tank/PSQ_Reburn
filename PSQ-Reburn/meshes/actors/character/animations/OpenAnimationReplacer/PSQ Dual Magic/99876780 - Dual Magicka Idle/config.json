@@ -144,52 +144,96 @@
       "negated": true,
       "Conditions": [
         {
-          "condition": "CompareValues",
+          "condition": "AND",
           "requiredVersion": "1.0.0.0",
-          "Value A": {
-            "graphVariable": "Wingflight_IsFlying",
-            "graphVariableType": "Bool"
-          },
-          "Comparison": "==",
-          "Value B": {
-            "value": 1
-          }
+          "Conditions": [
+            {
+              "condition": "HasGraphVariable",
+              "requiredVersion": "1.0.0.0",
+              "Graph variable name": "Wingflight_IsFlying"
+            },
+            {
+              "condition": "CompareValues",
+              "requiredVersion": "1.0.0.0",
+              "Value A": {
+                "graphVariable": "Wingflight_IsFlying",
+                "graphVariableType": "Bool"
+              },
+              "Comparison": "==",
+              "Value B": {
+                "value": 1
+              }
+            }
+          ]
         },
         {
-          "condition": "CompareValues",
+          "condition": "AND",
           "requiredVersion": "1.0.0.0",
-          "Value A": {
-            "graphVariable": "Wingflight_GroundHover",
-            "graphVariableType": "Bool"
-          },
-          "Comparison": "==",
-          "Value B": {
-            "value": 1
-          }
+          "Conditions": [
+            {
+              "condition": "HasGraphVariable",
+              "requiredVersion": "1.0.0.0",
+              "Graph variable name": "Wingflight_GroundHover"
+            },
+            {
+              "condition": "CompareValues",
+              "requiredVersion": "1.0.0.0",
+              "Value A": {
+                "graphVariable": "Wingflight_GroundHover",
+                "graphVariableType": "Bool"
+              },
+              "Comparison": "==",
+              "Value B": {
+                "value": 1
+              }
+            }
+          ]
         },
         {
-          "condition": "CompareValues",
+          "condition": "AND",
           "requiredVersion": "1.0.0.0",
-          "Value A": {
-            "graphVariable": "Wingflight_LocalTakeoff",
-            "graphVariableType": "Bool"
-          },
-          "Comparison": "==",
-          "Value B": {
-            "value": 1
-          }
+          "Conditions": [
+            {
+              "condition": "HasGraphVariable",
+              "requiredVersion": "1.0.0.0",
+              "Graph variable name": "Wingflight_LocalTakeoff"
+            },
+            {
+              "condition": "CompareValues",
+              "requiredVersion": "1.0.0.0",
+              "Value A": {
+                "graphVariable": "Wingflight_LocalTakeoff",
+                "graphVariableType": "Bool"
+              },
+              "Comparison": "==",
+              "Value B": {
+                "value": 1
+              }
+            }
+          ]
         },
         {
-          "condition": "CompareValues",
+          "condition": "AND",
           "requiredVersion": "1.0.0.0",
-          "Value A": {
-            "graphVariable": "Wingflight_LocalLanding",
-            "graphVariableType": "Bool"
-          },
-          "Comparison": "==",
-          "Value B": {
-            "value": 1
-          }
+          "Conditions": [
+            {
+              "condition": "HasGraphVariable",
+              "requiredVersion": "1.0.0.0",
+              "Graph variable name": "Wingflight_LocalLanding"
+            },
+            {
+              "condition": "CompareValues",
+              "requiredVersion": "1.0.0.0",
+              "Value A": {
+                "graphVariable": "Wingflight_LocalLanding",
+                "graphVariableType": "Bool"
+              },
+              "Comparison": "==",
+              "Value B": {
+                "value": 1
+              }
+            }
+          ]
         }
       ]
     }

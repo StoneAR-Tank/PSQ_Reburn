@@ -1,4 +1,4 @@
-# PSQ Reburn v0.47 安装说明
+# PSQ Reburn v0.48 安装说明
 
 **PSQ Reburn** 是《上古卷轴 V：天际特别版》的魅魔系统重制模组。完整特色介绍、前置清单、独立服装下载原址、MO2 排序建议与致谢名单，请前往 [GitHub 项目主页](https://github.com/StoneAR-Tank/PSQ_Reburn) 查看。
 

@@ -1,4 +1,4 @@
-# PSQ Reburn v0.47 Quick Guide
+# PSQ Reburn v0.48 Quick Guide
 
 Welcome to **PSQ Reburn**! This guide covers the key installer options and setup essentials. For full feature highlights, standalone outfit links, and MO2 load order recommendations, visit the [GitHub Project Page](https://github.com/StoneAR-Tank/PSQ_Reburn).
 

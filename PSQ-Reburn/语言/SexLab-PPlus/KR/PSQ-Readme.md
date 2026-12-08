@@ -1,4 +1,4 @@
-# PSQ Reburn v0.47 빠른 안내
+# PSQ Reburn v0.48 빠른 안내
 
 **PSQ Reburn**에 오신 것을 환영합니다! 이 문서에는 설치기의 주요 옵션과 기본 설정 요점이 정리되어 있습니다. 상세 기능, 독립 의상 다운로드 링크, MO2 권장 배열은 [GitHub 프로젝트 페이지](https://github.com/StoneAR-Tank/PSQ_Reburn)에서 확인하세요.
 

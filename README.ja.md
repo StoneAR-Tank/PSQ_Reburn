@@ -3,7 +3,7 @@
 [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 ![Skyrim SE](https://img.shields.io/badge/Game-Skyrim%20SE-2b2d42?style=flat-square)
-![Version](https://img.shields.io/badge/Release-v0.47-9d4edd?style=flat-square)
+![Version](https://img.shields.io/badge/Release-v0.48-9d4edd?style=flat-square)
 ![Frameworks](https://img.shields.io/badge/Frameworks-SexLab%20%7C%20P%2B%20%7C%20OStim-c77dff?style=flat-square)
 ![Languages](https://img.shields.io/badge/Languages-简中%20%7C%20繁中%20%7C%20EN%20%7C%20JP%20%7C%20KR-5a189a?style=flat-square)
 
@@ -17,7 +17,7 @@
 
 ## ダウンロードとバージョン
 
-**最新バージョン：`v0.47`** · 👉 **[Releases ページから PSQ Reburn をダウンロード](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.47)**
+**最新バージョン：`v0.48`** · 👉 **[Releases ページから PSQ Reburn をダウンロード](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.48)**
 
 - **FOMOD インストーラー（推奨）**：ほとんどのプレイヤーにおすすめです。MO2 のウィザードから言語、フレームワーク、サキュバスパネル解像度、各種互換パッチを選択できます。
 - **完全版 ZIP**：全ルートの基本ファイルと任意コンポーネントを収録。手動でファイル構成を管理したい上級者向けです。
@@ -25,11 +25,11 @@
 > [!NOTE]
 > **多言語対応**：インストール時に **简体中文・繁體中文・English・日本語・한국어** から選択できます。後から言語を切り替える場合は、MO2 で再インストール（置換）し、ゲームを再起動してください。
 
-### v0.47 の主な更新点
+### v0.48 の主な更新点
 
-- **3 フレームワーク独立ルート**：FOMOD インストーラーで **SexLab 1.63**・**SexLab P+**・**OStim Standalone** をそれぞれ独立選択できるようになりました。
-- **サキュバスパネルとタトゥー調整**：パネル表示、タトゥー設定、能力設定を見直し、日常操作をさらに快適に。
-- **変身復帰の安定化**：変身解除時のステータス・外見復帰処理を改善しました。
+- **シーン中の吸収の成長**：吸収効果がサキュバスランクに応じて強化され、吸収効率も調整できます。
+- **大切な相手の保護**：恋人、配偶者、眷属が吸収によって死亡するのを防げます。
+- **パネル文字の改善**：各言語のパネルの文字表示を改善しました。
 
 ---
 
@@ -58,7 +58,7 @@
 - **欲情システム（欲情関連機能を使う場合に必須）**：**SLO Aroused NG** や **OSL Aroused** などの対応欲情 MOD とその前提。
 
 > [!IMPORTANT]
-> `v0.47` にはサキュバスパネル・変身処理・独立衣装連携を支える C++ ネイティブ DLL が同梱されています。必ずご使用のゲームバージョンに一致する **SKSE64** と **Address Library** を導入してください。
+> `v0.48` にはサキュバスパネル・変身処理・独立衣装連携を支える C++ ネイティブ DLL が同梱されています。必ずご使用のゲームバージョンに一致する **SKSE64** と **Address Library** を導入してください。
 
 ### 必要に応じて導入（任意拡張・連携）
 
@@ -87,7 +87,7 @@
 ### インストール・更新手順
 
 1. **前提を準備**：必須環境と使いたい独立衣装・拡張 MOD を導入します。
-2. **MO2 で導入**：`v0.47` をインストールし、**旧版 PSQ と旧累積パッチを無効化**してください。FOMOD で言語、フレームワーク（SexLab 1.63 / SexLab P+ / OStim）、パネル解像度、衣装プロジェクトを選択します。
+2. **MO2 で導入**：`v0.48` をインストールし、**旧版 PSQ と旧累積パッチを無効化**してください。FOMOD で言語、フレームワーク（SexLab 1.63 / SexLab P+ / OStim）、パネル解像度、衣装プロジェクトを選択します。
 3. **プラグイン有効化**：同梱の `PSQ External Resume.esp` を有効化してください（完全版 ZIP による手動導入はアーカイブ内の手順を参照）。
 4. **BodySlide ビルドと確認**：導入した独立衣装に対応する PSQ 衣装を BodySlide で自身の体型プリセットに合わせてビルドします。**体型切替を使う場合は必ず `Build Morphs` にチェック**を入れてください。起動後、PSQ の MCM 互換ページで認識状況を確認します。
 

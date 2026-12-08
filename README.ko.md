@@ -3,7 +3,7 @@
 [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 ![Skyrim SE](https://img.shields.io/badge/Game-Skyrim%20SE-2b2d42?style=flat-square)
-![Version](https://img.shields.io/badge/Release-v0.47-9d4edd?style=flat-square)
+![Version](https://img.shields.io/badge/Release-v0.48-9d4edd?style=flat-square)
 ![Frameworks](https://img.shields.io/badge/Frameworks-SexLab%20%7C%20P%2B%20%7C%20OStim-c77dff?style=flat-square)
 ![Languages](https://img.shields.io/badge/Languages-简中%20%7C%20繁中%20%7C%20EN%20%7C%20JP%20%7C%20KR-5a189a?style=flat-square)
 
@@ -17,7 +17,7 @@
 
 ## 다운로드 및 버전
 
-**최신 버전: `v0.47`** · 👉 **[Releases 페이지에서 PSQ Reburn 다운로드](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.47)**
+**최신 버전: `v0.48`** · 👉 **[Releases 페이지에서 PSQ Reburn 다운로드](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.48)**
 
 - **FOMOD 설치 패키지(권장)**: 대부분의 플레이어에게 추천합니다. MO2 마법사를 통해 언어, 프레임워크, 서큐버스 패널 해상도, 호환 패치를 원하는 대로 선택할 수 있습니다.
 - **완전판 ZIP**: 모든 프레임워크 경로의 기본 파일과 선택 컴포넌트를 포함하며, 수동 구성을 선호하는 고급 사용자용입니다.
@@ -25,11 +25,11 @@
 > [!NOTE]
 > **다국어 지원**: 설치 시 **简体中文, 繁體中文, English, 日本語, 한국어** 중 선택할 수 있습니다. 나중에 언어를 바꾸려면 MO2에서 재설치(덮어쓰기)한 뒤 게임을 다시 실행하세요.
 
-### v0.47 주요 변경점
+### v0.48 주요 변경점
 
-- **3대 프레임워크 독립 경로**: FOMOD 설치기에서 **SexLab 1.63**, **SexLab P+**, **OStim Standalone** 옵션을 각각 분리 제공해 설치 흐름이 한층 명확해졌습니다.
-- **서큐버스 패널 및 문신 개선**: 패널 표시, 문신 규칙, 능력 설정을 다듬어 일상 조작이 더욱 편리해졌습니다.
-- **안정적인 변신 복귀**: 변신 해제 시 상태 및 외형 복구 처리를 개선했습니다.
+- **장면 흡수 성장**: 서큐버스 등급에 따라 흡수 효과가 증가하며 흡수 효율을 조절할 수 있습니다.
+- **소중한 관계 보호**: 연인, 배우자, 권속이 흡수로 사망하지 않도록 보호할 수 있습니다.
+- **패널 글자 개선**: 지원 언어의 패널 글자 표시를 개선했습니다.
 
 ---
 
@@ -58,7 +58,7 @@
 - **흥분도 시스템(욕망 관련 기능 사용 시 필수)**: **SLO Aroused NG** 또는 **OSL Aroused** 등 호환 모드와 각 선행 모드.
 
 > [!IMPORTANT]
-> `v0.47`에는 서큐버스 패널, 변신 처리, 독립 의상 연동을 담당하는 C++ 네이티브 DLL이 함께 포함됩니다. 반드시 현재 게임 버전에 맞는 **SKSE64**와 **Address Library**를 설치해 주세요.
+> `v0.48`에는 서큐버스 패널, 변신 처리, 독립 의상 연동을 담당하는 C++ 네이티브 DLL이 함께 포함됩니다. 반드시 현재 게임 버전에 맞는 **SKSE64**와 **Address Library**를 설치해 주세요.
 
 ### 선택 확장 및 연동 (필요에 따라 설치)
 
@@ -87,7 +87,7 @@
 ### 설치 및 업그레이드 순서
 
 1. **선행 준비**: 필수 환경과 사용할 독립 의상·확장 모드를 먼저 설치합니다.
-2. **MO2로 설치**: `v0.47`을 설치하고 **구버전 PSQ와 기존 누적 패치를 비활성화**하세요. FOMOD 마법사에서 언어, 프레임워크(SexLab 1.63 / SexLab P+ / OStim), 패널 해상도, 의상 프로젝트를 선택합니다.
+2. **MO2로 설치**: `v0.48`을 설치하고 **구버전 PSQ와 기존 누적 패치를 비활성화**하세요. FOMOD 마법사에서 언어, 프레임워크(SexLab 1.63 / SexLab P+ / OStim), 패널 해상도, 의상 프로젝트를 선택합니다.
 3. **플러그인 활성화**: 본체와 함께 설치되는 `PSQ External Resume.esp`를 활성화하세요(완전판 ZIP 수동 설치는 압축 파일 내 안내 참조).
 4. **BodySlide 빌드 및 확인**: 설치한 독립 의상에 대응하는 PSQ 의상을 BodySlide에서 본인 체형 프리셋에 맞춰 빌드합니다. **체형 전환 기능을 사용한다면 반드시 `Build Morphs`를 체크**하세요. 게임 실행 후 PSQ MCM 호환 페이지에서 인식 상태를 확인합니다.
 

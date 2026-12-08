@@ -1,4 +1,4 @@
-# PSQ Reburn v0.47 クイックガイド
+# PSQ Reburn v0.48 クイックガイド
 
 **PSQ Reburn** へようこそ！ここではインストーラーの主要オプションと基本設定をまとめています。詳しい特徴、独立衣装の配布先、MO2 推奨ロードオーダーは [GitHub プロジェクトページ](https://github.com/StoneAR-Tank/PSQ_Reburn) をご覧ください。
 

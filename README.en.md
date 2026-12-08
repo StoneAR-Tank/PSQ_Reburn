@@ -3,7 +3,7 @@
 [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 ![Skyrim SE](https://img.shields.io/badge/Game-Skyrim%20SE-2b2d42?style=flat-square)
-![Version](https://img.shields.io/badge/Release-v0.47-9d4edd?style=flat-square)
+![Version](https://img.shields.io/badge/Release-v0.48-9d4edd?style=flat-square)
 ![Frameworks](https://img.shields.io/badge/Frameworks-SexLab%20%7C%20P%2B%20%7C%20OStim-c77dff?style=flat-square)
 ![Languages](https://img.shields.io/badge/Languages-简中%20%7C%20繁中%20%7C%20EN%20%7C%20JP%20%7C%20KR-5a189a?style=flat-square)
 
@@ -17,7 +17,7 @@ Shift seamlessly between your mortal guise and succubus form, feed on energy to 
 
 ## Download & Version
 
-**Current Release: `v0.47`** · 👉 **[Download PSQ Reburn on Releases](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.47)**
+**Current Release: `v0.48`** · 👉 **[Download PSQ Reburn on Releases](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.48)**
 
 - **FOMOD Installer (Recommended):** Best for most players. Install via MO2 and pick your language, interaction framework, Succubus Panel resolution, and optional compatibility patches through the guided wizard.
 - **Complete ZIP:** Includes the base files for all framework routes and optional components for advanced users who prefer manual assembly.
@@ -25,11 +25,11 @@ Shift seamlessly between your mortal guise and succubus form, feed on energy to 
 > [!NOTE]
 > **In-Game Languages:** Choose **Simplified Chinese, Traditional Chinese, English, Japanese, or Korean** during installation. To switch languages later, reinstall the mod in MO2 (replace) and restart the game.
 
-### What's New in v0.47
+### What's New in v0.48
 
-- **Dedicated Framework Routes:** The FOMOD installer now provides separate paths for **SexLab 1.63**, **SexLab P+**, and **OStim Standalone**.
-- **Succubus Panel & Tattoos:** Refined panel display, tattoo rules, and ability settings for smoother everyday use.
-- **More Reliable Recovery:** Improved state and appearance restoration when reverting from transformation.
+- **Scene drain progression:** Drain scales with succubus rank, with adjustable drain efficiency.
+- **Protection for loved ones:** Protect lovers, spouses, and thralls from lethal drain.
+- **Panel text:** Improved text display across supported languages.
 
 ---
 
@@ -58,7 +58,7 @@ Shift seamlessly between your mortal guise and succubus form, feed on energy to 
 - **Arousal System (Required for arousal features):** A compatible arousal mod such as **SLO Aroused NG** or **OSL Aroused**, plus its requirements.
 
 > [!IMPORTANT]
-> `v0.47` ships with built-in C++ native components powering the Succubus Panel, transformation workflow, and standalone outfit hooks. Make sure your **SKSE64** and **Address Library** match your Skyrim SE runtime version.
+> `v0.48` ships with built-in C++ native components powering the Succubus Panel, transformation workflow, and standalone outfit hooks. Make sure your **SKSE64** and **Address Library** match your Skyrim SE runtime version.
 
 ### Optional Integrations & Add-ons
 
@@ -87,7 +87,7 @@ Standalone outfits, flight, and other optional systems require their respective 
 ### Install / Upgrade Steps
 
 1. **Install Prerequisites:** Set up the core requirements plus any standalone outfits or optional mods you plan to use.
-2. **Install via MO2:** Install `v0.47` and **disable older PSQ versions and legacy cumulative patches**. In the FOMOD wizard, choose your language, framework (SexLab 1.63 / SexLab P+ / OStim), Succubus Panel layout, and outfit projects.
+2. **Install via MO2:** Install `v0.48` and **disable older PSQ versions and legacy cumulative patches**. In the FOMOD wizard, choose your language, framework (SexLab 1.63 / SexLab P+ / OStim), Succubus Panel layout, and outfit projects.
 3. **Enable Plugins:** Ensure the bundled `PSQ External Resume.esp` is enabled. If installing manually from the Complete ZIP, follow the manual installation guide inside the archive.
 4. **Build Outfits & Verify:** Install your chosen original outfits and build the matching PSQ outfits in BodySlide using your body preset — **enable `Build Morphs` if you use body switching**. Launch the game and verify detection on the PSQ MCM Compatibility page.
 
