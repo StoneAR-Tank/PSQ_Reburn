@@ -27,55 +27,62 @@
 
 ### v0.48 更新亮点
 
-- **场景吸取成长**：吸取效果随魅魔等级提升，并可调整吸取效率。
-- **重要关系保护**：可保护恋人、配偶和眷属，避免吸取造成致命伤害。
-- **面板文字优化**：改善多语言面板的文字显示。
+- **场景吸取随等级成长**：互动场景中的吸取效果现会随魅魔等级提升，并可直接在魅魔面板中调节吸取效率。
+- **亲密角色防致死保护**：可开启恋人、配偶与魅魔眷属保护，避免吸取对他们造成致命伤害。
+- **多语言面板优化**：改善魅魔面板在五种语言环境下的文字排版与显示效果。
+- **三框架与安装指引完善**：继续提供 SexLab 1.63、SexLab P+、OStim Standalone 三套独立安装路线，并同步更新了安装说明与五语快速指引。
 
 ---
 
 ## 核心特色
 
 - **汲取与蜕变：十阶魅魔成长体系**  
-  通过互动汲取能量，从初生的魅魔一路晋升至 10 级「魅魔女神」。在专属**魅魔面板**中即可随时检视成长进度与能量储备，并直观查阅毁灭、幻术、变化、恢复四大学派魅魔法术的习得条件。
+  通过互动汲取能量，从初生的魅魔一路晋升至 10 级「魅魔女神」。场景吸取效果随等级成长，并可在面板调节效率或保护恋人、配偶与眷属免受致死伤害。在专属**魅魔面板**中即可随时检视成长进度与能量储备，并直观查阅、修习毁灭、幻术、变化、恢复四大学派的魅魔法术。
 - **千面姿容：高自由度变身定制**  
   上衣、靴子、手套、犄角、尾巴与双翼均可独立拆选、自由混搭。面板内可直接微调变身后的身高、胸围与臀部比例，PSQ 管理的魅魔纹身亦可设为「仅在变身时显现」。搭配 **Body Change NG** 后，更能为普通形态与魅魔形态分别指定专属身形与皮肤。
 - **掌中魔典：直觉化的魅魔面板**  
   告别繁琐的层层菜单——直接在面板中为夜视、变身／解除变身与 FHU 消化绑定快捷键；支持手动或自动领取药剂，并调配魅魔汁液与毒液。其余细项设置仍可随时在 MCM 中调整。
 - **随心扩展：丰富的暗夜生态**  
-  本体内置魅魔眷属、使魔契约、魅魔商人与可选的饱食模式。无论你想振翼高飞、启用 TRX 扶她外观，还是为法术换上更华丽的视觉特效，皆可按个人玩法按需选装。
+  本体内置魅魔眷属、使魔契约、魅魔商人与可选的饱食模式。无论你想振翼高飞、启用 TRX 扶她外观、切换变身发型与爱心眼，还是为法术换上更华丽的视觉特效，皆可按个人玩法按需选装。
 
-📖 **[查阅魅魔等级与能力图鉴](docs/succubus-ranks.md)**（基准版本：v0.29）  
-📖 **[查阅魅魔法术与能力指南](docs/succubus-spells.md)**（基准版本：v0.32，部分能力与习得方式已在后续版本中微调）
+📖 **[查阅魅魔等级与能力获取图鉴（v0.48）](docs/succubus-ranks.md)**  
+📖 **[查阅魅魔法术与能力指南（v0.48）](docs/succubus-spells.md)**
 
 ---
 
-## 前置需求
+## 前置需求与扩展联动
 
-### 必备环境
+### 必备核心环境
 
-- **游戏与底层**：Skyrim SE、与游戏版本严格匹配的 **SKSE64** 与 **Address Library**、**SkyUI**、**PapyrusUtil**、**Heels Sound**。
-- **互动框架（三选一）**：**SexLab SE 1.63**、**SexLab P+ 2.19.0**，或 **OStim Standalone 7.5.2a**（及兼容版本），并另行安装所选框架所需的动作包与前置。
-- **欲望系统（启用欲望相关功能时必备）**：如 **SLO Aroused NG** 或 **OSL Aroused** 及其各自前置。
+以下模组为运行 PSQ Reburn 的基础前提，请务必选择与当前游戏版本（SE / AE 运行时）严格匹配的版本：
 
-> [!IMPORTANT]
-> `v0.48` 随本体内置了 C++ 原生组件（用于驱动魅魔面板、变身流程与独立服装接入），请务必确认已安装与你当前游戏版本匹配的 **SKSE64** 和 **Address Library**。
+| 类别 | 必备模组 | 作用与说明 |
+| --- | --- | --- |
+| **游戏与脚本底层** | **SKSE64** + **Address Library for SKSE Plugins** | 驱动 `v0.48` 内置的 C++ 原生 DLL（负责魅魔面板、变身流程与独立服装接入）。 |
+| **菜单与脚本框架** | **SkyUI** + **PapyrusUtil** | 提供 MCM 配置菜单、魅魔面板脚本通信与存档数据读写（卸载清理亦依赖 PapyrusUtil）。 |
+| **高跟音效** | **Heels Sound** | 魅魔变身靴子与高跟装备所需的音效前置。 |
+| **互动框架（三选一）** | **SexLab SE 1.63** / **SexLab P+ 2.19.0** / **OStim Standalone 7.5.2a**（及兼容版） | 驱动核心吸取互动；请**三选一**并在 FOMOD 中对应勾选，同时另行安装所选框架的动作包与前置。 |
+| **欲望系统** | **SLO Aroused NG** 或 **OSL Aroused**（及其前置） | 启用欲望吸取加成、欲毒／欲瘴等欲望相关功能时必备。 |
 
-### 按需选装（独立扩展与联动）
+### 按需选装（独立扩展与生态联动）
 
-独立服装、飞行及其他扩展功能需另行安装对应模组本体，具体请核对各模组原址的版本要求：
+独立服装、飞行及其他扩展功能需另行安装对应模组本体，且仅在检测到对应插件或接口时自动生效（具体版本要求以各模组原址为准）：
 
-| 扩展方向 | 对应模组与说明 |
-| --- | --- |
-| **身体与服装** | RaceMenu、CBBE 3BA、XPMSSE、BodySlide，以及服装要求的 CBPC 或 FSMP；UBE 用户请选用匹配 UBE 的服装与补丁。 |
-| **动作扩展** | Open Animation Replacer（OAR）；部分独立动作需另行安装。 |
-| **双形态身形与皮肤** | **Body Change NG 1.3.8** 及其前置。PSQ 内含兼容文件，本体需单独安装。 |
-| **扶她外观** | **SOS - TRX - Futanari Addon** 及其前置（未安装则该功能不可用）。 |
-| **振翼飞行** | **Wingflight** 或 **OSYRN** 及其前置，需单独安装并使用其自带菜单与按键。 |
-| **法术特效兼容** | 按需安装 **Mysticism 2.4.2** 或 **Strange Runes 3.7.3**（部分特效同样依赖对应版本的 Address Library）。 |
-| **感知与眷属外观** | **powerofthree's Papyrus Extender** 及其前置（用于能量感知、眷属眼睛等功能）。 |
-| **Apropos 2 联动** | SexLab / P+ 用户请按实际安装版本，在「原版」或「Patch 1.0023」兼容组件中**二选一**。 |
-| **TDF 联动** | SexLab / P+ 用户可选装 **TDF Enhanced Prostitution** 兼容组件（TDF 本体另装）。 |
-| **其他生态联动** | FHU、SLSO、EFF／NFF、iNeed、Mannaz 等，按个人整合需求选装。 |
+| 扩展方向 | 对应模组 | 详细说明与配置要点 |
+| --- | --- | --- |
+| **身体、骨骼与物理** | **RaceMenu**、**CBBE 3BA**（或 **UBE**）、**XPMSSE**、**BodySlide**、**CBPC / FSMP** | 变身服装、纹身叠加层与物理摆动的基础环境。使用 **UBE** 身形时，需安装 UBE 本体、对应皮肤/预设，并在 FOMOD 中勾选 UBE 服装选项。 |
+| **动作与行为生成** | **Open Animation Replacer（OAR）**、**Nemesis / Pandora** | 运行变身动作与框架动作所需；部分独立动作（如接吻动画包）需另行安装并重新生成行为。 |
+| **双形态身形与皮肤切换** | **Body Change NG 1.3.8**（及其前置） | 实现普通形态与魅魔形态分别指定身形预设与皮肤。PSQ 内含 `1.3.8.1 / API4` 接口兼容文件，需独立安装本体并让 PSQ 覆盖；要求匹配的 RaceMenu、Address Library、`iBodyMorphMode = 0`，且身体与服装需在 BodySlide 中使用 `Zeroed Sliders` 并勾选 **Build Morphs**。 |
+| **变身发型与眼睛外观** | **BDOR Hairstyles**、**Tullius Eyes** | 分别提供变身发型库与爱心眼材质（玩家变身与眷属眼睛共用；眷属眼睛需同时安装 Papyrus Extender）。 |
+| **翅膀与恶魔角扩展** | **Animated Wings Ultimate（AWU）**、**Pei Style Horns**（`DPstylehorn.esp`） | AWU 提供 80+ 款动态翅膀可选；Pei Style Horns 提供额外恶魔角（完整／断角）选项。 |
+| **振翼飞行** | **Wingflight** 或 **OSYRN**（及其前置） | 独立安装并使用其自带菜单与按键；MO2 左侧需排在 **PSQ Reburn 之后**，确保其 `Wingflight.dll` 覆盖 PSQ 兼容桥。 |
+| **扶她外观** | **SOS - TRX - Futanari Addon**（及其前置） | 仅适用于女性角色；未安装时相关功能不可用。UBE 角色请使用 UBE 自身身体附件。 |
+| **法术视觉特效** | **Mysticism 2.4.2**、**Strange Runes 3.7.3** | 按需安装并在 FOMOD 中勾选对应兼容组件，为魅魔元素法术提供特效与奇异符文支持（部分特效同样依赖对应版本的 Address Library）。 |
+| **感知与界面扩展** | **powerofthree's Papyrus Extender**、**UIExtensions** | Papyrus Extender 为「能量感知」「眷属眼睛」等功能必备；UIExtensions 为部分传统弹窗菜单（如旧版学习/强体界面）依赖。 |
+| **Apropos 2 损伤修复** | **Apropos 2**（原版 / Patch 1.0023） | 仅限 SexLab / P+；在 FOMOD 中按已装版本**二选一**。使用 `Patch 1.0023` 时，损伤修复还会同步清除损伤造成的身体变形。 |
+| **TDF 联动** | **TDF Enhanced Prostitution** | 仅限 SexLab / P+；已安装 TDF 本体时，可在 FOMOD 中勾选兼容组件优化其后台扫描处理。 |
+| **生理与膨胀联动** | **FHU（Fill Her Up）**、**SLIF**、**Fertility Mode Reloaded** | FHU 支持精液储量转入 PSQ 与自动／热键主动消化；SLIF 可统一管理腹部膨胀变形；Fertility Mode 仅只读联动公开状态。 |
+| **其他生态兼容** | **SLSO**、**EFF / NFF**、**iNeed**、**Mannaz**、**GT Softbody**、**Alternate Start（LAL）** | Mannaz 支持种族特性吸取；GT Softbody 自动保留 59/60 号槽辅助装备；LAL 在捏脸与初始牢房期自动暂缓消耗与变身，避免开局冲突。 |
 
 ---
 
@@ -86,7 +93,7 @@
 
 ### 安装与升级步骤
 
-1. **准备前置**：装好必备环境及你需要的独立服装、扩展模组。
+1. **准备前置**：装好必备核心环境及你需要的独立服装、扩展模组。
 2. **通过 MO2 安装**：安装 `v0.48`，并**停用旧版 PSQ 及旧累积补丁**。在 FOMOD 向导中依次选择语言、互动框架（SexLab 1.63 / SexLab P+ / OStim）、魅魔面板布局与服装工程。
 3. **启用插件**：确保启用随本体安装的 `PSQ External Resume.esp`。使用完整版 ZIP 手动安装的玩家，请查阅压缩包内的《完整版手动安装说明》。
 4. **构建身形与验收**：若安装了独立变身服装，在 BodySlide 中选择与角色一致的身体预设构建对应 PSQ 服装；**启用身形切换功能时请务必勾选 `Build Morphs（建立变形）`**。进游戏后，在 PSQ 的 MCM 兼容页确认各项模组已正确识别。
@@ -99,16 +106,28 @@
 
 ## 变身服装获取
 
-PSQ 本体已内置 **Hiroshi／X 魅魔** 的变身资源。以下独立服装均可按喜好自由选装，无需全部下载（部分页面需登录账号或开启成人内容显示）：
+PSQ 本体已内置 **Hiroshi／X 魅魔** 的变身资源，无需另行下载。以下外部服装均可按喜好自由选装，无需全部安装（部分页面需登录账号或开启成人内容显示）：
+
+### 有公开原址的支持服装
 
 | 服装名称 | 下载原址 | 安装提示 |
 | --- | --- | --- |
 | **DX Succubus** | [SE 原版](https://www.nexusmods.com/skyrimspecialedition/mods/36642) · [CBBE 版](https://www.nexusmods.com/skyrimspecialedition/mods/36619) · [UBE 版](https://www.nexusmods.com/skyrimspecialedition/mods/116652) | 原版提供基础资源；CBBE 或 UBE 用户请按页面说明加装对应身形版。 |
-| **Helena Succubus** | [服装发布页](https://rektas.wixsite.com/website/post/helena-succubus) | 下载与你身形匹配的 SE 版本。 |
-| **SucubusSister Shinano** | [lilyrim 发布页](https://www.patreon.com/u11199437/posts/free-shinano-117275572) | 按页面说明安装所需身体与物理前置。 |
+| **Helena Succubus（海伦娜魅魔）** | [服装发布页](https://rektas.wixsite.com/website/post/helena-succubus) | 下载与你身形匹配的 SE 版本。 |
+| **SucubusSister Shinano（信浓魅魔姐妹）** | [lilyrim 发布页](https://www.patreon.com/u11199437/posts/free-shinano-117275572) | 按页面说明安装所需身体与物理前置。 |
 | **TERA Succubus Armor（Harry TERA）** | [作者原址](https://www.patreon.com/posts/tera-succubus-18130754) · [SE 移植页](https://www.daymarrworkshop.com/post/tera-succubus-armor-cbbe-tbd-se) | 按页面说明安装对应版本及前置。 |
 
-安装完成后，可在 PSQ 的 MCM 兼容页检查识别状态，并在 BodySlide 中匹配身体预设构建服装（勾选 **Build Morphs**）。
+### 其他支持服装
+
+以下服装同样在 PSQ 变身服装支持列表中：
+
+- **龙之公主（Dragon Princess）**
+- **凤蝶深渊（Ageha Abyss）**
+- **TERA 魅魔 2（TERA 9DM）**
+- **吸血鬼（SW Vampire）**
+- **为龙（WeiLong）**
+
+安装好对应服装后，可在 PSQ 的 MCM 兼容页检查识别状态，并在 BodySlide 中匹配身体预设构建对应 PSQ 服装（勾选 **Build Morphs**）。
 
 ---
 

@@ -27,55 +27,62 @@ Shift seamlessly between your mortal guise and succubus form, feed on energy to 
 
 ### What's New in v0.48
 
-- **Scene drain progression:** Drain scales with succubus rank, with adjustable drain efficiency.
-- **Protection for loved ones:** Protect lovers, spouses, and thralls from lethal drain.
-- **Panel text:** Improved text display across supported languages.
+- **Rank-Scaling Scene Drain:** Scene drain now scales with your succubus rank, and drain efficiency can be tuned directly inside the Succubus Panel.
+- **Lethal-Drain Protection for Loved Ones:** Toggle protection for lovers, spouses, and succubus thralls so scene drain never deals fatal damage to them.
+- **Multilingual Panel Polish:** Improved text layout and rendering in the Succubus Panel across all five languages.
+- **Updated Guides & Three Framework Routes:** Continues offering dedicated FOMOD paths for SexLab 1.63, SexLab P+, and OStim Standalone, alongside refreshed installation and quick-start guides.
 
 ---
 
 ## Key Features
 
 - **Drain & Ascend — Ten Ranks of Succubus Progression**  
-  Harvest energy through intimate encounters to rise from a fledgling Novice Succubus to a Rank 10 Succubus Goddess. Track your rank, energy reserves, and spell prerequisites across Destruction, Illusion, Alteration, and Restoration right from the **Succubus Panel**.
+  Harvest energy through intimate encounters to rise from a fledgling Novice Succubus to a Rank 10 Succubus Goddess. Scene drain scales with rank, with panel controls for drain efficiency and lethal-drain protection for lovers, spouses, and thralls. Track your rank, energy reserves, and learn spells across Destruction, Illusion, Alteration, and Restoration straight from the **Succubus Panel**.
 - **Tailored to Tempt — Deep Transformation Customization**  
   Mix and match your top, boots, gloves, horns, tail, and wings independently. Fine-tune transformed height, bust, and hip proportions directly in the panel, and set PSQ-managed tattoos to reveal themselves only while transformed. Pair with **Body Change NG** to assign distinct body presets and skins to your normal and succubus forms.
 - **Grimoire at Your Fingertips — Intuitive Succubus Panel**  
   Skip nested menus: bind hotkeys for Night Vision, Transform / Revert, and FHU digestion straight from the panel, claim potions manually or automatically, and brew succubus juice and venom. Additional fine-grained options remain available in the MCM.
 - **Expand Your Night — Modular Gameplay Ecosystem**  
-  Enthrall NPCs, summon familiar spirits, call upon a succubus merchant, or toggle the optional satiety mode out of the box. Add flight, TRX futanari options, or custom spell visuals whenever they fit your load order.
+  Enthrall NPCs, summon familiar spirits, call upon a succubus merchant, or toggle the optional satiety mode out of the box. Add flight, TRX futanari options, custom hairs/heart eyes, or spell visuals whenever they fit your load order.
 
-📖 **[Succubus Rank & Ability Chart](docs/succubus-ranks.en.md)** (baseline: v0.29)  
-📖 **[Succubus Spell & Power Guide](docs/succubus-spells.en.md)** (baseline: v0.32; some abilities and spell-learning flows were updated in later releases)
+📖 **[Succubus Rank & Ability Progression Chart (v0.48)](docs/succubus-ranks.en.md)**  
+📖 **[Succubus Spell & Power Guide (v0.48)](docs/succubus-spells.en.md)**
 
 ---
 
-## Requirements
+## Requirements & Integrations
 
 ### Core Requirements
 
-- **Base & Native:** *Skyrim Special Edition*, **SKSE64** and **Address Library** matching your exact game version, **SkyUI**, **PapyrusUtil**, and **Heels Sound**.
-- **Interaction Framework (Choose One):** **SexLab SE 1.63**, **SexLab P+ 2.19.0**, or **OStim Standalone 7.5.2a** (or compatible release), along with the chosen framework's required animations and prerequisites.
-- **Arousal System (Required for arousal features):** A compatible arousal mod such as **SLO Aroused NG** or **OSL Aroused**, plus its requirements.
+Install versions matching your exact *Skyrim Special Edition* (SE / AE) runtime:
 
-> [!IMPORTANT]
-> `v0.48` ships with built-in C++ native components powering the Succubus Panel, transformation workflow, and standalone outfit hooks. Make sure your **SKSE64** and **Address Library** match your Skyrim SE runtime version.
+| Category | Required Mods | Role & Notes |
+| --- | --- | --- |
+| **Game & Native Runtime** | **SKSE64** + **Address Library for SKSE Plugins** | Required by the bundled `v0.48` C++ native DLLs powering the Succubus Panel, transformation pipeline, and standalone outfit hooks. |
+| **UI & Scripting** | **SkyUI** + **PapyrusUtil** | Provides the MCM, panel script bridge, and persistent data storage (also required by uninstall cleanup). |
+| **Footwear Audio** | **Heels Sound** | Audio prerequisite for transformed boots and heeled outfits. |
+| **Interaction Framework (Choose One)** | **SexLab SE 1.63** / **SexLab P+ 2.19.0** / **OStim Standalone 7.5.2a** (or compatible) | Drives core drain encounters; pick **one** route in FOMOD and install that framework's animations and prerequisites separately. |
+| **Arousal System** | **SLO Aroused NG** or **OSL Aroused** (and requirements) | Required when using arousal-scaled drain, Desire Poison / Allure, and other arousal features. |
 
-### Optional Integrations & Add-ons
+### Optional Add-ons & Integrations
 
-Standalone outfits, flight, and other optional systems require their respective base mods installed separately. Always check each mod's own version requirements:
+Standalone outfits, flight, and ecosystem integrations require their own base mods installed separately and activate automatically when detected (check each mod's page for version requirements):
 
-| Category | Mods & Notes |
-| --- | --- |
-| **Bodies & Outfits** | RaceMenu, CBBE 3BA, XPMSSE, BodySlide, plus CBPC or FSMP as required by your outfits. For UBE, use UBE-compatible outfits and patches. |
-| **Animations** | Open Animation Replacer (OAR); some standalone animations must be installed separately. |
-| **Body & Skin Switching** | **Body Change NG 1.3.8** and its requirements. PSQ includes compatibility files; install Body Change NG itself separately. |
-| **Futanari Appearance** | **SOS - TRX - Futanari Addon** and its requirements (feature is unavailable without it). |
-| **Flight** | **Wingflight** or **OSYRN** and their requirements; install separately and use their own menus and controls. |
-| **Spell Visuals** | **Mysticism 2.4.2** or **Strange Runes 3.7.3** as desired (some effects also require a matching Address Library). |
-| **Energy Sense & Thrall Eyes** | **powerofthree's Papyrus Extender** and its requirements. |
-| **Apropos 2 Integration** | SexLab / P+ users: select **either** the original Apropos 2 or Patch 1.0023 component to match your installed version. |
-| **TDF Integration** | SexLab / P+ users may select the **TDF Enhanced Prostitution** compatibility component (install TDF separately). |
-| **Other Integrations** | FHU, SLSO, EFF / NFF, iNeed, Mannaz, and more as needed. |
+| Category | Compatible Mods | Detailed Notes & Setup Tips |
+| --- | --- | --- |
+| **Body, Skeleton & Physics** | **RaceMenu**, **CBBE 3BA** (or **UBE**), **XPMSSE**, **BodySlide**, **CBPC / FSMP** | Foundation for transformation outfits, RaceMenu tattoo overlays, and physics. For **UBE**, install UBE + matching skin/presets and select the UBE outfit option in FOMOD. |
+| **Animations & Behavior** | **Open Animation Replacer (OAR)**, **Nemesis / Pandora** | Required for transformation and framework animations; standalone animation packs (e.g. kiss packs) must be installed separately and generated via your behavior engine. |
+| **Dual-Form Body & Skin** | **Body Change NG 1.3.8** (and requirements) | Assign separate body presets and skins to normal and succubus forms. PSQ includes the `1.3.8.1 / API4` interface bridge — install Body Change NG separately and let PSQ override it. Requires matching RaceMenu, Address Library, `iBodyMorphMode = 0`, and bodies/outfits built with `Zeroed Sliders` + **Build Morphs**. |
+| **Transformed Hair & Eyes** | **BDOR Hairstyles**, **Tullius Eyes** | Adds transformed hairstyle switching and heart-eye materials (shared by player transformation and thrall eyes; thrall eyes also require Papyrus Extender). |
+| **Wings & Horns** | **Animated Wings Ultimate (AWU)**, **Pei Style Horns** (`DPstylehorn.esp`) | AWU adds 80+ animated wing choices; Pei Style Horns adds extra full/broken demon horn options. |
+| **Flight** | **Wingflight** or **OSYRN** (and requirements) | Install separately and use its own menu/controls. Place **below PSQ Reburn** in MO2's left pane so its `Wingflight.dll` overrides PSQ's compatibility bridge. |
+| **Futanari Appearance** | **SOS - TRX - Futanari Addon** (and requirements) | Female characters only; unavailable if not installed. UBE characters use UBE's own body attachments. |
+| **Spell Visuals** | **Mysticism 2.4.2**, **Strange Runes 3.7.3** | Install as desired and select the matching FOMOD compatibility patch for custom elemental visuals and runes (some effects also require a matching Address Library). |
+| **Sensing & UI Helpers** | **powerofthree's Papyrus Extender**, **UIExtensions** | Papyrus Extender is required for **Energy Sense** and **Thrall Eyes**; UIExtensions is required by legacy popup menus. |
+| **Apropos 2 Injury Repair** | **Apropos 2** (Original / Patch 1.0023) | SexLab / P+ only; pick **one** matching component in FOMOD. With `Patch 1.0023`, mending injuries also clears injury-induced body morphs. |
+| **TDF Integration** | **TDF Enhanced Prostitution** | SexLab / P+ only; optional FOMOD component optimizes TDF background scanning when TDF is installed. |
+| **Inflation & Fertility** | **FHU (Fill Her Up)**, **SLIF**, **Fertility Mode Reloaded** | FHU supports transferring reserves to PSQ for automatic or hotkey digestion; SLIF unifies inflation morphs; Fertility Mode integrates read-only public status. |
+| **Other Ecosystem Mods** | **SLSO**, **EFF / NFF**, **iNeed**, **Mannaz**, **GT Softbody**, **Alternate Start (LAL)** | Mannaz adds racial trait absorption support; GT Softbody preserves slot 59/60 helper gear; LAL pauses drain/transformation during character creation and the starting cell. |
 
 ---
 
@@ -99,7 +106,9 @@ Before uninstalling, exit transformation and any active scenes, retrieve items f
 
 ## Standalone Outfit Downloads
 
-PSQ Reburn already includes the **Hiroshi / X Succubus** transformation assets. The standalone outfits below are entirely optional — pick only the ones you want (some pages require an account or adult-content settings):
+PSQ Reburn already includes the **Hiroshi / X Succubus** transformation assets (no extra download needed). All external outfits below are optional — install only the ones you want (some pages require an account or adult-content settings):
+
+### Outfits with Public Original Pages
 
 | Outfit | Download Page | Installation Note |
 | --- | --- | --- |
@@ -107,6 +116,16 @@ PSQ Reburn already includes the **Hiroshi / X Succubus** transformation assets. 
 | **Helena Succubus** | [Outfit Page](https://rektas.wixsite.com/website/post/helena-succubus) | Download the SE version matching your body. |
 | **SucubusSister Shinano** | [lilyrim's Release Page](https://www.patreon.com/u11199437/posts/free-shinano-117275572) | Follow the page's body and physics prerequisites. |
 | **TERA Succubus Armor (Harry TERA)** | [Author's Page](https://www.patreon.com/posts/tera-succubus-18130754) · [SE Port](https://www.daymarrworkshop.com/post/tera-succubus-armor-cbbe-tbd-se) | Follow the page's installation instructions and prerequisites. |
+
+### Other Supported Outfits
+
+The following outfits are also supported as PSQ transformation sets:
+
+- **Dragon Princess**
+- **Ageha Abyss**
+- **TERA Succubus 2 (TERA 9DM)**
+- **SW Vampire**
+- **WeiLong**
 
 After installing an outfit, confirm recognition in the PSQ MCM Compatibility page and build the corresponding PSQ outfit in BodySlide with **Build Morphs** checked.
 
