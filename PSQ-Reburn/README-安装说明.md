@@ -1,4 +1,8 @@
-# PSQ Reburn v0.48 安装说明
+# PSQ Reburn v0.49 安装说明
+
+变身开场提前至脱衣前，优化首次动态出翼。请启用 PSQ Menu Sounds.esp，使用「绯夜回响」的七个原创面板音效。
+
+**Outfit Gallery 幻化兼容（可选补丁）**  适用于 Outfit Gallery 2.6.0。变身时显示魅魔服装，解除后恢复原幻化。检测到 OutfitGallery.dll 时推荐勾选，也可手动选择。未安装 Outfit Gallery 可跳过。 如需取消兼容，重装时选择「替换」，避免保留旧的开关文件。
 
 **PSQ Reburn** 是《上古卷轴 V：天际特别版》的魅魔系统重制模组。完整特色介绍、前置清单、独立服装下载原址、MO2 排序建议与致谢名单，请前往 [GitHub 项目主页](https://github.com/StoneAR-Tank/PSQ_Reburn) 查看。
 

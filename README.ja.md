@@ -3,7 +3,7 @@
 [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 ![Skyrim SE](https://img.shields.io/badge/Game-Skyrim%20SE-2b2d42?style=flat-square)
-![Version](https://img.shields.io/badge/Release-v0.48-9d4edd?style=flat-square)
+![Version](https://img.shields.io/badge/Release-v0.49-9d4edd?style=flat-square)
 ![Frameworks](https://img.shields.io/badge/Frameworks-SexLab%20%7C%20P%2B%20%7C%20OStim-c77dff?style=flat-square)
 ![Languages](https://img.shields.io/badge/Languages-简中%20%7C%20繁中%20%7C%20EN%20%7C%20JP%20%7C%20KR-5a189a?style=flat-square)
 
@@ -17,7 +17,7 @@
 
 ## ダウンロードとバージョン
 
-**最新バージョン：`v0.48`** · 👉 **[Releases ページから PSQ Reburn をダウンロード](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.48)**
+**最新バージョン：`v0.49`** · 👉 **[Releases ページから PSQ Reburn をダウンロード](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.49)**
 
 - **FOMOD インストーラー（推奨）**：ほとんどのプレイヤーにおすすめです。MO2 のウィザードから言語、フレームワーク、サキュバスパネル解像度、各種互換パッチを選択できます。
 - **完全版 ZIP**：全ルートの基本ファイルと任意コンポーネントを収録。手動でファイル構成を管理したい上級者向けです。
@@ -25,12 +25,10 @@
 > [!NOTE]
 > **多言語対応**：インストール時に **简体中文・繁體中文・English・日本語・한국어** から選択できます。後から言語を切り替える場合は、MO2 で再インストール（置換）し、ゲームを再起動してください。
 
-### v0.48 の主な更新点
+### v0.49 の主な更新点
 
-- **シーン吸収のランク成長**：インタラクション中の吸収効果がサキュバスランクに応じて成長し、パネルから吸収効率を直接調整できるようになりました。
-- **親密キャラへの致死保護**：恋人・配偶者・眷属への保護を有効にすることで、吸収による致死ダメージを防止できます。
-- **多言語パネル表示の改善**：5 言語環境でのサキュバスパネルの文字表示を最適化しました。
-- **3 フレームワークと案内文書の整備**：SexLab 1.63・SexLab P+・OStim Standalone の 3 ルートを引き続き提供し、インストール説明と 5 言語クイックガイドを更新しました。
+- 変身時の装備切り替え順を改善し、メニュー効果音を7種類追加しました。PSQ Menu Sounds.esp を有効にし、旧 R1、R2、単体の効果音パッチを無効にしてください。
+- Outfit Gallery 2.6.0 — 任意の互換パッチ
 
 ---
 
@@ -58,7 +56,7 @@
 
 | カテゴリ | 必須 MOD | 役割と補足 |
 | --- | --- | --- |
-| **ゲームとネイティブ基盤** | **SKSE64** + **Address Library for SKSE Plugins** | `v0.48` 同梱の C++ ネイティブ DLL（サキュバスパネル・変身処理・独立衣装連携）に必須。 |
+| **ゲームとネイティブ基盤** | **SKSE64** + **Address Library for SKSE Plugins** | `v0.49` 同梱の C++ ネイティブ DLL（サキュバスパネル・変身処理・独立衣装連携）に必須。 |
 | **メニュー・スクリプト基盤** | **SkyUI** + **PapyrusUtil** | MCM、パネル連携、セーブデータ管理に使用（アンインストール準備にも PapyrusUtil が必要）。 |
 | **ハイヒール効果音** | **Heels Sound** | 変身ブーツやヒール系装備のサウンド前提。 |
 | **インタラクションフレームワーク（択一）** | **SexLab SE 1.63** / **SexLab P+ 2.19.0** / **OStim Standalone 7.5.2a**（および互換版） | 吸収インタラクションの基盤。FOMOD で **1 つ選択** し、選択フレームワークのアニメーションと前提も別途導入してください。 |
@@ -94,7 +92,7 @@
 ### インストール・更新手順
 
 1. **前提を準備**：必須環境と使いたい独立衣装・拡張 MOD を導入します。
-2. **MO2 で導入**：`v0.48` をインストールし、**旧版 PSQ と旧累積パッチを無効化**してください。FOMOD で言語、フレームワーク（SexLab 1.63 / SexLab P+ / OStim）、パネル解像度、衣装プロジェクトを選択します。
+2. **MO2 で導入**：`v0.49` をインストールし、**旧版 PSQ と旧累積パッチを無効化**してください。FOMOD で言語、フレームワーク（SexLab 1.63 / SexLab P+ / OStim）、パネル解像度、衣装プロジェクトを選択します。
 3. **プラグイン有効化**：同梱の `PSQ External Resume.esp` を有効化してください（完全版 ZIP による手動導入はアーカイブ内の手順を参照）。
 4. **BodySlide ビルドと確認**：導入した独立衣装に対応する PSQ 衣装を BodySlide で自身の体型プリセットに合わせてビルドします。**体型切替を使う場合は必ず `Build Morphs` にチェック**を入れてください。起動後、PSQ の MCM 互換ページで認識状況を確認します。
 

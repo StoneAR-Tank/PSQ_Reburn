@@ -1,7 +1,7 @@
 {
   "PSQ PlayerSuccubusQuest.esm": "0c4da1c44967515e1e2c36a4ac682e88bab4c01d2e168d5b4af73f702cfd332c",
-  "README-安装说明.md": "1ec8438f92aa1f6149d8c0d052e0716cb8e21e142cbd44ac8009f55c9ab5538d",
-  "VERSION.json": "af7cc8c330bd72b180e3566ade20b0e40341f125902b94414ed53137d372b4b9",
+  "README-安装说明.md": "2d1d534642ec38bc11cc18d8f2ef604aeba4eae20ad86f78c6c9414e9f251461",
+  "VERSION.json": "0501d008e1b9f9c53c351e67cb9039a63dde1f194e12815d5b134a847058d0ba",
   "scripts/arousaltransformscript.pex": "3c198a63d6fc5b5a7001b0cdc45633ae725bd2f8e21fb25bb50cf5a71b0c2b1e",
   "scripts/bb_pimpingandplayerquestutil.pex": "b369e586159e074cff811d28ddaa1e74aae1a5e155147ee815e9e2dd2a653985",
   "scripts/bb_pimpingautoquestscript.pex": "e30470b30dbf5ee75ca0d6fec4e56652a756e2db3ba494f5267790196e2eff90",
@@ -698,7 +698,7 @@
   "scripts/PSQSettings59.pex": "3aba5fd216070dc7df81e6d01bc190fb2bce24c7e9652b7927f158add4ef8495",
   "scripts/PSQPanel62.pex": "9853f4b80d4079040a2448e26d36c3b66af6dc0defc82e5839a84945abf8f7bc",
   "SKSE/Plugins/PSQ/Language.txt": "33f757f68831dacec9df5fa6177b02f12886a8faf966550b493879d1ea8c19be",
-  "PSQ-Readme.md": "98b2b1e0ec45dde8583551ae993eb3a9289545566f7324f80faa8c759a843757",
+  "PSQ-Readme.md": "c5d1fb85f6d7eefd2433e89f4b59fe0817a87dca2c64f0cebebf9c5a0f92bbbc",
   "interface/translations/psq playersuccubusquest_traditionalchinese.txt": "8209171f91d0314b03dcd86744e1594262bc810fc6fa12c24bc5648627332bb2",
   "interface/translations/psq playersuccubusquest_schinese.txt": "8209171f91d0314b03dcd86744e1594262bc810fc6fa12c24bc5648627332bb2",
   "interface/translations/psq playersuccubusquest_tchinese.txt": "8209171f91d0314b03dcd86744e1594262bc810fc6fa12c24bc5648627332bb2",
@@ -709,7 +709,7 @@
   "meshes/Putra/ElveniaSilver/InvisibleCirclet.nif": "12bd1cd31a65c4a8161165afa5929a0c2c74934f9a5c58530451d64ed74979c0",
   "meshes/Shas'/Chains & Silks/Chains & Silks - Veil TR.nif": "624efa8cfa949bdbbec8484c9e2278313cdf5e71211adbbbba576c47fe933b37",
   "meshes/Shas'/Chains & Silks/Chains & Silks - Veil TR.tri": "10ab3d568877a4ab074d97f258fdf73907db471e8ffeff6a697e126433f0b555",
-  "SKSE/Plugins/PSQAppearance.dll": "1ecf6dbbca9cc18b503c9daf6706f77ab7b4dbf7b05871b4256a3167a7c2fcba",
+  "SKSE/Plugins/PSQAppearance.dll": "c8db0c0b834ab20a6158276b4992be9802d168975c293761f7c955cfb9733ba9",
   "scripts/PSQSenseScene039.pex": "28f742d2313309bb1a8ca9f807f0a4374ace13221071db6c76d07c99de612378",
   "scripts/PSQBackground039.pex": "bbd177cf1b46bad02db13db1d1515b6ec9ae54c2103f3f7fe5b4fa52b4158137",
   "scripts/PSQSpellLearning66.pex": "2d38c6eecd6d967eb4b3fa8b89f45feed202a51dc856473548a67d3f0082bdfe",
@@ -729,5 +729,13 @@
   "scripts/PSQPanelSnapshot.pex": "26a560222b6a8c132318394091a3cdd905619bf357b821ad8a1e7f5e60c6a5d6",
   "scripts/PSQResumeEffect046.pex": "f037cd64eab80b713d62018ba341c8f3ff9e576d8bf628985e19f87bf1e2616c",
   "PSQ External Resume.esp": "5694776ce9e64d10abde4dbda6b139f25884519f31a3affd2388bc38aed0f548",
-  "scripts/PSQFlight47.pex": "b77e703d80850643053e5ff9338dd3861cc59acffe29f33e7b6eadb1e7a3f00e"
+  "scripts/PSQFlight47.pex": "b77e703d80850643053e5ff9338dd3861cc59acffe29f33e7b6eadb1e7a3f00e",
+  "PSQ Menu Sounds.esp": "5038a97554024cc25446186a918e67752f0bc721e0c7f14a6a908e40a2df78e1",
+  "sound/fx/psq/velvet/accept.wav": "1989e0bb54210b623222eb3574e87cfddf416c73d67a050eedd5fa6d26f626b6",
+  "sound/fx/psq/velvet/back.wav": "b6b7afe8bb386e47daa9629c79da27bbec803381234d927f7e630b2021de34e8",
+  "sound/fx/psq/velvet/close.wav": "85882b420d9728f1ee34516639daccf502ed65239d7374c2ae5de5f9bfbd68c3",
+  "sound/fx/psq/velvet/flip.wav": "85eee1d6ca54501ab8873ba329f948121e4eab2a18ffaeb3934a762c48feb7a8",
+  "sound/fx/psq/velvet/focus.wav": "e6633f42238518f9571fde7d300955b746012766deb9e46d66417d5de21f7992",
+  "sound/fx/psq/velvet/open.wav": "cb89c6c321549ff385bbbda9a2ac9d2f30ed57c4f463e4ed5d5a098a296f80d5",
+  "sound/fx/psq/velvet/tab.wav": "ce5a1dd23225b20248cf771f4718c31df77a510f45d05d7be8bc2072c9ed8f6f"
 }

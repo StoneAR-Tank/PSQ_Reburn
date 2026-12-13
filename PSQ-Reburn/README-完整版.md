@@ -1,8 +1,14 @@
-# PSQ Reburn v0.48 完整版（手动安装说明）
+# PSQ Reburn v0.49 完整版（手动安装说明）
 
 本压缩包完整收录了 **SexLab 1.63**、**SexLab P+** 与 **OStim Standalone** 三套互动框架路线。
 
 > **安装建议**：绝大多数玩家推荐直接下载同版本的 **FOMOD 安装包**，通过 MO2 向导一键勾选框架、语言、面板分辨率、指定服装与兼容组件；本完整版主要面向习惯手动挑选文件的进阶玩家。
+
+## 本版新增内容
+
+- 「绯夜回响」音效已包含在两个框架的基础文件中。请启用轻量插件 PSQ Menu Sounds.esp，并保留 sound/fx/psq/velvet 下的 7 个 WAV。停用旧版单独的 R1、R2 和菜单音效补丁。
+- 使用 Outfit Gallery 2.6.0 时，可将 组件/20_Options/94-OutfitGalleryCompat/Group001 中的 SKSE 文件夹合并到 PSQ 模组根目录。变身时显示魅魔服装，解除后恢复原幻化。不需要时跳过这一步。要取消兼容，只需移除 PSQ 模组下的 SKSE/Plugins/PSQ/OutfitGalleryCompat.enabled。
+- 三个框架都使用同一个兼容开关，无需替换 OutfitGallery.dll。本包不包含 Outfit Gallery 本体。
 
 ## 手动安装步骤
 

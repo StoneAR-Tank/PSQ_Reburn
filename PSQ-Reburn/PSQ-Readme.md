@@ -1,4 +1,8 @@
-# PSQ Reburn v0.48 快速指引
+# PSQ Reburn v0.49 快速指引
+
+变身开场提前至脱衣前，优化首次动态出翼。请启用 PSQ Menu Sounds.esp，使用「绯夜回响」的七个原创面板音效。
+
+**Outfit Gallery 幻化兼容（可选补丁）**  适用于 Outfit Gallery 2.6.0。变身时显示魅魔服装，解除后恢复原幻化。检测到 OutfitGallery.dll 时推荐勾选，也可手动选择。未安装 Outfit Gallery 可跳过。 如需取消兼容，重装时选择「替换」，避免保留旧的开关文件。
 
 欢迎来到 **PSQ Reburn**！本说明涵盖安装器中的核心选项与基础配置要点；完整功能介绍、独立服装原址与 MO2 排序建议，请参阅 [GitHub 项目主页](https://github.com/StoneAR-Tank/PSQ_Reburn)。
 
