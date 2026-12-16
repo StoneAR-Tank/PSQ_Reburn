@@ -3,7 +3,7 @@
 [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 ![Skyrim SE](https://img.shields.io/badge/Game-Skyrim%20SE-2b2d42?style=flat-square)
-![Version](https://img.shields.io/badge/Release-v0.49-9d4edd?style=flat-square)
+![Version](https://img.shields.io/badge/Release-v0.5-9d4edd?style=flat-square)
 ![Frameworks](https://img.shields.io/badge/Frameworks-SexLab%20%7C%20P%2B%20%7C%20OStim-c77dff?style=flat-square)
 ![Languages](https://img.shields.io/badge/Languages-简中%20%7C%20繁中%20%7C%20EN%20%7C%20JP%20%7C%20KR-5a189a?style=flat-square)
 
@@ -17,7 +17,7 @@
 
 ## 获取与版本
 
-**当前最新版本：`v0.49`** · 👉 **[前往 Releases 页面下载 PSQ Reburn](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.49)**
+**当前最新版本：`v0.5`** · 👉 **[前往 Releases 页面下载 PSQ Reburn](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.5)**
 
 - **FOMOD 安装包（推荐）**：适合绝大多数玩家。通过 MO2 安装向导，按需勾选语言、互动框架、魅魔面板分辨率及兼容组件。
 - **完整版 ZIP**：包含全部路线的基础文件与可选组件，适合习惯手动整理文件的进阶玩家。
@@ -25,10 +25,11 @@
 > [!NOTE]
 > **多语言支持**：安装时可自由选择 **简体中文、繁體中文、English、日本語、한국어**。如需切换语言，在 MO2 中重新安装并选择覆盖，随后重启游戏即可。
 
-### v0.49 更新亮点
+### v0.5 更新亮点
 
-- 优化了变身时的装备切换顺序，新增「绯夜回响」七种菜单音效。请启用 PSQ Menu Sounds.esp，停用旧版 R1、R2 和独立音效补丁。
-- Outfit Gallery 2.6.0 — 可选幻化兼容补丁
+- 第三人称在地面上手动变身时，原衣物亮起并碎散，法阵降到各部位时发出追踪光束。解除时法阵上升，角色收臂合掌并落地。战斗、飞行、互动场景和自动恢复走安全流程。
+- 为龙胸甲、手套和靴子与常规服装在同一列表选择。龙角在恶魔角中，兼容的头饰可分别搭配。已移除额外的玫红图案，保留十级纹样。
+- 启用 PSQ Rose Coronation.esp 和 PSQ Menu Sounds.esp。停用旧版独立 R1、R2、面板与音效补丁，升级时使用「替换」。
 
 ---
 
@@ -56,7 +57,7 @@
 
 | 类别 | 必备模组 | 作用与说明 |
 | --- | --- | --- |
-| **游戏与脚本底层** | **SKSE64** + **Address Library for SKSE Plugins** | 驱动 `v0.49` 内置的 C++ 原生 DLL（负责魅魔面板、变身流程与独立服装接入）。 |
+| **游戏与脚本底层** | **SKSE64** + **Address Library for SKSE Plugins** | 驱动 `v0.5` 内置的 C++ 原生 DLL（负责魅魔面板、变身流程与独立服装接入）。 |
 | **菜单与脚本框架** | **SkyUI** + **PapyrusUtil** | 提供 MCM 配置菜单、魅魔面板脚本通信与存档数据读写（卸载清理亦依赖 PapyrusUtil）。 |
 | **高跟音效** | **Heels Sound** | 魅魔变身靴子与高跟装备所需的音效前置。 |
 | **互动框架（三选一）** | **SexLab SE 1.63** / **SexLab P+ 2.19.0** / **OStim Standalone 7.5.2a**（及兼容版） | 驱动核心吸取互动；请**三选一**并在 FOMOD 中对应勾选，同时另行安装所选框架的动作包与前置。 |
@@ -92,7 +93,7 @@
 ### 安装与升级步骤
 
 1. **准备前置**：装好必备核心环境及你需要的独立服装、扩展模组。
-2. **通过 MO2 安装**：安装 `v0.49`，并**停用旧版 PSQ 及旧累积补丁**。在 FOMOD 向导中依次选择语言、互动框架（SexLab 1.63 / SexLab P+ / OStim）、魅魔面板布局与服装工程。
+2. **通过 MO2 安装**：安装 `v0.5`，并**停用旧版 PSQ 及旧累积补丁**。在 FOMOD 向导中依次选择语言、互动框架（SexLab 1.63 / SexLab P+ / OStim）、魅魔面板布局与服装工程。
 3. **启用插件**：确保启用随本体安装的 `PSQ External Resume.esp`。使用完整版 ZIP 手动安装的玩家，请查阅压缩包内的《完整版手动安装说明》。
 4. **构建身形与验收**：若安装了独立变身服装，在 BodySlide 中选择与角色一致的身体预设构建对应 PSQ 服装；**启用身形切换功能时请务必勾选 `Build Morphs（建立变形）`**。进游戏后，在 PSQ 的 MCM 兼容页确认各项模组已正确识别。
 

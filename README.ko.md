@@ -3,7 +3,7 @@
 [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 ![Skyrim SE](https://img.shields.io/badge/Game-Skyrim%20SE-2b2d42?style=flat-square)
-![Version](https://img.shields.io/badge/Release-v0.49-9d4edd?style=flat-square)
+![Version](https://img.shields.io/badge/Release-v0.5-9d4edd?style=flat-square)
 ![Frameworks](https://img.shields.io/badge/Frameworks-SexLab%20%7C%20P%2B%20%7C%20OStim-c77dff?style=flat-square)
 ![Languages](https://img.shields.io/badge/Languages-简中%20%7C%20繁中%20%7C%20EN%20%7C%20JP%20%7C%20KR-5a189a?style=flat-square)
 
@@ -17,7 +17,7 @@
 
 ## 다운로드 및 버전
 
-**최신 버전: `v0.49`** · 👉 **[Releases 페이지에서 PSQ Reburn 다운로드](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.49)**
+**최신 버전: `v0.5`** · 👉 **[Releases 페이지에서 PSQ Reburn 다운로드](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.5)**
 
 - **FOMOD 설치 패키지(권장)**: 대부분의 플레이어에게 추천합니다. MO2 마법사를 통해 언어, 프레임워크, 서큐버스 패널 해상도, 호환 패치를 원하는 대로 선택할 수 있습니다.
 - **완전판 ZIP**: 모든 프레임워크 경로의 기본 파일과 선택 컴포넌트를 포함하며, 수동 구성을 선호하는 고급 사용자용입니다.
@@ -25,10 +25,11 @@
 > [!NOTE]
 > **다국어 지원**: 설치 시 **简体中文, 繁體中文, English, 日本語, 한국어** 중 선택할 수 있습니다. 나중에 언어를 바꾸려면 MO2에서 재설치(덮어쓰기)한 뒤 게임을 다시 실행하세요.
 
-### v0.49 주요 변경점
+### v0.5 주요 변경점
 
-- 변신 시 장비 교체 순서를 개선하고 메뉴 효과음 7종을 추가했습니다. PSQ Menu Sounds.esp를 활성화하고 기존 R1, R2 및 별도 효과음 패치는 비활성화하세요.
-- Outfit Gallery 2.6.0 — 선택 호환 패치
+- 지상에서 3인칭으로 수동 변신하면 기존 의상이 빛의 조각으로 흩어지고 마법진이 내려오며 각 부위에 광선을 보냅니다. 해제할 때는 마법진이 올라가며 두 손을 모으고 착지합니다. 전투, 비행, 장면 진행 및 자동 복귀 시에는 안전한 절차가 적용됩니다.
+- 웨이룽의 흉갑, 장갑, 부츠는 일반 의상과 같은 목록에서 선택합니다. 용의 뿔은 악마의 뿔 항목에 있습니다. 서로 간섭하지 않는 머리 장식은 따로 착용할 수 있습니다. 추가 장밋빛 무늬만 삭제하고 10단계 무늬는 모두 유지했습니다.
+- PSQ Rose Coronation.esp 및 PSQ Menu Sounds.esp를 활성화하세요. 이전의 별도 R1, R2, 패널, 효과음 패치는 끄고 업데이트 시 교체를 선택하세요.
 
 ---
 
@@ -56,7 +57,7 @@
 
 | 분류 | 필수 모드 | 역할 및 안내 |
 | --- | --- | --- |
-| **게임 및 네이티브 기반** | **SKSE64** + **Address Library for SKSE Plugins** | `v0.49`에 포함된 C++ 네이티브 DLL(서큐버스 패널, 변신 처리, 독립 의상 연동) 구동에 필수. |
+| **게임 및 네이티브 기반** | **SKSE64** + **Address Library for SKSE Plugins** | `v0.5`에 포함된 C++ 네이티브 DLL(서큐버스 패널, 변신 처리, 독립 의상 연동) 구동에 필수. |
 | **메뉴 및 스크립트 기반** | **SkyUI** + **PapyrusUtil** | MCM 설정, 패널 스크립트 통신, 세이브 데이터 저장에 사용(제거 정리에도 PapyrusUtil 필요). |
 | **하이힐 효과음** | **Heels Sound** | 변신 부츠 및 하이힐 장비에 필요한 사운드 선행. |
 | **상호작용 프레임워크(택 1)** | **SexLab SE 1.63** / **SexLab P+ 2.19.0** / **OStim Standalone 7.5.2a**(및 호환 버전) | 핵심 흡수 상호작용을 구동합니다. FOMOD에서 **하나를 선택**하고 해당 프레임워크의 애니메이션·선행 모드를 별도 설치하세요. |
@@ -92,7 +93,7 @@
 ### 설치 및 업그레이드 순서
 
 1. **선행 준비**: 필수 환경과 사용할 독립 의상·확장 모드를 먼저 설치합니다.
-2. **MO2로 설치**: `v0.49`을 설치하고 **구버전 PSQ와 기존 누적 패치를 비활성화**하세요. FOMOD 마법사에서 언어, 프레임워크(SexLab 1.63 / SexLab P+ / OStim), 패널 해상도, 의상 프로젝트를 선택합니다.
+2. **MO2로 설치**: `v0.5`을 설치하고 **구버전 PSQ와 기존 누적 패치를 비활성화**하세요. FOMOD 마법사에서 언어, 프레임워크(SexLab 1.63 / SexLab P+ / OStim), 패널 해상도, 의상 프로젝트를 선택합니다.
 3. **플러그인 활성화**: 본체와 함께 설치되는 `PSQ External Resume.esp`를 활성화하세요(완전판 ZIP 수동 설치는 압축 파일 내 안내 참조).
 4. **BodySlide 빌드 및 확인**: 설치한 독립 의상에 대응하는 PSQ 의상을 BodySlide에서 본인 체형 프리셋에 맞춰 빌드합니다. **체형 전환 기능을 사용한다면 반드시 `Build Morphs`를 체크**하세요. 게임 실행 후 PSQ MCM 호환 페이지에서 인식 상태를 확인합니다.
 

@@ -1,6 +1,10 @@
-# PSQ Reburn v0.49
+# PSQ Reburn v0.5
 
-The opening ritual now starts before undressing. The first animated wing grant is faster. Enable PSQ Menu Sounds.esp for the seven original Velvet Eclipse menu sounds.
+Enable PSQ Rose Coronation.esp and PSQ Menu Sounds.esp. Disable old standalone R1, R2, panel and sound patches. Choose Replace when upgrading.
+
+For the full ritual, transform manually on the ground in third person. The old outfit shatters into light. Rays follow the descending seal to each body part. On return, the seal rises as the character folds her arms into prayer and lands. Combat, flight, scenes and automatic recovery use the safe path.
+
+Select WeiLong chest pieces, gloves and boots alongside other outfits. Look for dragon horns under Demon Horns. Compatible head accessories can be combined. The extra rose pattern has been removed. All ten rank patterns remain.
 
 **Outfit Gallery compatibility (optional patch)**  For Outfit Gallery 2.6.0. Show the PSQ outfit while transformed and restore your previous look afterward. Recommended when OutfitGallery.dll is detected. You can select it manually or skip it if you do not use Outfit Gallery.
 
@@ -21,3 +25,7 @@ Select one fullscreen layout for your resolution. In the game, use Succubus Pane
 For a 4K UHD game resolution, select 3840 × 2160.
 
 Faster outfit changes now try to recover from the current step if an appearance change stalls. Use the default 3BA transformation outfits. Choose this for a 3BA character.
+
+
+### v0.5 · B04
+Local build B04 awaits in-game testing. Keep the panel, both native plugins and audio together. Learning a spell, concentrating a potion, evolving a tattoo and absorbing souls have distinct cues. Without a usable BODYTRI, the final preset still applies and intermediate body morphs are skipped. Experimental ground movement is excluded.

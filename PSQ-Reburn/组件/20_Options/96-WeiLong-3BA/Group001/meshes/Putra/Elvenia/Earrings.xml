@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<system>
+  <bone name="earring_0.l" />
+  <bone name="earring_0.r" />
+  <bone-default>
+    <mass>0.08</mass>
+    <inertia x="0.09" y="0.09" z="0.06" />
+    <linearDamping>0.56</linearDamping>
+    <angularDamping>0.68</angularDamping>
+    <restitution>0</restitution>
+  </bone-default>
+  <bone name="earring_1.l" />
+  <bone name="earring_2.l" />
+  <bone name="earring_3.l" />
+  <bone name="earring_1.r" />
+  <bone name="earring_2.r" />
+  <bone name="earring_3.r" />
+  <generic-constraint-default>
+    <frameInB>
+      <basis x="0" y="0" z="0" w="1" />
+      <origin x="0" y="0" z="0" />
+    </frameInB>
+    <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+    <linearLowerLimit x="0" y="0" z="0" />
+    <linearUpperLimit x="0" y="0" z="0" />
+    <angularLowerLimit x="-0.20" y="-0.20" z="0" />
+    <angularUpperLimit x="0.20" y="0.20" z="0" />
+  </generic-constraint-default>
+  <generic-constraint bodyA="earring_1.l" bodyB="earring_0.l" />
+  <generic-constraint bodyA="earring_2.l" bodyB="earring_1.l" />
+  <generic-constraint bodyA="earring_3.l" bodyB="earring_2.l" />
+  <generic-constraint bodyA="earring_1.r" bodyB="earring_0.r" />
+  <generic-constraint bodyA="earring_2.r" bodyB="earring_1.r" />
+  <generic-constraint bodyA="earring_3.r" bodyB="earring_2.r" />
+</system>
