@@ -1,0 +1,10 @@
+{3,"PSQRoseLift"},
+{19,"PSQRosePrayer"},
+{35,"PSQRoseVeil"},
+{48,"PSQRoseDiadem"},
+{69,"PSQRoseHeart"},
+{105,"PSQRoseHeel"},
+{117,"PSQRoseSeal"},
+{127,"PSQRoseOpen"},
+{149,"PSQRoseMantle"},
+{166,"PSQRoseSettle"}
