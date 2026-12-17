@@ -27,6 +27,7 @@ Shift seamlessly between your mortal guise and succubus form, feed on energy to 
 
 ### What's New in v0.51
 
+- Audio and form recovery are built into the master. Save separately in human form before upgrading. Old saves may report three missing plugins. Disable old standalone R1, R2, panel and sound patches. Choose Replace when upgrading.
 - Learning a spell, concentrating a potion, upgrading a tattoo and absorbing a dragon soul each have a distinct sound.
 - If no usable BODYTRI is available, transformation skips the intermediate steps and applies your chosen body preset directly.
 
@@ -93,7 +94,7 @@ Standalone outfits, flight, and ecosystem integrations require their own base mo
 
 1. **Install Prerequisites:** Set up the core requirements plus any standalone outfits or optional mods you plan to use.
 2. **Install via MO2:** Install `v0.51` and **disable older PSQ versions and legacy cumulative patches**. In the FOMOD wizard, choose your language, framework (SexLab 1.63 / SexLab P+ / OStim), Succubus Panel layout, and outfit projects.
-3. **Enable Plugins:** Ensure the bundled `PSQ External Resume.esp` is enabled. If installing manually from the Complete ZIP, follow the manual installation guide inside the archive.
+3. **Enable Plugins:** Ensure the bundled `PSQ PlayerSuccubusQuest.esm` is enabled. If installing manually from the Complete ZIP, follow the manual installation guide inside the archive.
 4. **Build Outfits & Verify:** Install your chosen original outfits and build the matching PSQ outfits in BodySlide using your body preset — **enable `Build Morphs` if you use body switching**. Launch the game and verify detection on the PSQ MCM Compatibility page.
 
 ### Safe Uninstallation

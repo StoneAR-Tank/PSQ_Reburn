@@ -6,13 +6,13 @@
 
 ## 绯夜加冕与魅魔面板
 
-启用 PSQ Rose Coronation.esp 和 PSQ Menu Sounds.esp。停用旧版独立 R1、R2、面板与音效补丁，升级时使用「替换」。
+音效和外部形态恢复已并入主文件。升级前请在正常人形下另存，旧档可能提示缺少三个旧插件。停用旧版独立 R1、R2、面板与音效补丁，升级时使用「替换」。
 
 第三人称在地面上手动变身时，原衣物亮起并碎散，法阵降到各部位时发出追踪光束。解除时法阵上升，角色收臂合掌并落地。战斗、飞行、互动场景和自动恢复走安全流程。
 
 为龙胸甲、手套和靴子与常规服装在同一列表选择。龙角在恶魔角中，兼容的头饰可分别搭配。已移除额外的玫红图案，保留十级纹样。
 
-- 「绯夜回响」音效已包含在两个框架的基础文件中。请启用轻量插件 PSQ Menu Sounds.esp，并保留 sound/fx/psq/velvet 下的 7 个 WAV。停用旧版单独的 R1、R2 和菜单音效补丁。
+- 「绯夜回响」音效已包含在两个框架的基础文件中。请保留 sound/fx/psq/velvet 下的 11 个 WAV。停用旧版单独的 R1、R2 和菜单音效补丁。
 - 使用 Outfit Gallery 2.6.0 时，可将 组件/20_Options/94-OutfitGalleryCompat/Group001 中的 SKSE 文件夹合并到 PSQ 模组根目录。变身时显示魅魔服装，解除后恢复原幻化。不需要时跳过这一步。要取消兼容，只需移除 PSQ 模组下的 SKSE/Plugins/PSQ/OutfitGalleryCompat.enabled。
 - 三个框架都使用同一个兼容开关，无需替换 OutfitGallery.dll。本包不包含 Outfit Gallery 本体。
 
@@ -30,7 +30,7 @@
 3. **处理服装与扩展组件**  
    独立服装、飞行模组及其他可选功能需另行安装，并按自身身形在 BodySlide 中构建对应服装（勾选 **Build Morphs**）。如需自由定制面板分辨率、指定服装工程或安装兼容组件，建议改用 FOMOD 安装包。
 4. **启用插件并检查排序**  
-   停用旧版 PSQ 及旧累积补丁，启用新安装的 PSQ 插件（包括 `PSQ External Resume.esp`、`PSQ Rose Coronation.esp` 和 `PSQ Menu Sounds.esp`），参照推荐排序整理 MO2 后即可启动游戏。
+   停用旧版 PSQ 及旧累积补丁，启用新安装的 PSQ 插件（本体必选，UBE 与 Strange Runes 按需启用），参照推荐排序整理 MO2 后即可启动游戏。
 
 完整前置清单、独立服装下载原址与推荐排序，请访问项目主页 https://github.com/StoneAR-Tank/PSQ_Reburn
 

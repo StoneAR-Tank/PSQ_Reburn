@@ -7,7 +7,7 @@
   "date": "2026-12-17",
   "runtime_acceptance_complete": false,
   "rose_coronation": {
-    "plugin": "PSQ Rose Coronation.esp",
+    "plugin": "PSQ PlayerSuccubusQuest.esm",
     "manual_third_person": true,
     "entry_s": 6.2,
     "return_s": 2.5,
@@ -16,5 +16,10 @@
   },
   "display_version": "v0.51",
   "internalBuild": "B06",
-  "channel": "local"
+  "channel": "local",
+  "integratedRecords": [
+    "menu_audio",
+    "coronation_audio",
+    "external_resume"
+  ]
 }

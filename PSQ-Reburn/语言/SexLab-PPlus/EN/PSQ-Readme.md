@@ -1,6 +1,6 @@
 # PSQ Reburn v0.51
 
-Enable PSQ Rose Coronation.esp and PSQ Menu Sounds.esp. Disable old standalone R1, R2, panel and sound patches. Choose Replace when upgrading.
+Audio and form recovery are built into the master. Save separately in human form before upgrading. Old saves may report three missing plugins. Disable old standalone R1, R2, panel and sound patches. Choose Replace when upgrading.
 
 For the full ritual, transform manually on the ground in third person. The old outfit shatters into light. Rays follow the descending seal to each body part. On return, the seal rises as the character folds her arms into prayer and lands. Combat, flight, scenes and automatic recovery use the safe path.
 
