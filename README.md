@@ -1,6 +1,6 @@
 # PSQ Reburn v0.51 build snapshot
 
-This branch backs up code, including the latest Aura51 overlay. It is not a release or a complete source-only distribution. Keep the original project, dependency kit and release inputs.
+This source snapshot includes the v0.51 scripts, native plugins, merge tools and separate Aura51 overlay. Keep the locked art and external SDKs separately.
 
 ## What is covered
 
@@ -9,7 +9,7 @@ This branch backs up code, including the latest Aura51 overlay. It is not a rele
 * alternate includes historical fragments. Incomplete donor functions and G013 overlays are not entire scripts. The historical NPC receipt fragment is retained for reference. The full NPC script is built from main/papyrus/variants/ostim044 with the receipt callbacks included.
 * merge051/merge.py combines three PSQ plugins with the premerge masters. merge051/archive and release051 preserve historical recipes only. lab/panel/as contains the panel AS sources. The packaging check takes prebuilt SWFs, HKX and other authored art from locked inputs. It does not rebuild that art.
 * aura51/audio.py and masks.py regenerate 8 sounds and 77 textures. Aura is packaged separately for each framework.
-* The original 58-variant backlog is recorded in legacy.json for reference only. Twelve Apropos and TDF variants are now built from source, including the disabled adapter. 24 additional Standalone variants pass the same compiler contract. Nine more pass using the v0.44-o source inputs (NPC drain in five languages, order effect, lure, feed and player alias). 13 remain unresolved across five scripts. The v0.43-o snapshots in main/papyrus/variants/ostim043 are partial source references, not a complete v0.44-o source tree. The historical psq-ostim-standalone/source/PSQOStimLifecycle.inc and PSQOStimBridge.psc are still needed. The furniture044 fragments are overlays only. The v0.44-o compile folder contains placeholders for inherited functions. Never ship those. The code generator in papyrus-check/standalone.py operates on new compiler IR from the shared PSC tree. Run python -B check_psc.py in a separate clean checkout for a scripts-only audit and route coverage report. It fails on any missing variant. No historical PEX fallback is accepted.
+* All 58 historical variants in legacy.json are covered by source builds. The legacy OStim modules link only the exports listed in quest-layers.json. Declarations inside a module describe imports, never replacement bodies. quest-registers.json preserves classic compiler temporary allocation for six callbacks. The lifecycle snapshots predate the final ownership protocol and are retained as reference only. Build with Caprica and the included layout backend. No legacy executable, decompiler, previous PEX or PEX editor is used. For a scripts-only audit run python -B check_psc.py in another empty checkout.
 * Add original TDF Enhanced Prostitution 2.5.0 BB_TDF_Scanner.psc and BB_PlayerAutoWhoreScanner.psc in tdf-src/ under PSQ_DEPS. Only the PSQ source changes are stored under main/papyrus/variants. Both upstream source SHA-256 values are checked.
 ## Windows setup
 

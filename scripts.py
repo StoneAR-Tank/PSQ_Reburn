@@ -217,6 +217,58 @@ def npc44():
   count+=1
  print('verified NPC and lure',count)
  assert count==7
+def final_routes():
+ from legacy_ostim import legacy_bridge,legacy_spell,standalone_menu,standard_effect
+ v=root/'main/papyrus/variants/ostim044'
+ d=root/'out/bridge-src';d.mkdir(exist_ok=True)
+ for name,lines in json.loads((v/'bridge-api.json').read_bytes()).items():
+  (d/(name+'.psc')).write_text('\n'.join(lines)+'\n')
+ name='PSQOStimBridge'
+ shutil.copyfile(v/(name+'.psc.in'),d/(name+'.psc'))
+ compile(d,[name+'.psc'],[sdk/'legacy',sdk.parent/'ostim-headers'],d)
+ bridge=parse((d/(name+'.pas')).read_text('utf8'))
+ legacy_bridge(bridge)
+ assert emit(A['11_OStim/scripts/PSQOStimBridge.pex'],assemble(bridge))
+ print('verified bridge',flush=True)
+ spell='succubusmasturbationspellscript'
+ effect='succubusheshinnscript'
+ menu='playersuccubusmenu'
+ dest=root/'out/common051'
+ compile(root/'main/papyrus',[n+'.psc' for n in [spell,effect,menu]],[sdk/'legacy'],dest)
+ tree=lower_ir(dest/(effect+'.pas'))
+ for key,fn in functions(tree):standard_effect(key,fn)
+ assert emit(A['11_OStim_Shared/Group003/scripts/'+effect+'.pex'],assemble(tree))
+ print('verified standard effect',flush=True)
+ draft=root/'out/spell-src';draft.mkdir(exist_ok=True)
+ (draft/(spell+'.psc')).write_text((v.parent/'ostim043/source'/(spell+'.psc.in')).read_text().replace(' Native\n','\nEndFunction\n'))
+ (draft/'playersuccubusquestscript.psc').write_text('ScriptName playersuccubusquestscript Extends Quest Native\nInt Function GetSceneFramework() Native\nBool Function StartPSQOStim(Actor[] People) Native\n')
+ compile(draft,[spell+'.psc'],[sdk/'legacy',sdk.parent/'ostim-headers'],draft)
+ tree=lower_ir(dest/(spell+'.pas'))
+ legacy_spell(tree,parse((draft/(spell+'.pas')).read_text()))
+ assert emit(A['11_OStim/scripts/'+spell+'.pex'],assemble(tree))
+ print('verified spell',flush=True)
+ ir=lower_ir(dest/(menu+'.pas'),legacy_trx=True)
+ from standalone import unavailable
+ removed={}
+ for path in (root/'out/standalone-ir').glob('*.pas'):
+  removed[path.stem.lower()]={x['header'][0].lower() for x in parse(path.read_text('utf8'))['object'][0].get('property',[]) if unavailable(x['header'][1])}
+ standalone_menu(ir,removed)
+ assert emit(A['11_OStim/scripts/'+menu+'.pex'],assemble(ir))
+ extra=json.loads((v/'ui-terms.json').read_bytes())
+ for i in range(4):
+  h=next(v for k,v in A.items() if k.lower()=='20_options/ostim/group00'+str(i+1)+'/scripts/'+menu+'.pex')
+  cat=[c for name,t,c in rows.values() if name==menu+'.pex' and t=='locale'][-i-1]
+  tree=copy.deepcopy(ir)
+  for key,fn in functions(tree):
+   terms=cat.get(key,{})|{k:v[i] for k,v in extra.items()}
+   for r in fn.get('code',[]):
+    for j,x in enumerate(r):
+     if x.startswith('"') and unquote(x) in terms:r[j]=json.dumps(terms[unquote(x)],ensure_ascii=False)
+  assert emit(h,assemble(tree))
+ print('verified OStim menu x5')
+ import quest_ostim
+ quest_ostim.build(sys.modules[__name__],removed)
+
 if __name__=='__main__':
  if not __debug__:raise SystemExit('Assertions required')
- run();plus();optional();adapters();build_standalone();npc44()
+ run();plus();optional();adapters();build_standalone();npc44();final_routes()

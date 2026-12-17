@@ -122,7 +122,7 @@ def compile_ir(path):
 HERE=Path(__file__).resolve().parent
 LAYOUT=json.loads((HERE/'frame-slots.json').read_bytes())
 
-def lower_ir(path,*,repair_morphs=True):
+def lower_ir(path,*,repair_morphs=True,legacy_trx=False):
  from dispatch44 import methods,lower,policies,npc_trx,sense
  from copy import deepcopy
  root=compile_ir(path)
@@ -161,7 +161,7 @@ def lower_ir(path,*,repair_morphs=True):
   wrappers(fs,LAYOUT[k])
  if k=='playersuccubusmenu.pex':
   from menu_ir import menu
-  menu(fs,LAYOUT[k])
+  menu(fs,LAYOUT[k],legacy_trx)
  return root
 
 def emit(path):

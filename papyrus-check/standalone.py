@@ -13,6 +13,7 @@ UNAVAILABLE_PLUGINS = {
 # Legacy scene adapters and deferred FHU jobs have no valid OStim operation.
 # Keep their callable names for saved callbacks and PSQ's internal callers.
 LEGACY_ENTRY_POINTS = {
+ "succubusmasturbationspellscript":{"psqoriginal_oneffectstart"},
  "psqplayeraliasscript":{"onhit","israper","psqoriginal_israper"},
  "succubusfeedscript":{"psqoriginal_choosesex"},
  "psqsuccubusnpcaliasscript":{"onhit","israper","psqoriginal_israper"},

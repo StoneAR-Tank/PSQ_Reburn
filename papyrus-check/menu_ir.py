@@ -51,7 +51,18 @@ def routes(n,s):
    redirect(s,i,P('Key',temp(2),'ticket'),eq(b,temp(2),'"'+key+'"'),jt(b,end),s[i],goto(i+1))
  return s
 
-def menu(fs,layout):
+def pre_off(n,s):
+ i=next(j for j,r in enumerate(s) if r[0]=='ARRAYCREATE' or (r[0]=='CALLMETHOD' and r[1].lower()=='gettrxfutachoice'))
+ s=s+[ret]
+ j=len(s)
+ probe=[call('Game','GetPlayer','UBEPlayer'),call('PSQRaceCompatibility','IsUBEActor','UBEFamily','UBEPlayer')]
+ if n.endswith('onmenuopenst'):
+  probe+=[jf('UBEFamily',j+6),['ARRAYCREATE','Options','1'],['ARRAYSETELEMENT','Options','0','"UBE 原生部件"'],goto(i+5)]
+ else:probe+=[jf('UBEFamily',j+4),ret]
+ redirect(s,i,*probe,s[i],goto(i+1))
+ return s
+
+def menu(fs,layout,legacy_trx=False):
  page=graph(fs['/onpagereset'])
  for n in layout:
   f=fs[n]
@@ -65,7 +76,7 @@ def menu(fs,layout):
    body=graph(fs['/applyplayerwingchoicecompat39'])
    s=[goto(405)]+body[1:404]+[ret]+s+[ret]
   elif n=='/panel47_applyplayerwingchoice':s=ticket()+[goto(4),s[3],ret]
-  elif n.endswith(('applyplayerhumanschlongchoice','applyplayersuccubusschlongchoice')) or ('schlong' in n and n.endswith('onmenuopenst')):s=trx(n,s)
+  elif n.endswith(('applyplayerhumanschlongchoice','applyplayersuccubusschlongchoice')) or ('schlong' in n and n.endswith('onmenuopenst')):s=(pre_off if legacy_trx else trx)(n,s)
   elif n.endswith('applyplayertattoochoice'):
    for r in s[:75]:
     if r[0]=='CALLSTATIC' and r[2].lower()=='writemenusetting' and r[5]=='141':r[6]='0'
@@ -110,7 +121,7 @@ def menu(fs,layout):
    for i in (76,78,231):s[i]=goto(i+1)
    s[615]=goto(622)
   else:continue
-  finish(f,s);f['local']=layout[n]
+  finish(f,s);f['local']=[x for x in layout[n] if not (legacy_trx and x[0].lower().startswith('b06'))]
 
 def page_rows(page,n,fs):
  def section(num):
