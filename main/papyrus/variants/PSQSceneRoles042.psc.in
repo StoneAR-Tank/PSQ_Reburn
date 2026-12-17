@@ -1,0 +1,131 @@
+Scriptname PSQSceneRoles042 Hidden Native
+
+; Framework calls stay on serializable Papyrus frames.
+Int Function WantedSlot(Int partnerSex, Int firstGender, Int secondGender) Global Native
+Bool Function Enabled() Global Native
+Bool Function ClaimGear(Quest thread) Global Native
+Bool Function ClaimStage(Quest thread) Global Native
+
+Bool Function TryStartFeed(SexLabFramework framework, Actor partner) Global
+    If !Enabled()
+        Return False
+    EndIf
+    Actor player = Game.GetPlayer()
+    If !framework || !partner || !player || partner == player || partner.IsChild() || player.IsChild()
+        Return True
+    EndIf
+    If !partner.HasKeywordString("ActorTypeNPC")
+        Return False
+    EndIf
+    ActorBase partnerBase = partner.GetLeveledActorBase()
+    If !partnerBase
+        Return True
+    EndIf
+    Int sex = partnerBase.GetSex()
+    Int position = WantedSlot(sex, 1, 0)
+    If position < 0
+        Return False
+    EndIf
+    sslBaseAnimation[] chosen
+    sslBaseAnimation[] available = framework.GetAnimationsByDefault(1, 1, True, False, True)
+    If available && available.Length > 0
+        sslBaseAnimation anim = available[Utility.RandomInt(0, available.Length - 1)]
+        If anim
+            Int slot = WantedSlot(sex, anim.GetGender(0), anim.GetGender(1))
+            If slot >= 0
+                chosen = new sslBaseAnimation[1]
+                chosen[0] = anim
+                position = slot
+            EndIf
+        EndIf
+    EndIf
+    Actor[] pair = new Actor[2]
+    pair[position] = player
+    pair[1-position] = partner
+    Int started = framework.StartSex(pair, chosen, partner)
+    Debug.Trace("[PSQ roles] feed partnerSex=" + sex + " playerSlot=" + position + " thread=" + started)
+    Return True
+EndFunction
+
+Function Handle(Quest sender, Int phase) Global
+    PlayerSuccubusQuestScript psq = Game.GetFormFromFile(0xD62, "PSQ PlayerSuccubusQuest.esm") as PlayerSuccubusQuestScript
+    Actor player = Game.GetPlayer()
+    If !psq || !player
+        Return
+    EndIf
+    sslThreadController thread = sender as sslThreadController
+    Form owner = StorageUtil.GetFormValue(player, "PSQ_RoleGearOwner042")
+    If phase >= 2
+        If owner && ((phase == 3 && !Enabled()) || (phase == 2 && owner == thread) || (phase == 4 && (!Enabled() || !psq.SexLab || psq.SexLab.GetActorController(player) != owner)))
+            StorageUtil.UnsetFormValue(player, "PSQ_RoleGearOwner042")
+            If StorageUtil.GetIntValue(player, "PSQ_HasPenis") != 0
+                psq.RemoveTRXFuta(player, True)
+            EndIf
+        EndIf
+        Return
+    EndIf
+    If !Enabled() || !thread || !psq.PlayerIsSuccubus || psq.PlayerIsSuccubus.GetValueInt() != 1
+        Return
+    EndIf
+    Actor[] pair = thread.Positions
+    If pair.Length != 2
+        Return
+    EndIf
+    Int current = pair.Find(player)
+    If current < 0
+        Return
+    EndIf
+    Actor other = pair[1-current]
+    If !other || other == player || !other.HasKeywordString("ActorTypeNPC") || other.IsChild() || player.IsChild()
+        Return
+    EndIf
+    Int sex = other.GetLeveledActorBase().GetSex()
+    If phase == 0 || phase == 1
+        If sex == 1 && player.GetActorBase().GetSex() == 1 && !owner && ClaimGear(thread) && StorageUtil.GetIntValue(player, "PSQ_HasPenis") == 0 && !StorageUtil.GetFormValue(player, "PSQ_TRXFutaItem")
+            Armor worn = player.GetWornForm(4194304) as Armor
+            Armor chosen = psq.GetSelectedTRXFuta(psq.IsHenshined)
+            Bool alreadyWorn = worn && (worn == chosen || worn == Game.GetFormFromFile(0xCBF5, "PSQ PlayerSuccubusQuest.esm"))
+            If !alreadyWorn
+                StorageUtil.SetFormValue(player, "PSQ_RoleGearOwner042", thread)
+                If !psq.EquipTRXFuta(player, psq.IsHenshined)
+                    If StorageUtil.GetFormValue(player, "PSQ_RoleGearOwner042") == thread
+                        StorageUtil.UnsetFormValue(player, "PSQ_RoleGearOwner042")
+                    EndIf
+                ElseIf StorageUtil.GetFormValue(player, "PSQ_RoleGearOwner042") == None
+                    psq.RemoveTRXFuta(player, True)
+                EndIf
+            EndIf
+        EndIf
+        If phase == 0
+            Return
+        EndIf
+    EndIf
+    sslBaseAnimation anim = thread.Animation
+    If !anim
+        Return
+    EndIf
+    If !ClaimStage(thread) || !Enabled()
+        Return
+    EndIf
+    Int wanted = WantedSlot(sex, anim.GetGender(0), anim.GetGender(1))
+    If wanted < 0
+        sslBaseAnimation[] mixed = psq.SexLab.GetAnimationsByDefault(1, 1, thread.IsAggressive, False, True)
+        If mixed.Length > 0 && mixed[0]
+            thread.SetAnimations(mixed)
+            thread.SetAnimation(0)
+            anim = thread.Animation
+            If anim
+                wanted = WantedSlot(sex, anim.GetGender(0), anim.GetGender(1))
+            EndIf
+        EndIf
+    EndIf
+    If wanted >= 0 && Enabled() && thread.GetPlayerPosition() != wanted
+        thread.ChangePositions(False)
+    EndIf
+    Debug.Trace("[PSQ roles] partner sex=" + sex + " requested=" + wanted + " actual=" + thread.GetPlayerPosition())
+EndFunction
+
+
+Bool Function LethalAllowed(Bool enabled, Bool marked) Global
+    Return enabled && marked
+EndFunction

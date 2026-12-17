@@ -111,6 +111,46 @@ def adapters():
       if x.startswith('"') and unquote(x) in cat.get(key,{}):row[j]=json.dumps(cat[key][unquote(x)],ensure_ascii=False)
    assert emit(h,assemble(ir)),h
  print('verified 6 TDF + 6 Apropos from sources')
+def build_standalone():
+ from standalone import standalone,unavailable
+ vdir=root/'main/papyrus/variants'
+ jobs=read('main/papyrus/variants/standalone.json')
+ assert len(jobs)==24
+ names={n[:-4] for n,_,_ in jobs.values()}
+ work=root/'out/standalone-src'
+ work.mkdir(exist_ok=True)
+ for stem in names:
+  orig=vdir/(stem+'.psc.in')
+  if not orig.exists():orig=root/'main/papyrus'/(stem+'.psc')
+  shutil.copyfile(orig,work/(stem+'.psc'))
+ dest=root/'out/standalone-ir'
+ compile(work,sorted(n+'.psc' for n in names),[sdk/'legacy',root/'main/papyrus'],dest)
+ trees={}
+ for n in names:
+  path=dest/(n+'.pas')
+  trees[n]=lower_ir(path) if not (vdir/(n+'.psc.in')).exists() and n+'.pex' in LAYOUT else parse(path.read_text('utf8'))
+ # The compatibility entry has the same argument and return type as the
+ # public handler. Both are dormant in Standalone but saved callers need both.
+ alias=trees['psqsuccubusnpcaliasscript']
+ original=copy.deepcopy(dict(functions(alias))['/israper'])
+ original['header'][0]='PSQOriginal_IsRaper'
+ alias['object'][0]['state'][0]['function'].append(original)
+ for n in ('playersuccubusquestscript','playersuccubusmenu'):
+  shutil.copyfile(root/'main/papyrus'/(n+'.psc'),work/(n+'.psc'))
+  compile(work,[n+'.psc'],[sdk/'legacy',root/'main/papyrus'],dest)
+  trees[n]=parse((dest/(n+'.pas')).read_text('utf8'))
+ removed={n:{x['header'][0].lower() for x in t['object'][0].get('property',[]) if unavailable(x['header'][1])} for n,t in trees.items()}
+ for n in names:standalone(trees[n],removed)
+ for h,(name,template,words) in jobs.items():
+  ir=copy.deepcopy(trees[name[:-4]])
+  cat=rows[template][2] if template else {}
+  for key,fn in functions(ir):
+   terms=cat.get(key,{})|words
+   for row in fn.get('code',[]):
+    for j,x in enumerate(row):
+     if x.startswith('"') and unquote(x) in terms:row[j]=json.dumps(terms[unquote(x)],ensure_ascii=False)
+  assert emit(h,assemble(ir)),(name,h)
+ print('verified standalone',len(jobs))
 if __name__=='__main__':
  if not __debug__:raise SystemExit('Assertions required')
- run();plus();optional();adapters()
+ run();plus();optional();adapters();build_standalone()

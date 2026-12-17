@@ -33,15 +33,13 @@ def stage(name,files):
  assert paths==set(expected),(len(paths),len(expected),list(paths^set(expected))[:3])
  verify(d,expected)
  print(file.name,len(files),sha(file),flush=True)
-def main():
+def compile_scripts():
  verify(root,load('SOURCE-SHA256.json'))
  verify(deps,load('dependencies.json'))
  if len(sys.argv)!=1:raise SystemExit('Run without arguments from an empty checkout')
  assert not out.exists()
  run(sys.executable,'-B','papyrus-check/build.py','--settlement','--export-matched')
  run(sys.executable,'-B','scripts.py')
- run(sys.executable,'-B','native.py')
- run('cmd','/c','extra.cmd')
  sys.path.insert(0,str(root/'papyrus-check'))
  from contracts import inspect,digest
  refs=load('contracts.json')
@@ -56,6 +54,11 @@ def main():
  gaps={k:h for k,h in fom.items() if h in refs and h not in sources}
  print('PSC',len(sources),'of',len(refs),'gaps',len(gaps),flush=True)
  (out/'missing.json').write_text(json.dumps(gaps,indent=1,ensure_ascii=False),'utf8')
+ return sources,refs,fom,gaps
+def main():
+ sources,refs,fom,gaps=compile_scripts()
+ run(sys.executable,'-B','native.py')
+ run('cmd','/c','extra.cmd')
  if not Path('inputs').exists():shutil.copytree(deps/'inputs','inputs')
  verify(root,{k:h for k,h in load('dependencies.json').items() if k.startswith('inputs/')})
  sys.path.insert(0,str(root/'merge051'))
