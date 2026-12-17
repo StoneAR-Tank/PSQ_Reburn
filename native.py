@@ -1,5 +1,5 @@
 from pathlib import Path
-import os,sys,subprocess as sp,shutil,concurrent.futures as cf
+import os,sys,subprocess as sp,shutil
 root=Path(__file__).resolve().parent
 os.chdir(root)
 def run(*cmd,cwd=root):
@@ -20,5 +20,7 @@ if __name__=='__main__':
   if build=='core':
    for f in (root/'aura51/base').iterdir():shutil.copyfile(f,dst/'main/native'/f.name)
   run(sys.executable,'-B','main/sync.py','--sync',cwd=dst)
- with cf.ThreadPoolExecutor(2) as pool:
-  list(pool.map(compile_variant,[(out/build,fw,queue) for build,queue in [('core',False),('aura',False),('core',True)] for fw in ('sexlab','ostim')]))
+ # Compiling the two large appearance units together can exhaust the MSVC heap.
+ for build,queue in [('core',False),('aura',False),('core',True)]:
+  for fw in ('sexlab','ostim'):
+   compile_variant((out/build,fw,queue))

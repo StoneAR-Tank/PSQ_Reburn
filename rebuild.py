@@ -38,10 +38,10 @@ def main():
  verify(deps,load('dependencies.json'))
  if len(sys.argv)!=1:raise SystemExit('Run without arguments from an empty checkout')
  assert not out.exists()
- run(sys.executable,'-B','native.py')
- run('cmd','/c','extra.cmd')
  run(sys.executable,'-B','papyrus-check/build.py','--settlement','--export-matched')
  run(sys.executable,'-B','scripts.py')
+ run(sys.executable,'-B','native.py')
+ run('cmd','/c','extra.cmd')
  sys.path.insert(0,str(root/'papyrus-check'))
  from contracts import inspect,digest
  refs=load('contracts.json')
