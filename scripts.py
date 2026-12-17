@@ -197,7 +197,8 @@ def npc44():
  for n in ['PlayerSuccubusQuestScript','PSQNPCReceipts','PSQSceneQueue']:
   shutil.copyfile(sdk.parent/'ostim-headers'/(n+'.psc'),d/(n+'.psc'))
  names=[]
- for f in v.glob('*.psc.in'):
+ for unit in ('PSQOStimNPCDrain','PSQOStimNPCOrderEffect','psqterminatelurescript'):
+  f=v/(unit+'.psc.in')
   names.append(f.stem)
   shutil.copyfile(f,d/f.stem)
  compile(d,sorted(names),[sdk/'legacy',sdk.parent/'ostim-headers',root/'main/papyrus'],dest)
