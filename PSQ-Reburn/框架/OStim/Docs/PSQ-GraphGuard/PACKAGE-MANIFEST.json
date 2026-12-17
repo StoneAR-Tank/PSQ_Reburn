@@ -1,0 +1,13 @@
+{
+  "version": "0.51",
+  "internal": "B04-H1-auto",
+  "files": {
+    "SKSE/Plugins/PSQGraphGuard.dll": "43b9c13a9d20430312b4db8f15a4517d8aefe269f2ab2bf5e062a257eb3dbca9"
+  },
+  "runtime": "SE 1.5.97 only; inactive for all other runtimes, missing or unknown builds and unexpected chains.",
+  "targets": {
+    "OpenAnimationReplacer": "6f513a77a5199f3decccf99b290fe707a339cf596322179f97d6479fdba6d71f",
+    "BehaviorDataInjector": "459f84edf5f1525654b768999fc49be9a4faf765be93b39d51c521b6b69def09"
+  },
+  "saveData": false
+}

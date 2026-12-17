@@ -1,4 +1,4 @@
-# PSQ Reburn v0.5 安装说明
+# PSQ Reburn v0.51 安装说明
 
 启用 PSQ Rose Coronation.esp 和 PSQ Menu Sounds.esp。停用旧版独立 R1、R2、面板与音效补丁，升级时使用「替换」。
 

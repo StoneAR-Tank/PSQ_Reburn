@@ -1,4 +1,4 @@
-# PSQ Reburn v0.5
+# PSQ Reburn v0.51
 
 Enable PSQ Rose Coronation.esp and PSQ Menu Sounds.esp. Disable old standalone R1, R2, panel and sound patches. Choose Replace when upgrading.
 
@@ -27,5 +27,5 @@ For a 4K UHD game resolution, select 3840 × 2160.
 Faster outfit changes now try to recover from the current step if an appearance change stalls. Use the default 3BA transformation outfits. Choose this for a 3BA character.
 
 
-### v0.5 · B04
-Local build B04 awaits in-game testing. Keep the panel, both native plugins and audio together. Learning a spell, concentrating a potion, evolving a tattoo and absorbing souls have distinct cues. Without a usable BODYTRI, the final preset still applies and intermediate body morphs are skipped. Experimental ground movement is excluded.
+### v0.51 · B06
+Local build B06 awaits in-game testing. Keep the panel, both native plugins and audio together. Learning a spell, concentrating a potion, evolving a tattoo and absorbing souls have distinct cues. Without a usable BODYTRI, the final preset still applies and intermediate body morphs are skipped. Experimental ground movement is excluded.

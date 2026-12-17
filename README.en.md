@@ -3,7 +3,7 @@
 [简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 ![Skyrim SE](https://img.shields.io/badge/Game-Skyrim%20SE-2b2d42?style=flat-square)
-![Version](https://img.shields.io/badge/Release-v0.5-9d4edd?style=flat-square)
+![Version](https://img.shields.io/badge/Release-v0.51-9d4edd?style=flat-square)
 ![Frameworks](https://img.shields.io/badge/Frameworks-SexLab%20%7C%20P%2B%20%7C%20OStim-c77dff?style=flat-square)
 ![Languages](https://img.shields.io/badge/Languages-简中%20%7C%20繁中%20%7C%20EN%20%7C%20JP%20%7C%20KR-5a189a?style=flat-square)
 
@@ -17,7 +17,7 @@ Shift seamlessly between your mortal guise and succubus form, feed on energy to 
 
 ## Download & Version
 
-**Current Release: `v0.5`** · 👉 **[Download PSQ Reburn on Releases](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.5)**
+**Current Release: `v0.51`** · 👉 **[Download PSQ Reburn on Releases](https://github.com/StoneAR-Tank/PSQ_Reburn/releases/tag/v0.51)**
 
 - **FOMOD Installer (Recommended):** Best for most players. Install via MO2 and pick your language, interaction framework, Succubus Panel resolution, and optional compatibility patches through the guided wizard.
 - **Complete ZIP:** Includes the base files for all framework routes and optional components for advanced users who prefer manual assembly.
@@ -25,11 +25,10 @@ Shift seamlessly between your mortal guise and succubus form, feed on energy to 
 > [!NOTE]
 > **In-Game Languages:** Choose **Simplified Chinese, Traditional Chinese, English, Japanese, or Korean** during installation. To switch languages later, reinstall the mod in MO2 (replace) and restart the game.
 
-### What's New in v0.5
+### What's New in v0.51
 
-- For the full ritual, transform manually on the ground in third person. The old outfit shatters into light. Rays follow the descending seal to each body part. On return, the seal rises as the character folds her arms into prayer and lands. Combat, flight, scenes and automatic recovery use the safe path.
-- Select WeiLong chest pieces, gloves and boots alongside other outfits. Look for dragon horns under Demon Horns. Compatible head accessories can be combined. The extra rose pattern has been removed. All ten rank patterns remain.
-- Enable PSQ Rose Coronation.esp and PSQ Menu Sounds.esp. Disable old standalone R1, R2, panel and sound patches. Choose Replace when upgrading.
+- Learning a spell, concentrating a potion, upgrading a tattoo and absorbing a dragon soul each have a distinct sound.
+- If no usable BODYTRI is available, transformation skips the intermediate steps and applies your chosen body preset directly.
 
 ---
 
@@ -57,7 +56,7 @@ Install versions matching your exact *Skyrim Special Edition* (SE / AE) runtime:
 
 | Category | Required Mods | Role & Notes |
 | --- | --- | --- |
-| **Game & Native Runtime** | **SKSE64** + **Address Library for SKSE Plugins** | Required by the bundled `v0.5` C++ native DLLs powering the Succubus Panel, transformation pipeline, and standalone outfit hooks. |
+| **Game & Native Runtime** | **SKSE64** + **Address Library for SKSE Plugins** | Required by the bundled `v0.51` C++ native DLLs powering the Succubus Panel, transformation pipeline, and standalone outfit hooks. |
 | **UI & Scripting** | **SkyUI** + **PapyrusUtil** | Provides the MCM, panel script bridge, and persistent data storage (also required by uninstall cleanup). |
 | **Footwear Audio** | **Heels Sound** | Audio prerequisite for transformed boots and heeled outfits. |
 | **Interaction Framework (Choose One)** | **SexLab SE 1.63** / **SexLab P+ 2.19.0** / **OStim Standalone 7.5.2a** (or compatible) | Drives core drain encounters; pick **one** route in FOMOD and install that framework's animations and prerequisites separately. |
@@ -93,7 +92,7 @@ Standalone outfits, flight, and ecosystem integrations require their own base mo
 ### Install / Upgrade Steps
 
 1. **Install Prerequisites:** Set up the core requirements plus any standalone outfits or optional mods you plan to use.
-2. **Install via MO2:** Install `v0.5` and **disable older PSQ versions and legacy cumulative patches**. In the FOMOD wizard, choose your language, framework (SexLab 1.63 / SexLab P+ / OStim), Succubus Panel layout, and outfit projects.
+2. **Install via MO2:** Install `v0.51` and **disable older PSQ versions and legacy cumulative patches**. In the FOMOD wizard, choose your language, framework (SexLab 1.63 / SexLab P+ / OStim), Succubus Panel layout, and outfit projects.
 3. **Enable Plugins:** Ensure the bundled `PSQ External Resume.esp` is enabled. If installing manually from the Complete ZIP, follow the manual installation guide inside the archive.
 4. **Build Outfits & Verify:** Install your chosen original outfits and build the matching PSQ outfits in BodySlide using your body preset — **enable `Build Morphs` if you use body switching**. Launch the game and verify detection on the PSQ MCM Compatibility page.
 

@@ -1,4 +1,4 @@
-# PSQ Reburn v0.5 完整版（手动安装说明）
+# PSQ Reburn v0.51 完整版（手动安装说明）
 
 本压缩包完整收录了 **SexLab 1.63**、**SexLab P+** 与 **OStim Standalone** 三套互动框架路线。
 
@@ -35,13 +35,20 @@
 完整前置清单、独立服装下载原址与推荐排序，请访问项目主页 https://github.com/StoneAR-Tank/PSQ_Reburn
 
 
-### v0.5 · B04
-本地构建 B04，尚未完成游戏内验证。请配套安装面板、两个原生插件和音效。法术学习、药剂浓缩、纹身进阶和吸收龙魂各有独立音效。缺少可用的 BODYTRI 时会跳过中间身形插值，仍按原设置切换最终预设。地面动作实验版未包含在内。
+### v0.51 · B06
+本地构建 B06，尚未完成游戏内验证。请配套安装面板、两个原生插件和音效。法术学习、药剂浓缩、纹身进阶和吸收龙魂各有独立音效。缺少可用的 BODYTRI 时会跳过中间身形插值，仍按原设置切换最终预设。地面动作实验版未包含在内。
 
-Local build B04 awaits in-game testing. Keep the panel, both native plugins and audio together. Learning a spell, concentrating a potion, evolving a tattoo and absorbing souls have distinct cues. Without a usable BODYTRI, the final preset still applies and intermediate body morphs are skipped. Experimental ground movement is excluded.
+Local build B06 awaits in-game testing. Keep the panel, both native plugins and audio together. Learning a spell, concentrating a potion, evolving a tattoo and absorbing souls have distinct cues. Without a usable BODYTRI, the final preset still applies and intermediate body morphs are skipped. Experimental ground movement is excluded.
 
-ローカルビルド B04 はゲーム内での検証前です。パネル、2 つのネイティブプラグイン、効果音は同じビルドのものを使用してください。魔法の習得、薬の濃縮、紋様の進化、ドラゴンソウルの吸収にはそれぞれ専用の効果音があります。使用可能な BODYTRI がない場合、中間の体形補間を省略して最終プリセットを適用します。開発中の地上移動モーションは含まれません。
+ローカルビルド B06 はゲーム内での検証前です。パネル、2 つのネイティブプラグイン、効果音は同じビルドのものを使用してください。魔法の習得、薬の濃縮、紋様の進化、ドラゴンソウルの吸収にはそれぞれ専用の効果音があります。使用可能な BODYTRI がない場合、中間の体形補間を省略して最終プリセットを適用します。開発中の地上移動モーションは含まれません。
 
-本機建置 B04 尚未經遊戲內驗證。請一併安裝面板、兩個原生外掛和音效。學習法術、濃縮藥劑、紋身進化及吸收龍魂均有專屬音效。若沒有可用的 BODYTRI，會略過中間的身形變化，仍依照設定套用最終預設。未包含開發中的地面動作。
+本機建置 B06 尚未經遊戲內驗證。請一併安裝面板、兩個原生外掛和音效。學習法術、濃縮藥劑、紋身進化及吸收龍魂均有專屬音效。若沒有可用的 BODYTRI，會略過中間的身形變化，仍依照設定套用最終預設。未包含開發中的地面動作。
 
-로컬 빌드 B04는 아직 게임에서 검증하지 않았습니다. 패널, 네이티브 플러그인 두 개와 효과음을 함께 설치하세요. 주문 습득, 물약 농축, 문신 진화, 용의 영혼 흡수에는 각각 전용 효과음이 있습니다. 사용 가능한 BODYTRI가 없으면 중간 체형 변화를 건너뛰고 최종 프리셋을 적용합니다. 개발 중인 지상 이동 동작은 포함하지 않았습니다.
+로컬 빌드 B06는 아직 게임에서 검증하지 않았습니다. 패널, 네이티브 플러그인 두 개와 효과음을 함께 설치하세요. 주문 습득, 물약 농축, 문신 진화, 용의 영혼 흡수에는 각각 전용 효과음이 있습니다. 사용 가능한 BODYTRI가 없으면 중간 체형 변화를 건너뛰고 최종 프리셋을 적용합니다. 개발 중인 지상 이동 동작은 포함하지 않았습니다.
+
+
+## PSQGraphGuard (H1)
+
+PSQGraphGuard.dll 仅在 Skyrim SE 1.5.97 且 OAR + BDI 版本与挂钩链均匹配本机已验证组合时自动启用。AE 1.6.x 及其他组合自动休眠（inactive）。
+
+PSQGraphGuard.dll only activates on Skyrim SE 1.5.97 with the exact locally verified OAR + BDI builds and hook chain. AE 1.6.x and all other combinations stay inactive.
