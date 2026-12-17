@@ -1,3 +1,5 @@
+import os,sys
+if os.getenv('PSQ_NUMPY'):sys.path.append(os.environ['PSQ_NUMPY'])
 import numpy as np,wave
 from pathlib import Path
 sr=48000
