@@ -1,0 +1,48 @@
+pc	entry	before	cpp	if_true	next
+21	normal		write(c.local(4,"::temp1"),(Form(c.local(5,"Item")) == Form(c.local(8,"::temp4"))));		goto 22
+22			write(c.local(4,"::temp1"),!B(c.local(4,"::temp1")));		goto 23
+23			if(!(B(c.local(4,"::temp1"))))	goto 41	yield 24
+28	normal		write(c.local(4,"::temp1"),(I(c.local(11,"::temp5")) == 1));		goto 29
+29			write(c.local(4,"::temp1"),B(c.local(4,"::temp1")));		goto 30
+30			if(!(B(c.local(4,"::temp1"))))	goto 35	yield 31
+32	normal		write(c.local(11,"::temp5"),ArmorRead(Object<RE::Actor>(c.local(0,"Target")),c.local(6,"::temp2"),false));		goto 33
+33			write(c.local(4,"::temp1"),(I(c.local(11,"::temp5")) > 0));		goto 34
+34			write(c.local(4,"::temp1"),B(c.local(4,"::temp1")));		goto 35
+35			if(!(B(c.local(4,"::temp1"))))	goto 40	yield 36
+39	normal				goto 40
+40					goto 41
+41			write(c.local(4,"::temp1"),B(c.local(1,"RestoreOriginal")));		goto 42
+42			if(!(B(c.local(4,"::temp1"))))	goto 50	yield 43
+44	normal		write(c.local(4,"::temp1"),(Form(c.local(10,"Current52")) == Form(c.local(8,"::temp4"))));		goto 45
+45			write(c.local(4,"::temp1"),B(c.local(4,"::temp1")));		goto 46
+46			if(B(c.local(4,"::temp1")))	goto 49	goto 47
+47			write(c.local(4,"::temp1"),(Form(c.local(10,"Current52")) == Form(c.local(5,"Item"))));		goto 48
+48			write(c.local(4,"::temp1"),B(c.local(4,"::temp1")));		goto 49
+49			write(c.local(4,"::temp1"),B(c.local(4,"::temp1")));		goto 50
+50			write(c.local(4,"::temp1"),B(c.local(4,"::temp1")));		goto 51
+51			if(!(B(c.local(4,"::temp1"))))	goto 56	yield 52
+53	normal		write(c.local(4,"::temp1"),(Form(c.local(9,"Original")) == Form(c.local(8,"::temp4"))));		goto 54
+54			write(c.local(4,"::temp1"),!B(c.local(4,"::temp1")));		goto 55
+55			write(c.local(4,"::temp1"),B(c.local(4,"::temp1")));		goto 56
+56			write(c.local(4,"::temp1"),B(c.local(4,"::temp1")));		goto 57
+57			if(!(B(c.local(4,"::temp1"))))	goto 61	yield 58
+59	normal		write(c.local(4,"::temp1"),!B(c.local(4,"::temp1")));		goto 60
+60			write(c.local(4,"::temp1"),B(c.local(4,"::temp1")));		goto 61
+61			write(c.local(4,"::temp1"),B(c.local(4,"::temp1")));		goto 62
+62			if(!(B(c.local(4,"::temp1"))))	goto 67	yield 63
+64	normal		write(c.local(11,"::temp5"),ArmorRead(Object<RE::Actor>(c.local(0,"Target")),c.local(6,"::temp2"),false));		goto 65
+65			write(c.local(4,"::temp1"),(I(c.local(11,"::temp5")) > 0));		goto 66
+66			write(c.local(4,"::temp1"),B(c.local(4,"::temp1")));		goto 67
+67			if(!(B(c.local(4,"::temp1"))))	yield 71	yield 68
+25	normal		Wear(Object<RE::Actor>(c.local(0,"Target")),c.local(6,"::temp2"),false);		yield 26
+69	normal		Wear(Object<RE::Actor>(c.local(0,"Target")),c.local(6,"::temp2"),true);		goto 70
+70					yield 71
+84	both		write(c.local(4,"::temp1"),(I(c.local(11,"::temp5")) == 1));		goto 85
+85			write(c.local(4,"::temp1"),B(c.local(4,"::temp1")));		goto 86
+86			if(!(B(c.local(4,"::temp1"))))	goto 91	yield 87
+89	both		write(c.local(4,"::temp1"),!B(c.local(4,"::temp1")));		goto 90
+90			write(c.local(4,"::temp1"),B(c.local(4,"::temp1")));		goto 91
+91			write(c.local(4,"::temp1"),B(c.local(4,"::temp1")));		goto 92
+92			if(!(B(c.local(4,"::temp1"))))	goto 95	yield 93
+94	both		write(c.local(4,"::temp1"),B(c.local(4,"::temp1")));		goto 95
+95			if(!(B(c.local(4,"::temp1"))))	yield 98	yield 96

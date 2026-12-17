@@ -1,0 +1,11 @@
+pc	entry	before	cpp	if_true	next
+7	normal		write(c.local(3,"::temp2"),!B(c.local(3,"::temp2")));		goto 8
+8			if(!(B(c.local(3,"::temp2"))))	goto 16	goto 9
+9			write(c.local(4,"::temp3"),static_cast<int>(Array(c.field("Candidates"))->size()));		goto 10
+10			write(c.field("CandidateLimit"),I(c.local(4,"::temp3")));		goto 11
+11			write(c.local(3,"::temp2"),(I(c.field("CandidateLimit")) > 64));		goto 12
+12			if(!(B(c.local(3,"::temp2"))))	goto 15	goto 13
+13			write(c.field("CandidateLimit"),64);		goto 14
+14					goto 15
+15					goto 16
+16			write(c.field("LastScan"),F(c.local(0,"Now")));		yield 17

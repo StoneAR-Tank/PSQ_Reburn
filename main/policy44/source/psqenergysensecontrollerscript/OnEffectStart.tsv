@@ -1,0 +1,38 @@
+pc	entry	before	cpp	if_true	next
+2	normal		write(c.local(3,"::temp1"),(Form(c.field("Player")) == Form(c.local(2,"::temp0"))));		goto 3
+3			write(c.local(3,"::temp1"),B(c.local(3,"::temp1")));		goto 4
+4			if(B(c.local(3,"::temp1")))	goto 9	yield 5
+6	normal		write(c.local(3,"::temp1"),(Form(c.field("Player")) == Form(c.local(2,"::temp0"))));		goto 7
+7			write(c.local(3,"::temp1"),!B(c.local(3,"::temp1")));		goto 8
+8			write(c.local(3,"::temp1"),B(c.local(3,"::temp1")));		goto 9
+9			if(!(B(c.local(3,"::temp1"))))	yield 13	goto 10
+10			write(c.field("Finished"),true);		yield 11
+18	normal		write(c.local(3,"::temp1"),(I(c.local(5,"::temp3")) == 1));		goto 19
+19			if(!(B(c.local(3,"::temp1"))))	goto 23	goto 20
+20			write(c.field("Finished"),true);		yield 21
+23			write(c.local(6,"::temp4"),RE::BSFixedString(std::to_string(I(c.field("RuntimeEpoch")))));		goto 24
+24			write(c.local(6,"::temp4"),Join(RE::BSFixedString("PSQ_EnergySenseWorkerClaim_"),S(c.local(6,"::temp4"))));		goto 25
+25			write(c.field("ClaimKey"),S(c.local(6,"::temp4")));		yield 26
+28	normal		write(c.local(3,"::temp1"),(I(c.local(5,"::temp3")) == 1));		goto 29
+29			write(c.local(3,"::temp1"),!B(c.local(3,"::temp1")));		goto 30
+30			if(!(B(c.local(3,"::temp1"))))	goto 34	goto 31
+31			write(c.field("Finished"),true);		yield 32
+34			write(c.field("OwnWorker"),true);		goto 35
+35			write(c.local(6,"::temp4"),RE::BSFixedString(std::to_string(I(c.field("RuntimeEpoch")))));		goto 36
+36			write(c.local(6,"::temp4"),Join(RE::BSFixedString("PSQ_EnergySenseVisibleTargets_"),S(c.local(6,"::temp4"))));		goto 37
+37			write(c.field("VisibleKey"),S(c.local(6,"::temp4")));		yield 38
+57	both		write(c.local(13,"i"),0);		goto 58
+58			write(c.local(3,"::temp1"),(I(c.local(13,"i")) < 3));		goto 59
+59			if(!(B(c.local(3,"::temp1"))))	yield 67	goto 60
+60			write(c.local(5,"::temp3"),lifecycle35::IntOp(41592,I(c.local(13,"i")),'+'));		yield 61
+64	both		write(c.local(5,"::temp3"),lifecycle35::IntOp(I(c.local(13,"i")),1,'+'));		goto 65
+65			write(c.local(13,"i"),I(c.local(5,"::temp3")));		goto 66
+66					loop 58
+68	normal		write(c.local(3,"::temp1"),(Form(c.field("Days")) == Form(c.local(11,"::temp9"))));		goto 69
+69			write(c.local(3,"::temp1"),B(c.local(3,"::temp1")));		goto 70
+70			if(B(c.local(3,"::temp1")))	goto 74	yield 71
+72	normal		write(c.local(3,"::temp1"),(Form(c.field("HumanKeyword")) == Form(c.local(12,"::temp10"))));		goto 73
+73			write(c.local(3,"::temp1"),B(c.local(3,"::temp1")));		goto 74
+74			if(!(B(c.local(3,"::temp1"))))	goto 79	yield 75
+79			write(c.local(6,"::temp4"),RE::BSFixedString(std::to_string(I(c.field("RuntimeEpoch")))));		goto 80
+80			write(c.local(6,"::temp4"),Join(RE::BSFixedString("[PSQ-SENSE] bounded detector started; epoch="),S(c.local(6,"::temp4"))));		yield 81

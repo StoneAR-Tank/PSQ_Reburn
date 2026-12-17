@@ -1,0 +1,69 @@
+pc	entry	before	cpp	if_true	next
+1	normal		write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 2
+2			if(B(c.local(2,"::temp0")))	goto 6	goto 3
+3			write(c.local(2,"::temp0"),(Form(c.local(0,"target")) == Form(c.local(1,"caster"))));		goto 4
+4			write(c.local(2,"::temp0"),!B(c.local(2,"::temp0")));		goto 5
+5			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 6
+6			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 7
+7			if(B(c.local(2,"::temp0")))	goto 12	yield 8
+9	normal		write(c.local(2,"::temp0"),(Form(c.local(1,"caster")) == Form(c.local(3,"::temp1"))));		goto 10
+10			write(c.local(2,"::temp0"),!B(c.local(2,"::temp0")));		goto 11
+11			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 12
+12			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 13
+13			if(B(c.local(2,"::temp0")))	goto 16	yield 14
+15	normal		write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 16
+16			if(!(B(c.local(2,"::temp0"))))	yield 19	yield 17
+28	normal		write(c.local(2,"::temp0"),(Form(c.local(10,"aimed"))!=nullptr));		goto 29
+29			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 30
+30			if(!(B(c.local(2,"::temp0"))))	goto 35	yield 31
+32	normal		write(c.local(5,"::temp2"),Object<RE::Actor>(c.local(10,"aimed"))->GetDistance(Object<RE::TESObjectREFR>(c.local(11,"::temp4"))));		goto 33
+33			write(c.local(2,"::temp0"),(F(c.local(5,"::temp2")) <= 1280.0f));		goto 34
+34			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 35
+35			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 36
+36			if(!(B(c.local(2,"::temp0"))))	goto 39	yield 37
+38	normal		write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 39
+39			if(!(B(c.local(2,"::temp0"))))	yield 49	yield 40
+55	normal		write(c.local(17,"i"),0);		goto 56
+56			write(c.local(18,"queued"),0);		goto 57
+57			write(c.local(9,"::temp3"),static_cast<int>(Array(c.local(14,"nearby"))->size()));		goto 58
+58			write(c.local(2,"::temp0"),(I(c.local(17,"i")) < I(c.local(9,"::temp3"))));		goto 59
+59			if(!(B(c.local(2,"::temp0"))))	goto 94	yield 60
+62	normal		write(c.local(2,"::temp0"),(Form(c.local(19,"enemy")) == Form(c.local(10,"aimed"))));		goto 63
+63			write(c.local(2,"::temp0"),!B(c.local(2,"::temp0")));		goto 64
+64			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 65
+65			if(!(B(c.local(2,"::temp0"))))	goto 68	yield 66
+67	normal		write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 68
+68			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 69
+69			if(!(B(c.local(2,"::temp0"))))	goto 73	yield 70
+71	normal		write(c.local(2,"::temp0"),(I(c.local(9,"::temp3")) == I(c.local(17,"i"))));		goto 72
+72			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 73
+73			if(!(B(c.local(2,"::temp0"))))	goto 91	yield 74
+82	normal		write(c.local(5,"::temp2"),(F(c.local(5,"::temp2")) - F(c.local(4,"started"))));		goto 83
+83			write(c.local(6,"firstDelay"),F(c.local(5,"::temp2")));		goto 84
+84					goto 88
+86	normal		write(c.local(9,"::temp3"),lifecycle35::IntOp(I(c.local(18,"queued")),1,'+'));		goto 87
+87			write(c.local(18,"queued"),I(c.local(9,"::temp3")));		goto 88
+88			write(c.local(9,"::temp3"),lifecycle35::IntOp(I(c.local(7,"hits")),1,'+'));		goto 89
+89			write(c.local(7,"hits"),I(c.local(9,"::temp3")));		goto 90
+90					goto 91
+91			write(c.local(9,"::temp3"),lifecycle35::IntOp(I(c.local(17,"i")),1,'+'));		goto 92
+92			write(c.local(17,"i"),I(c.local(9,"::temp3")));		goto 93
+93					loop 57
+94			write(c.local(17,"i"),0);		goto 95
+95			write(c.local(2,"::temp0"),(I(c.local(17,"i")) < I(c.local(18,"queued"))));		goto 96
+96			if(!(B(c.local(2,"::temp0"))))	goto 106	goto 97
+97			write(c.local(9,"::temp3"),lifecycle35::IntOp(I(c.local(8,"startVariant")),I(c.local(17,"i")),'+'));		goto 98
+98			write(c.local(9,"::temp3"),lifecycle35::IntOp(I(c.local(9,"::temp3")),1,'+'));		yield 99
+103	normal		write(c.local(9,"::temp3"),lifecycle35::IntOp(I(c.local(17,"i")),1,'+'));		goto 104
+104			write(c.local(17,"i"),I(c.local(9,"::temp3")));		goto 105
+105					loop 95
+106			write(c.local(2,"::temp0"),(I(c.local(7,"hits")) > 0));		goto 107
+107			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 108
+108			if(!(B(c.local(2,"::temp0"))))	goto 111	goto 109
+109			write(c.local(2,"::temp0"),(Form(c.field("::ThunderTail_var"))!=nullptr));		goto 110
+110			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 111
+111			if(!(B(c.local(2,"::temp0"))))	goto 117	yield 112
+116	normal				goto 117
+117			write(c.local(21,"::temp8"),RE::BSFixedString(std::to_string(I(c.local(7,"hits")))));		goto 118
+118			write(c.local(21,"::temp8"),Join(RE::BSFixedString("[PSQ] RoseStorm release targets="),S(c.local(21,"::temp8"))));		goto 119
+119			write(c.local(21,"::temp8"),Join(S(c.local(21,"::temp8")),RE::BSFixedString(" firstSpawnSeconds=")));		yield 120

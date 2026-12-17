@@ -1,0 +1,1168 @@
+pc	entry	before	cpp	if_true	next
+0	normal		write(c.local(3,"::temp0"),(I(c.local(1,"Owner")) < 0));		goto 1
+1			if(!(B(c.local(3,"::temp0"))))	goto 7	goto 2
+2			write(c.local(4,"::temp1"),I(QuestProperty(c.field("::PSQ_var"),"AppearanceOperationId","::appearanceoperationid_var")));		goto 3
+3			write(c.local(1,"Owner"),I(c.local(4,"::temp1")));		goto 4
+4			write(c.local(3,"::temp0"),B(QuestProperty(c.field("::PSQ_var"),"AppearanceEditBusy","::appearanceeditbusy_var")));		goto 5
+5			write(c.local(2,"RequireBusy"),B(c.local(3,"::temp0")));		goto 6
+6					goto 7
+7			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 8
+8			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 9
+9			if(!(B(c.local(3,"::temp0"))))	yield 12	yield 10
+13	normal		write(c.local(5,"Option"),S(c.local(6,"::temp2")));		goto 14
+14			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 15
+15			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777236));		goto 16
+16			if(!(B(c.local(3,"::temp0"))))	goto 49	yield 17
+21	normal		write(c.local(8,"Action"),I(c.local(4,"::temp1")));		goto 22
+22			write(c.local(3,"::temp0"),(I(c.local(8,"Action")) == 0));		goto 23
+23			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 24
+24			if(!(B(c.local(3,"::temp0"))))	goto 48	goto 25
+25			write(c.local(3,"::temp0"),(I(c.local(8,"Action")) < 0));		goto 26
+26			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 27
+27			if(B(c.local(3,"::temp0")))	goto 31	yield 28
+29	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 30
+30			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 31
+31			if(!(B(c.local(3,"::temp0"))))	goto 34	yield 32
+34			write(c.local(3,"::temp0"),(I(c.local(8,"Action")) == 3));		goto 35
+35			if(!(B(c.local(3,"::temp0"))))	goto 41	yield 36
+41			write(c.local(3,"::temp0"),(I(c.local(8,"Action")) == 2));		goto 42
+42			if(!(B(c.local(3,"::temp0"))))	yield 45	yield 43
+48					goto 49
+49			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("RapeArousalThreshold")));		goto 50
+50			if(!(B(c.local(3,"::temp0"))))	goto 77	goto 51
+51			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 52
+52			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 53
+53			if(!(B(c.local(3,"::temp0"))))	goto 56	yield 54
+56			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 57
+57			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 58
+58			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 59
+59			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 60
+60			if(B(c.local(3,"::temp0")))	goto 66	yield 61
+64	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 65
+65			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 66
+66			if(!(B(c.local(3,"::temp0"))))	goto 70	yield 67
+68	normal		write(QuestProperty(c.field("::PSQ_var"),"RapeArousalThreshold","::rapearousalthreshold_var"),I(c.local(4,"::temp1")));		goto 69
+69					goto 70
+70			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 71
+71			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 72
+72			if(!(B(c.local(3,"::temp0"))))	yield 75	yield 73
+77			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("RapeHealthThreshold")));		goto 78
+78			if(!(B(c.local(3,"::temp0"))))	goto 103	goto 79
+79			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 80
+80			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 81
+81			if(!(B(c.local(3,"::temp0"))))	goto 84	yield 82
+84			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 85
+85			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 86
+86			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 87
+87			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 88
+88			if(B(c.local(3,"::temp0")))	goto 93	yield 89
+91	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 92
+92			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 93
+93			if(!(B(c.local(3,"::temp0"))))	goto 96	goto 94
+94			write(QuestProperty(c.field("::PSQ_var"),"RapeHealthThreshold","::rapehealththreshold_var"),F(c.local(0,"value")));		goto 95
+95					goto 96
+96			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 97
+97			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 98
+98			if(!(B(c.local(3,"::temp0"))))	yield 101	yield 99
+103			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("RapeChance")));		goto 104
+104			if(!(B(c.local(3,"::temp0"))))	goto 129	goto 105
+105			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 106
+106			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 107
+107			if(!(B(c.local(3,"::temp0"))))	goto 110	yield 108
+110			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 111
+111			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 112
+112			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 113
+113			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 114
+114			if(B(c.local(3,"::temp0")))	goto 119	yield 115
+117	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 118
+118			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 119
+119			if(!(B(c.local(3,"::temp0"))))	goto 122	goto 120
+120			write(QuestProperty(c.field("::PSQ_var"),"RapeChance","::rapechance_var"),F(c.local(0,"value")));		goto 121
+121					goto 122
+122			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 123
+123			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 124
+124			if(!(B(c.local(3,"::temp0"))))	yield 127	yield 125
+129			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("RestoreMagickaMAX")));		goto 130
+130			if(!(B(c.local(3,"::temp0"))))	goto 155	goto 131
+131			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 132
+132			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 133
+133			if(!(B(c.local(3,"::temp0"))))	goto 136	yield 134
+136			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 137
+137			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 138
+138			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 139
+139			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 140
+140			if(B(c.local(3,"::temp0")))	goto 145	yield 141
+143	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 144
+144			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 145
+145			if(!(B(c.local(3,"::temp0"))))	goto 148	goto 146
+146			write(QuestProperty(c.field("::PSQ_var"),"RestoreMagickaMAX","::restoremagickamax_var"),F(c.local(0,"value")));		goto 147
+147					goto 148
+148			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 149
+149			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 150
+150			if(!(B(c.local(3,"::temp0"))))	yield 153	yield 151
+155			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("WingMaxJumpHeight")));		goto 156
+156			if(!(B(c.local(3,"::temp0"))))	goto 188	yield 157
+188			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("DefaultJumpHeight")));		goto 189
+189			if(!(B(c.local(3,"::temp0"))))	goto 215	goto 190
+190			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 191
+191			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 192
+192			if(!(B(c.local(3,"::temp0"))))	goto 195	yield 193
+195			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 196
+196			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 197
+197			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 198
+198			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 199
+199			if(B(c.local(3,"::temp0")))	goto 204	yield 200
+202	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 203
+203			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 204
+204			if(!(B(c.local(3,"::temp0"))))	yield 207	goto 205
+205			write(QuestProperty(c.field("::PSQ_var"),"DefaultJumpHeight","::defaultjumpheight_var"),F(c.local(0,"value")));		goto 206
+206					yield 207
+215			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("CanFlyingLevel")));		goto 216
+216			if(!(B(c.local(3,"::temp0"))))	goto 250	yield 217
+250			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("EnergyConsumptionPerMax")));		goto 251
+251			if(!(B(c.local(3,"::temp0"))))	goto 301	goto 252
+252			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 253
+253			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 254
+254			if(!(B(c.local(3,"::temp0"))))	goto 257	yield 255
+257			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 258
+258			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 259
+259			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 260
+260			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 261
+261			if(B(c.local(3,"::temp0")))	goto 266	yield 262
+264	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 265
+265			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 266
+266			if(!(B(c.local(3,"::temp0"))))	goto 269	goto 267
+267			write(QuestProperty(c.field("::PSQ_var"),"EnergyConsumptionPerMax","::energyconsumptionpermax_var"),F(c.local(0,"value")));		goto 268
+268					goto 269
+269			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 270
+270			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 271
+271			if(!(B(c.local(3,"::temp0"))))	goto 274	yield 272
+274			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 275
+275			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 276
+276			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 277
+277			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 278
+278			if(B(c.local(3,"::temp0")))	goto 287	yield 279
+285	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 286
+286			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 287
+287			if(!(B(c.local(3,"::temp0"))))	goto 294	goto 288
+288			write(c.local(12,"::temp5"),F(QuestProperty(c.field("::PSQ_var"),"MaxEnergy","::maxenergy_var")));		goto 289
+289			write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"EnergyConsumptionPerMax","::energyconsumptionpermax_var")));		goto 290
+290			write(c.local(11,"::temp4"),(F(c.local(12,"::temp5")) * F(c.local(11,"::temp4"))));		yield 291
+292	normal		write(QuestProperty(c.field("::PSQ_var"),"EnergyConsumption","::energyconsumption_var"),F(c.local(11,"::temp4")));		goto 293
+293					goto 294
+294			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 295
+295			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 296
+296			if(!(B(c.local(3,"::temp0"))))	yield 299	yield 297
+301			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("HenshinBuffRateHealth")));		goto 302
+302			if(!(B(c.local(3,"::temp0"))))	goto 334	yield 303
+334			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("HenshinBuffRateMagicka")));		goto 335
+335			if(!(B(c.local(3,"::temp0"))))	goto 367	yield 336
+367			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("HenshinBuffRateStamina")));		goto 368
+368			if(!(B(c.local(3,"::temp0"))))	goto 400	yield 369
+400			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("HenshinBuffRateCarry")));		goto 401
+401			if(!(B(c.local(3,"::temp0"))))	goto 433	yield 402
+433			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("SuccubusArmorMagnitude")));		goto 434
+434			if(!(B(c.local(3,"::temp0"))))	goto 467	yield 435
+467			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("TransformThreshold")));		goto 468
+468			if(!(B(c.local(3,"::temp0"))))	goto 493	goto 469
+469			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 470
+470			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 471
+471			if(!(B(c.local(3,"::temp0"))))	goto 474	yield 472
+474			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 475
+475			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 476
+476			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 477
+477			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 478
+478			if(B(c.local(3,"::temp0")))	goto 483	yield 479
+481	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 482
+482			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 483
+483			if(!(B(c.local(3,"::temp0"))))	goto 486	goto 484
+484			write(QuestProperty(c.field("::PSQ_var"),"TransformThreshold","::transformthreshold_var"),F(c.local(0,"value")));		goto 485
+485					goto 486
+486			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 487
+487			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 488
+488			if(!(B(c.local(3,"::temp0"))))	yield 491	yield 489
+493			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("DeTransformThreshold")));		goto 494
+494			if(!(B(c.local(3,"::temp0"))))	goto 519	goto 495
+495			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 496
+496			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 497
+497			if(!(B(c.local(3,"::temp0"))))	goto 500	yield 498
+500			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 501
+501			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 502
+502			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 503
+503			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 504
+504			if(B(c.local(3,"::temp0")))	goto 509	yield 505
+507	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 508
+508			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 509
+509			if(!(B(c.local(3,"::temp0"))))	goto 512	goto 510
+510			write(QuestProperty(c.field("::PSQ_var"),"DeTransformThreshold","::detransformthreshold_var"),F(c.local(0,"value")));		goto 511
+511					goto 512
+512			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 513
+513			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 514
+514			if(!(B(c.local(3,"::temp0"))))	yield 517	yield 515
+519			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("HenshinConsumeEnergy")));		goto 520
+520			if(!(B(c.local(3,"::temp0"))))	goto 552	goto 521
+521			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 522
+522			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 523
+523			if(!(B(c.local(3,"::temp0"))))	yield 526	yield 524
+552			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("ChargeValueAuto")));		goto 553
+553			if(!(B(c.local(3,"::temp0"))))	goto 578	goto 554
+554			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 555
+555			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 556
+556			if(!(B(c.local(3,"::temp0"))))	goto 559	yield 557
+559			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 560
+560			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 561
+561			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 562
+562			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 563
+563			if(B(c.local(3,"::temp0")))	goto 568	yield 564
+566	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 567
+567			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 568
+568			if(!(B(c.local(3,"::temp0"))))	goto 571	goto 569
+569			write(QuestProperty(c.field("::PSQ_var"),"ChargeValueAuto","::chargevalueauto_var"),F(c.local(0,"value")));		goto 570
+570					goto 571
+571			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 572
+572			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 573
+573			if(!(B(c.local(3,"::temp0"))))	yield 576	yield 574
+578			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("CumInflationIncrement")));		goto 579
+579			if(!(B(c.local(3,"::temp0"))))	goto 604	goto 580
+580			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 581
+581			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 582
+582			if(!(B(c.local(3,"::temp0"))))	goto 585	yield 583
+585			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 586
+586			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 587
+587			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 588
+588			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 589
+589			if(B(c.local(3,"::temp0")))	goto 594	yield 590
+592	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 593
+593			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 594
+594			if(!(B(c.local(3,"::temp0"))))	goto 597	goto 595
+595			write(QuestProperty(c.field("::PSQ_var"),"CumInflationIncrement","::cuminflationincrement_var"),F(c.local(0,"value")));		goto 596
+596					goto 597
+597			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 598
+598			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 599
+599			if(!(B(c.local(3,"::temp0"))))	yield 602	yield 600
+604			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("RequiredToFluid")));		goto 605
+605			if(!(B(c.local(3,"::temp0"))))	goto 630	goto 606
+606			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 607
+607			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 608
+608			if(!(B(c.local(3,"::temp0"))))	goto 611	yield 609
+611			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 612
+612			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 613
+613			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 614
+614			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 615
+615			if(B(c.local(3,"::temp0")))	goto 620	yield 616
+618	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 619
+619			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 620
+620			if(!(B(c.local(3,"::temp0"))))	goto 623	goto 621
+621			write(QuestProperty(c.field("::PSQ_var"),"RequiredToFluid","::requiredtofluid_var"),F(c.local(0,"value")));		goto 622
+622					goto 623
+623			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 624
+624			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 625
+625			if(!(B(c.local(3,"::temp0"))))	yield 628	yield 626
+630			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("EnergyBarX")));		goto 631
+631			if(!(B(c.local(3,"::temp0"))))	goto 641	yield 632
+641			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("EnergyBarY")));		goto 642
+642			if(!(B(c.local(3,"::temp0"))))	goto 652	yield 643
+652			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("ColorChangeThreshould01")));		goto 653
+653			if(!(B(c.local(3,"::temp0"))))	goto 663	yield 654
+663			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("ColorChangeThreshould02")));		goto 664
+664			if(!(B(c.local(3,"::temp0"))))	goto 674	yield 665
+674			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("ColorChangeThreshould03")));		goto 675
+675			if(!(B(c.local(3,"::temp0"))))	goto 685	yield 676
+685			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("SuccubusNightEyeStrength")));		goto 686
+686			if(!(B(c.local(3,"::temp0"))))	goto 711	goto 687
+687			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 688
+688			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 689
+689			if(!(B(c.local(3,"::temp0"))))	goto 692	yield 690
+692			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 693
+693			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 694
+694			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 695
+695			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 696
+696			if(B(c.local(3,"::temp0")))	goto 701	yield 697
+699	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 700
+700			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 701
+701			if(!(B(c.local(3,"::temp0"))))	goto 704	goto 702
+702			write(QuestProperty(c.field("::PSQ_var"),"SuccubusNightEyeStrength","::succubusnighteyestrength_var"),F(c.local(0,"value")));		goto 703
+703					goto 704
+704			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 705
+705			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 706
+706			if(!(B(c.local(3,"::temp0"))))	yield 709	yield 707
+711			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("SuccubusHeight")));		goto 712
+712			if(!(B(c.local(3,"::temp0"))))	goto 746	goto 713
+713			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 714
+714			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 715
+715			if(!(B(c.local(3,"::temp0"))))	goto 718	yield 716
+718			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 719
+719			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 720
+720			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 721
+721			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 722
+722			if(B(c.local(3,"::temp0")))	goto 727	yield 723
+725	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 726
+726			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 727
+727			if(!(B(c.local(3,"::temp0"))))	goto 730	goto 728
+728			write(QuestProperty(c.field("::PSQ_var"),"SuccubusHeight","::succubusheight_var"),F(c.local(0,"value")));		goto 729
+729					goto 730
+730			write(c.local(3,"::temp0"),B(QuestProperty(c.field("::PSQ_var"),"IsHenshined","::ishenshined_var")));		goto 731
+731			if(!(B(c.local(3,"::temp0"))))	goto 739	goto 732
+732			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 733
+733			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 734
+734			if(!(B(c.local(3,"::temp0"))))	yield 737	yield 735
+738	normal				goto 739
+739			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 740
+740			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 741
+741			if(!(B(c.local(3,"::temp0"))))	yield 744	yield 742
+746			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("SuccubusButt")));		goto 747
+747			if(!(B(c.local(3,"::temp0"))))	goto 781	goto 748
+748			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 749
+749			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 750
+750			if(!(B(c.local(3,"::temp0"))))	goto 753	yield 751
+753			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 754
+754			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 755
+755			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 756
+756			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 757
+757			if(B(c.local(3,"::temp0")))	goto 762	yield 758
+760	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 761
+761			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 762
+762			if(!(B(c.local(3,"::temp0"))))	goto 765	goto 763
+763			write(QuestProperty(c.field("::PSQ_var"),"SuccubusButt","::succubusbutt_var"),F(c.local(0,"value")));		goto 764
+764					goto 765
+765			write(c.local(3,"::temp0"),B(QuestProperty(c.field("::PSQ_var"),"IsHenshined","::ishenshined_var")));		goto 766
+766			if(!(B(c.local(3,"::temp0"))))	goto 774	goto 767
+767			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 768
+768			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 769
+769			if(!(B(c.local(3,"::temp0"))))	yield 772	yield 770
+773	normal				goto 774
+774			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 775
+775			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 776
+776			if(!(B(c.local(3,"::temp0"))))	yield 779	yield 777
+781			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("SuccubusGenitals")));		goto 782
+782			if(!(B(c.local(3,"::temp0"))))	goto 816	goto 783
+783			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 784
+784			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 785
+785			if(!(B(c.local(3,"::temp0"))))	goto 788	yield 786
+788			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 789
+789			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 790
+790			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 791
+791			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 792
+792			if(B(c.local(3,"::temp0")))	goto 797	yield 793
+795	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 796
+796			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 797
+797			if(!(B(c.local(3,"::temp0"))))	goto 800	goto 798
+798			write(QuestProperty(c.field("::PSQ_var"),"SuccubusGenitals","::succubusgenitals_var"),F(c.local(0,"value")));		goto 799
+799					goto 800
+800			write(c.local(3,"::temp0"),B(QuestProperty(c.field("::PSQ_var"),"IsHenshined","::ishenshined_var")));		goto 801
+801			if(!(B(c.local(3,"::temp0"))))	goto 809	goto 802
+802			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 803
+803			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 804
+804			if(!(B(c.local(3,"::temp0"))))	yield 807	yield 805
+808	normal				goto 809
+809			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 810
+810			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 811
+811			if(!(B(c.local(3,"::temp0"))))	yield 814	yield 812
+816			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("SuccubusScrotum")));		goto 817
+817			if(!(B(c.local(3,"::temp0"))))	goto 851	goto 818
+818			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 819
+819			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 820
+820			if(!(B(c.local(3,"::temp0"))))	goto 823	yield 821
+823			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 824
+824			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 825
+825			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 826
+826			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 827
+827			if(B(c.local(3,"::temp0")))	goto 832	yield 828
+830	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 831
+831			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 832
+832			if(!(B(c.local(3,"::temp0"))))	goto 835	goto 833
+833			write(QuestProperty(c.field("::PSQ_var"),"SuccubusScrotum","::succubusscrotum_var"),F(c.local(0,"value")));		goto 834
+834					goto 835
+835			write(c.local(3,"::temp0"),B(QuestProperty(c.field("::PSQ_var"),"IsHenshined","::ishenshined_var")));		goto 836
+836			if(!(B(c.local(3,"::temp0"))))	goto 844	goto 837
+837			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 838
+838			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 839
+839			if(!(B(c.local(3,"::temp0"))))	yield 842	yield 840
+843	normal				goto 844
+844			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 845
+845			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 846
+846			if(!(B(c.local(3,"::temp0"))))	yield 849	yield 847
+851			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("HenshinSkinColorfulness")));		goto 852
+852			if(!(B(c.local(3,"::temp0"))))	goto 911	goto 853
+853			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 854
+854			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 855
+855			if(!(B(c.local(3,"::temp0"))))	goto 858	yield 856
+858			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 859
+859			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 860
+860			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 861
+861			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 862
+862			if(B(c.local(3,"::temp0")))	goto 868	yield 863
+866	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 867
+867			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 868
+868			if(!(B(c.local(3,"::temp0"))))	goto 872	yield 869
+870	normal		write(QuestProperty(c.field("::PSQ_var"),"PSQSkinColorAlpha","::psqskincoloralpha_var"),I(c.local(4,"::temp1")));		goto 871
+871					goto 872
+872			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 873
+873			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 874
+874			if(!(B(c.local(3,"::temp0"))))	goto 877	yield 875
+877			write(c.local(4,"::temp1"),I(QuestProperty(c.field("::PSQ_var"),"PSQSkinColor","::psqskincolor_var")));		goto 878
+878			write(c.local(14,"::temp6"),I(QuestProperty(c.field("::PSQ_var"),"PSQSkinColorAlpha","::psqskincoloralpha_var")));		yield 879
+911			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("HealthBuffInc")));		goto 912
+912			if(!(B(c.local(3,"::temp0"))))	goto 943	goto 913
+913			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 914
+914			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 915
+915			if(!(B(c.local(3,"::temp0"))))	goto 918	yield 916
+918			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 919
+919			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 920
+920			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 921
+921			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 922
+922			if(B(c.local(3,"::temp0")))	goto 930	yield 923
+928	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 929
+929			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 930
+930			if(!(B(c.local(3,"::temp0"))))	goto 936	yield 931
+932	normal		write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"HealthBuffDec","::healthbuffdec_var")));		goto 933
+933			write(c.local(11,"::temp4"),(F(c.local(12,"::temp5")) + F(c.local(11,"::temp4"))));		goto 934
+934			write(QuestProperty(c.field("::PSQ_var"),"HealthBuffInc","::healthbuffinc_var"),F(c.local(11,"::temp4")));		goto 935
+935					goto 936
+936			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 937
+937			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 938
+938			if(!(B(c.local(3,"::temp0"))))	yield 941	yield 939
+943			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("HealthBuffDec")));		goto 944
+944			if(!(B(c.local(3,"::temp0"))))	goto 1000	goto 945
+945			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 946
+946			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 947
+947			if(!(B(c.local(3,"::temp0"))))	goto 950	yield 948
+950			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 951
+951			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 952
+952			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 953
+953			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 954
+954			if(B(c.local(3,"::temp0")))	goto 964	yield 955
+962	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 963
+963			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 964
+964			if(!(B(c.local(3,"::temp0"))))	goto 972	goto 965
+965			write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"HealthBuffInc","::healthbuffinc_var")));		yield 966
+967	normal		write(c.local(12,"::temp5"),(F(c.local(11,"::temp4")) - F(c.local(12,"::temp5"))));		goto 968
+968			write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"HealthBuffDec","::healthbuffdec_var")));		goto 969
+969			write(c.local(11,"::temp4"),(F(c.local(12,"::temp5")) - F(c.local(11,"::temp4"))));		goto 970
+970			write(QuestProperty(c.field("::PSQ_var"),"HealthBuffInc","::healthbuffinc_var"),F(c.local(11,"::temp4")));		goto 971
+971					goto 972
+972			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 973
+973			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 974
+974			if(!(B(c.local(3,"::temp0"))))	goto 977	yield 975
+977			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 978
+978			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 979
+979			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 980
+980			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 981
+981			if(B(c.local(3,"::temp0")))	goto 988	yield 982
+986	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 987
+987			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 988
+988			if(!(B(c.local(3,"::temp0"))))	goto 993	yield 989
+991	normal		write(QuestProperty(c.field("::PSQ_var"),"HealthBuffDec","::healthbuffdec_var"),F(c.local(11,"::temp4")));		goto 992
+992					goto 993
+993			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 994
+994			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 995
+995			if(!(B(c.local(3,"::temp0"))))	yield 998	yield 996
+1000			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("MagickaBuffInc")));		goto 1001
+1001			if(!(B(c.local(3,"::temp0"))))	goto 1032	goto 1002
+1002			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1003
+1003			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1004
+1004			if(!(B(c.local(3,"::temp0"))))	goto 1007	yield 1005
+1007			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1008
+1008			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1009
+1009			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1010
+1010			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1011
+1011			if(B(c.local(3,"::temp0")))	goto 1019	yield 1012
+1017	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1018
+1018			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1019
+1019			if(!(B(c.local(3,"::temp0"))))	goto 1025	yield 1020
+1021	normal		write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"MagickaBuffDec","::magickabuffdec_var")));		goto 1022
+1022			write(c.local(11,"::temp4"),(F(c.local(12,"::temp5")) + F(c.local(11,"::temp4"))));		goto 1023
+1023			write(QuestProperty(c.field("::PSQ_var"),"MagickaBuffInc","::magickabuffinc_var"),F(c.local(11,"::temp4")));		goto 1024
+1024					goto 1025
+1025			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1026
+1026			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1027
+1027			if(!(B(c.local(3,"::temp0"))))	yield 1030	yield 1028
+1032			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("MagickaBuffDec")));		goto 1033
+1033			if(!(B(c.local(3,"::temp0"))))	goto 1089	goto 1034
+1034			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1035
+1035			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1036
+1036			if(!(B(c.local(3,"::temp0"))))	goto 1039	yield 1037
+1039			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1040
+1040			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1041
+1041			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1042
+1042			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1043
+1043			if(B(c.local(3,"::temp0")))	goto 1053	yield 1044
+1051	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1052
+1052			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1053
+1053			if(!(B(c.local(3,"::temp0"))))	goto 1061	goto 1054
+1054			write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"MagickaBuffInc","::magickabuffinc_var")));		yield 1055
+1056	normal		write(c.local(12,"::temp5"),(F(c.local(11,"::temp4")) - F(c.local(12,"::temp5"))));		goto 1057
+1057			write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"MagickaBuffDec","::magickabuffdec_var")));		goto 1058
+1058			write(c.local(11,"::temp4"),(F(c.local(12,"::temp5")) - F(c.local(11,"::temp4"))));		goto 1059
+1059			write(QuestProperty(c.field("::PSQ_var"),"MagickaBuffInc","::magickabuffinc_var"),F(c.local(11,"::temp4")));		goto 1060
+1060					goto 1061
+1061			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1062
+1062			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1063
+1063			if(!(B(c.local(3,"::temp0"))))	goto 1066	yield 1064
+1066			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1067
+1067			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1068
+1068			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1069
+1069			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1070
+1070			if(B(c.local(3,"::temp0")))	goto 1077	yield 1071
+1075	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1076
+1076			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1077
+1077			if(!(B(c.local(3,"::temp0"))))	goto 1082	yield 1078
+1080	normal		write(QuestProperty(c.field("::PSQ_var"),"MagickaBuffDec","::magickabuffdec_var"),F(c.local(11,"::temp4")));		goto 1081
+1081					goto 1082
+1082			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1083
+1083			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1084
+1084			if(!(B(c.local(3,"::temp0"))))	yield 1087	yield 1085
+1089			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("StaminaBuffInc")));		goto 1090
+1090			if(!(B(c.local(3,"::temp0"))))	goto 1121	goto 1091
+1091			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1092
+1092			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1093
+1093			if(!(B(c.local(3,"::temp0"))))	goto 1096	yield 1094
+1096			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1097
+1097			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1098
+1098			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1099
+1099			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1100
+1100			if(B(c.local(3,"::temp0")))	goto 1108	yield 1101
+1106	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1107
+1107			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1108
+1108			if(!(B(c.local(3,"::temp0"))))	goto 1114	yield 1109
+1110	normal		write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"StaminaBuffDec","::staminabuffdec_var")));		goto 1111
+1111			write(c.local(11,"::temp4"),(F(c.local(12,"::temp5")) + F(c.local(11,"::temp4"))));		goto 1112
+1112			write(QuestProperty(c.field("::PSQ_var"),"StaminaBuffInc","::staminabuffinc_var"),F(c.local(11,"::temp4")));		goto 1113
+1113					goto 1114
+1114			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1115
+1115			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1116
+1116			if(!(B(c.local(3,"::temp0"))))	yield 1119	yield 1117
+1121			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("StaminaBuffDec")));		goto 1122
+1122			if(!(B(c.local(3,"::temp0"))))	goto 1178	goto 1123
+1123			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1124
+1124			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1125
+1125			if(!(B(c.local(3,"::temp0"))))	goto 1128	yield 1126
+1128			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1129
+1129			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1130
+1130			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1131
+1131			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1132
+1132			if(B(c.local(3,"::temp0")))	goto 1142	yield 1133
+1140	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1141
+1141			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1142
+1142			if(!(B(c.local(3,"::temp0"))))	goto 1150	goto 1143
+1143			write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"StaminaBuffInc","::staminabuffinc_var")));		yield 1144
+1145	normal		write(c.local(12,"::temp5"),(F(c.local(11,"::temp4")) - F(c.local(12,"::temp5"))));		goto 1146
+1146			write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"StaminaBuffDec","::staminabuffdec_var")));		goto 1147
+1147			write(c.local(11,"::temp4"),(F(c.local(12,"::temp5")) - F(c.local(11,"::temp4"))));		goto 1148
+1148			write(QuestProperty(c.field("::PSQ_var"),"StaminaBuffInc","::staminabuffinc_var"),F(c.local(11,"::temp4")));		goto 1149
+1149					goto 1150
+1150			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1151
+1151			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1152
+1152			if(!(B(c.local(3,"::temp0"))))	goto 1155	yield 1153
+1155			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1156
+1156			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1157
+1157			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1158
+1158			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1159
+1159			if(B(c.local(3,"::temp0")))	goto 1166	yield 1160
+1164	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1165
+1165			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1166
+1166			if(!(B(c.local(3,"::temp0"))))	goto 1171	yield 1167
+1169	normal		write(QuestProperty(c.field("::PSQ_var"),"StaminaBuffDec","::staminabuffdec_var"),F(c.local(11,"::temp4")));		goto 1170
+1170					goto 1171
+1171			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1172
+1172			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1173
+1173			if(!(B(c.local(3,"::temp0"))))	yield 1176	yield 1174
+1178			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("CarryBuffInc")));		goto 1179
+1179			if(!(B(c.local(3,"::temp0"))))	goto 1210	goto 1180
+1180			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1181
+1181			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1182
+1182			if(!(B(c.local(3,"::temp0"))))	goto 1185	yield 1183
+1185			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1186
+1186			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1187
+1187			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1188
+1188			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1189
+1189			if(B(c.local(3,"::temp0")))	goto 1197	yield 1190
+1195	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1196
+1196			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1197
+1197			if(!(B(c.local(3,"::temp0"))))	goto 1203	yield 1198
+1199	normal		write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"CarryBuffDec","::carrybuffdec_var")));		goto 1200
+1200			write(c.local(11,"::temp4"),(F(c.local(12,"::temp5")) + F(c.local(11,"::temp4"))));		goto 1201
+1201			write(QuestProperty(c.field("::PSQ_var"),"CarryBuffInc","::carrybuffinc_var"),F(c.local(11,"::temp4")));		goto 1202
+1202					goto 1203
+1203			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1204
+1204			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1205
+1205			if(!(B(c.local(3,"::temp0"))))	yield 1208	yield 1206
+1210			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("CarryBuffDec")));		goto 1211
+1211			if(!(B(c.local(3,"::temp0"))))	goto 1267	goto 1212
+1212			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1213
+1213			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1214
+1214			if(!(B(c.local(3,"::temp0"))))	goto 1217	yield 1215
+1217			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1218
+1218			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1219
+1219			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1220
+1220			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1221
+1221			if(B(c.local(3,"::temp0")))	goto 1231	yield 1222
+1229	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1230
+1230			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1231
+1231			if(!(B(c.local(3,"::temp0"))))	goto 1239	goto 1232
+1232			write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"CarryBuffInc","::carrybuffinc_var")));		yield 1233
+1234	normal		write(c.local(12,"::temp5"),(F(c.local(11,"::temp4")) - F(c.local(12,"::temp5"))));		goto 1235
+1235			write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"CarryBuffDec","::carrybuffdec_var")));		goto 1236
+1236			write(c.local(11,"::temp4"),(F(c.local(12,"::temp5")) - F(c.local(11,"::temp4"))));		goto 1237
+1237			write(QuestProperty(c.field("::PSQ_var"),"CarryBuffInc","::carrybuffinc_var"),F(c.local(11,"::temp4")));		goto 1238
+1238					goto 1239
+1239			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1240
+1240			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1241
+1241			if(!(B(c.local(3,"::temp0"))))	goto 1244	yield 1242
+1244			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1245
+1245			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1246
+1246			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1247
+1247			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1248
+1248			if(B(c.local(3,"::temp0")))	goto 1255	yield 1249
+1253	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1254
+1254			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1255
+1255			if(!(B(c.local(3,"::temp0"))))	goto 1260	yield 1256
+1258	normal		write(QuestProperty(c.field("::PSQ_var"),"CarryBuffDec","::carrybuffdec_var"),F(c.local(11,"::temp4")));		goto 1259
+1259					goto 1260
+1260			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1261
+1261			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1262
+1262			if(!(B(c.local(3,"::temp0"))))	yield 1265	yield 1263
+1267			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("HealthRateBuffInc")));		goto 1268
+1268			if(!(B(c.local(3,"::temp0"))))	goto 1297	goto 1269
+1269			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1270
+1270			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1271
+1271			if(!(B(c.local(3,"::temp0"))))	goto 1274	yield 1272
+1274			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1275
+1275			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1276
+1276			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1277
+1277			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1278
+1278			if(B(c.local(3,"::temp0")))	goto 1285	yield 1279
+1283	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1284
+1284			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1285
+1285			if(!(B(c.local(3,"::temp0"))))	goto 1290	goto 1286
+1286			write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"HealthRateBuffDec","::healthratebuffdec_var")));		goto 1287
+1287			write(c.local(11,"::temp4"),(F(c.local(0,"value")) + F(c.local(11,"::temp4"))));		goto 1288
+1288			write(QuestProperty(c.field("::PSQ_var"),"HealthRateBuffInc","::healthratebuffinc_var"),F(c.local(11,"::temp4")));		goto 1289
+1289					goto 1290
+1290			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1291
+1291			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1292
+1292			if(!(B(c.local(3,"::temp0"))))	yield 1295	yield 1293
+1297			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("HealthRateBuffDec")));		goto 1298
+1298			if(!(B(c.local(3,"::temp0"))))	goto 1350	goto 1299
+1299			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1300
+1300			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1301
+1301			if(!(B(c.local(3,"::temp0"))))	goto 1304	yield 1302
+1304			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1305
+1305			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1306
+1306			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1307
+1307			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1308
+1308			if(B(c.local(3,"::temp0")))	goto 1317	yield 1309
+1315	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1316
+1316			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1317
+1317			if(!(B(c.local(3,"::temp0"))))	goto 1324	goto 1318
+1318			write(c.local(12,"::temp5"),F(QuestProperty(c.field("::PSQ_var"),"HealthRateBuffInc","::healthratebuffinc_var")));		goto 1319
+1319			write(c.local(12,"::temp5"),(F(c.local(12,"::temp5")) - F(c.local(0,"value"))));		goto 1320
+1320			write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"HealthRateBuffDec","::healthratebuffdec_var")));		goto 1321
+1321			write(c.local(11,"::temp4"),(F(c.local(12,"::temp5")) - F(c.local(11,"::temp4"))));		goto 1322
+1322			write(QuestProperty(c.field("::PSQ_var"),"HealthRateBuffInc","::healthratebuffinc_var"),F(c.local(11,"::temp4")));		goto 1323
+1323					goto 1324
+1324			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1325
+1325			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1326
+1326			if(!(B(c.local(3,"::temp0"))))	goto 1329	yield 1327
+1329			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1330
+1330			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1331
+1331			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1332
+1332			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1333
+1333			if(B(c.local(3,"::temp0")))	goto 1339	yield 1334
+1337	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1338
+1338			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1339
+1339			if(!(B(c.local(3,"::temp0"))))	goto 1343	yield 1340
+1341	normal		write(QuestProperty(c.field("::PSQ_var"),"HealthRateBuffDec","::healthratebuffdec_var"),F(c.local(11,"::temp4")));		goto 1342
+1342					goto 1343
+1343			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1344
+1344			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1345
+1345			if(!(B(c.local(3,"::temp0"))))	yield 1348	yield 1346
+1350			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("MagickaRateBuffInc")));		goto 1351
+1351			if(!(B(c.local(3,"::temp0"))))	goto 1380	goto 1352
+1352			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1353
+1353			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1354
+1354			if(!(B(c.local(3,"::temp0"))))	goto 1357	yield 1355
+1357			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1358
+1358			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1359
+1359			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1360
+1360			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1361
+1361			if(B(c.local(3,"::temp0")))	goto 1368	yield 1362
+1366	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1367
+1367			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1368
+1368			if(!(B(c.local(3,"::temp0"))))	goto 1373	goto 1369
+1369			write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"MagickaRateBuffDec","::magickaratebuffdec_var")));		goto 1370
+1370			write(c.local(11,"::temp4"),(F(c.local(0,"value")) + F(c.local(11,"::temp4"))));		goto 1371
+1371			write(QuestProperty(c.field("::PSQ_var"),"MagickaRateBuffInc","::magickaratebuffinc_var"),F(c.local(11,"::temp4")));		goto 1372
+1372					goto 1373
+1373			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1374
+1374			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1375
+1375			if(!(B(c.local(3,"::temp0"))))	yield 1378	yield 1376
+1380			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("MagickaRateBuffDec")));		goto 1381
+1381			if(!(B(c.local(3,"::temp0"))))	goto 1433	goto 1382
+1382			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1383
+1383			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1384
+1384			if(!(B(c.local(3,"::temp0"))))	goto 1387	yield 1385
+1387			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1388
+1388			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1389
+1389			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1390
+1390			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1391
+1391			if(B(c.local(3,"::temp0")))	goto 1400	yield 1392
+1398	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1399
+1399			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1400
+1400			if(!(B(c.local(3,"::temp0"))))	goto 1407	goto 1401
+1401			write(c.local(12,"::temp5"),F(QuestProperty(c.field("::PSQ_var"),"MagickaRateBuffInc","::magickaratebuffinc_var")));		goto 1402
+1402			write(c.local(12,"::temp5"),(F(c.local(12,"::temp5")) - F(c.local(0,"value"))));		goto 1403
+1403			write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"MagickaRateBuffDec","::magickaratebuffdec_var")));		goto 1404
+1404			write(c.local(11,"::temp4"),(F(c.local(12,"::temp5")) - F(c.local(11,"::temp4"))));		goto 1405
+1405			write(QuestProperty(c.field("::PSQ_var"),"MagickaRateBuffInc","::magickaratebuffinc_var"),F(c.local(11,"::temp4")));		goto 1406
+1406					goto 1407
+1407			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1408
+1408			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1409
+1409			if(!(B(c.local(3,"::temp0"))))	goto 1412	yield 1410
+1412			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1413
+1413			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1414
+1414			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1415
+1415			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1416
+1416			if(B(c.local(3,"::temp0")))	goto 1422	yield 1417
+1420	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1421
+1421			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1422
+1422			if(!(B(c.local(3,"::temp0"))))	goto 1426	yield 1423
+1424	normal		write(QuestProperty(c.field("::PSQ_var"),"MagickaRateBuffDec","::magickaratebuffdec_var"),F(c.local(11,"::temp4")));		goto 1425
+1425					goto 1426
+1426			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1427
+1427			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1428
+1428			if(!(B(c.local(3,"::temp0"))))	yield 1431	yield 1429
+1433			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("StaminaRateBuffInc")));		goto 1434
+1434			if(!(B(c.local(3,"::temp0"))))	goto 1463	goto 1435
+1435			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1436
+1436			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1437
+1437			if(!(B(c.local(3,"::temp0"))))	goto 1440	yield 1438
+1440			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1441
+1441			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1442
+1442			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1443
+1443			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1444
+1444			if(B(c.local(3,"::temp0")))	goto 1451	yield 1445
+1449	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1450
+1450			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1451
+1451			if(!(B(c.local(3,"::temp0"))))	goto 1456	goto 1452
+1452			write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"StaminaRateBuffDec","::staminaratebuffdec_var")));		goto 1453
+1453			write(c.local(11,"::temp4"),(F(c.local(0,"value")) + F(c.local(11,"::temp4"))));		goto 1454
+1454			write(QuestProperty(c.field("::PSQ_var"),"StaminaRateBuffInc","::staminaratebuffinc_var"),F(c.local(11,"::temp4")));		goto 1455
+1455					goto 1456
+1456			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1457
+1457			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1458
+1458			if(!(B(c.local(3,"::temp0"))))	yield 1461	yield 1459
+1463			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("StaminaRateBuffDec")));		goto 1464
+1464			if(!(B(c.local(3,"::temp0"))))	goto 1516	goto 1465
+1465			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1466
+1466			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1467
+1467			if(!(B(c.local(3,"::temp0"))))	goto 1470	yield 1468
+1470			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1471
+1471			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1472
+1472			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1473
+1473			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1474
+1474			if(B(c.local(3,"::temp0")))	goto 1483	yield 1475
+1481	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1482
+1482			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1483
+1483			if(!(B(c.local(3,"::temp0"))))	goto 1490	goto 1484
+1484			write(c.local(12,"::temp5"),F(QuestProperty(c.field("::PSQ_var"),"StaminaRateBuffInc","::staminaratebuffinc_var")));		goto 1485
+1485			write(c.local(12,"::temp5"),(F(c.local(12,"::temp5")) - F(c.local(0,"value"))));		goto 1486
+1486			write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"StaminaRateBuffDec","::staminaratebuffdec_var")));		goto 1487
+1487			write(c.local(11,"::temp4"),(F(c.local(12,"::temp5")) - F(c.local(11,"::temp4"))));		goto 1488
+1488			write(QuestProperty(c.field("::PSQ_var"),"StaminaRateBuffInc","::staminaratebuffinc_var"),F(c.local(11,"::temp4")));		goto 1489
+1489					goto 1490
+1490			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1491
+1491			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1492
+1492			if(!(B(c.local(3,"::temp0"))))	goto 1495	yield 1493
+1495			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1496
+1496			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1497
+1497			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1498
+1498			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1499
+1499			if(B(c.local(3,"::temp0")))	goto 1505	yield 1500
+1503	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1504
+1504			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1505
+1505			if(!(B(c.local(3,"::temp0"))))	goto 1509	yield 1506
+1507	normal		write(QuestProperty(c.field("::PSQ_var"),"StaminaRateBuffDec","::staminaratebuffdec_var"),F(c.local(11,"::temp4")));		goto 1508
+1508					goto 1509
+1509			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1510
+1510			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1511
+1511			if(!(B(c.local(3,"::temp0"))))	yield 1514	yield 1512
+1516			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("SpeedBuffInc")));		goto 1517
+1517			if(!(B(c.local(3,"::temp0"))))	goto 1546	goto 1518
+1518			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1519
+1519			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1520
+1520			if(!(B(c.local(3,"::temp0"))))	goto 1523	yield 1521
+1523			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1524
+1524			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1525
+1525			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1526
+1526			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1527
+1527			if(B(c.local(3,"::temp0")))	goto 1534	yield 1528
+1532	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1533
+1533			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1534
+1534			if(!(B(c.local(3,"::temp0"))))	goto 1539	goto 1535
+1535			write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"SpeedBuffDec","::speedbuffdec_var")));		goto 1536
+1536			write(c.local(11,"::temp4"),(F(c.local(0,"value")) + F(c.local(11,"::temp4"))));		goto 1537
+1537			write(QuestProperty(c.field("::PSQ_var"),"SpeedBuffInc","::speedbuffinc_var"),F(c.local(11,"::temp4")));		goto 1538
+1538					goto 1539
+1539			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1540
+1540			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1541
+1541			if(!(B(c.local(3,"::temp0"))))	yield 1544	yield 1542
+1546			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("SpeedBuffDec")));		goto 1547
+1547			if(!(B(c.local(3,"::temp0"))))	goto 1599	goto 1548
+1548			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1549
+1549			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1550
+1550			if(!(B(c.local(3,"::temp0"))))	goto 1553	yield 1551
+1553			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1554
+1554			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1555
+1555			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1556
+1556			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1557
+1557			if(B(c.local(3,"::temp0")))	goto 1566	yield 1558
+1564	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1565
+1565			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1566
+1566			if(!(B(c.local(3,"::temp0"))))	goto 1573	goto 1567
+1567			write(c.local(12,"::temp5"),F(QuestProperty(c.field("::PSQ_var"),"SpeedBuffInc","::speedbuffinc_var")));		goto 1568
+1568			write(c.local(12,"::temp5"),(F(c.local(12,"::temp5")) - F(c.local(0,"value"))));		goto 1569
+1569			write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"SpeedBuffDec","::speedbuffdec_var")));		goto 1570
+1570			write(c.local(11,"::temp4"),(F(c.local(12,"::temp5")) - F(c.local(11,"::temp4"))));		goto 1571
+1571			write(QuestProperty(c.field("::PSQ_var"),"SpeedBuffInc","::speedbuffinc_var"),F(c.local(11,"::temp4")));		goto 1572
+1572					goto 1573
+1573			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1574
+1574			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1575
+1575			if(!(B(c.local(3,"::temp0"))))	goto 1578	yield 1576
+1578			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1579
+1579			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1580
+1580			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1581
+1581			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1582
+1582			if(B(c.local(3,"::temp0")))	goto 1588	yield 1583
+1586	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1587
+1587			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1588
+1588			if(!(B(c.local(3,"::temp0"))))	goto 1592	yield 1589
+1590	normal		write(QuestProperty(c.field("::PSQ_var"),"SpeedBuffDec","::speedbuffdec_var"),F(c.local(11,"::temp4")));		goto 1591
+1591					goto 1592
+1592			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1593
+1593			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1594
+1594			if(!(B(c.local(3,"::temp0"))))	yield 1597	yield 1595
+1599			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("FortifyDestructionMult")));		goto 1600
+1600			if(!(B(c.local(3,"::temp0"))))	goto 1627	goto 1601
+1601			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1602
+1602			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1603
+1603			if(!(B(c.local(3,"::temp0"))))	goto 1606	yield 1604
+1606			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1607
+1607			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1608
+1608			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1609
+1609			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1610
+1610			if(B(c.local(3,"::temp0")))	goto 1616	yield 1611
+1614	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1615
+1615			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1616
+1616			if(!(B(c.local(3,"::temp0"))))	goto 1620	yield 1617
+1618	normal		write(QuestProperty(c.field("::PSQ_var"),"FortifyDestructionMult","::fortifydestructionmult_var"),F(c.local(11,"::temp4")));		goto 1619
+1619					goto 1620
+1620			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1621
+1621			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1622
+1622			if(!(B(c.local(3,"::temp0"))))	yield 1625	yield 1623
+1627			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("FortifyIllusionMult")));		goto 1628
+1628			if(!(B(c.local(3,"::temp0"))))	goto 1655	goto 1629
+1629			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1630
+1630			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1631
+1631			if(!(B(c.local(3,"::temp0"))))	goto 1634	yield 1632
+1634			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1635
+1635			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1636
+1636			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1637
+1637			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1638
+1638			if(B(c.local(3,"::temp0")))	goto 1644	yield 1639
+1642	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1643
+1643			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1644
+1644			if(!(B(c.local(3,"::temp0"))))	goto 1648	yield 1645
+1646	normal		write(QuestProperty(c.field("::PSQ_var"),"FortifyIllusionMult","::fortifyillusionmult_var"),F(c.local(11,"::temp4")));		goto 1647
+1647					goto 1648
+1648			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1649
+1649			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1650
+1650			if(!(B(c.local(3,"::temp0"))))	yield 1653	yield 1651
+1655			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("MagicResistanceMult")));		goto 1656
+1656			if(!(B(c.local(3,"::temp0"))))	goto 1683	goto 1657
+1657			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1658
+1658			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1659
+1659			if(!(B(c.local(3,"::temp0"))))	goto 1662	yield 1660
+1662			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 1663
+1663			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 1664
+1664			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1665
+1665			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1666
+1666			if(B(c.local(3,"::temp0")))	goto 1672	yield 1667
+1670	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1671
+1671			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 1672
+1672			if(!(B(c.local(3,"::temp0"))))	goto 1676	yield 1673
+1674	normal		write(QuestProperty(c.field("::PSQ_var"),"MagicResistanceMult","::magicresistancemult_var"),F(c.local(11,"::temp4")));		goto 1675
+1675					goto 1676
+1676			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1677
+1677			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1678
+1678			if(!(B(c.local(3,"::temp0"))))	yield 1681	yield 1679
+1683			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("NPCSuccubusHeight")));		goto 1684
+1684			if(!(B(c.local(3,"::temp0"))))	goto 1699	goto 1685
+1685			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1686
+1686			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1687
+1687			if(!(B(c.local(3,"::temp0"))))	yield 1690	yield 1688
+1699			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("NPCSuccubusButt")));		goto 1700
+1700			if(!(B(c.local(3,"::temp0"))))	goto 1715	goto 1701
+1701			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1702
+1702			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1703
+1703			if(!(B(c.local(3,"::temp0"))))	yield 1706	yield 1704
+1715			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("NPCSuccubusGenitals")));		goto 1716
+1716			if(!(B(c.local(3,"::temp0"))))	goto 1731	goto 1717
+1717			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1718
+1718			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1719
+1719			if(!(B(c.local(3,"::temp0"))))	yield 1722	yield 1720
+1731			write(c.local(3,"::temp0"),(S(c.local(5,"Option")) == RE::BSFixedString("NPCSuccubusScrotum")));		goto 1732
+1732			if(!(B(c.local(3,"::temp0"))))	yield 1747	goto 1733
+1733			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1734
+1734			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1735
+1735			if(!(B(c.local(3,"::temp0"))))	yield 1738	yield 1736
+37	normal		write(c.local(4,"::temp1"),I(QuestProperty(c.field("::PSQ_var"),"PSQSkinColorAlpha","::psqskincoloralpha_var")));		goto 38
+38			write(c.local(11,"::temp4"),static_cast<float>(I(c.local(4,"::temp1"))));		yield 39
+158	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 159
+159			if(!(B(c.local(3,"::temp0"))))	goto 163	yield 160
+163			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 164
+164			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 165
+165			if(!(B(c.local(3,"::temp0"))))	goto 168	yield 166
+168			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 169
+169			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 170
+170			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 171
+171			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 172
+172			if(B(c.local(3,"::temp0")))	goto 177	yield 173
+175	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 176
+176			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 177
+177			if(!(B(c.local(3,"::temp0"))))	yield 180	goto 178
+178			write(QuestProperty(c.field("::PSQ_var"),"WingMaxJumpHeight","::wingmaxjumpheight_var"),F(c.local(0,"value")));		goto 179
+179					yield 180
+181	normal		write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 182
+182			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 183
+183			if(!(B(c.local(3,"::temp0"))))	yield 186	yield 184
+208	normal		write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 209
+209			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 210
+210			if(!(B(c.local(3,"::temp0"))))	yield 213	yield 211
+218	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 219
+219			if(!(B(c.local(3,"::temp0"))))	goto 223	yield 220
+223			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 224
+224			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 225
+225			if(!(B(c.local(3,"::temp0"))))	goto 228	yield 226
+228			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 229
+229			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 230
+230			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 231
+231			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 232
+232			if(B(c.local(3,"::temp0")))	goto 238	yield 233
+236	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 237
+237			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 238
+238			if(!(B(c.local(3,"::temp0"))))	yield 242	yield 239
+240	normal		write(QuestProperty(c.field("::PSQ_var"),"CanFlyingLevel","::canflyinglevel_var"),I(c.local(4,"::temp1")));		goto 241
+241					yield 242
+243	normal		write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 244
+244			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 245
+245			if(!(B(c.local(3,"::temp0"))))	yield 248	yield 246
+280	normal		write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"MaxEnergy","::maxenergy_var")));		goto 281
+281			write(c.local(12,"::temp5"),F(QuestProperty(c.field("::PSQ_var"),"EnergyConsumptionPerMax","::energyconsumptionpermax_var")));		goto 282
+282			write(c.local(12,"::temp5"),(F(c.local(11,"::temp4")) * F(c.local(12,"::temp5"))));		yield 283
+304	normal		write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) == 2));		goto 305
+305			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 306
+306			if(!(B(c.local(3,"::temp0"))))	goto 309	yield 307
+309			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 310
+310			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 311
+311			if(!(B(c.local(3,"::temp0"))))	goto 314	yield 312
+314			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 315
+315			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 316
+316			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 317
+317			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 318
+318			if(B(c.local(3,"::temp0")))	goto 323	yield 319
+321	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 322
+322			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 323
+323			if(!(B(c.local(3,"::temp0"))))	goto 326	goto 324
+324			write(QuestProperty(c.field("::PSQ_var"),"HenshinBuffRateHealth","::henshinbuffratehealth_var"),F(c.local(0,"value")));		goto 325
+325					goto 326
+326			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 327
+327			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 328
+328			if(!(B(c.local(3,"::temp0"))))	yield 331	yield 329
+337	normal		write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) == 2));		goto 338
+338			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 339
+339			if(!(B(c.local(3,"::temp0"))))	goto 342	yield 340
+342			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 343
+343			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 344
+344			if(!(B(c.local(3,"::temp0"))))	goto 347	yield 345
+347			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 348
+348			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 349
+349			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 350
+350			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 351
+351			if(B(c.local(3,"::temp0")))	goto 356	yield 352
+354	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 355
+355			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 356
+356			if(!(B(c.local(3,"::temp0"))))	goto 359	goto 357
+357			write(QuestProperty(c.field("::PSQ_var"),"HenshinBuffRateMagicka","::henshinbuffratemagicka_var"),F(c.local(0,"value")));		goto 358
+358					goto 359
+359			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 360
+360			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 361
+361			if(!(B(c.local(3,"::temp0"))))	yield 364	yield 362
+370	normal		write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) == 2));		goto 371
+371			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 372
+372			if(!(B(c.local(3,"::temp0"))))	goto 375	yield 373
+375			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 376
+376			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 377
+377			if(!(B(c.local(3,"::temp0"))))	goto 380	yield 378
+380			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 381
+381			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 382
+382			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 383
+383			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 384
+384			if(B(c.local(3,"::temp0")))	goto 389	yield 385
+387	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 388
+388			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 389
+389			if(!(B(c.local(3,"::temp0"))))	goto 392	goto 390
+390			write(QuestProperty(c.field("::PSQ_var"),"HenshinBuffRateStamina","::henshinbuffratestamina_var"),F(c.local(0,"value")));		goto 391
+391					goto 392
+392			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 393
+393			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 394
+394			if(!(B(c.local(3,"::temp0"))))	yield 397	yield 395
+1393	normal		write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"MagickaRateBuffInc","::magickaratebuffinc_var")));		goto 1394
+1394			write(c.local(11,"::temp4"),(F(c.local(11,"::temp4")) - F(c.local(0,"value"))));		goto 1395
+1395			write(c.local(12,"::temp5"),F(QuestProperty(c.field("::PSQ_var"),"MagickaRateBuffDec","::magickaratebuffdec_var")));		goto 1396
+1396			write(c.local(12,"::temp5"),(F(c.local(11,"::temp4")) - F(c.local(12,"::temp5"))));		yield 1397
+403	normal		write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) == 2));		goto 404
+404			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 405
+405			if(!(B(c.local(3,"::temp0"))))	goto 408	yield 406
+408			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 409
+409			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 410
+410			if(!(B(c.local(3,"::temp0"))))	goto 413	yield 411
+413			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 414
+414			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 415
+415			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 416
+416			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 417
+417			if(B(c.local(3,"::temp0")))	goto 422	yield 418
+420	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 421
+421			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 422
+422			if(!(B(c.local(3,"::temp0"))))	goto 425	goto 423
+423			write(QuestProperty(c.field("::PSQ_var"),"HenshinBuffRateCarry","::henshinbuffratecarry_var"),F(c.local(0,"value")));		goto 424
+424					goto 425
+425			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 426
+426			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 427
+427			if(!(B(c.local(3,"::temp0"))))	yield 430	yield 428
+1446	normal		write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"StaminaRateBuffDec","::staminaratebuffdec_var")));		goto 1447
+1447			write(c.local(11,"::temp4"),(F(c.local(0,"value")) + F(c.local(11,"::temp4"))));		yield 1448
+436	normal		write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) == 2));		goto 437
+437			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 438
+438			if(!(B(c.local(3,"::temp0"))))	goto 441	yield 439
+441			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 442
+442			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 443
+443			if(!(B(c.local(3,"::temp0"))))	goto 446	yield 444
+446			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 447
+447			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 448
+448			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 449
+449			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 450
+450			if(B(c.local(3,"::temp0")))	goto 455	yield 451
+453	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 454
+454			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 455
+455			if(!(B(c.local(3,"::temp0"))))	goto 458	goto 456
+456			write(QuestProperty(c.field("::PSQ_var"),"SuccubusArmorMagnitude","::succubusarmormagnitude_var"),F(c.local(0,"value")));		goto 457
+457					goto 458
+458			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 459
+459			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 460
+460			if(!(B(c.local(3,"::temp0"))))	yield 463	yield 461
+1476	normal		write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"StaminaRateBuffInc","::staminaratebuffinc_var")));		goto 1477
+1477			write(c.local(11,"::temp4"),(F(c.local(11,"::temp4")) - F(c.local(0,"value"))));		goto 1478
+1478			write(c.local(12,"::temp5"),F(QuestProperty(c.field("::PSQ_var"),"StaminaRateBuffDec","::staminaratebuffdec_var")));		goto 1479
+1479			write(c.local(12,"::temp5"),(F(c.local(11,"::temp4")) - F(c.local(12,"::temp5"))));		yield 1480
+1529	normal		write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"SpeedBuffDec","::speedbuffdec_var")));		goto 1530
+1530			write(c.local(11,"::temp4"),(F(c.local(0,"value")) + F(c.local(11,"::temp4"))));		yield 1531
+527	normal		write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 528
+528			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 529
+529			if(!(B(c.local(3,"::temp0"))))	goto 532	yield 530
+532			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 533
+533			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 534
+534			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 535
+535			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 536
+536			if(B(c.local(3,"::temp0")))	goto 541	yield 537
+539	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 540
+540			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 541
+541			if(!(B(c.local(3,"::temp0"))))	yield 544	goto 542
+542			write(QuestProperty(c.field("::PSQ_var"),"HenshinConsumeEnergy","::henshinconsumeenergy_var"),F(c.local(0,"value")));		goto 543
+543					yield 544
+1559	normal		write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"SpeedBuffInc","::speedbuffinc_var")));		goto 1560
+1560			write(c.local(11,"::temp4"),(F(c.local(11,"::temp4")) - F(c.local(0,"value"))));		goto 1561
+1561			write(c.local(12,"::temp5"),F(QuestProperty(c.field("::PSQ_var"),"SpeedBuffDec","::speedbuffdec_var")));		goto 1562
+1562			write(c.local(12,"::temp5"),(F(c.local(11,"::temp4")) - F(c.local(12,"::temp5"))));		yield 1563
+545	normal		write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 546
+546			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 547
+547			if(!(B(c.local(3,"::temp0"))))	yield 550	yield 548
+634	normal		write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 635
+635			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 636
+636			if(!(B(c.local(3,"::temp0"))))	yield 639	yield 637
+645	normal		write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 646
+646			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 647
+647			if(!(B(c.local(3,"::temp0"))))	yield 650	yield 648
+656	normal		write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 657
+657			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 658
+658			if(!(B(c.local(3,"::temp0"))))	yield 661	yield 659
+667	normal		write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 668
+668			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 669
+669			if(!(B(c.local(3,"::temp0"))))	yield 672	yield 670
+1692	normal		write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1693
+1693			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1694
+1694			if(!(B(c.local(3,"::temp0"))))	yield 1697	yield 1695
+678	normal		write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 679
+679			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 680
+680			if(!(B(c.local(3,"::temp0"))))	yield 683	yield 681
+1708	normal		write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1709
+1709			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1710
+1710			if(!(B(c.local(3,"::temp0"))))	yield 1713	yield 1711
+1724	normal		write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1725
+1725			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1726
+1726			if(!(B(c.local(3,"::temp0"))))	yield 1729	yield 1727
+1740	normal		write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 1741
+1741			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 1742
+1742			if(!(B(c.local(3,"::temp0"))))	yield 1745	yield 1743
+880	normal		write(c.local(13,"PendingAppearanceValue1"),I(c.local(14,"::temp6")));		goto 881
+881			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 882
+882			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 883
+883			if(!(B(c.local(3,"::temp0"))))	goto 886	yield 884
+886			write(c.local(14,"::temp6"),static_cast<int>(kSKSEVersion.pack()));		goto 887
+887			write(c.local(3,"::temp0"),(I(c.local(14,"::temp6")) >= 16777231));		goto 888
+888			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 889
+889			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 890
+890			if(B(c.local(3,"::temp0")))	goto 895	yield 891
+893	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 894
+894			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 895
+895			if(!(B(c.local(3,"::temp0"))))	goto 898	goto 896
+896			write(QuestProperty(c.field("::PSQ_var"),"PSQSkinColor","::psqskincolor_var"),I(c.local(13,"PendingAppearanceValue1")));		goto 897
+897					goto 898
+898			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 899
+899			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 900
+900			if(!(B(c.local(3,"::temp0"))))	yield 903	yield 901
+904	normal		write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 905
+905			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 906
+906			if(!(B(c.local(3,"::temp0"))))	yield 909	yield 907
+925	normal		write(c.local(12,"::temp5"),F(QuestProperty(c.field("::PSQ_var"),"HealthBuffDec","::healthbuffdec_var")));		goto 926
+926			write(c.local(12,"::temp5"),(F(c.local(11,"::temp4")) + F(c.local(12,"::temp5"))));		yield 927
+956	normal		write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"HealthBuffInc","::healthbuffinc_var")));		yield 957
+958	normal		write(c.local(12,"::temp5"),(F(c.local(11,"::temp4")) - F(c.local(12,"::temp5"))));		goto 959
+959			write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"HealthBuffDec","::healthbuffdec_var")));		goto 960
+960			write(c.local(11,"::temp4"),(F(c.local(12,"::temp5")) - F(c.local(11,"::temp4"))));		yield 961
+1014	normal		write(c.local(12,"::temp5"),F(QuestProperty(c.field("::PSQ_var"),"MagickaBuffDec","::magickabuffdec_var")));		goto 1015
+1015			write(c.local(12,"::temp5"),(F(c.local(11,"::temp4")) + F(c.local(12,"::temp5"))));		yield 1016
+1045	normal		write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"MagickaBuffInc","::magickabuffinc_var")));		yield 1046
+1047	normal		write(c.local(12,"::temp5"),(F(c.local(11,"::temp4")) - F(c.local(12,"::temp5"))));		goto 1048
+1048			write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"MagickaBuffDec","::magickabuffdec_var")));		goto 1049
+1049			write(c.local(11,"::temp4"),(F(c.local(12,"::temp5")) - F(c.local(11,"::temp4"))));		yield 1050
+1103	normal		write(c.local(12,"::temp5"),F(QuestProperty(c.field("::PSQ_var"),"StaminaBuffDec","::staminabuffdec_var")));		goto 1104
+1104			write(c.local(12,"::temp5"),(F(c.local(11,"::temp4")) + F(c.local(12,"::temp5"))));		yield 1105
+1134	normal		write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"StaminaBuffInc","::staminabuffinc_var")));		yield 1135
+1136	normal		write(c.local(12,"::temp5"),(F(c.local(11,"::temp4")) - F(c.local(12,"::temp5"))));		goto 1137
+1137			write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"StaminaBuffDec","::staminabuffdec_var")));		goto 1138
+1138			write(c.local(11,"::temp4"),(F(c.local(12,"::temp5")) - F(c.local(11,"::temp4"))));		yield 1139
+1192	normal		write(c.local(12,"::temp5"),F(QuestProperty(c.field("::PSQ_var"),"CarryBuffDec","::carrybuffdec_var")));		goto 1193
+1193			write(c.local(12,"::temp5"),(F(c.local(11,"::temp4")) + F(c.local(12,"::temp5"))));		yield 1194
+1223	normal		write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"CarryBuffInc","::carrybuffinc_var")));		yield 1224
+1225	normal		write(c.local(12,"::temp5"),(F(c.local(11,"::temp4")) - F(c.local(12,"::temp5"))));		goto 1226
+1226			write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"CarryBuffDec","::carrybuffdec_var")));		goto 1227
+1227			write(c.local(11,"::temp4"),(F(c.local(12,"::temp5")) - F(c.local(11,"::temp4"))));		yield 1228
+1280	normal		write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"HealthRateBuffDec","::healthratebuffdec_var")));		goto 1281
+1281			write(c.local(11,"::temp4"),(F(c.local(0,"value")) + F(c.local(11,"::temp4"))));		yield 1282
+1310	normal		write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"HealthRateBuffInc","::healthratebuffinc_var")));		goto 1311
+1311			write(c.local(11,"::temp4"),(F(c.local(11,"::temp4")) - F(c.local(0,"value"))));		goto 1312
+1312			write(c.local(12,"::temp5"),F(QuestProperty(c.field("::PSQ_var"),"HealthRateBuffDec","::healthratebuffdec_var")));		goto 1313
+1313			write(c.local(12,"::temp5"),(F(c.local(11,"::temp4")) - F(c.local(12,"::temp5"))));		yield 1314
+1363	normal		write(c.local(11,"::temp4"),F(QuestProperty(c.field("::PSQ_var"),"MagickaRateBuffDec","::magickaratebuffdec_var")));		goto 1364
+1364			write(c.local(11,"::temp4"),(F(c.local(0,"value")) + F(c.local(11,"::temp4"))));		yield 1365

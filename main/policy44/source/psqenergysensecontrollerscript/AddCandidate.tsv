@@ -1,0 +1,11 @@
+pc	entry	before	cpp	if_true	next
+0	normal		write(c.local(1,"::temp0"),(I(c.field("TargetCount")) >= 24));		goto 1
+1			write(c.local(1,"::temp0"),B(c.local(1,"::temp0")));		goto 2
+2			if(B(c.local(1,"::temp0")))	goto 6	yield 3
+4	normal		write(c.local(1,"::temp0"),(I(c.local(2,"::temp1")) >= 0));		goto 5
+5			write(c.local(1,"::temp0"),B(c.local(1,"::temp0")));		goto 6
+6			write(c.local(1,"::temp0"),B(c.local(1,"::temp0")));		goto 7
+7			if(B(c.local(1,"::temp0")))	goto 11	yield 8
+9	normal		write(c.local(1,"::temp0"),!B(c.local(1,"::temp0")));		goto 10
+10			write(c.local(1,"::temp0"),B(c.local(1,"::temp0")));		goto 11
+11			if(!(B(c.local(1,"::temp0"))))	yield 14	yield 12
