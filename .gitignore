@@ -1,0 +1,12 @@
+/out/
+/inputs/
+/psc06/
+/aura51/Data/
+/lab/h1auto/build/
+__pycache__/
+*.obj
+*.pex
+*.dll
+*.log
+*.zip
+*.7z
