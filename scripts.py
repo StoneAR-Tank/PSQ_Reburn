@@ -59,7 +59,7 @@ def optional():
   d=root/'alternate'/key
   for flag in ['plain','opt']:
    dest=root/'out'/(key+flag)
-   compile(d,[p.name for p in d.glob('*.psc')],[sdk.parent/'ostim-headers',sdk/'legacy',root/'main/papyrus'],dest,[] if flag=='plain' else ['--optimize'])
+   compile(d,['PSQNPCReceipts.psc'] if key=='ostim' else [p.name for p in d.glob('*.psc')],[sdk.parent/'ostim-headers',sdk/'legacy',root/'main/papyrus'],dest,[] if flag=='plain' else ['--optimize'])
    for p in dest.glob('*.pex'):
     for k,v in A.items():
      if Path(k).name.lower()==p.name.lower() and emit(v,p.read_bytes()):print('verified',k,flag)
@@ -116,7 +116,7 @@ def build_standalone():
  vdir=root/'main/papyrus/variants'
  jobs=read('main/papyrus/variants/standalone.json')
  assert len(jobs)==24
- names={n[:-4] for n,_,_ in jobs.values()}
+ names={n[:-4] for n,_,_ in jobs.values()}|{'succubusfeedscript','psqplayeraliasscript'}
  work=root/'out/standalone-src'
  work.mkdir(exist_ok=True)
  for stem in names:
@@ -124,7 +124,9 @@ def build_standalone():
   if not orig.exists():orig=root/'main/papyrus'/(stem+'.psc')
   shutil.copyfile(orig,work/(stem+'.psc'))
  dest=root/'out/standalone-ir'
- compile(work,sorted(n+'.psc' for n in names),[sdk/'legacy',root/'main/papyrus'],dest)
+ callbacks={'psqplayeraliasscript','succubusfeedscript'}
+ compile(work,sorted(n+'.psc' for n in names-callbacks),[sdk/'legacy',root/'main/papyrus'],dest)
+ compile(root/'main/papyrus',sorted(n+'.psc' for n in callbacks),[sdk/'legacy'],dest)
  trees={}
  for n in names:
   path=dest/(n+'.pas')
@@ -140,7 +142,11 @@ def build_standalone():
   compile(work,[n+'.psc'],[sdk/'legacy',root/'main/papyrus'],dest)
   trees[n]=parse((dest/(n+'.pas')).read_text('utf8'))
  removed={n:{x['header'][0].lower() for x in t['object'][0].get('property',[]) if unavailable(x['header'][1])} for n,t in trees.items()}
+ add_callbacks(trees)
  for n in names:standalone(trees[n],removed)
+ for name in ('succubusfeedscript','psqplayeraliasscript'):
+  h=next(v for k,v in A.items() if k.lower()=='11_ostim/scripts/'+name+'.pex')
+  assert emit(h,assemble(trees[name])),name
  for h,(name,template,words) in jobs.items():
   ir=copy.deepcopy(trees[name[:-4]])
   cat=rows[template][2] if template else {}
@@ -150,7 +156,67 @@ def build_standalone():
     for j,x in enumerate(row):
      if x.startswith('"') and unquote(x) in terms:row[j]=json.dumps(terms[unquote(x)],ensure_ascii=False)
   assert emit(h,assemble(ir)),(name,h)
- print('verified standalone',len(jobs))
+ print('verified standalone',len(jobs)+2)
+def add_callbacks(trees):
+ # Compile historical extensions against declarations. Only import the named
+ # functions into the source IR. The shared class owns all saved properties.
+ v=root/'main/papyrus/variants/ostim044'
+ d=root/'out/callbacks';d.mkdir(exist_ok=True)
+ alias='psqplayeraliasscript'
+ feed='succubusfeedscript'
+ (d/(feed+'.psc')).write_bytes((v/'feed.inc').read_bytes())
+ (d/'playersuccubusquestscript.psc').write_text("""ScriptName playersuccubusquestscript Extends Quest Native
+Int Function GetSceneFramework() Native
+Bool Function StartPSQOStimWithCharge044(Actor[] People, Actor ChargeTarget, Float Charge) Native
+Bool Function StartPSQOStimMode045(Actor[] People, String Mode) Native
+""")
+ (d/(alias+'.psc')).write_text((v/'alias.inc').read_text()+'\nFunction PSQOriginal_OnInit()\nEndFunction\nFunction PSQOriginal_OnPlayerLoadGame()\nEndFunction\n')
+ (d/'PSQOStimNPCDrain.psc').write_text((sdk.parent/'ostim-headers/PSQOStimNPCDrain.psc').read_text()+'\nFunction RecordOrgasm(Actor Donor, Int Thread, String Scene) Global Native\n')
+ for name,imports,replace,keep in [
+  (alias,[sdk.parent/'ostim-headers',sdk/'legacy'],'oninit onplayerloadgame registernpcdrain046 psqreleaserole044 psqnpcorgasm046','oninit onplayerloadgame israper'),
+  (feed,[sdk/'legacy',sdk.parent/'ostim-headers'],'fragment_7 choosesex startfeed045 fragment_2 fragment_3 fragment_5','choosesex')]:
+  compile(d,[name+'.psc'],imports,d)
+  tree=trees[name]
+  body=tree['object'][0]['state'][0]['function']
+  public=dict(functions(tree))
+  for key in keep.split():
+   old=public['/'+key]
+   helper=copy.deepcopy(old)
+   helper['header'][0]='PSQOriginal_'+old['header'][0]
+   body.append(helper)
+  additions=dict(functions(parse((d/(name+'.pas')).read_text('utf8'))))
+  for key in replace.split():
+   if '/'+key in public:body.remove(public['/'+key])
+   body.append(additions['/'+key])
+
+def npc44():
+ v=root/'main/papyrus/variants/ostim044'
+ d=root/'out/npc44-src';d.mkdir(exist_ok=True)
+ dest=root/'out/npc44'
+ for f in v.glob('*.decl'):shutil.copyfile(f,d/(f.stem+'.psc'))
+ for n in ['PlayerSuccubusQuestScript','PSQNPCReceipts','PSQSceneQueue']:
+  shutil.copyfile(sdk.parent/'ostim-headers'/(n+'.psc'),d/(n+'.psc'))
+ names=[]
+ for f in v.glob('*.psc.in'):
+  names.append(f.stem)
+  shutil.copyfile(f,d/f.stem)
+ compile(d,sorted(names),[sdk/'legacy',sdk.parent/'ostim-headers',root/'main/papyrus'],dest)
+ terms=json.loads((v/'languages.json').read_bytes())
+ count=0
+ for k,h in A.items():
+  name=Path(k).stem
+  if name.lower()+'.psc' not in {n.lower() for n in names} or 'OStim' not in k:continue
+  tree=parse((dest/(name+'.pas')).read_text('utf8'))
+  if k.startswith('20_Options/'):
+   index=int(k.split('/')[2][-1])-1
+   for _,fn in functions(tree):
+    for row in fn.get('code',[]):
+     for j,x in enumerate(row):
+      if x.startswith('"') and unquote(x) in terms:row[j]=json.dumps(terms[unquote(x)][index],ensure_ascii=False)
+  assert emit(h,assemble(tree)),k
+  count+=1
+ print('verified NPC and lure',count)
+ assert count==7
 if __name__=='__main__':
  if not __debug__:raise SystemExit('Assertions required')
- run();plus();optional();adapters();build_standalone()
+ run();plus();optional();adapters();build_standalone();npc44()

@@ -1,0 +1,4 @@
+ScriptName OMetadata
+int Function GetActionActor(string Id, int Index) Global Native
+int Function GetActionTarget(string Id, int Index) Global Native
+string[] Function GetActionTypes(string Id) Global Native

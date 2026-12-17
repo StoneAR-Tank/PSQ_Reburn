@@ -1,0 +1,10 @@
+Scriptname psqterminatelurescript Extends ActiveMagicEffect
+package Property PSQFishPackage Auto
+Event OnEffectStart(Actor Target, Actor Caster)
+    if Target
+        ActorUtil.RemovePackageOverride(Target, PSQFishPackage)
+        if !PSQOStimBridge.Active(Target)
+            Target.EvaluatePackage()
+        endif
+    endif
+EndEvent
