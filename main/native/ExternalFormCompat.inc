@@ -62,8 +62,8 @@ bool QuestEligible(appearance22::Job& j, RE::PlayerCharacter* player) {
 }
 
 // This spell is private to PSQ. Only its effect calls the parent entry point with a request.
-constexpr auto resumePlugin = "PSQ External Resume.esp";
-constexpr RE::FormID resumeSpell = 0x801;
+constexpr auto resumePlugin = "PSQ PlayerSuccubusQuest.esm";
+constexpr RE::FormID resumeSpell = 0xF041;
 
 bool SceneBlocked(RE::PlayerCharacter* player) {
     auto* data = RE::TESDataHandler::GetSingleton();

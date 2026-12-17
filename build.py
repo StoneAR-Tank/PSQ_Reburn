@@ -5,7 +5,7 @@ import sys
 import os
 
 root = Path(__file__).resolve().parent
-sdk = Path.home() / 'Documents/Codex/psq04-build'
+sdk = Path(os.environ['COMMONLIB_ROOT'])
 lib = sdk/'source/build/windows/x64/release/commonlibsse-ng.lib'
 
 def build_library():
@@ -34,7 +34,7 @@ def build(variant,phase,queue=False):
             native=root/'main/queue'
             if variant=='ostim':
                 macros.append('PSQ_QUEUE_OSTIM=1')
-                inc.append(sdk.parent/'2026-10-27/mod/work/v044-ostim-drain')
+                inc.append(Path(os.environ['OSTIM_ROOT']))
         else:
             run(['cl',*flags,root/'vendor/pugixml.cpp','/Fo'+str(out/'pugixml.obj')])
         run(['cl',*flags,*('/D'+s for s in macros),*('/I'+str(p) for p in inc),native/obj.with_suffix('.cpp').name,'/Fo'+str(obj)])

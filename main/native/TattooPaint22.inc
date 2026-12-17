@@ -367,11 +367,12 @@ struct Overlay : PaintData {
         TattooStyle49 style(j,glow,ratio,inkIndex);
         auto publish=[&]{
             if(!prepared)return;
+            entry.energy=ratio;
             auto& v=entry.expected;
             v[0].String(texture.c_str());v[1].Int(style.tint);v[2].Float(style.opacity);
             v[3].Int(style.glow);v[4].Float(style.intensity);
             std::scoped_lock g(inkNative::mutex);
-            if(pass.stampID==inkCycle.epoch.load())inkNative::leases.insert_or_assign(prefix,entry);
+            if(pass.stampID==inkCycle.epoch.load()){inkNative::leases.insert_or_assign(prefix,entry);if(style.intensity>0)inkPulse::wakeDaily();}
         };
         // Compare the four independent overrides in one VM dispatch. The live
         // texture check remains separate from PSQ's saved ownership receipt.

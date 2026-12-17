@@ -18,7 +18,7 @@ static void noteWing(Job& j){
        live->suit.ids[rc::wing]||!(live->suit.mask&rc::nth(rc::wing)))return;
     if(auto acquired=actualWing(j)){
         live->suit.wingSpell=acquired;
-        SKSE::log::info("{} wingGrant owner={} epoch={} spell={:08X} localMs={:.1f} mode=magicOnly",trace,
+        SKSE::log::info("{} wingGrant owner={} epoch={} spell={:08X} localMs={:.1f} mode=trackedArt",trace,
             j.owner,j.epoch,acquired,1000*live->timing.local);
     }
 }

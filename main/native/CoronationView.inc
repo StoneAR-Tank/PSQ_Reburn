@@ -13,7 +13,7 @@ using Player=RE::PlayerCharacter;
 template<class T> using Ref=RE::NiPointer<T>;
 using Glow=RE::BSTSmartPointer<RE::BSEffectShaderData>;
 using Name=RE::BSFixedString;
-inline constexpr auto esp="PSQ Rose Coronation.esp";
+inline constexpr auto esp="PSQ PlayerSuccubusQuest.esm";
 inline constexpr auto filename="PSQ\\FX\\Coronation\\Rosette.nif";
 inline constexpr auto porcelain="textures\\PSQ\\Coronation\\Porcelain.dds";
 static constexpr auto trace="[PSQ-ROSE]";
@@ -41,7 +41,7 @@ static void scan(){
         for(size_t i=0;i<sounds.size();i++){
             const auto base=std::string("Data/sound/fx/psq/coronation/Rose")+rc::cues[i].name;
             if(!external33::HasResource((base+".wav").c_str())&&!external33::HasResource((base+".xwm").c_str()))continue;
-            sounds[i]=data->LookupForm<RE::BGSSoundDescriptorForm>(rc::cues[i].form,esp);
+            sounds[i]=data->LookupForm<RE::BGSSoundDescriptorForm>(0xF020u + (rc::cues[i].form - 0x800u),esp);
             if(sounds[i])++found;
         }
     }
@@ -123,7 +123,9 @@ static void move(AV* shape,const rc::Draw& x){
     r[1][0]=x.x.y;r[1][1]=x.y.y;r[1][2]=x.z.y;
     r[2][0]=x.x.z;r[2][1]=x.y.z;r[2][2]=x.z.z;
 }
+#include "Aura51.inc"
 struct Rosette : rc::adapter::Fit {
+    Aura51 aura;
     Ref<Node> art;
     rc::adapter::Contacts contacts;
     struct Layer {Ref<Geo> g;const void* shader{};const void* material{};};
@@ -164,7 +166,7 @@ struct Rosette : rc::adapter::Fit {
         return seal>0;
     }
     void detach(){
-        if(!art)return;
+        aura.release();if(!art)return;
         art->SetAppCulled(true);
         if(auto* p=art->parent)p->DetachChild(art.get());
     }
@@ -268,6 +270,8 @@ struct Rosette : rc::adapter::Fit {
         }
         if(suit.director.reverse)rc::sampleReturn(frame,t,mask,poses,gentle?.47f:1.f,rank,&wave,visible);
         else rc::sample(frame,t,mask,poses,0.f,gentle?.47f:1.f,rank,visible,&suit.director);
+        frame[103]={};
+        aura.draw(p,root,t,suit,frame,poses,fit,floor);
         drawZ=frame[0].offset.z;
         for(unsigned k=0;k<rc::none;++k)aimZ[k]=.5f*(poses[k][0].z+poses[k][1].z);
         for(unsigned i=0;i<rc::count;i++){

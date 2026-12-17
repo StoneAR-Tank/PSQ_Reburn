@@ -11,7 +11,7 @@ read=lambda p:json.loads(p.read_bytes())
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 src=w/'main/papyrus'
 sdk=Path(os.getenv('PSQ_PAPYRUS_SDK',w/'papyrus-sdk'))
-compiler=Path(os.getenv('CAPRICA',Path.home()/'Documents/Codex/Tools/Skyrim-AI-Toolkit/tools/Caprica/Caprica.exe'))
+compiler=Path(os.getenv('CAPRICA','Caprica.exe'))
 assert sha(compiler)=='389fef19a803c36342fa7f733c96b6e27ef10fcd0b171af10427e29cbe153ec6'
 imports=read(here/'sdk.json')
 for k,h in imports.items():

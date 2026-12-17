@@ -37,9 +37,11 @@ void stop(){
     }
     current.reset();
 }
-void reset(){stop();sample={};}
+void clearDaily();
+void wakeDaily();
+void reset(){stop();clearDaily();sample={};}
 void frame(std::uint64_t n);
-class Wake {
+template<void (*tick)(std::uint64_t),int interval> class Wake {
     std::mutex mutex;
     std::condition_variable_any changed;
     std::uint64_t next{};
@@ -49,12 +51,12 @@ class Wake {
             changed.wait(lock,cancel,[&]{return next!=0;});
             if(cancel.stop_requested())break;
             const auto id=next;
-            changed.wait_for(lock,cancel,std::chrono::milliseconds(12),[&]{return id!=next;});
+            changed.wait_for(lock,cancel,std::chrono::milliseconds(interval),[&]{return id!=next;});
             if(cancel.stop_requested())break;
             if(id!=next)continue;
             next=0;
             lock.unlock();
-            if(auto* tasks=SKSE::GetTaskInterface())tasks->AddTask([id]{frame(id);});
+            if(auto* tasks=SKSE::GetTaskInterface())tasks->AddTask([id]{tick(id);});
             lock.lock();
         }
     }};
@@ -65,7 +67,7 @@ public:
     }
 };
 void schedule(std::uint64_t n)noexcept{
-    try{static Wake worker;worker.schedule(n);}
+    try{static Wake<frame,12> worker;worker.schedule(n);}
     catch(...){stop();}
 }
 void frame(std::uint64_t n){

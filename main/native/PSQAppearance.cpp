@@ -50,6 +50,8 @@
 #include <cctype>
 #include "../../flight/FlightRuntime.h"
 #include "Rosette.h"
+#include "Aura51.h"
+#include <RE/I/ID.h>
 #include "CoronationSlots.h"
 #include "SmoothPose50.h"
 #include "BoneRouteB04.h"
@@ -353,6 +355,7 @@ constexpr auto record = 'TDSH';
 #include "Accents.inc"
 #include "InkPulse.inc"
 #include "TattooPaint22.inc"
+#include "Daily51.inc"
 #include "SatietyPaint039.inc"
 #include "SceneRoles042.inc"
 #include "TDFEvents66.inc"

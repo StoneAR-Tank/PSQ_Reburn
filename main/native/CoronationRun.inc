@@ -95,7 +95,7 @@ struct Live {
     }
     void cleanup(bool interrupted){
         if(!interrupted&&!anticipating)suit.report(session.key,suit.director.lag);
-        reportBook(suit.recipe,session.key);
+        reportBook(suit.recipe,session.key);rose.aura.stop(interrupted);
         markerSink.disarm(number);suit.release();rose.detach();
         if(anticipating){
             SKSE::log::info("{} leadEnded owner={} epoch={} durationMs={:.1f}",trace,session.key.owner,session.key.epoch,ms(begin));
@@ -132,16 +132,17 @@ struct Live {
                 trace,key.owner,key.epoch,k,timing.local*1000,ms(begin),(timing.local-rc::strike[k])*1000);
         }
     }
+    int mantle=-1;
     void emit(Player* p){
         const auto key=session.key;
         float step=(std::max)(0.f,timing.local-session.t);
         if(reversing){
             session.withdraw(key,timing.local,suit.director,
-                [&](unsigned i,const rc::Cue& cue){sound.play(p,i,cue,session.mask);});
+                [&](unsigned i,const rc::Cue& cue){if(cue.form==0x810)mantle=int(i);else sound.play(p,i,cue,session.mask);});
             return;
         }
         session.advance(key,step,false,
-          [&](unsigned i,const rc::Cue& cue){sound.play(p,i,cue,session.mask);},
+          [&](unsigned i,const rc::Cue& cue){if(cue.form==0x810)mantle=int(i);else sound.play(p,i,cue,session.mask);},
           [&](unsigned group,bool burst){SKSE::log::info("{} owner={} epoch={} {} group={} localMs={:.1f} hasMesh={} lit={} spell={}",
               trace,key.owner,key.epoch,burst?"restoreColor":"bind",group,timing.local*1000,
               bool(suit.director.present&rc::nth(group)),bool(suit.director.lit&rc::nth(group)),bool(suit.director.spell&rc::nth(group)));},&suit.director);
@@ -158,6 +159,10 @@ struct Live {
         measure04(work.cloth,[&]{dress(p);});
         emit(p);
         measure04(work.rose,[&]{rose.draw(p,host,session.t,session.mask,rank,suit.visible,suit);});
+        if(mantle>=0){
+            if(!rose.aura.started[1])sound.play(p,mantle,rc::cues[mantle],session.mask);
+            mantle=-1;
+        }
         // Inspect what the renderer actually submitted, not the due time.
         for(unsigned k=0;k<rc::none;++k){
             const auto bit=rc::nth(k);
@@ -276,10 +281,11 @@ static void tick(uint64_t n){
         auto* ui=RE::UI::GetSingleton();
         if(!ui){close(key,true,"no UI");return;}
         if(ui->GameIsPaused()){
-            if(!run.session.paused)run.sound.pause(true);
+            if(appearance22::inkCycle.epoch.load()&1)run.rose.aura.release();
+            if(!run.session.paused){run.sound.pause(true);run.rose.aura.pause(true);}
             run.session.paused=true;pulse().schedule(n,true);return;
         }
-        if(run.session.paused){run.sound.pause(false);run.session.paused=false;dt=0.f;}
+        if(run.session.paused){run.sound.pause(false);run.rose.aura.pause(false);run.session.paused=false;dt=0.f;}
         auto* p=Player::GetSingleton();
         auto* q=RE::TESForm::LookupByID<RE::TESQuest>(run.questID);
         auto* race=p?p->GetRace():nullptr;
@@ -420,6 +426,7 @@ static bool open(Job& j,RE::TESIdleForm* idle,const std::vector<RE::TESForm*>& s
         run.questID=j.quest->GetFormID();run.raceID=j.race->GetFormID();run.cellID=p->GetParentCell()->GetFormID();
         run.suit.recipe=identifyModels(j,selected);
         run.suit.configure(j,selected,strip);
+        run.rose.aura.configure(j,run.rank,false);
         if(!run.suit.safe||(!prepared&&!run.rose.prepare())||!run.rose.mount(root)){run.rose.detach();return false;}
         run.session.restart(key,run.suit.mask);
         // Probe leaves while the player is fully dressed, then play exactly once.
@@ -470,6 +477,7 @@ static bool openReturn(Job& j,RE::TESIdleForm* idle){
             run.rank=unsigned((std::clamp)(rank->value,1.f,10.f));
         run.questID=j.quest->GetFormID();run.raceID=j.race->GetFormID();run.cellID=p->GetParentCell()->GetFormID();
         prepareReturn(j,run.suit,run.reverseGear);
+        run.suit.wingSpell=actualWing(j);run.rose.aura.configure(j,run.rank,true);
         if(!run.suit.safe||!run.rose.prepare()||!run.rose.mount(root))return false;
         run.session.restart(key,run.suit.mask);
         run.number=++serial;

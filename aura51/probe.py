@@ -1,0 +1,5 @@
+from pathlib import Path
+s=Path('../main/native/Aura51.inc').read_text()
+def cut(a,b):return s[s.index(a):s.index(b,s.index(a))]
+body=cut('    struct Binding','    std::array<Ref')+cut('    void release(){\n        for','    void stop(')+cut('    bool light(','    void paint(')+cut('    static bool contains','    void draw(')+s[s.index('    void wings('):]
+Path('probe.inc').write_text(body.replace('Ref<Property>(p)','g->rt.shaderProperty'))

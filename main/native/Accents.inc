@@ -10,12 +10,12 @@ static void play(RE::FormID cue,float gain,bool vary=false){
         auto* data=RE::TESDataHandler::GetSingleton();
         auto* audio=RE::BSAudioManager::GetSingleton();
         if(!data||!audio)return;
-        auto* sound=data->LookupForm<RE::BGSSoundDescriptorForm>(cue,"PSQ Menu Sounds.esp");
+        auto* sound=data->LookupForm<RE::BGSSoundDescriptorForm>(0xF000u + (cue - 0x800u),"PSQ PlayerSuccubusQuest.esm");
         auto i=cue-0x800;
         if(!sound||!external33::InstalledResource((std::string("Data/sound/fx/psq/velvet/")+samples[i]+".wav").c_str())){
             static std::array<bool,std::size(samples)> warned{};
             if(!std::exchange(warned[i],true))
-                SKSE::log::warn("[PSQ-UI] Missing PSQ Menu Sounds.esp record or WAV, muted {}",samples[i]);
+                SKSE::log::warn("[PSQ-UI] Missing PSQ core menu sound record or WAV, muted {}",samples[i]);
             return;
         }
         RE::BSSoundHandle h;

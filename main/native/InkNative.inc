@@ -34,6 +34,7 @@ struct Data : V2::GetVariant,V2::SetVariant {
     }
 };
 struct Entry {
+    float energy{};
     bool female{};
     std::string node;
     std::array<Data,5> before{},expected{};

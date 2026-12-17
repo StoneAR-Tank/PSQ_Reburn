@@ -2,7 +2,7 @@ from pathlib import Path
 import os, subprocess
 here=Path(__file__).resolve().parent
 vs=Path(os.environ['ProgramFiles(x86)'])/'Microsoft Visual Studio/2022/BuildTools/VC/Auxiliary/Build/vcvars64.bat'
-sdk=Path.home()/'Documents/Codex/psq04-build'
+sdk=Path(os.environ['COMMONLIB_ROOT'])
 common=sdk/'source/third_party/CommonLibSSE-NG'
 lib=sdk/'source/build/windows/x64/release/commonlibsse-ng.lib'
 out=here/'build'
