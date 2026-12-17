@@ -36,12 +36,12 @@ def stage(name,files):
 def main():
  verify(root,load('SOURCE-SHA256.json'))
  verify(deps,load('dependencies.json'))
- if '--reuse-checked-build' not in sys.argv:
-  assert not out.exists()
-  run(sys.executable,'-B','native.py')
-  run('cmd','/c','extra.cmd')
-  run(sys.executable,'-B','papyrus-check/build.py','--settlement','--export-matched')
-  run(sys.executable,'-B','scripts.py')
+ if len(sys.argv)!=1:raise SystemExit('Run without arguments from an empty checkout')
+ assert not out.exists()
+ run(sys.executable,'-B','native.py')
+ run('cmd','/c','extra.cmd')
+ run(sys.executable,'-B','papyrus-check/build.py','--settlement','--export-matched')
+ run(sys.executable,'-B','scripts.py')
  sys.path.insert(0,str(root/'papyrus-check'))
  from contracts import inspect,digest
  refs=load('contracts.json')
@@ -56,13 +56,6 @@ def main():
  gaps={k:h for k,h in fom.items() if h in refs and h not in sources}
  print('PSC',len(sources),'of',len(refs),'gaps',len(gaps),flush=True)
  (out/'missing.json').write_text(json.dumps(gaps,indent=1,ensure_ascii=False),'utf8')
- if gaps:
-  if '--allow-frozen' not in sys.argv:raise RuntimeError('Missing PSC sources. See out/missing.json')
-  assert gaps==load('legacy.json')
-  for h in gaps.values():
-   p=deps/'legacy'/h
-   assert sha(p)==h
-   sources[h]=p
  if not Path('inputs').exists():shutil.copytree(deps/'inputs','inputs')
  verify(root,{k:h for k,h in load('dependencies.json').items() if k.startswith('inputs/')})
  sys.path.insert(0,str(root/'merge051'))
@@ -98,10 +91,18 @@ def main():
  aura=load('aura51/files.json')
  data=root/'aura51/Data'
  verify(data,{k:h for k,h in aura.items() if not k.endswith('.dll')})
+ from routes051 import audit
+ complete=load('Complete.json')
+ assert len(refs)==225 and {v for k,v in fom.items() if k.lower().endswith('.pex')}==set(refs)
+ assert {v for k,v in complete.items() if k.lower().endswith('.pex')}<=set(refs)
+ assert (set(complete.values())|set(fom.values()))-sources.keys()==set(gaps.values())
+ report=audit(fom,complete,deps/'assets',gaps)
+ (out/'routes.json').write_text(json.dumps(report,indent=1))
+ if gaps:raise RuntimeError('Missing PSC sources. See out/missing.json. Both packages blocked.')
  for framework in ['sexlab','ostim']:
   stage('Aura51-'+framework,{k:(out/'aura'/framework/'PSQAppearance.dll' if k.endswith('.dll') else data/k) for k in aura})
  for name in ['FOMOD','Complete']:
   spec=load(name+'.json')
   assert not any(re.search('royalcurve.tri|royaltag.nif|groundgaits',k,re.I) for k in spec)
-  stage(('CHECK-ONLY-' if gaps else '')+name,{k:sources[h] for k,h in spec.items()})
+  stage(name,{k:sources[h] for k,h in spec.items()})
 if __name__=='__main__':main()

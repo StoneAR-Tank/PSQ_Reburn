@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 REG=json.loads(Path(__file__).with_name('registers.json').read_bytes())
-def classic(k,n,f,slots):
+def classic(k,n,f,slots,*,repair_morphs=True):
  script=k[:-4]
  if n not in slots:return
  ops=[r for r in f.get('code',[]) if not r[0].endswith(':')]
@@ -40,7 +40,7 @@ def classic(k,n,f,slots):
  hud50(k,n,f)
  if k=="psqplayeraliasscript.pex":alias54(n,f,slots)
  if k=="succubusheshinnscript.pex" and n=="/oneffectstart":timeline(f)
- if k=="psqaproposrepairscript.pex" and n=="/oneffectstart":apropos(f)
+ if k=="psqaproposrepairscript.pex" and n=="/oneffectstart":apropos(f,repair_morphs)
  if script=="bb_pimpingandplayerquestutil":tdf(n,f,slots)
  if script not in REG or n not in REG[script]:return
  f['local']=slots[n]
@@ -89,7 +89,7 @@ def hud50(k,n,f):
  seq[index:index+1]=[['JUMP','fast50'],['resume50:']]
  seq.extend([['RETURN','None'],['fast50:'],call+[status,*args],['JUMPF',status,'vm50'],['RETURN','None'],['vm50:'],first,['JUMP','resume50']])
 
-def apropos(f):
+def apropos(f,repair_morphs):
  # Preserve the authored event's old save positions for 1.0023 and optional config.
  from dispatch44 import indexed
  ops,edges=indexed(f['code'])
@@ -105,10 +105,10 @@ def apropos(f):
   ['PROPGET','Config','Registry','RepairConfig'],['JUMPF','RepairConfig','fallback'],['PROPGET','WearAndTearEnabled','RepairConfig','::temp2'],['JUMPT','::temp2',label(43)]]
  seq[40]=notice('Apropos 2 的损伤功能已关闭。请在其菜单中开启后再试。')
  seq[18:24]=[['CALLSTATIC','Quest','GetQuest','RegistryQuest','"Apropos2Actors"'],['CAST','Registry','RegistryQuest'],['JUMPT','Registry',label(24)],notice('未找到 Apropos 2 的损伤追踪任务，无法修复损伤。'),ret,['NOP']]
- seq[116:118]=[['JUMP','clearMorphs'],ret]
+ if repair_morphs:seq[116:118]=[['JUMP','clearMorphs'],ret]
  f['code']=[x for j,r in enumerate(seq+[ret]) for x in ([label(j)+':'],r)]
- f['code'].extend([['clearMorphs:'],['CALLMETHOD','ClearWTMorphs','Patient','::nonevar'],ops[116],ret,ret,
-  ['fallback:'],ops[43],['JUMPF','::temp6','unready'],['PROPGET','Config','::temp6','RepairConfig'],['JUMPT','RepairConfig',label(38)],
+ if repair_morphs:f['code'].extend([['clearMorphs:'],['CALLMETHOD','ClearWTMorphs','Patient','::nonevar'],ops[116],ret,ret])
+ f['code'].extend([['fallback:'],ops[43],['JUMPF','::temp6','unready'],['PROPGET','Config','::temp6','RepairConfig'],['JUMPT','RepairConfig',label(38)],
   ['unready:'],notice('暂时读不到 Apropos 2 的损伤设置，请打开其菜单确认设置后再试。'),ret])
 
 def timeline(f):

@@ -122,7 +122,7 @@ def compile_ir(path):
 HERE=Path(__file__).resolve().parent
 LAYOUT=json.loads((HERE/'frame-slots.json').read_bytes())
 
-def lower_ir(path):
+def lower_ir(path,*,repair_morphs=True):
  from dispatch44 import methods,lower,policies,npc_trx,sense
  from copy import deepcopy
  root=compile_ir(path)
@@ -155,7 +155,7 @@ def lower_ir(path):
   f=fs['/onupdate']
   f['code']=[['JUMPT','Finished','done'],f['code'][0],['done:'],['RETURN','None']]
  from classic import classic
- for n,fn in fs.items():classic(k,n,fn,LAYOUT[k])
+ for n,fn in fs.items():classic(k,n,fn,LAYOUT[k],repair_morphs=repair_morphs)
  if k=='playersuccubusquestscript.pex':
   from adapters import wrappers
   wrappers(fs,LAYOUT[k])

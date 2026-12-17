@@ -44,7 +44,7 @@ def run():
      if s.startswith('"') and unquote(s) in cat.get(key,{}):row[j]=json.dumps(cat[key][unquote(s)],ensure_ascii=False)
    if t=='standard':standard(m,fn)
   if not emit(v,assemble(ir)):print('not matched',n,t,v[:8])
- print('confirmed',len(list(out.iterdir())))
+ assert set(rows)<=set(p.name for p in out.iterdir())
 def plus():
  dest=root/'out/plus'
  d=root/'alternate/pplus'
@@ -52,8 +52,8 @@ def plus():
  compile(d,files,[sdk/'pplus',sdk/'legacy',root/'main/papyrus'],dest,['--optimize'])
  for p in dest.glob('*.pex'):
   v=next(v for k,v in A.items() if k.lower()=='21_sexlab_version/pplus/scripts/'+p.name.lower())
-  print(p.name,emit(v,p.read_bytes()))
-if __name__=='__main__':run();plus()
+  assert emit(v,p.read_bytes()),p.name
+
 def optional():
  for key in ['ostim','tdf']:
   d=root/'alternate'/key
@@ -63,4 +63,54 @@ def optional():
    for p in dest.glob('*.pex'):
     for k,v in A.items():
      if Path(k).name.lower()==p.name.lower() and emit(v,p.read_bytes()):print('verified',k,flag)
-if __name__=='__main__':optional()
+
+def adapters():
+ import hashlib
+ vdir='main/papyrus/variants/'
+ variants=read(vdir+'locale.json')
+ assert len(variants)==10
+ def submit(k,p):
+  assert emit(k,p.read_bytes()),p.name
+ temp=root/'out/tdf-source';temp.mkdir(exist_ok=True)
+ dest=root/'out/tdf-build'
+ for name,(expected,changes) in read(vdir+'tdf.json').items():
+  upstream=Path(os.environ['PSQ_DEPS'])/'tdf-src'/name
+  assert hashlib.sha256(upstream.read_bytes()).hexdigest()==expected,name
+  lines=upstream.read_text('utf-8-sig').splitlines()
+  for start,end,replacement in reversed(changes):lines[start:end]=replacement
+  (temp/name).write_text('\n'.join(lines)+'\n','utf8')
+ shutil.copyfile(root/'alternate/tdf/PSQTDFCompat039.psc',temp/'PSQTDFCompat039.psc')
+ disabled='psqaproposrepairscript.psc'
+ shutil.copyfile(root/vdir/'apropos-disabled.psc.in',temp/disabled)
+ imports=[sdk/'legacy',root/'main/papyrus']
+ auto='BB_PlayerAutoWhoreScanner.psc'
+ compile(temp,[auto,disabled],imports,dest)
+ for file in (auto,disabled):
+  p=dest/(file[:-4]+'.pex')
+  h,=[v for k,v in A.items() if (k.startswith('00_Core_Shared/') or '95-TDF-' in k) and k.endswith('/'+p.name)]
+  submit(h,p)
+ scanner=temp/'BB_TDF_Scanner.psc'
+ cn=scanner.read_text('utf8')
+ for h,template in variants.items():
+  name,t,cat=rows[template]
+  if name=='bb_tdf_scanner.pex':
+   text=cn
+   for terms in cat.values():
+    for a,b in terms.items():
+     assert '"'+a+'"' in text
+     text=text.replace('"'+a+'"','"'+b+'"')
+   scanner.write_text(text,'utf8')
+   compile(temp,[scanner.name],imports,dest)
+   submit(h,dest/'BB_TDF_Scanner.pex')
+  else:
+   assert name=='psqaproposrepairscript.pex'
+   ir=lower_ir(asm/'psqaproposrepairscript.pas',repair_morphs=False)
+   for key,fn in functions(ir):
+    for row in fn.get('code',[]):
+     for j,x in enumerate(row):
+      if x.startswith('"') and unquote(x) in cat.get(key,{}):row[j]=json.dumps(cat[key][unquote(x)],ensure_ascii=False)
+   assert emit(h,assemble(ir)),h
+ print('verified 6 TDF + 6 Apropos from sources')
+if __name__=='__main__':
+ if not __debug__:raise SystemExit('Assertions required')
+ run();plus();optional();adapters()

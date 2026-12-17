@@ -9,8 +9,8 @@ This branch backs up code, including the latest Aura51 overlay. It is not a rele
 * alternate includes historical fragments. Incomplete donor functions and G013 overlays are not entire scripts. The historical OStim NPC drain candidate is compiled for comparison but is not accepted as a replacement unless its complete contract matches.
 * merge051/merge.py combines three PSQ plugins with the premerge masters. merge051/archive and release051 preserve historical recipes only. lab/panel/as contains the panel AS sources. The packaging check takes prebuilt SWFs, HKX and other authored art from locked inputs. It does not rebuild that art.
 * aura51/audio.py and masks.py regenerate 8 sounds and 77 textures. Aura is packaged separately for each framework.
-* Strict verification currently stops at 167 of 225 distinct PEX inputs. legacy.json identifies 46 OStim route files, 6 Apropos and 6 TDF files by path and original hash. Do not delete the originals. Never publish a CHECK-ONLY archive as a source build.
-
+* The original 58-variant backlog is recorded in legacy.json for reference only. Twelve Apropos and TDF variants are now built from source, including the disabled adapter. The other 46 variants require matching OStim sources. No historical PEX fallback is accepted.
+* Add original TDF Enhanced Prostitution 2.5.0 BB_TDF_Scanner.psc and BB_PlayerAutoWhoreScanner.psc in tdf-src/ under PSQ_DEPS. Only the PSQ source changes are stored under main/papyrus/variants. Both upstream source SHA-256 values are checked.
 ## Windows setup
 
 Use a short empty checkout, long paths enabled, VS 2022 Build Tools with x64 MSVC supporting /std:c++23preview and Windows SDK, Python 3.13 with Pillow 12.3 and NumPy 2.3.4, and 7-Zip. Use a trusted, separately retained local dependency kit. Never commit it. Set these environment variables in PowerShell, with absolute paths.
@@ -25,12 +25,8 @@ Use a short empty checkout, long paths enabled, VS 2022 Build Tools with x64 MSV
     $env:PYTHONDONTWRITEBYTECODE = '1'
     python -B rebuild.py
 
-The default stops on missing scripts and writes out/missing.json. Never disable assertions. For a comparison only, after this exact failure in the same fresh checkout, run
-
-    python -B rebuild.py --reuse-checked-build --allow-frozen
-
-Or run python -B rebuild.py --allow-frozen in a fresh checkout. No in-place retries on a previously staged build. Treat staging files as read-only because they may be hard links. The fallback requires the exact allowlist and all original hashes. Archive checks cover staging hashes, file inventory and 7z integrity. DLLs and PEX headers can differ between builds. No Skyrim or MO2 launch, deployment or GitHub release is part of this procedure.
+The compiler requires a new checkout. It rejects missing contracts and writes out/missing.json and out/routes.json. Counts per framework are FOMOD covered, blocked, Complete covered and blocked. These are 2,400 offline selection plans and 15 manual default overlays, not runtime tests or exhaustive power sets. Both archives are blocked if any script is missing. Never disable assertions or reuse out/. No deployment is performed.
 
 ## Inputs kept outside Git
 
-dependencies.json pins assets by original content digest, premerge ESM/ESP records, overlay sources, vendor headers and Papyrus SDKs. The private kit also supplies CommonLibSSE-NG headers and matching release static library, DirectXMath, DirectXTK, spdlog, Xbyak, OStim SDK interfaces and Caprica. legacy/ is a separate set of frozen PSQ scripts, not a third-party SDK. FOMOD.json and Complete.json describe the original file layouts. Source verification is backed by SOURCE-SHA256.json. Do not add kit contents, logs, saves or build products here.
+dependencies.json pins assets by original content digest, premerge ESM/ESP records, overlay sources, vendor headers and Papyrus SDKs. The private kit also supplies CommonLibSSE-NG headers and matching release static library, DirectXMath, DirectXTK, spdlog, Xbyak, OStim SDK interfaces and Caprica. Do not supply any legacy PEX files. FOMOD.json and Complete.json describe the original file layouts. Source verification is backed by SOURCE-SHA256.json. Do not add kit contents, logs, saves or build products here.
