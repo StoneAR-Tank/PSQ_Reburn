@@ -223,13 +223,26 @@ struct Wardrobe {
             if(!a||!chosen.contains(a->GetFormID())||protectedIds.contains(a->GetFormID()))continue;
             auto group=unsigned(rc::pieceToGroup[part]);ids[group]=a->GetFormID();mask|=rc::nth(group);
         }
+        if(dsr52::active(j.actor)){
+            for(auto* f:selected)if(f&&!protectedIds.contains(f->GetFormID())){
+                auto i=dsr52::classify(f->As<Armor>());
+                if(i<0)continue;
+                auto group=i==psq::seducer::horns?rc::crown:i==psq::seducer::tail?rc::belt:
+                           i==psq::seducer::wings?rc::wing:rc::wrist;
+                if(!ids[group])ids[group]=f->GetFormID();
+                else if(group==rc::wrist)continue; // also render the gloves
+                mask|=rc::nth(group);
+            }
+            if(dsr52::permitMagic(nullptr,j.actor))mask|=rc::nth(rc::wing);
+        }
         for(auto* f:selected)if(f&&f->As<Armor>()&&!protectedIds.contains(f->GetFormID())&&
             std::find(ids.begin(),ids.end(),f->GetFormID())==ids.end()){
             auto slot=outfitPlanner28::Identify(*RE::TESDataHandler::GetSingleton(),f->As<Armor>());
             // A composite veil and a blindfold can have different ARMA
             // masks. Their PSQ identity, not the first occupied bit, wins.
             if(f==weilong::selectedHead())adornment=f->GetFormID();
-            auto k=f->GetFormID()==adornment?rc::crown:
+            auto k=dsr52::active(j.actor)&&dsr52::classify(f->As<Armor>())==psq::seducer::claws?rc::wrist:
+                f->GetFormID()==adornment?rc::crown:
                 slot.part>=0&&slot.part<6?rc::pieceToGroup[slot.part]:
                 rc::adapter::primary(static_cast<std::uint32_t>(f->As<Armor>()->GetSlotMask().underlying()),rc::chest);
             extra.emplace_back(f->GetFormID(),k);mask|=rc::nth(k);

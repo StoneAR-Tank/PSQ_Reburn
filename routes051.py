@@ -11,6 +11,14 @@ dll='SKSE/Plugins/PSQAppearance.dll'
 mark='SKSE/Plugins/PSQ/OutfitGalleryCompat.enabled'
 def configs(v,res,on):
     return {(0,0):([0] if v&1 else [])+([1] if on else []),(0,1):[min(v,2)],(1,0):[int(v==0)],(2,0):[0] if v==3 else [],(3,0):[int(v!=0)],(4,0):list(range(7)) if v else [],(4,1):[0] if v else [],(5,0):list(range(9)) if v else [],(6,0):list(range(3)) if v else [],(7,0):[res],(8,0):[0] if v&2 else [],(9,0):[0] if on else []}
+# Only cache the pure path join. Priority and collision checks still run
+# for every selected file and every installation route.
+@lru_cache(maxsize=16384)
+def destination(target,tail):
+    path=(target/tail).as_posix()
+    assert path!='.' and '..' not in target.parts and ':' not in path
+    return path.casefold(),path
+
 def resolve(folder,lang='CN',framework='legacy',options=None):
     global active
     xml=doc
@@ -34,6 +42,9 @@ def resolve(folder,lang='CN',framework='legacy',options=None):
             opts=group.findall('plugins/plugin')
             if i==0:
                 chosen=[o for o in opts if o.findtext("conditionFlags/flag[@name='Lang']")==lang]
+            elif page.get('name','').endswith(' · DSR 1.4.1'):
+                assert j==0 and len(opts)==3 and group.get('type')=='SelectExactlyOne'
+                chosen=[opts[options.get('dsr52',0)]]
             elif i==1:
                 chosen=[o for o in opts if o.get('name')=={'legacy':'SexLab 1.63','pplus':'SexLab P+','ostim':'OStim Standalone'}[framework]]
             else:
@@ -53,9 +64,7 @@ def resolve(folder,lang='CN',framework='legacy',options=None):
             target=PurePosixPath(item.get('destination',''))
             rank=int(item.get('priority','0'))
             for source,tail in assets(src,item.tag):
-                path=(target/tail).as_posix()
-                assert path!='.' and '..' not in target.parts and ':' not in path
-                k=path.casefold()
+                k,path=destination(target,tail)
                 if k in result:
                     r,_,alt=result[k]
                     if r>rank:continue

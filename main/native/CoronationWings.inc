@@ -3,7 +3,12 @@ namespace coronation {
 // owns as a receipt. Never traverse, cull or repaint AWU's own render tree.
 static Form actualWing(Job& j){
     auto* p=Player::GetSingleton();
-    if(!p||p!=j.actor||!j.current()||!field(j.q,"HenshinWings"))return 0;
+    if(!p||p!=j.actor||!j.current())return 0;
+    if(dsr52::active(p)&&dsr52::grant(nullptr,0,-1)){
+        auto* spell=dsr52::ds<RE::SpellItem>(0xa77);
+        if(spell&&p->HasSpell(spell))return spell->GetFormID();
+    }
+    if(!field(j.q,"HenshinWings"))return 0;
     auto* saved=j.q->GetVariable("AWUOwnedWing");
     auto* owned=saved&&saved->IsObject()?saved->Unpack<RE::SpellItem*>():nullptr;
     auto* value=AutoField(j.q,"AWUWingID");

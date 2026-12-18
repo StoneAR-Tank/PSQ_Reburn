@@ -14,7 +14,9 @@
     static constexpr std::array transformNames{"变身身形","胸甲","手套","扶她装备","鞋靴","头部","翅膀","尾巴","身体形态"};
     static constexpr std::array transformArt{"body","chest","hands","accessory","feet","horn","wings","tail","shape"};
     static constexpr std::array advancedNames{"加成与能力","触发与消耗","原有配件"};
-    static constexpr std::array advancedCategories{2,3,0};
+    static constexpr int dsrFirst=245;
+    static constexpr std::array advancedCategories{2,3,0,0};
+    bool dsrTab() const {return transformSide==TransformSide::advanced&&advancedSection==3;}
     static constexpr std::array outfitKey{"","TransformPart0","TransformPart2","","TransformPart1","","SwitchWings","TransformPart4",""};
     static constexpr std::array sourceCategory{1,0,0,4,0,0,0,0,4};
 
@@ -141,6 +143,7 @@
         if(transformSide==TransformSide::advanced){
             if(k=="ArmorCurrent" || k=="SuccubusArmorMagnitude")return false;
             if(advancedSection==0 && (row.flags&1) && oneOf(k,{"HenshinBuffRateHealth","HenshinBuffRateMagicka","HenshinBuffRateStamina","HenshinBuffRateCarry"}))return false;
+            if(advancedSection==3)return false;
             if(advancedSection<2)return k!="Header";
             return k=="HideOriginalAccessories";
         }
@@ -176,6 +179,14 @@
         return sidebarClosed?1.f:0.f;
     }
     bool changeTransformSection(int id){
+        if(dsrTab()&&id>=dsrFirst&&id<dsrFirst+psq::seducer::count){
+            const int part=id-dsrFirst;
+            if(part==psq::seducer::body&&!dsr52::safeBase(RE::PlayerCharacter::GetSingleton()))return false;
+            if(!dsr52::edit(part))return false;
+            sheet=0;focus=id;dirty=true;notice.clear();
+            if(!pending){rows.clear();request(Task::draw);}
+            return true;
+        }
         if(id>=inkAreaFirst && id<inkAreaFirst+5 && transformSide==TransformSide::tattoo){
             inkArea=id-inkAreaFirst;sheet=0;notice.clear();focus=id;dirty=true;return true;
         }
@@ -190,6 +201,7 @@
         }else if(id>=subsectionFirst&&id<subsectionFirst+5){
             if(transformSide==TransformSide::advanced){
                 if(id-subsectionFirst>=int(advancedCategories.size()))return false;
+                if(id-subsectionFirst==3&&!dsr52::active(RE::PlayerCharacter::GetSingleton()))return false;
                 advancedSection=id-subsectionFirst;
             }else if(transformSide==TransformSide::tattoo && id-subsectionFirst<3)tattooSection=id-subsectionFirst;
             else if(transformSide==TransformSide::part){
@@ -335,6 +347,36 @@
                 for(int i=0;i<int(advancedNames.size());++i)add("tab",x+(i%2)*(w/2),227+(i/2)*31,w/2-4,28,advancedNames[i],
                     i==advancedSection?"active":"",subsectionFirst+i);
                 y=297;
+                if(dsr52::active(RE::PlayerCharacter::GetSingleton())){
+                    using psq::localization::Display;
+                    add("tab",x+w/2,258,w/2-4,28,Display("DSR · 双形态","DSR · Forms","DSR · 形態","DSR · 雙形態","DSR · 형태"),
+                        dsrTab()?"active":"",subsectionFirst+3);
+                    if(dsrTab()){
+                        constexpr int firstY=303,stepY=40,rowH=35;
+                        const std::array labels{
+                            Display("脸型与发型","Face and hair","顔と髪","臉型與髮型","얼굴과 머리"),
+                            Display("变身身形","Body shape","体型","變身身形","체형"),
+                            Display("恶魔角","Horns","角","惡魔角","뿔"),
+                            Display("尾巴","Tail","尻尾","尾巴","꼬리"),
+                            Display("爪","Claws","爪","爪","발톱"),
+                            Display("翅膀","Wings","翼","翅膀","날개")};
+                        const bool editing=dsr52::canEdit();
+                        for(int i=0;i<psq::seducer::count;++i){
+                            const bool keep=i==psq::seducer::body&&!dsr52::safeBase(RE::PlayerCharacter::GetSingleton());
+                            int pick=keep?psq::seducer::race:dsr52::choice(i);
+                            auto value=pick==psq::seducer::psq?"PSQ":
+                                pick==psq::seducer::off?Display("关闭","Off","オフ","關閉","끄기"):
+                                i==psq::seducer::face?Display("双形态","Dual presets","個別設定","雙形態","개별 설정"):
+                                i==psq::seducer::body?Display("保留原身形","Keep base","元の体型","保留原身形","기본 체형"):"DSR";
+                            bool can=editing&&!keep;
+                            add(can?"option":"disabled",x,firstY+i*stepY,w,rowH,labels[i],value,can?dsrFirst+i:-1);
+                        }
+                        add("helpText",x,549,w,58,editing?
+                            Display("在 RaceMenu 的 DSR 页面分别编辑人类与魅魔形态。","Edit both faces under DSR in RaceMenu.","RaceMenu の DSR で各形態を編集。","在 RaceMenu 的 DSR 頁面分別編輯人類與魅魔形態。","RaceMenu의 DSR에서 각 형태를 편집합니다."):
+                            Display("解除变身后可调整。","Change after reverting.","変身解除後に設定できます。","解除變身後可調整。","변신 해제 후 변경할 수 있습니다."));
+                        return;
+                    }
+                }
             }else {
                 const char* art=transformArt[transformPart];
                 if(transformPart==5 && transformSection>=1){

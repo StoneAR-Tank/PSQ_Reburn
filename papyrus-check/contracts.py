@@ -67,3 +67,33 @@ def resume_contract(data):
         result[key]=[digest((ret,flags,args)),digest(loc),len(ops),
                      bool(ops) and all(o==26 for o,_ in ops)]
     return result
+
+def debug_lines(data):
+    """Normalize string-pool indices solely for verifying line mappings."""
+    import io
+    f=io.BytesIO(data)
+    f.seek(16)
+    def size(n=2):
+        return int.from_bytes(f.read(n),'big')
+    def entry():
+        return f.read(size())
+    for _ in range(3):entry()
+    table=[entry()for _ in range(size())]
+    if not size(1):return []
+    f.read(8)
+    rows=[]
+    for _ in range(size()):
+        key=tuple(table[size()] for _ in range(3))
+        rows.append((key,size(1),tuple(size() for _ in range(size()))))
+    return sorted(rows)
+
+def verify_frontend(asm):
+    """Emit from this build's PSC intermediate representation. The reference
+    executable is a compiler cross-check only. No existing PEX is transformed."""
+    from legacy_backend import source_image
+    emitted=source_image(asm)
+    reference=asm.with_suffix('.pex').read_bytes()
+    assert inspect(emitted)==inspect(reference),asm
+    assert resume_contract(emitted)==resume_contract(reference),asm
+    assert debug_lines(emitted)==debug_lines(reference),asm
+    return emitted

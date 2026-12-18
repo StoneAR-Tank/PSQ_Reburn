@@ -1,4 +1,8 @@
-# PSQ Reburn v0.51 build snapshot
+# PSQ Reburn v0.52
+
+Use [the v0.52 instructions](REBUILD052.md) and run `python -B rebuild052.py` in an empty working copy with all pinned dependencies. This revision includes Aura51 in both frameworks and adds the optional Daedra Seducers Redux 1.4.1 adapter. The previous recipes below document the v0.51 input layout. Use the original v0.51 source snapshot to rebuild that release.
+
+## Historical v0.51 build snapshot
 
 This source snapshot includes the v0.51 scripts, native plugins, merge tools and separate Aura51 overlay. Keep the locked art and external SDKs separately.
 

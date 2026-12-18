@@ -25,6 +25,8 @@ static int PlanRose31(Job& j,bool headOnly,unsigned form=0,unsigned expectedSlot
     auto* crown=j.prop<Armor>("PSQSuccubusHorns");
     auto* adornment=weilong::selectedHead();
     auto* wings=j.prop<Armor>("PSQSuccubusWings");
+    if(dsr52::active(j.actor)&&dsr52::choice(psq::seducer::horns)==psq::seducer::race)
+        crown=dsr52::style(psq::seducer::horns);
     const bool dynamic=j.integer("AWUWingID")!=0||j.prop<RE::SpellItem>("AWUOwnedWing");
     Mask reserved=lane::slot52;
     for(auto key:{"PlayerHumanSchlong","PlayerSuccubusSchlong","OrgSlot52",

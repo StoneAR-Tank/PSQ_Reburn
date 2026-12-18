@@ -126,7 +126,7 @@ Task ReadExactSlots50(Job& j,Forms& slots,Forms& worn,bool full) {
 Task Publish31(Job& j) {
     const auto started=Clock31::now();
     const auto split=std::find(j.packet.begin(),j.packet.end(),nullptr);
-    if (split==j.packet.end() || split-j.packet.begin()>7 ||
+    if (split==j.packet.end() || split-j.packet.begin()>(dsr52::active(j.actor)?8:7) ||
         std::find(split+1,j.packet.end(),nullptr)!=j.packet.end() || !PlanCurrent31(j)) co_return -1;
     Published31 next{j.quest,j.race,j.owner,j.epoch,j.family,j.option,
         Forms(j.packet.begin(),split),Forms(split+1,j.packet.end())};
@@ -441,6 +441,19 @@ Task Pump31(Job& j,int group,int start,float stageClock=0,EntryPrelude31* prelud
 #include "Finish32.inc"
 #include "Strip32.inc"
 #include "Entry32.inc"
+static Task DaedraStage52(Job& j,bool target,bool settled){
+    if(!j.current())co_return -1;
+    if(!dsr52::active(j.actor))co_return 1;
+    auto ds=dsr52::controller();
+    if(!dsr52::has(ds,"PSQApply052"))co_return 1;
+    auto start=Clock31::now();
+    auto receipt=co_await j.method(ds,"PSQApply052",target,j.owner,j.epoch,settled);
+    int status=receipt.IsInt()?receipt.GetSInt():-1;
+    SKSE::log::info("[PSQ-DSR] owner={} epoch={} entering={} settled={} result={} ms={:.2f}",j.owner,j.epoch,target,settled,status,Ms31(start,Clock31::now()));
+    if(!j.current())co_return -1;
+    // A missing face is a cosmetic failure, never a second transaction.
+    co_return 1;
+}
 Task Stages31(Job& j) {
     if(!j.fx || !j.q || !j.current())co_return -1;
     std::vector<int> cursor;
@@ -497,6 +510,7 @@ Task Stages31(Job& j) {
                 coronation::beforeStrip(j);
                 auto* clock=j.fx->GetVariable("TransformStageClock");
                 result=co_await Pump31(j,3,0,clock && clock->IsFloat()?clock->GetFloat():0.f);
+                if(result==1&&dsr52::active(j.actor)&&(co_await DaedraStage52(j,true,false))<0)co_return -1;
                 if(result==1&&j.rosePlayed&&PrimeRose31(j,true)<0)co_return -1;
                 break;
             }
@@ -515,6 +529,10 @@ Task Stages31(Job& j) {
                     if((co_await coronation::joinDressing(j))<0)co_return -1;
                 }
                 result=co_await Pump31(j,5,0);
+                if(result==1&&dsr52::active(j.actor)){
+                    if((co_await DaedraStage52(j,true,true))<0)co_return -1;
+                    if(j.rosePlayed)coronation::noteWing(j);
+                }
                 if(result==1&&j.rosePlayed)coronation::observeGear(j);
                 break;
             }
@@ -539,10 +557,13 @@ Task Stages31(Job& j) {
                     if((co_await coronation::gate(j,coronation::handbackTime(j)))!=1)co_return -1;
                     coronation::beforeRestore(j);
                 }
+                if(dsr52::active(j.actor)&&(co_await DaedraStage52(j,false,false))<0)co_return -1;
                 result=co_await Finish31(j,50); break;
             case 4: result=co_await Finish31(j,60,cursor[2]!=0,cursor[3]!=0); break;
             case 5: result=(co_await Pump31(j,0,60))>=0; break;
-            case 6: result=co_await Finish31(j,70); break;
+            case 6:
+                if(dsr52::active(j.actor)&&(co_await DaedraStage52(j,false,true))<0)co_return -1;
+                result=co_await Finish31(j,70); break;
             default: co_return -1;
             }
         }

@@ -38,7 +38,7 @@ def build(s,removed):
  def names(f):return set(re.findall(r'(?mi)^(?:\w+(?:\[\])? )?(?:function|event) (\w+)\(',f.lower()))
  for field in layer(43)['object'][0]['variable']:
   if field['header'][0].lower() in ['psqostimowner','psqostimthread','psqostimtoken','psqostimending']:obj['variable'].append(field)
- for k in set(re.findall('self.psqoriginal_(\\w+)',frag.lower()))|{'onupdate'}:
+ for k in sorted(set(re.findall('self.psqoriginal_(\\w+)',frag.lower()))|{'onupdate'}):
   old=copy.deepcopy(fs['/'+k]);old['header'][0]='PSQOriginal_'+old['header'][0]
   fs['/psqoriginal_'+k]=old
  def use(i,keys):

@@ -9,6 +9,7 @@ unsigned world{};
 std::atomic_uint changes{};
 
 void Revert(SKSE::SerializationInterface*) {
+    dsr52::reset();
     scarlet::set({});
     std::scoped_lock guard(reserveLock);
     reserve = 0;
@@ -20,6 +21,9 @@ void Revert(SKSE::SerializationInterface*) {
     psq::drain::resetState();
 }
 void Save(SKSE::SerializationInterface* serialization) {
+    const auto ds=dsr52::get();
+    if((ds.profile||ds.grants||ds.parts!=psq::seducer::Settings{}.parts) &&
+       !serialization->WriteRecord(dsr52::record,1,ds))SKSE::log::warn("[PSQ-DSR] settings not saved");
     if(auto value=scarlet::get();value!=psq::scarlet::State{} && !serialization->WriteRecord(scarlet::record,scarlet::version,value))SKSE::log::error("[PSQ-UI] Could not save panel settings");
     std::scoped_lock guard(reserveLock);
     if (reserve && !serialization->WriteRecord(record, 1, reserve))
@@ -37,6 +41,12 @@ void Load(SKSE::SerializationInterface* serialization) {
     Revert(serialization);
     std::uint32_t type, version, length;
     while (serialization->GetNextRecordInfo(type, version, length)) {
+        if(type==dsr52::record){
+            psq::seducer::Settings state{};
+            if(version==1&&length==sizeof(state)&&serialization->ReadRecordData(&state,length)==length&&state.valid())
+                dsr52::set(state);
+            continue;
+        }
         if(type==scarlet::record){
             psq::scarlet::State value;
             const bool known=(version==1 && length==offsetof(psq::scarlet::State,wheel)) || (version==psq::scarlet::version && length==sizeof(value));

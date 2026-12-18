@@ -1,0 +1,40 @@
+Int Function PSQEditor052()
+    If PSQDSR052.Active(_playerActor)
+        Return PSQDSR052.DisplayForm(_playerActor)
+    EndIf
+    Return StateController.GetIndex()
+EndFunction
+
+Function PSQClose052()
+    StateController.dsRaceMenuOpen = False
+    Int actual = PSQDSR052.WorldForm(_playerActor)
+    Int shown = PSQDSR052.DisplayForm(_playerActor)
+    If actual >= 0 && shown >= 0 && PSQDSR052.Valid(_playerActor,0,0)
+        StateController.PSQFace052(shown,actual,True,False,0,0)
+        If actual == 1
+            StateController.EnableAgression()
+        EndIf
+    EndIf
+    PSQDSR052.FinishEditor()
+    updateLock = False
+EndFunction
+
+Function PSQEdit052(String callback, Int value)
+    If updateLock || !UI.IsMenuOpen(RACESEX_MENU) || !PSQDSR052.Valid(_playerActor,0,0)
+        Return
+    EndIf
+    If callback == DS_FORM_STATE_CALLBACK && value >= 0 && value <= 1
+        Int origin = PSQDSR052.DisplayForm(_playerActor)
+        If origin != value && PSQDSR052.Source(0) == 1
+            updateLock = True
+            StateController.PSQFace052(origin,value,True,True,0,0)
+            updateLock = False
+        EndIf
+    ElseIf callback == DS_HORN_CALLBACK && value >= 0 && value < HornsFormList.GetSize()
+        StateController.dsHornsStyle = HornsFormList.GetAt(value) as Armor
+    ElseIf callback == DS_TAIL_CALLBACK && value >= 0 && value < TailFormList.GetSize()
+        StateController.dsTailStyle = TailFormList.GetAt(value) as Armor
+    ElseIf callback == DS_CLAW_CALLBACK && value >= 0 && value < ClawFormList.GetSize()
+        StateController.dsClawStyle = ClawFormList.GetAt(value) as Armor
+    EndIf
+EndFunction

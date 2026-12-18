@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys,subprocess,tempfile,json,hashlib,shutil,os
 from legacy_backend import lower_ir,LAYOUT,assemble,parse
-from contracts import inspect, calls, resume_contract
+from contracts import inspect, calls, resume_contract, verify_frontend
 from branch_check import counts as branches
 if not __debug__:raise RuntimeError('Validation requires assertions')
 here=Path(__file__).resolve().parent
@@ -45,6 +45,10 @@ with tempfile.TemporaryDirectory(dir=build) as tmp:
  outputs={p.name.lower():p for p in out.glob('*.pex')}
  assert outputs.keys()==baseline.keys()
  dest=root/'legacy-layout';dest.mkdir()
+ for k in sorted(outputs.keys()-set(LAYOUT)):
+  p=dest/outputs[k].name
+  with p.open('xb') as f:f.write(verify_frontend(outputs[k].with_suffix('.pas')))
+  outputs[k]=p
  for k in LAYOUT:
   ir=outputs[k].with_suffix('.pas')
   # Validate unmodified frontend lowering before applying compatibility rules.

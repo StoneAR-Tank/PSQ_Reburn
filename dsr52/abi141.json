@@ -1,0 +1,6 @@
+{
+  "DaedraSeducersStateController": {"schema":"ab7a0398d494a4702339abb8e501394c2b05e426e2d914b46094bb2746581875","layout":{"variable":[38,5,21,31,0,35,17,9,13,6,29,23,24,11,15,10,37,16,1,12,20,28,14,22,7,27,2,26,8,19,33,4,34,30,32,25,3,18,36],"property":[18,5,21,57,54,23,28,7,45,30,50,38,44,32,19,14,20,39,46,15,29,24,16,40,22,6,25,0,11,13,41,27,49,26,43,56,33,37,4,8,48,1,2,58,55,52,3,34,31,47,10,17,35,9,53,51,12,36,42],"state":[0,2,1]}},
+  "DaedraSeducersWingStateController": {"schema":"5eead3d9083260d7e0a7a916b3194298d6d67d6d535625e3e61dbe2ecc86e028","layout":{"variable":[13,5,4,6,15,7,16,12,0,14,8,10,11,3,9,2,1],"property":[23,6,14,25,10,3,4,24,20,7,18,9,22,2,11,21,5,8,13,17,1,0,19,15,12,16],"state":[0,1,2]}},
+  "DaedraSeducersRaceMenu": {"schema":"e0a99071037981d010defc8fcc858d508bc6e9b9409b3f6aad42822263c39624","layout":{"variable":[10,0,11,6,5,3,2,8,1,9,7,4],"property":[6,15,8,4,10,12,11,3,14,7,2,16,17,1,18,9,13,5,0],"state":[0]}},
+  "DaedraSeducersRaceMenu_MagicEffect": {"schema":"eeb2bed049661245e9af9e79c96fa760fba9e93306be827f7899fb2cdcad38c9","layout":{"variable":[0],"property":[0],"state":[0]}}
+}

@@ -21,8 +21,10 @@ std::vector<int> ReadOutfitPolicy29(RE::StaticFunctionTag* tag, RE::Actor* actor
     const auto checked = Clock::now();
     const int family = IsUBEActor(tag, actor);
     if (family < 0) return {};  // The compatibility script handles leveled actors and compacted UBE records.
-    const bool preserveBody = family == 1 || mode == 1 || (mode != 2 && !VanillaRace(planned->GetFormID()));
-    const bool preserveHead = mode == 1 || (family == 0 && preserveBody);
+    const bool managed=dsr52::active(actor);
+    const bool preserveBody=family==1||mode==1||(mode!=2&&(managed?
+        !dsr52::safeBase(actor):!VanillaRace(planned->GetFormID())));
+    const bool preserveHead=mode==1||(managed?dsr52::dual(actor):(family==0&&preserveBody));
     if (outfitPlanner28::Diagnostics(script)) {
         const auto finished = Clock::now();
         SKSE::log::info("[PSQ-PERF] outfit.policy29 owner={} epoch={} family={} preserveBody={} preserveHead={} guardMs={:.3f} classificationMs={:.3f}",

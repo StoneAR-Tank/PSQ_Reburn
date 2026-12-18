@@ -1,0 +1,52 @@
+; Physical wings are normal PSQ ledger parts. Never change their record flags,
+; grant a second copy, or change the player's global jump setting.
+Function PSQWing052(Bool target)
+    If !PSQDSR052.Grounded()
+        PSQDSR052.Defer()
+        Return
+    EndIf
+    Bool chosen = target && PSQDSR052.Source(5) == 1 && dsWingSelectedStyle && !dsWingSelectedStyle.HasKeyword(EmptyWingKeyword)
+    Bool magical = chosen && PSQDSR052.PermitMagic(PlayerRef)
+    If magical && EquipWingsSpell && !PlayerRef.HasSpell(EquipWingsSpell)
+        Int before = EquipWingsSpell.GetNumEffects()
+        If before == 2 && EquipWingsSpell.GetNthEffectMagicEffect(1) != dsWingSelectedStyle
+            MagicEffect previous = EquipWingsSpell.GetNthEffectMagicEffect(1)
+            If previous && WingMagicKeyword && previous.HasKeyword(WingMagicKeyword) && WingsFormList && WingsFormList.HasForm(previous)
+                ClearWingMagicEffect()
+            EndIf
+        EndIf
+        If EquipWingsSpell.GetNumEffects() == 1
+            AddSelectedEffectToWings()
+        EndIf
+        If EquipWingsSpell.GetNumEffects() == 2 && EquipWingsSpell.GetNthEffectMagicEffect(1) == dsWingSelectedStyle
+            If PlayerRef.AddSpell(EquipWingsSpell,False)
+                PSQDSR052.Grant(0,1)
+            EndIf
+        EndIf
+    ElseIf !magical && EquipWingsSpell && PSQDSR052.Grant(0,-1)
+        PlayerRef.RemoveSpell(EquipWingsSpell)
+        PSQDSR052.Grant(0,0)
+    EndIf
+    Bool present = magical && EquipWingsSpell && PlayerRef.HasSpell(EquipWingsSpell) && EquipWingsSpell.GetNumEffects() == 2 && EquipWingsSpell.GetNthEffectMagicEffect(1) == dsWingSelectedStyle
+    Armor wing = dsWingSelectedStyle as Armor
+    present = present || (chosen && wing && PlayerRef.IsEquipped(wing))
+    If present
+        If NoFallDamageSpell && !PlayerRef.HasSpell(NoFallDamageSpell)
+            If PlayerRef.AddSpell(NoFallDamageSpell,False)
+                PSQDSR052.Grant(1,1)
+            EndIf
+        EndIf
+        If GetState() != STATE_WINGS_EQUIPPED
+            GoToState(STATE_WINGS_EQUIPPED)
+        EndIf
+    Else
+        If PSQDSR052.Grant(1,-1)
+            PlayerRef.RemoveSpell(NoFallDamageSpell)
+            PSQDSR052.Grant(1,0)
+        EndIf
+        If GetState() != STATE_WINGS_HIDDEN
+            GoToState(STATE_WINGS_HIDDEN)
+        EndIf
+    EndIf
+    dsStateChanging = False
+EndFunction

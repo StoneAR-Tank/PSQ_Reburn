@@ -67,6 +67,7 @@ void ReconcileTransformTattoo(bool afterLoad=false){
 
 struct InkEditor final : RE::BSTEventSink<RE::MenuOpenCloseEvent>{
     RE::BSEventNotifyControl ProcessEvent(const RE::MenuOpenCloseEvent* e,RE::BSTEventSource<RE::MenuOpenCloseEvent>*) override{
+        if(e && e->menuName==RE::RaceSexMenu::MENU_NAME)dsr52::menu(e->opening);
         if(e && e->menuName==RE::RaceSexMenu::MENU_NAME && inkCycle.menu(e->opening)){
             inkPulse::reset();
             resetPlayerReceipt();

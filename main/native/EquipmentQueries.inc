@@ -52,7 +52,7 @@ psq::equipment::Item DescribeArmor(RE::TESObjectARMO* armor) {
 std::vector<std::int32_t> PlanOutfitDifference(RE::StaticFunctionTag*, std::vector<RE::TESObjectARMO*> parts,
     std::vector<bool> enabled, std::vector<RE::TESForm*> originals, std::vector<RE::TESForm*> protectedItems,
     bool replaceHead, bool hideAccessories, bool diagnostics) {
-    if (!IsReady(nullptr) || (parts.size() != 6 && parts.size() != 7) || enabled.size() != parts.size()) return {};
+    if (!IsReady(nullptr) || (parts.size() != 6 && parts.size() != 7 && !(parts.size()==8 && dsr52::active(RE::PlayerCharacter::GetSingleton()))) || enabled.size() != parts.size()) return {};
     std::vector<psq::equipment::Item> selected(parts.size());
     for (std::size_t i = 0; i < selected.size(); ++i)
         if (enabled[i]) selected[i] = DescribeArmor(parts[i]);

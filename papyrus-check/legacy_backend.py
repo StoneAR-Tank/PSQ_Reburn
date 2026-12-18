@@ -1,5 +1,5 @@
 """Skyrim 3.2 compiler backend for Caprica --dump-asm from PSC. No PEX input."""
-import re,struct,json
+import os,re,struct,json
 from pathlib import Path
 OPS="""NOP IADD FADD ISUBTRACT FSUBTRACT IMULTIPLY FMULTIPLY IDIVIDE FDIVIDE IMOD NOT INEGATE FNEGATE ASSIGN CAST COMPAREEQ COMPARELT COMPARELTE COMPAREGT COMPAREGTE JUMP JUMPT JUMPF CALLMETHOD CALLPARENT CALLSTATIC RETURN STRCAT PROPGET PROPSET ARRAYCREATE ARRAYLENGTH ARRAYGETELEMENT ARRAYSETELEMENT ARRAYFINDELEMENT ARRAYRFINDELEMENT""".split()
 ARITY=(0,3,3,3,3,3,3,3,3,3,2,2,2,2,2,3,3,3,3,3,1,2,2,3,2,3,1,3,3,3,2,2,3,3,4,4)
@@ -15,7 +15,7 @@ def tokens(line):
  return re.findall(r'"(?:[^"\\]|\\.)*"|[^\s"]+',line)
 def unquote(s):
  return re.sub(r'\\(.)',lambda m:{'n':'\n','t':'\t','r':'\r','"':'"','\\':'\\'}[m[1]],s[1:-1])
-def parse(s):
+def parse(s,source_lines=False):
  root={};stack=[root]
  for line in s.splitlines():
   line=line.strip()
@@ -24,6 +24,9 @@ def parse(s):
    stack[-1]['code']=[];continue
   if line=='.endCode':continue
   if not line.startswith('.'):
+   if source_lines:
+    loc=re.search(r'\s+;@line ([0-9]+)$',line)
+    if loc:stack[-1].setdefault('lines',[]).append(int(loc[1]))
    stack[-1]['code'].append(tokens(re.sub(r'\s+;@line [0-9]+$','',line)))
    continue
   key,*rest=tokens(line[1:])
@@ -31,7 +34,9 @@ def parse(s):
    x={'header':rest}
    stack[-1].setdefault(key,[]).append(x)
    stack.append(x)
-  elif key in ('endObject','endState','endFunction','endProperty','endVariable'):stack.pop()
+  elif key in ('endObject','endState','endFunction','endProperty','endVariable'):
+   if source_lines and key=='endFunction' and not stack[-1].get('code'):stack[-1]['lines']=[]
+   stack.pop()
   elif key in ('param','local','flag'):stack[-1].setdefault(key,[]).append(rest)
   else:stack[-1][key]=rest
  assert len(stack)==1 and len(root['object'])==1
@@ -82,7 +87,24 @@ def assemble(root):
  fl=rows(ref(name)+bytes([int(bit)]) for name,bit in root.get('flag',[]))
  key=ref(h[0]);body=ref((h[1:] or [''])[0])+doc(o)+flags(o)+ref((o['autoState'] or [''])[0])
  body+=rows(map(variable,o.get('variable',[])))+rows(map(prop,o.get('property',[])))+rows(map(state,o['state']))
- return bytes.fromhex('fa57c0de03020001')+struct.pack('>Q',int(root['compileTime'][0]))+string(h[0]+'.psc')+string('')+string('')+rows(map(string,pool))+bytes([0])+fl+u(1)+key+struct.pack('<I',len(body))+body
+ # Only unmodified compiler IR has a one-to-one line table. Do not infer
+ # line numbers for legacy layouts, where lowering changes the instructions.
+ debug=[]
+ def lines(f,state,identifier,kind):
+  if 'lines' not in f:return
+  assert len(f['lines'])==sum(not row[0].endswith(':') for row in f.get('code',[]))
+  debug.append(key+ref(state)+ref(identifier)+bytes([kind])+rows(u(k) for k in f['lines']))
+ for p in o.get('property',[]):
+  for f in p.get('function',[]):lines(f,'',p['header'][0],{'get':1,'set':2}[f['header'][0]])
+ for block in o.get('state',[]):
+  for f in block.get('function',[]):lines(f,(block['header'] or [''])[0],f['header'][0],0)
+ db=bytes([1])+struct.pack('>Q',int(root['modifyTime'][0]))+rows(debug) if debug else bytes([0])
+ time=int(os.environ.get('PSQ_BUILD_EPOCH',root['compileTime'][0]))
+ return bytes.fromhex('fa57c0de03020001')+struct.pack('>Q',time)+string(h[0]+'.psc')+string('')+string('')+rows(map(string,pool))+db+fl+u(1)+key+struct.pack('<I',len(body))+body
+
+def source_image(asm):
+ """Compile a PSC's unmodified front-end output with portable debug metadata."""
+ return assemble(parse(asm.read_text('utf8'),source_lines=True))
 
 def functions(root):
  for state in root['object'][0]['state']:

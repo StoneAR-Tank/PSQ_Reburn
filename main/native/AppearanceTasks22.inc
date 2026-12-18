@@ -269,6 +269,7 @@ void FinishDrive(const std::shared_ptr<Job>& j) {
         }
         return;
     }
+    if(j->action==stages31 && j->status!=2 && j->status!=1)dsr52::abort(j->owner,j->epoch);
     if(j->action==stages31 && j->status!=2 && (j->option||j->roseReturn))
         coronation::cancel(j->owner,j->epoch,"stage terminal");
     ReportTaskResult(*j,j->status);
@@ -475,6 +476,7 @@ int Poll(RE::StaticFunctionTag*,int id,RE::TESQuest* quest,int owner,int epoch){
         // Do not leave an armed effect or a suspended edit alive through an
         // alias when its owner timed out before the ordinary FinishDrive.
         cancelled->task.reset();
+        if(cancelled->action==stages31)dsr52::abort(cancelled->owner,cancelled->epoch);
         if(cancelled->action==stages31 && (cancelled->option || cancelled->roseReturn))
             coronation::cancel(cancelled->owner,cancelled->epoch,"stage cancelled");
         ReportTaskResult(*cancelled,result);

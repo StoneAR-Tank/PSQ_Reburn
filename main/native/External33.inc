@@ -101,6 +101,8 @@ int RacePolicy(Tag*,RE::Actor* actor,int mode,int kind) {
         actor->extraList.GetByType<RE::ExtraLeveledCreature>()) return -1;
     if (kind < 0 || kind > 2) return -1;
     if (mode == 1 || (kind == 2 && Beast(race))) return 1;
+    if(dsr52::active(actor))return psq::seducer::preserve(kind,mode,dsr52::dual(actor),dsr52::preserveBody(actor),
+        dsr52::customSkin(actor),IsUBEActor(nullptr,actor)!=0);
     return Preserve(kind,mode,IsUBEActor(nullptr,actor),outfitPolicy29::VanillaRace(race->GetFormID()),
         false,base->GetSex()==RE::SEX::kFemale);
 }
@@ -172,6 +174,7 @@ String FlightStatus33(Tag*,int awu) {
 int Airborne(Tag*,RE::TESQuest*) {
     auto* player=RE::PlayerCharacter::GetSingleton();
     if (!player || !player->Is3DLoaded() || !player->GetCharController()) return -1;
+    if(dsr52::playerRace(player)&&dsr52::flying())return 1;
     return psq::flight::inAir(player);
 }
 void Register(RE::BSScript::IVirtualMachine* vm) {

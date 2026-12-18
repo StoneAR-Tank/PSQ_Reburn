@@ -3,7 +3,7 @@ from pathlib import Path
 root=Path(__file__).resolve().parent
 sys.path[:0]=[str(root/'papyrus-check'),str(root/'release051')]
 from legacy_backend import lower_ir,functions,assemble,parse,LAYOUT,unquote
-from contracts import inspect,digest
+from contracts import inspect,digest,verify_frontend
 def sign(v):return digest((v["schema"],sorted(v["functions"].items())))
 from standard import standard
 def read(n):return json.loads((root/n).read_bytes())
@@ -52,7 +52,7 @@ def plus():
  compile(d,files,[sdk/'pplus',sdk/'legacy',root/'main/papyrus'],dest,['--optimize'])
  for p in dest.glob('*.pex'):
   v=next(v for k,v in A.items() if k.lower()=='21_sexlab_version/pplus/scripts/'+p.name.lower())
-  assert emit(v,p.read_bytes()),p.name
+  assert emit(v,verify_frontend(p.with_suffix('.pas'))),p.name
 
 def optional():
  for key in ['ostim','tdf']:
@@ -62,7 +62,7 @@ def optional():
    compile(d,['PSQNPCReceipts.psc'] if key=='ostim' else [p.name for p in d.glob('*.psc')],[sdk.parent/'ostim-headers',sdk/'legacy',root/'main/papyrus'],dest,[] if flag=='plain' else ['--optimize'])
    for p in dest.glob('*.pex'):
     for k,v in A.items():
-     if Path(k).name.lower()==p.name.lower() and emit(v,p.read_bytes()):print('verified',k,flag)
+     if Path(k).name.lower()==p.name.lower() and emit(v,verify_frontend(p.with_suffix('.pas'))):print('verified',k,flag)
 
 def adapters():
  import hashlib
@@ -70,7 +70,7 @@ def adapters():
  variants=read(vdir+'locale.json')
  assert len(variants)==10
  def submit(k,p):
-  assert emit(k,p.read_bytes()),p.name
+  assert emit(k,verify_frontend(p.with_suffix('.pas'))),p.name
  temp=root/'out/tdf-source';temp.mkdir(exist_ok=True)
  dest=root/'out/tdf-build'
  for name,(expected,changes) in read(vdir+'tdf.json').items():

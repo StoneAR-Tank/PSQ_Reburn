@@ -234,6 +234,7 @@ std::vector<int> ClaimEditTicket(RE::StaticFunctionTag* tag, RE::Actor* player, 
 int OpenTransformDirection(RE::StaticFunctionTag* tag,RE::Actor* player,RE::TESQuest* quest,int owner,int epoch)
 {
     if (!IsReady(tag) || !player || player!=RE::PlayerCharacter::GetSingleton()) return -1;
+    if (!dsr52::mayStart(player)) return -1;
     QuestObject script;
     if (GuardTransformWrite(player,quest,nullptr,owner,epoch,true,&script)!=1) return -1;
     auto* expected=script->GetVariable("PlayerAppearanceRace");

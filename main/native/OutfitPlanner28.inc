@@ -301,6 +301,7 @@ Forms PrepareOutfitPlan28(RE::StaticFunctionTag* tag, RE::Actor* actor, RE::TESQ
         enabled[i] = item && toggle->GetBool() && (part >= 3 || !preserveBody || ube);
     }
     if(!ube || scarlet::ubeSafe())if(auto* crown=weilong::crown(weilong::crownChoice())){parts.push_back(crown);enabled.push_back(true);}
+    dsr52::adapt(actor,parts,enabled,protectedItems);
     bool detailed = Diagnostics(q);
     const bool replaceHead = enabled[1] || enabled[3] || (hair->GetBool() && !preserveHead);
     auto difference = PlanOutfitDifference(tag, parts, enabled, originals, protectedItems, replaceHead, hide, detailed);

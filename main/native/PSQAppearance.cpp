@@ -1,6 +1,8 @@
 #define PSQ_B04_GAME 1
 #include "../../vendor/json.hpp"
 #include <map>
+#include <charconv>
+#include "Daedra52.h"
 #include "EnergySenseTier.h"
 #include <condition_variable>
 #include <thread>
@@ -109,7 +111,8 @@ bool IsReady(RE::StaticFunctionTag*) {return ready && SKSE::GetTaskInterface()!=
 int ClassifyLoadedAppearance(RE::StaticFunctionTag*, int direction, bool changing, bool transformed, bool pending) {
  return static_cast<int>(psq::load::classify(direction, changing, transformed, pending));
 }
-constexpr std::uint16_t kAppearanceAPI = 68;
+namespace dsr52 {bool mayStart(RE::Actor*); bool active(RE::Actor*); bool playerRace(RE::Actor*); void abort(int,int);}
+constexpr std::uint16_t kAppearanceAPI = 69;
 // Papyrus compares GetPluginVersion against 0x01000000 + the API number.
 // CommonLib only allocates four bits to the final dotted component.
 constexpr auto kSKSEVersion = REL::Version::unpack(0x01000000u + kAppearanceAPI);
@@ -331,6 +334,7 @@ namespace coronation { static void cancel(int,int,const char*); }
 #include "StandaloneOutfits53.inc"
 #include "WeiLongModel038.inc"
 #include "ScarletWardrobe.inc"
+#include "Daedra52.inc"
 #include "OutfitPlanner28.inc"
 #include "OutfitPolicy29.inc"
 #include "AppearanceTasks22.inc"
@@ -357,6 +361,7 @@ constexpr auto record = 'TDSH';
 #include "TattooPaint22.inc"
 #include "Daily51.inc"
 #include "SatietyPaint039.inc"
+#include "DaedraFaces52.inc"
 #include "SceneRoles042.inc"
 #include "TDFEvents66.inc"
 #include "TDFScan65.inc"
@@ -403,6 +408,7 @@ namespace vis50 { void HideRecorded(RE::Actor*,const ScriptObject&,const char*);
 #include "KissAnimation66.inc"
 bool Register(RE::BSScript::IVirtualMachine* vm) {
  if(!vm)return false;
+ dsr52::Register(vm);
  gameplay54::Register(vm);
  vm->RegisterFunction("SightIsSet","PSQSettings59",SightIsSet59);
  vm->RegisterFunction("PermitSight","PSQSettings59",PermitSight59);
@@ -667,6 +673,7 @@ void OnMessage(SKSE::MessagingInterface::Message* message) {
  if(message->type==SKSE::MessagingInterface::kNewGame) {potion42::Revert(nullptr);potion42::Loading(false);}
  if(message->type==SKSE::MessagingInterface::kPostLoadGame) potion42::Loading(!message->data);
  if(message->type==SKSE::MessagingInterface::kDataLoaded) {
+  dsr52::install();
   external33::pluginRegistryReady40=true;
   coronation::scan();
   morphRace50::connect();
@@ -769,7 +776,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* skse) {
  const auto version=skse->RuntimeVersion().string();
  ready=psq::address::ready();
  // Do not register game-facing natives and listeners on an unsupported runtime.
- if(!ready){SKSE::log::error("PSQ v0.5 needs the SE/AE Address Library for {}",version);return false;}
+ if(!ready){SKSE::log::error("PSQ v0.52 needs the SE/AE Address Library for {}",version);return false;}
  auto* papyrus=SKSE::GetPapyrusInterface();auto* messages=SKSE::GetMessagingInterface();
  auto* serialization=SKSE::GetSerializationInterface();
  if(!papyrus || !messages || !SKSE::GetTaskInterface() || !serialization ||
@@ -780,7 +787,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* skse) {
  serialization->SetSaveCallback(potion42::Save);
  serialization->SetLoadCallback(potion42::Load);
  serialization->SetRevertCallback(potion42::Revert);
- SKSE::log::info("PSQ v0.5 internal B04 API {} loaded", kAppearanceAPI);
+ SKSE::log::info("PSQ v0.52 API {} loaded", kAppearanceAPI);
  return true;
 }
 

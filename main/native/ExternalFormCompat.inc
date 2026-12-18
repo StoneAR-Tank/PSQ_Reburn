@@ -78,6 +78,7 @@ bool SceneBlocked(RE::PlayerCharacter* player) {
 }
 
 void RequestFastUpdate(RE::TESQuest* quest) {
+    if(dsr52::pending)dsr52::pump();
     unsigned world;
     { std::scoped_lock lock(stateMutex); if (!machine.needsPump()) return; world = machine.generation(); }
     auto* tasks=SKSE::GetTaskInterface();

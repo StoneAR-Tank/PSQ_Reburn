@@ -110,6 +110,7 @@ void HideRecorded(RE::Actor* actor,const ScriptObject& obj,const char* phase){
         if(auto* item=f->Unpack<RE::TESForm*>())selected.insert(item->GetFormID());
     }
     if(auto* crown=weilong::selectedHead())selected.insert(crown->GetFormID());
+    dsr52::preserveWorn(actor,[&](auto* item){selected.insert(item->GetFormID());});
     std::scoped_lock g(lock);
     const auto protection=Convert(protect);
     Apply(actor,originals,protection,selected,false);
@@ -329,6 +330,7 @@ bool Publish(RE::StaticFunctionTag* tag,RE::TESQuest* q,int owner,int epoch,
     auto* list=field && field->IsObject()?field->Unpack<RE::BGSListForm*>():nullptr;
     if(!list)return false;
     if(auto* crown=weilong::selectedHead())selected.push_back(crown);
+    dsr52::preserveWorn(actor,[&](auto* item){selected.push_back(item);});
     if(trx)protectedItems.push_back(trx);
     bool accepted=SetHidden(tag,actor,appearance22::ListContents(list),std::move(protectedItems),std::move(selected));
     if(accepted){
