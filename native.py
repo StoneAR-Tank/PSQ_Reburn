@@ -12,18 +12,13 @@ if __name__=='__main__':
  deps=Path(os.environ['PSQ_DEPS'])
  out=root/'out'
  out.mkdir(exist_ok=True)
- unified=sys.argv[1:]==['--v052']
- if sys.argv[1:] and not unified:raise SystemExit('unknown target')
- for build in (('core',) if unified else ('core','aura')):
-  dst=out/build
-  for sub in ['main','flight']:shutil.copytree(root/sub,dst/sub)
-  for name in ['build.py','build.cmd']:shutil.copyfile(root/name,dst/name)
-  shutil.copytree(deps/'vendor',dst/'vendor')
-  if build=='core' and not unified:
-   for f in (root/'aura51/base').iterdir():shutil.copyfile(f,dst/'main/native'/f.name)
-  run(sys.executable,'-B','main/sync.py','--sync',cwd=dst)
- # Compiling the two large appearance units together can exhaust the MSVC heap.
- for build,queue in [('core',False),('aura',False),('core',True)]:
-  if unified and build=='aura':continue
-  for fw in ('sexlab','ostim'):
-   compile_variant((out/build,fw,queue))
+ if sys.argv[1:]: raise SystemExit('One native build for both frameworks')
+ dst=out/'core'
+ for sub in ['main','flight']:shutil.copytree(root/sub,dst/sub)
+ for name in ['build.py','build.cmd']:shutil.copyfile(root/name,dst/name)
+ shutil.copytree(deps/'vendor',dst/'vendor')
+ run(sys.executable,'-B','main/sync.py','--sync',cwd=dst)
+ run(sys.executable,'-B','main/sync.py','--check',cwd=dst)
+ # Bound peak memory by compiling one appearance or queue translation unit at a time.
+ for queue in (False,True):
+  for fw in ('sexlab','ostim'):compile_variant((dst,fw,queue))

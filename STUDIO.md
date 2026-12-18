@@ -1,1 +1,0 @@
-Historical PSQ offline preview sources only. No deployment, assets, game data, user profiles or binary tools. Substitute local paths for PROGRAM_FILES, WINDOWS_ROOT, MO2_ROOT and GAME_ROOT. Generated data tables and external tools are not bundled.

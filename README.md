@@ -1,36 +1,51 @@
 # PSQ Reburn v0.52
 
-Use [the v0.52 instructions](REBUILD052.md) and run `python -B rebuild052.py` in an empty working copy with all pinned dependencies. This revision includes Aura51 in both frameworks and adds the optional Daedra Seducers Redux 1.4.1 adapter. The previous recipes below document the v0.51 input layout. Use the original v0.51 source snapshot to rebuild that release.
+本目录保存当前可编译源码和构建清单。将私有的 `assets` 与 `deps` 放到和 `src` 同级的位置。使用自定义路径时，设置 `PSQ_ASSETS` 和 `PSQ_DEPS` 即可。只需要一份命名素材库，两种安装包根据清单引用同一份内容。
 
-## Historical v0.51 build snapshot
+## 日常入口
 
-This source snapshot includes the v0.51 scripts, native plugins, merge tools and separate Aura51 overlay. Keep the locked art and external SDKs separately.
+在本目录打开 Windows PowerShell，先核验清单。每次构建和测试使用不同的、尚未创建的输出目录。
 
-## What is covered
+```powershell
+python -X utf8 -B library.py
+.\test.cmd ..\tests-052
+.\clean_build.cmd ..\build-052
+```
 
-* main/native, main/queue and main/sync.py materialize the two frameworks. For merged v0.51, native.py restores the seven earlier Aura base files in a scratch tree. A second build uses the latest native tree for the standalone Aura51 patch. No file in a live mod is used.
-* main/papyrus contains 110 SexLab sources. papyrus-check is the saved-frame and dispatch compatible compiler. scripts.py adds language, Standard, P+ and verified optional variants. contracts.json locks 225 normalized VM signatures including the function bodies, locals and schema. catalog.json is a translation dictionary. No existing PEX is needed to compile these sources.
-* alternate includes historical fragments. Incomplete donor functions and G013 overlays are not entire scripts. The historical NPC receipt fragment is retained for reference. The full NPC script is built from main/papyrus/variants/ostim044 with the receipt callbacks included.
-* merge051/merge.py combines three PSQ plugins with the premerge masters. merge051/archive and release051 preserve historical recipes only. lab/panel/as contains the panel AS sources. The packaging check takes prebuilt SWFs, HKX and other authored art from locked inputs. It does not rebuild that art.
-* aura51/audio.py and masks.py regenerate 8 sounds and 77 textures. Aura is packaged separately for each framework.
-* All 58 historical variants in legacy.json are covered by source builds. The legacy OStim modules link only the exports listed in quest-layers.json. Declarations inside a module describe imports, never replacement bodies. quest-registers.json preserves classic compiler temporary allocation for six callbacks. The lifecycle snapshots predate the final ownership protocol and are retained as reference only. Build with Caprica and the included layout backend. No legacy executable, decompiler, previous PEX or PEX editor is used. For a scripts-only audit run python -B check_psc.py in another empty checkout.
-* Add original TDF Enhanced Prostitution 2.5.0 BB_TDF_Scanner.psc and BB_PlayerAutoWhoreScanner.psc in tdf-src/ under PSQ_DEPS. Only the PSQ source changes are stored under main/papyrus/variants. Both upstream source SHA-256 values are checked.
-## Windows setup
+完整构建先复制清单列出的文件到干净的工作目录，再编译 SDK、Papyrus、原生插件、双形态适配、面板和特效。输出位于 `build-052/src/out`。两份 7z 归档会分别解压回读。查看 `report-v052.json` 和 `SHA256SUMS-v052.txt` 核对结果。交付时只取需要的归档。校验目录不会被安装到游戏，也不需要启动游戏或模组管理器。
 
-Use a short empty checkout, long paths enabled, VS 2022 Build Tools with x64 MSVC supporting /std:c++23preview and Windows SDK, Python 3.13 with Pillow 12.3 and NumPy 2.3.4, and 7-Zip. Use a trusted, separately retained local dependency kit. Never commit it. Set these environment variables in PowerShell, with absolute paths.
+快速检查可用 `clean_build.cmd ..\check-052 --prepare` 导出干净源码。使用 `--sdk` 可明确指定已验证的 CommonLib 静态库，正式空目录验证省略该参数。
 
-    $env:PSQ_DEPS = (Resolve-Path ../deps).Path
-    $env:COMMONLIB_ROOT = Join-Path $env:PSQ_DEPS common
-    $env:OSTIM_ROOT = Join-Path $env:PSQ_DEPS ostim
-    $env:CAPRICA = Join-Path $env:PSQ_DEPS Caprica.exe
-    $env:PSQ_PAPYRUS_SDK = Join-Path $env:PSQ_DEPS papyrus-sdk
-    $env:SEVENZIP = (Get-Command 7z.exe).Source
-    $env:PYTHONUTF8 = '1'
-    $env:PYTHONDONTWRITEBYTECODE = '1'
-    python -B rebuild.py
+### 环境
 
-The compiler requires a new checkout. It rejects missing contracts and writes out/missing.json and out/routes.json. Counts per framework are FOMOD covered, blocked, Complete covered and blocked. These are 2,400 offline selection plans and 15 manual default overlays, not runtime tests or exhaustive power sets. Both archives are blocked if any script is missing. Never disable assertions or reuse out/. No deployment is performed.
+- Windows x64，Visual Studio 2022 Build Tools，MSVC 14.44 和 Windows SDK。
+- 验证使用 CPython 3.13、Pillow 12.3、NumPy 2.3.4 和 7-Zip 26.01。可设 `SEVENZIP` 指向命令行程序，`PSQ_NUMPY` 指向适配当前 Python 的 site-packages。另支持已安装的 Blender 5.2 中的 NumPy。请保持 Python 断言开启。
+- 工具、授权依赖和用于回归的少量测试数据都在本地 `deps`，其中包括 Caprica、Papyrus SDK、CommonLib 及所需 C++ 依赖、Java 和 FFDec、DSR 1.4.1 的适配输入。版本由 `dependencies.json` 核验。
+- 为测试图变量保护的特定组合，可将 `PSQ_TEST_OAR` 和 `PSQ_TEST_BDI` 设为两份已知兼容 DLL 的路径，并安装 pefile。测试在输出目录提取临时样本，只读文件，不加载插件。预期测试包含 354 项变量以及正常编译和地址消毒两轮。没有这两个可选样本时会打印跳过提示。
 
-## Inputs kept outside Git
+## 哪些文件需要编辑
 
-dependencies.json pins assets by original content digest, premerge ESM/ESP records, overlay sources, vendor headers and Papyrus SDKs. The private kit also supplies CommonLibSSE-NG headers and matching release static library, DirectXMath, DirectXTK, spdlog, Xbyak, OStim SDK interfaces and Caprica. Do not supply any legacy PEX files. FOMOD.json and Complete.json describe the original file layouts. Source verification is backed by SOURCE-SHA256.json. Do not add kit contents, logs, saves or build products here.
+| 用途 | 位置 |
+| --- | --- |
+| 双框架原生实现、队列和共享脚本 | `main/native`、`main/queue`、`main/papyrus`、`main/variants` |
+| 旧存档布局、调用分派、不同框架的脚本生成 | `papyrus-check`、`compile_psc.py`、`scripts.py` |
+| DSR 双形态和原配身形兼容 | `dsr52`，另见 `dsr52/GUIDE.md` |
+| 翅膀、纹身发光和变身音效 | `aura51` 与 `main/native`，共用当前覆层贴图 |
+| 主文件记录合并 | `records` 和素材库的 `records` |
+| 主面板布局和绘制 | `ui/as`、`ui/panel.py`、`ui/layout.json` |
+| 面板图形 | 素材库的 `ui/panel/art`，按图标、标题、纹样、法术、成长、变身、吸取和材质分类 |
+| 运行控件和字体 | 素材库的 `ui/panel/runtime` 与 `ui/panel/type` |
+| 独立 HUD 能量条 | 素材库的 `ui/hud` |
+| 安装与分发 | `recipe.json`、`FOMOD.json`、`Complete.json`、`rebuild.py`、`selection.py`、`verify.py` |
+| 离线回归 | `lab`、`aura51`、`dsr52`、`test.cmd` |
+
+面板从 152 张 PNG 生成全部五语四尺寸版本。韩文另有 13 张标题。显示层由当前 AS 源码编译，保留的 43 个 AVM1 控件及语言块、嵌入字库和两个 HUD 组件是固定二进制输入。主面板不读取旧 SWF、旧演示网页、旧项目路径或已安装的目录。不要仅因图片名较旧就删除它，有些图形由嵌入控件在运行时引用。
+
+## 修改与验证
+
+- `SOURCE-SHA256.json` 锁定本目录，`assets.json` 和 `dependencies.json` 锁定私有输入。构建拒绝缺项、路径跳转、重复映射及额外素材。只读快照不能自动采纳不明改动。
+- 确认源码编辑内容后，用 `python -B source_index.py` 预览差异，再加 `--write` 更新源码索引。新文件应先加入版本控制。该命令不会改动资源、脚本 ABI、交付路径或界面样本的验收值。
+- 更换素材需要评审对应的素材哈希及输出清单。不要靠跳过断言或把旧包塞回构建目录通过验收。
+- `ui/panel.py` 独立重制全部界面，可运行 `python -X utf8 -B ui/panel.py ../assets ../deps ../ui-check`。输出位置应为空。
+- BHUNP 2K 的专项本地修正工具为 `dsr52/PSQ-DSR52-BHUNP-2K.py`，可对原始种族安装包加 `--check` 执行只读验证。此工具单独使用。
+- 代码仓库仅保存项目自有源码、校验清单和说明。请将本地美术、游戏文件、第三方依赖、私有参数、测试现场和构建产品留在仓库外。

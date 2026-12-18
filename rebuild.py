@@ -1,111 +1,194 @@
-import os,sys,json,hashlib,shutil,re,subprocess as sp
+"""Offline v0.52 release from one empty checkout. Never uses a deployed DLL, PEX,
+co-save, user preset, a compiled old PSQ archive or a game executable as input."""
+import os,sys,shutil,subprocess as sp,hashlib,json,re
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-if not __debug__:raise SystemExit("Assertions required")
-root=Path(__file__).resolve().parent
-os.chdir(root)
-deps=Path(os.environ['PSQ_DEPS']).resolve()
-out=root/'out'
-def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-def load(p):return json.loads(Path(p).read_bytes())
-def run(*args,cwd=root):sp.run(args,cwd=cwd,check=True)
-def verify(base,files):
- for k,h in files.items():
-  if sha(base/k)!=h:raise RuntimeError(k)
-def longpath(p):return Path('\\\\?\\'+str(p.resolve()))
-def stage(name,files):
- d=longpath(out/'stage'/name)
- d.mkdir(parents=True)
- expected={}
- for k,p in files.items():
-  assert not Path(k).is_absolute() and '..' not in Path(k).parts
-  target=d/k
-  target.parent.mkdir(parents=True,exist_ok=True)
-  try:os.link(p,target)
-  except OSError:shutil.copyfile(p,target)
-  expected[k]=sha(p)
- file=out/(name+'.7z')
- assert not file.exists()
- z=os.environ['SEVENZIP']
- run(z,'a','-t7z','-mx=1','-mmt=2','-bso0',file,'.',cwd=d)
- run(z,'t','-bso0',file)
- listing=sp.check_output([z,'l','-slt','-sccUTF-8',file]).decode('utf8').replace('\r','').split('----------\n')[-1]
- paths={s.replace(chr(92),'/') for s in re.findall(r'^Path = (.+?)\r?$',listing,re.M) if (d/s).is_file()}
- assert paths==set(expected),(len(paths),len(expected),list(paths^set(expected))[:3])
- verify(d,expected)
- print(file.name,len(files),sha(file),flush=True)
-def compile_scripts():
- verify(root,load('SOURCE-SHA256.json'))
- verify(deps,load('dependencies.json'))
- if len(sys.argv)!=1:raise SystemExit('Run without arguments from an empty checkout')
- assert not out.exists()
- run(sys.executable,'-B','papyrus-check/build.py','--settlement','--export-matched')
- run(sys.executable,'-B','scripts.py')
- sys.path.insert(0,str(root/'papyrus-check'))
- from contracts import inspect,digest
- refs=load('contracts.json')
- sources={}
- for h,sig in refs.items():
-  p=out/'scripts'/h
-  if not p.exists():continue
-  v=inspect(p.read_bytes())
-  assert digest((v['schema'],sorted(v['functions'].items())))==sig
-  sources[h]=p
- fom=load('FOMOD.json')
- gaps={k:h for k,h in fom.items() if h in refs and h not in sources}
- print('PSC',len(sources),'of',len(refs),'gaps',len(gaps),flush=True)
- (out/'missing.json').write_text(json.dumps(gaps,indent=1,ensure_ascii=False),'utf8')
- return sources,refs,fom,gaps
-def main():
- sources,refs,fom,gaps=compile_scripts()
- run(sys.executable,'-B','native.py')
- run('cmd','/c','extra.cmd')
- if not Path('inputs').exists():shutil.copytree(deps/'inputs','inputs')
- verify(root,{k:h for k,h in load('dependencies.json').items() if k.startswith('inputs/')})
- sys.path.insert(0,str(root/'merge051'))
- from merge import merge
- for f in Path('inputs/records').rglob('*.esm'):
-  blob=merge(f.read_bytes());h=hashlib.sha256(blob).hexdigest()
-  assert h in fom.values()
-  sources[h]=out/h
-  (out/h).write_bytes(blob)
- for k,h in fom.items():
-  n=Path(k).name
-  if n.startswith('PSQ') and n.endswith('.dll'):
-   p=out/'core'/('ostim' if k.startswith('11_') else 'sexlab')/n
-   if n=='PSQGraphGuard.dll':p=root/'lab/h1auto/build'/n
-   elif not p.is_file():p=out/'extras'/n
-   assert p.read_bytes()[:2]==b'MZ'
-   sources[h]=p
- locked=set(load('dependencies.json').values())
- for p in (deps/'assets').iterdir():
-  if p.name in locked:
-   assert p.name not in sources
-   sources[p.name]=p
- hashes={h:sha(p) for h,p in sources.items()}
- for h,p in list(sources.items()):
-  if p.suffix or p.stat().st_size>5000000:continue
-  b=p.read_bytes()
-  if not b.lstrip().startswith((b'{',b'[')):continue
-  new=re.sub(rb'[a-fA-F0-9]{64}',lambda m:hashes.get(m[0].decode().lower(),m[0].decode()).encode(),b)
-  if b!=new:
-   sources[h]=out/('meta-'+h)
-   sources[h].write_bytes(new)
- for script in ['audio.py','masks.py']:run(sys.executable,'-B',script,cwd=root/'aura51')
- aura=load('aura51/files.json')
- data=root/'aura51/Data'
- verify(data,{k:h for k,h in aura.items() if not k.endswith('.dll')})
- from routes051 import audit
- complete=load('Complete.json')
- assert len(refs)==225 and {v for k,v in fom.items() if k.lower().endswith('.pex')}==set(refs)
- assert {v for k,v in complete.items() if k.lower().endswith('.pex')}<=set(refs)
- assert (set(complete.values())|set(fom.values()))-sources.keys()==set(gaps.values())
- report=audit(fom,complete,deps/'assets',gaps)
- (out/'routes.json').write_text(json.dumps(report,indent=1))
- if gaps:raise RuntimeError('Missing PSC sources. See out/missing.json. Both packages blocked.')
- for framework in ['sexlab','ostim']:
-  stage('Aura51-'+framework,{k:(out/'aura'/framework/'PSQAppearance.dll' if k.endswith('.dll') else data/k) for k in aura})
- for name in ['FOMOD','Complete']:
-  spec=load(name+'.json')
-  assert not any(re.search('royalcurve.tri|royaltag.nif|groundgaits',k,re.I) for k in spec)
-  stage(name,{k:sources[h] for k,h in spec.items()})
-if __name__=='__main__':main()
+import compile_psc as base
+from compile_psc import run,sha,load,verify,root,out,deps,longpath
+from dsr52 import installer as inst,stock,panel,replay,records
+from dsr52.compile_dsr import compile_layer
+from selection import audit
+from verify import check,check_pex,sha_file
+
+def emit(path,data):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    assert not path.exists()
+    path.write_bytes(data)
+    return path
+def js(v):
+    return (json.dumps(v,ensure_ascii=False,indent=1)+'\n').encode()
+def component(where,files):
+    return {k:emit(out/'supplement'/where/k,blob) for k,blob in files.items()}
+def layer():
+    core=Path(os.environ['PSQ_DSR141']).resolve()
+    assert not (core.parent.name.lower()=='fomod')
+    assert (root/'main/native/DaedraStock52.inl').read_text('ascii')==stock.checks(core)
+    emit(out/'DSR-plugin.json',js(records.verify(core)))
+    overrides,report=stock.build(core)
+    emit(out/'DSR-stock.json',js(report))
+    p=compile_layer(out/'dsr',core,Path(os.environ['PSQ_PAPYRUS_SDK']).resolve(),os.environ['CAPRICA'])
+    count=replay.run(out/'dsr/ir')
+    emit(out/'dsr/replay.json',js({'source_ir_cases':count,'engine':'simulated'}))
+    files={'scripts/'+f.name:f.read_bytes() for f in p.glob('*.pex')}
+    assert len(files)==5
+    files[inst.flag]=b'PSQ Reburn 0.52 | DSR 1.4.1 | API 69\r\n'
+    modules={}
+    for path,label,values in ((inst.bridge,'DSR52',files),(inst.stock,'DSR52-Mesh',overrides)):
+        result=component(label,inst.manifest(values,label))
+        modules.update({path+'/'+k:p for k,p in result.items()})
+    return modules
+
+def assemble(assets,scripts,adapter):
+    """One producer per distinct input. Both package shapes project from it."""
+    from ui.panel import build as render
+    recipe=load('recipe.json')
+    layout={name:load(name+'.json') for name in ('FOMOD','Complete')}
+    f=layout['FOMOD']
+    by_id={k:assets/name for k,name in recipe['files'].items()}
+    def register(key,path):
+        assert path.is_file(),path
+        if key in by_id:assert sha_file(by_id[key])==sha_file(path),(key,path)
+        else:by_id[key]=path
+    for path,vm in recipe['scriptIds'].items():
+        register(f[path],scripts[vm])
+    assert not (root/'inputs').exists()
+    for rel,key in recipe['masters'].items():
+        p=root/'inputs'/rel
+        p.parent.mkdir(exist_ok=True,parents=True)
+        shutil.copyfile(by_id[key],p)
+        assert sha_file(p)==key
+    sys.path.insert(0,str(root/'records'))
+    from merge import merge
+    for p in sorted(Path('inputs/records').rglob('*.esm')):
+        raw=merge(p.read_bytes())
+        h=hashlib.sha256(raw).hexdigest()
+        assert h in f.values()
+        register(h,emit(out/'masters'/h,raw))
+    for k,h in f.items():
+        name=Path(k).name
+        if not name.startswith('PSQ') or not name.endswith('.dll'):continue
+        file=out/'core'/('ostim' if k.startswith('11_') else 'sexlab')/name
+        if name=='PSQGraphGuard.dll':file=root/'lab/h1auto/build'/name
+        elif not file.exists():file=out/'extras'/name
+        assert file.read_bytes()[:2]==b'MZ'
+        register(h,file)
+    for k,p in adapter.items():register(f[k],p)
+    for script in ('audio.py','masks.py'):run(sys.executable,'-B',script,cwd=root/'aura51')
+    data=root/'aura51/Data'
+    masks=load('aura51/files.json')
+    assert len(masks)==85 and sum(k.startswith('textures/') for k in masks)==77
+    verify(data,masks)
+    for k,h in masks.items():
+        assert f['00_Core/'+k.replace('textures/PSQ/','textures/psq/')]==h
+        register(h,data/k)
+    register(f['00_Core/'+inst.guide],root/'dsr52/GUIDE.md')
+    for key,path in render(assets,deps,out/'ui',f).items():register(key,path)
+    required=set(f.values())|set(layout['Complete'].values())|set(recipe['masters'].values())
+    assert required==set(by_id), ('missing',required-by_id.keys(),'extra',by_id.keys()-required)
+    # Only real rebuilds change hashes. Refresh manifests from leaf to root.
+    hashes={h:sha_file(p) for h,p in by_id.items()}
+    templates={h for h,k in recipe['files'].items() if k.lower().endswith('.json')}
+    referenced={}
+    for h in templates:
+        b=by_id[h].read_bytes()
+        referenced[h]={x.decode() for x in re.findall(rb'[a-f0-9]{64}',b)} & templates
+    pending=set(templates)
+    while pending:
+        level={h for h in pending if not referenced[h]&pending}
+        assert level,'manifest cycle'
+        for h in sorted(level):
+            b=by_id[h].read_bytes()
+            new=re.sub(rb'[a-f0-9]{64}',lambda m:hashes.get(m[0].decode(),m[0].decode()).encode(),b)
+            if new!=b:
+                by_id[h]=emit(out/'metadata'/h,new)
+                hashes[h]=sha_file(by_id[h])
+        pending-=level
+    return {n:{k:by_id[h] for k,h in mapping.items()} for n,mapping in layout.items()}
+
+
+def pack(name,files,expected):
+    target=longpath(out/'stage'/name)
+    target.mkdir(parents=True)
+    # Keep duplicates adjacent in the solid block. Original names are
+    # restored in the archive header only. Never write through a hardlink.
+    groups={};dirs={}
+    for k in files:
+        assert k==Path(k).as_posix() and not Path(k).is_absolute() and '..' not in Path(k).parts and ':' not in k
+        assert not re.search(r'[\r\n*?]',k)
+        for parent in Path(k).parents:
+            key=parent.as_posix()
+            assert dirs.setdefault(key.casefold(),key)==key,(dirs[key.casefold()],key)
+        groups.setdefault(expected[k],[]).append(k)
+    def order(names):
+        t=Path(min(names,key=lambda k:(len(k),k)).casefold())
+        return (t.suffix,re.sub(r'\d+','#',t.parent.as_posix()),re.sub(r'\d+','#',t.stem),t.stem,t.as_posix())
+    pairs=[]
+    for group in sorted(groups.values(),key=order):
+        for k in sorted(group):
+            p=files[k]
+            label='b%05d'%(len(pairs)//2)
+            d=target/label
+            try:os.link(p,d)
+            except OSError:shutil.copyfile(p,d)
+            pairs.extend([label,k])
+    names=emit(out/(name+'.paths'),('\n'.join(pairs)+'\n').encode('utf8'))
+    file=out/('PSQ-Reburn-v0.52-'+name+'.7z')
+    assert not file.exists()
+    z=os.environ['SEVENZIP']
+    print('Packing',file.name,flush=True)
+    run(z,'a','-t7z','-mx=5','-md=96m','-ms=1g','-mmt=2','-bso0',file,'.',cwd=target)
+    run(z,'rn','-scsUTF-8','-bso0',file,'@'+str(names))
+    details=sp.check_output([z,'l','-slt','-ba','-sccUTF-8',file]).decode('utf8')
+    entries=[line[7:].replace('\\','/') for line in details.splitlines() if line.startswith('Path = ')]
+    assert len(entries)==len(expected) and set(entries)==set(expected)
+    run(z,'t','-bso0',file)
+    sub=longpath(out/'readback'/name)
+    sub.mkdir(parents=True)
+    run(z,'x','-o'+str(sub),'-bso0',file)
+    got={p.relative_to(sub).as_posix():p for p in sub.rglob('*') if p.is_file()}
+    assert set(got)==set(expected),(len(got),len(expected),list(set(got)^expected.keys())[:5])
+    for k,p in got.items():assert sha_file(p)==expected[k],k
+    digest=sha_file(file)
+    print('Archive readback',file.name,len(got),digest,flush=True)
+    return got,dict(file=file.name,sha256=digest,size=file.stat().st_size,files=len(got))
+def build():
+    os.environ['PSQ_BUILD_EPOCH']='1797552000'
+    os.environ['PYTHONHASHSEED']='0'
+    lib=Path(os.environ['PSQ_COMMONLIB52']).resolve(strict=True)
+    assert lib.name=='commonlibsse-ng.lib' and lib.is_file()
+    os.environ['PSQ_COMMONLIB52']=str(lib)
+    # MSVC stores the call site of source_location in optimized DLLs too.
+    # Map the release tree and SDKs at compile time. Never rewrite a DLL.
+    paths={root:'PSQ',deps:'Deps',Path(os.environ['COMMONLIB_ROOT']).resolve():'SDK',
+           Path(os.environ['OSTIM_ROOT']).resolve():'OStimSDK'}
+    maps=['/pathmap:'+str(p)+'='+paths[p] for p in sorted(paths,key=lambda p:-len(str(p)))]
+    os.environ['CL']=sp.list2cmdline(['/experimental:deterministic',*maps])
+    from library import inventory
+    assets=inventory(root,deps)
+    scripts,refs,ids,gaps=base.compile_scripts()
+    assert not gaps and len(refs)==len(scripts)==len(ids)==225 and set(refs)==set(ids.values())
+    run('cmd','/d','/c','dsr52\\check.cmd',out/'unit')
+    adapter=layer()
+    run(sys.executable,'-B','native.py')
+    run('cmd','/d','/c','extra.cmd')
+    return finish(assemble(assets,scripts,adapter))
+
+def finish(sets):
+    specs={name:{k:sha_file(p) for k,p in rows.items()} for name,rows in sets.items()}
+    original=audit(specs['FOMOD'],specs['Complete'],sets['FOMOD'],{})
+    assert all(v==[800,0,5,0] for v in original.values())
+    tests=check(sets,specs)
+    for name in sets:emit(out/(name+'-v052.files.json'),js(specs[name]))
+    readback={};archives={}
+    with ThreadPoolExecutor(2) as workers:
+        work={name:workers.submit(pack,name,files,specs[name]) for name,files in sets.items()}
+        for name,job in work.items():
+            readback[name],archives[name]=job.result()
+    check_pex(readback,load('contracts.json'),load(out/'dsr/contracts.json'))
+    assert check(readback,specs)==tests
+    proof={'release':'0.52','offline':True,'prior_contracts':original,'delivery':tests,
+            'dsr':load(out/'dsr/contracts.json'),'replays':load(out/'dsr/replay.json'),'plugin':load(out/'DSR-plugin.json'),'stock':load(out/'DSR-stock.json'),'archives':archives}
+    emit(out/'report-v052.json',js(proof))
+    emit(out/'SHA256SUMS-v052.txt',''.join(d['sha256']+'  '+d['file']+'\n' for d in archives.values()).encode())
+    print('0.52 PASS',tests,flush=True)
+if __name__=='__main__':build()

@@ -83,6 +83,5 @@
  "sound/fx/psq/aura51/InkIn.wav": "aa1a1212220038d97482a57452f992814a47a32d2f7f5673f88715d5173340dd",
  "sound/fx/psq/aura51/InkOut.wav": "e7da64b7b8b72f913ebd31cbac1458a9557e269a3eb1e3ed3e5778f2902f8085",
  "sound/fx/psq/aura51/StaticIn.wav": "047776e51cfa37c622e05fbf533283d06eb8b7c9cf6aeb8ef9059f7abd1d77b5",
- "sound/fx/psq/aura51/StaticOut.wav": "49a69b8ab8fbdf1a533290f0c5a52d240db574d7f6e620da1ed75f573b93d749",
- "SKSE/Plugins/PSQAppearance.dll": "d0783e4de0841b3b70fb4d9432e3c953c2f8cd202573939fdee9a015deeff2d8"
+ "sound/fx/psq/aura51/StaticOut.wav": "49a69b8ab8fbdf1a533290f0c5a52d240db574d7f6e620da1ed75f573b93d749"
 }

@@ -1,4 +1,4 @@
-"""PSQ v0.5 B04. Materialize byte-stable compiler inputs from one source tree."""
+"""PSQ v0.52. Materialize byte-stable compiler inputs from one source tree."""
 from pathlib import Path
 import hashlib
 import json

@@ -6,7 +6,7 @@ import os
 
 root = Path(__file__).resolve().parent
 sdk = Path(os.environ['COMMONLIB_ROOT'])
-lib = Path(os.environ.get('PSQ_COMMONLIB52',sdk/'source/build/windows/x64/release/commonlibsse-ng.lib'))
+lib = Path(os.environ['PSQ_COMMONLIB52'])
 
 def build_library():
     env = dict(os.environ, XMAKE_GLOBALDIR=str(sdk/'xmake-global'), XMAKE_PKG_INSTALLDIR=str(sdk/'packages'))

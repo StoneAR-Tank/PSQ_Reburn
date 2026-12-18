@@ -1,8 +1,5 @@
-"""Create the DSR option and a manual component with identical contents."""
-from xml.etree import ElementTree as ET
-from pathlib import Path
+"""DSR installation contract for the current FOMOD and manual build."""
 import hashlib,json
-here=Path(__file__).resolve().parent
 root='20_Options/97-DaedraSeducersRedux'
 bridge=root+'/Bridge'
 stock=root+'/Stock3BA'
@@ -36,66 +33,7 @@ labels={
       '위의 호환 기능을 포함합니다. DSR에 포함된 기본 3BA 전용입니다. 몸과 손발의 TRI 경로를 수정합니다. 직접 만든 BodySlide, Female Hands Redone, BHUNP, UBE 사용자는 위 항목을 선택하세요.',
       'v0.52에는 Aura51의 날개 효과, 음향, 문신 발광이 포함됩니다. 인간 상태에서 새 슬롯에 저장하고 DSR과 겹치는 스크립트 4개는 PSQ를 우선 적용하세요. 고급 설정의 DSR 탭에서 각 부위를 선택할 수 있습니다.')
 }
-readme={'043':'CN','044':'EN','047':'JP','050':'TW','053':'KR'}
-def module(blob):
-    ET.register_namespace('xsi','http://www.w3.org/2001/XMLSchema-instance')
-    doc=ET.fromstring(blob)
-    assert doc.findtext('moduleName')=='PSQ Reburn v0.51'
-    doc.find('moduleName').text='PSQ Reburn v0.52'
-    steps=doc.find('installSteps')
-    assert steps.get('order')=='Explicit' and len(steps)==52
-    for lang,words in labels.items():
-        p=ET.SubElement(steps,'installStep',name=words[0]+' · DSR 1.4.1')
-        visible=ET.SubElement(p,'visible',operator='And')
-        ET.SubElement(visible,'flagDependency',flag='Lang',value=lang)
-        gs=ET.SubElement(p,'optionalFileGroups',order='Explicit')
-        g=ET.SubElement(gs,'group',name='Daedra Seducers Redux 1.4.1',type='SelectExactlyOne')
-        ps=ET.SubElement(g,'plugins',order='Explicit')
-        for i in range(3):
-            opt=ET.SubElement(ps,'plugin',name=words[1+i])
-            ET.SubElement(opt,'description').text=words[4+i]
-            if i:
-                files=ET.SubElement(opt,'files')
-                ET.SubElement(files,'folder',source=bridge,destination='',priority='210')
-                if i==2:ET.SubElement(files,'folder',source=stock,destination='',priority='211')
-            descriptor=ET.SubElement(opt,'typeDescriptor')
-            if not i:
-                ET.SubElement(descriptor,'type',name='Recommended')
-            else:
-                deps=ET.SubElement(descriptor,'dependencyType')
-                ET.SubElement(deps,'defaultType',name='NotUsable')
-                pat=ET.SubElement(ET.SubElement(deps,'patterns'),'pattern')
-                conditions=ET.SubElement(pat,'dependencies',operator='And')
-                ET.SubElement(conditions,'fileDependency',file=esp,state='Active')
-                ET.SubElement(pat,'type',name='Optional')
-    ET.indent(doc,space='  ')
-    return ET.tostring(doc,encoding='utf-8',xml_declaration=True)
-def info(blob):
-    doc=ET.fromstring(blob)
-    doc.find('Name').text='PSQ Reburn v0.52'
-    doc.find('Version').text='0.52'
-    desc=doc.find('Description')
-    desc.text=desc.text.replace('v0.51','v0.52')+' | Aura51 | Optional Daedra Seducers Redux 1.4.1 dual forms, with a separate stock 3BA option.'
-    return ET.tostring(doc,encoding='utf-8',xml_declaration=True)
 def manifest(d,stem):
     name='SKSE/Plugins/PSQ/'+stem+'.manifest.json'
     checks={k:hashlib.sha256(v).hexdigest() for k,v in sorted(d.items())}
     return {**d,name:json.dumps(checks,indent=2,ensure_ascii=False).encode()+b'\n'}
-def note(key,body):
-    words=labels[readme.get(key.split('/Group')[-1][:3],'CN')]
-    text=body.decode('utf-8-sig').replace('v0.51','v0.52')
-    top,rest=text.split('\n',1)
-    add=words[7]+'\n\n'+words[5]+'\n\n'+words[6]+'\n\nDocs/PSQ-DSR52.md'
-    if key.endswith('README-完整版.md'):
-        add+='\n\n手动安装时先选择一套框架与语言。启用 DSR 时，把「组件/20_Options/97-DaedraSeducersRedux/Bridge」内的文件放入 PSQ 根目录。只有原配 3BA 需要再叠加同级的「Stock3BA」。不要把整个组件目录复制到游戏中。'
-    if key=='PSQ-v0.51-README.md':add+='\n\n'+labels['EN'][7]
-    return (top+'\n\n'+add+'\n'+rest).encode('utf-8')
-def version(payload):
-    v=json.loads(payload)
-    assert v['version']=='0.51' and not v['runtime_acceptance_complete']
-    if 'framework' in v and 'mcm_version' not in v:assert 'ostim' in str(v['framework']).lower()
-    else:assert v['mcm_version']==151
-    v.update(version='0.52',date='2026-12-18',display_version='v0.52',internalBuild='DSR52',appearance_api=69,
-        aura51_integrated=True,dsr52=dict(optional=True,requires=esp,edition='1.4.1',
-        faces='human+daedra',profile_record='PSQA/DSR2',stock_3ba='explicit option only',default=False))
-    return json.dumps(v,ensure_ascii=False,indent=2).encode()+b'\n'

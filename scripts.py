@@ -1,13 +1,13 @@
 import json,sys,os,shutil,subprocess,copy
 from pathlib import Path
 root=Path(__file__).resolve().parent
-sys.path[:0]=[str(root/'papyrus-check'),str(root/'release051')]
+sys.path[:0]=[str(root/'papyrus-check')]
 from legacy_backend import lower_ir,functions,assemble,parse,LAYOUT,unquote
 from contracts import inspect,digest,verify_frontend
 def sign(v):return digest((v["schema"],sorted(v["functions"].items())))
 from standard import standard
 def read(n):return json.loads((root/n).read_bytes())
-A=read('FOMOD.json');C=read('contracts.json');rows=read('catalog.json')
+A=read('recipe.json')['scriptIds'];C=read('contracts.json');rows=read('catalog.json')
 ward=set(read('ward.json'))
 hide={'striptransformaccessories','buildequipmentswapplanlegacy29','applyoriginalequipmentvisibility'}
 out=root/'out/scripts';out.mkdir(parents=True,exist_ok=True)
@@ -47,7 +47,7 @@ def run():
  assert set(rows)<=set(p.name for p in out.iterdir())
 def plus():
  dest=root/'out/plus'
- d=root/'alternate/pplus'
+ d=root/'main/variants/pplus'
  files=[p.name for p in d.glob('*.psc')]
  compile(d,files,[sdk/'pplus',sdk/'legacy',root/'main/papyrus'],dest,['--optimize'])
  for p in dest.glob('*.pex'):
@@ -56,7 +56,7 @@ def plus():
 
 def optional():
  for key in ['ostim','tdf']:
-  d=root/'alternate'/key
+  d=root/'main/variants'/key
   for flag in ['plain','opt']:
    dest=root/'out'/(key+flag)
    compile(d,['PSQNPCReceipts.psc'] if key=='ostim' else [p.name for p in d.glob('*.psc')],[sdk.parent/'ostim-headers',sdk/'legacy',root/'main/papyrus'],dest,[] if flag=='plain' else ['--optimize'])
@@ -79,7 +79,7 @@ def adapters():
   lines=upstream.read_text('utf-8-sig').splitlines()
   for start,end,replacement in reversed(changes):lines[start:end]=replacement
   (temp/name).write_text('\n'.join(lines)+'\n','utf8')
- shutil.copyfile(root/'alternate/tdf/PSQTDFCompat039.psc',temp/'PSQTDFCompat039.psc')
+ shutil.copyfile(root/'main/variants/tdf/PSQTDFCompat039.psc',temp/'PSQTDFCompat039.psc')
  disabled='psqaproposrepairscript.psc'
  shutil.copyfile(root/vdir/'apropos-disabled.psc.in',temp/disabled)
  imports=[sdk/'legacy',root/'main/papyrus']

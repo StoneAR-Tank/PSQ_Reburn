@@ -12,8 +12,6 @@ import tempfile
 lab=Path(__file__).resolve().parent
 root=lab.parent.parent
 native=root/'main/native'
-work=root.parent
-sys.path.insert(0,str(work/'dragon037'))
 
 def block(path,first):
     source=path.read_text('utf-8-sig')
@@ -138,89 +136,3 @@ def flush(script,native_call,change,loved,marked,trapped):
     variables.update({'::playerref_var':'player','::allowkill_var':True,'::enablesoultrap_var':True,'::succubussoultrap_var':'spell'})
     execute(script['flushdeferreddrain'],variables,call)
     return hp,stamina,log
-
-def pex_tests(native_call):
-    from pex import parse, functions, decode
-    idx=json.loads((root/'release501/FOMOD-index.json').read_bytes())
-    sample=Path.home()/'Documents/Codex/psq501/FOMOD'
-    def read(raw,names):
-        p=parse(raw)
-        return {name:decode(p,f) for (state,name),f in functions(p).items() if not state and name in names}
-    names=('succubusdrain35','pricedrain048','flushdeferreddrain','commitend048','finishtargets048')
-    legacy=read((work/'g010/stage/scripts/playersuccubusquestscript.pex').read_bytes(),names)
-    scripts={};variants={};samples={}
-    for path,digest in idx.items():
-        if not path.lower().endswith(('/playersuccubusquestscript.pex','/psqkissingquestscript.pex')):continue
-        raw=(sample/path).read_bytes()
-        assert sha256(raw).hexdigest()==digest,path
-        samples[path]=digest
-        if path.lower().endswith('/psqkissingquestscript.pex'):
-            kiss=read(raw,['kissdrain'])['kissdrain'][-1]
-            assert kiss[20][1][1][1].lower()=='draintick'
-            assert kiss[22][0]=='length' and kiss[23][0]=='eq' and kiss[23][1][-1][1]==3
-            assert kiss[24][0]=='jmpf' and kiss[24][1][-1][1]+24==68
-            assert kiss[54][1][0][1].lower()=='kill' and kiss[94][1][0][1].lower()=='damageactorvalue'
-            continue
-        script=read(raw,names)
-        assert set(script)==set(names),path
-        canonical={name:[(op,args) for op,args,_ in fn[-1]] for name,fn in script.items()}
-        sig=sha256(repr(canonical).encode()).hexdigest()
-        variants[sig]=variants.get(sig,0)+1
-        scripts.setdefault(sig,script)
-        assert any(op=='static' and a[1][1].lower()=='commitnonlethal048' for op,a in canonical['commitend048'])
-    assert len(scripts)>=2 and 'kiss' in locals()
-    pairs=0;replays=0;transfers=0
-    for case in product(range(1,11),(0.,23.5,1000.),(0.,30.,300.),(.75,2.),(.25,1.,5.),(0,1),(0,1)):
-        baseline=price(legacy,native_call,*case)
-        rank,request,stock,exp,mult,manual,flags=case
-        take,reward=map(f32,native_call('price',request,stock,rank,exp,mult))
-        expected=(take,reward,stock if manual and flags else f32(stock-take),
-                  ('drainhighestnpcskill','drainnpcattributes','drainnpcracialtrait') if take>0 else ())
-        assert baseline==expected,(case,baseline,expected)
-        for script in scripts.values():
-            current=price(script,native_call,*case)
-            assert current==baseline,(case,current,baseline)
-            amount,reward,balance,_=current
-            assert 0<=amount<=stock and reward>=0 and 0<=balance<=stock
-            transfers+=int(amount>0)
-            pairs+=1
-    assert transfers==960*len(scripts)
-    for case in product(('none','newOwner','stale','disabled','essential','heal'),(False,True),(False,True),(False,True)):
-        baseline=flush(legacy,native_call,*case)
-        for script in scripts.values():
-            current=flush(script,native_call,*case)
-            assert current==baseline,(case,current,baseline)
-            if case[1]:assert current[0]>=1 and 'kill' not in current[2]
-            if case[2:] == (True,True) and case[0] in ('newOwner','stale','disabled'):
-                assert current==(30.,200.,['cast','wait']),current
-            replays+=1
-    return dict(priceComparisons=pairs,positivePayments=transfers,soulTrapAndOwnershipComparisons=replays,
-                bytecodeFamilies=variants,sampleSHA256=samples)
-
-def run():
-    with tempfile.TemporaryDirectory(prefix='gameplay-',dir=lab) as t:
-        out=Path(t)
-        digest=compile_fixture(out)
-        with subprocess.Popen([out/'gameplay.exe'],cwd=out,stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as proc:
-            try:
-                first=proc.stdout.readline()
-                if not first: raise RuntimeError('native tests failed')
-                report=json.loads(first)
-                report.update(nativeSlicesSHA256=digest)
-                print('native tests',first,flush=True)
-                def call(op,*values):
-                    proc.stdin.write(' '.join([op,*map(str,values)])+'\n');proc.stdin.flush()
-                    return list(map(float,proc.stdout.readline().split()))
-                if '--native-only' not in sys.argv:
-                    report.update(pex_tests(call))
-            finally:
-                proc.stdin.close()
-        assert proc.returncode==0
-    if '--native-only' not in sys.argv:
-        report.update(status='PASS',scope='offline native code with actor doubles and PEX bytecode dispatcher replay')
-        text=json.dumps(report,ensure_ascii=False,indent=2)
-        (lab/'gameplay-report.json').write_text(text+'\n',encoding='utf-8')
-        print(text)
-
-if __name__=='__main__':
-    run()

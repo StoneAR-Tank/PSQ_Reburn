@@ -1,0 +1,2283 @@
+{
+ "sequences": {
+  "CN": [
+   "background:17171d",
+   "sprites:emblems",
+   "sprites:materials",
+   "sprites:transformation",
+   "sprites:growth",
+   "sprites:spells",
+   "font:63149",
+   "sprites:drain",
+   "runtime:controls",
+   "action:growth",
+   "action:spells",
+   "runtime:settings",
+   "sprites:headings",
+   "sprites:scarlet",
+   "action:glyphs",
+   "action:renderer",
+   "action:telemetry",
+   "show",
+   "end"
+  ],
+  "EN": [
+   "background:17171d",
+   "sprites:emblems",
+   "sprites:materials",
+   "sprites:transformation-EN",
+   "sprites:growth-EN",
+   "sprites:spells-EN",
+   "font:63782",
+   "sprites:drain-EN",
+   "runtime:strings",
+   "runtime:controls",
+   "action:growth",
+   "action:spells",
+   "runtime:settings",
+   "sprites:headings",
+   "sprites:scarlet",
+   "action:glyphs",
+   "action:renderer",
+   "runtime:locale",
+   "action:telemetry",
+   "show",
+   "end"
+  ],
+  "JP": [
+   "background:17171d",
+   "sprites:emblems",
+   "sprites:materials",
+   "sprites:transformation-JP",
+   "sprites:growth-JP",
+   "sprites:spells-JP",
+   "font:64646",
+   "sprites:drain-JP",
+   "runtime:strings",
+   "runtime:controls",
+   "action:growth",
+   "action:spells",
+   "runtime:settings",
+   "sprites:headings",
+   "sprites:scarlet",
+   "action:glyphs",
+   "action:renderer",
+   "runtime:locale",
+   "action:telemetry",
+   "show",
+   "end"
+  ],
+  "TW": [
+   "background:17171d",
+   "sprites:emblems",
+   "sprites:materials",
+   "sprites:transformation-TW",
+   "sprites:growth-TW",
+   "sprites:spells-TW",
+   "font:64577",
+   "sprites:drain-TW",
+   "runtime:strings",
+   "runtime:controls",
+   "action:growth",
+   "action:spells",
+   "runtime:settings",
+   "sprites:headings",
+   "sprites:scarlet",
+   "action:glyphs",
+   "action:renderer",
+   "runtime:locale",
+   "action:telemetry",
+   "show",
+   "end"
+  ],
+  "KR": [
+   "background:17171d",
+   "sprites:emblems",
+   "sprites:materials",
+   "sprites:transformation",
+   "sprites:growth",
+   "sprites:spells",
+   "font:63149",
+   "sprites:drain",
+   "runtime:controls",
+   "action:growth",
+   "action:spells",
+   "runtime:settings",
+   "sprites:headings",
+   "sprites:scarlet",
+   "action:glyphs",
+   "action:renderer",
+   "sprites:headings-ko",
+   "runtime:strings",
+   "action:telemetry",
+   "show",
+   "end"
+  ]
+ },
+ "movies": {
+  "CN0": {
+   "header": "80000320000001c200001e0100",
+   "runtime": {
+    "controls": "runtime/CN/controls-0.avm1",
+    "settings": "runtime/CN/settings-0.avm1"
+   }
+  },
+  "CN1": {
+   "header": "88000190000000384000001e0100",
+   "runtime": {
+    "controls": "runtime/CN/controls-1.avm1",
+    "settings": "runtime/CN/settings-1.avm1"
+   }
+  },
+  "CN2": {
+   "header": "8800012c0000002a3000001e0100",
+   "runtime": {
+    "controls": "runtime/CN/controls-2.avm1",
+    "settings": "runtime/CN/settings-2.avm1"
+   }
+  },
+  "CN3": {
+   "header": "90000096000000054600001e0100",
+   "runtime": {
+    "controls": "runtime/CN/controls-3.avm1",
+    "settings": "runtime/CN/settings-3.avm1"
+   }
+  },
+  "EN0": {
+   "header": "80000320000001c200001e0100",
+   "runtime": {
+    "strings": "runtime/EN/strings.avm1",
+    "controls": "runtime/EN/controls-0.avm1",
+    "settings": "runtime/EN/settings-0.avm1",
+    "locale": "runtime/EN/locale.avm1"
+   }
+  },
+  "EN1": {
+   "header": "88000190000000384000001e0100",
+   "runtime": {
+    "strings": "runtime/EN/strings.avm1",
+    "controls": "runtime/EN/controls-1.avm1",
+    "settings": "runtime/EN/settings-1.avm1",
+    "locale": "runtime/EN/locale.avm1"
+   }
+  },
+  "EN2": {
+   "header": "8800012c0000002a3000001e0100",
+   "runtime": {
+    "strings": "runtime/EN/strings.avm1",
+    "controls": "runtime/EN/controls-2.avm1",
+    "settings": "runtime/EN/settings-2.avm1",
+    "locale": "runtime/EN/locale.avm1"
+   }
+  },
+  "EN3": {
+   "header": "90000096000000054600001e0100",
+   "runtime": {
+    "strings": "runtime/EN/strings.avm1",
+    "controls": "runtime/EN/controls-3.avm1",
+    "settings": "runtime/EN/settings-3.avm1",
+    "locale": "runtime/EN/locale.avm1"
+   }
+  },
+  "JP0": {
+   "header": "80000320000001c200001e0100",
+   "runtime": {
+    "strings": "runtime/JP/strings.avm1",
+    "controls": "runtime/JP/controls-0.avm1",
+    "settings": "runtime/JP/settings-0.avm1",
+    "locale": "runtime/JP/locale.avm1"
+   }
+  },
+  "JP1": {
+   "header": "88000190000000384000001e0100",
+   "runtime": {
+    "strings": "runtime/JP/strings.avm1",
+    "controls": "runtime/JP/controls-1.avm1",
+    "settings": "runtime/JP/settings-1.avm1",
+    "locale": "runtime/JP/locale.avm1"
+   }
+  },
+  "JP2": {
+   "header": "8800012c0000002a3000001e0100",
+   "runtime": {
+    "strings": "runtime/JP/strings.avm1",
+    "controls": "runtime/JP/controls-2.avm1",
+    "settings": "runtime/JP/settings-2.avm1",
+    "locale": "runtime/JP/locale.avm1"
+   }
+  },
+  "JP3": {
+   "header": "90000096000000054600001e0100",
+   "runtime": {
+    "strings": "runtime/JP/strings.avm1",
+    "controls": "runtime/JP/controls-3.avm1",
+    "settings": "runtime/JP/settings-3.avm1",
+    "locale": "runtime/JP/locale.avm1"
+   }
+  },
+  "TW0": {
+   "header": "80000320000001c200001e0100",
+   "runtime": {
+    "strings": "runtime/TW/strings.avm1",
+    "controls": "runtime/TW/controls-0.avm1",
+    "settings": "runtime/TW/settings-0.avm1",
+    "locale": "runtime/TW/locale.avm1"
+   }
+  },
+  "TW1": {
+   "header": "88000190000000384000001e0100",
+   "runtime": {
+    "strings": "runtime/TW/strings.avm1",
+    "controls": "runtime/TW/controls-1.avm1",
+    "settings": "runtime/TW/settings-1.avm1",
+    "locale": "runtime/TW/locale.avm1"
+   }
+  },
+  "TW2": {
+   "header": "8800012c0000002a3000001e0100",
+   "runtime": {
+    "strings": "runtime/TW/strings.avm1",
+    "controls": "runtime/TW/controls-2.avm1",
+    "settings": "runtime/TW/settings-2.avm1",
+    "locale": "runtime/TW/locale.avm1"
+   }
+  },
+  "TW3": {
+   "header": "90000096000000054600001e0100",
+   "runtime": {
+    "strings": "runtime/TW/strings.avm1",
+    "controls": "runtime/TW/controls-3.avm1",
+    "settings": "runtime/TW/settings-3.avm1",
+    "locale": "runtime/TW/locale.avm1"
+   }
+  },
+  "KR0": {
+   "header": "80000320000001c200001e0100",
+   "runtime": {
+    "controls": "runtime/CN/controls-0.avm1",
+    "settings": "runtime/KR/settings-0.avm1",
+    "strings": "runtime/KR/strings.avm1"
+   }
+  },
+  "KR1": {
+   "header": "88000190000000384000001e0100",
+   "runtime": {
+    "controls": "runtime/CN/controls-1.avm1",
+    "settings": "runtime/KR/settings-1.avm1",
+    "strings": "runtime/KR/strings.avm1"
+   }
+  },
+  "KR2": {
+   "header": "8800012c0000002a3000001e0100",
+   "runtime": {
+    "controls": "runtime/CN/controls-2.avm1",
+    "settings": "runtime/KR/settings-2.avm1",
+    "strings": "runtime/KR/strings.avm1"
+   }
+  },
+  "KR3": {
+   "header": "90000096000000054600001e0100",
+   "runtime": {
+    "controls": "runtime/CN/controls-3.avm1",
+    "settings": "runtime/KR/settings-3.avm1",
+    "strings": "runtime/KR/strings.avm1"
+   }
+  }
+ },
+ "scripts": {
+  "growth": "ab2bb3fb31ba69c6342bea6a0316711d13043e451daf5cdd455938548d6f356f",
+  "spells": "3821222ea1cbf84576a0caf33da26f91ac40e1aa253e635a71a7cc3d4c61b581",
+  "glyphs": "7c3f3fd367b8eda6b563750e77c89f1109eac41b57b74bded4dcb91b8347ea6e",
+  "renderer": "73fb85c41185aaaf1c5caba6f152eacf214e662950b76602d58fc72fac0de599",
+  "telemetry": "ccf0855632a5b8ebdd3ad265684f7f51905d031068f639d50d4ffe5ed3654d21"
+ },
+ "groups": {
+  "emblems": {
+   "members": [
+    [
+     1,
+     "rank1",
+     6
+    ],
+    [
+     4,
+     "rank2",
+     6
+    ],
+    [
+     7,
+     "rank3",
+     6
+    ],
+    [
+     10,
+     "rank4",
+     6
+    ],
+    [
+     13,
+     "rank5",
+     6
+    ],
+    [
+     16,
+     "rank6",
+     6
+    ],
+    [
+     19,
+     "rank7",
+     6
+    ],
+    [
+     22,
+     "rank8",
+     6
+    ],
+    [
+     25,
+     "rank9",
+     6
+    ],
+    [
+     28,
+     "rank10",
+     6
+    ],
+    [
+     31,
+     "titleCrest",
+     6
+    ],
+    [
+     34,
+     "nightSky",
+     6
+    ]
+   ],
+   "order": [
+    "rank1",
+    "rank2",
+    "rank3",
+    "rank4",
+    "rank5",
+    "rank6",
+    "rank7",
+    "rank8",
+    "rank9",
+    "rank10",
+    "titleCrest",
+    "nightSky"
+   ]
+  },
+  "materials": {
+   "members": [
+    [
+     62000,
+     "roseLeather",
+     6
+    ],
+    [
+     62003,
+     "plumSlate",
+     6
+    ],
+    [
+     62006,
+     "roseMetal",
+     6
+    ],
+    [
+     62009,
+     "roseEnamel",
+     6
+    ]
+   ],
+   "order": [
+    "roseLeather",
+    "plumSlate",
+    "roseMetal",
+    "roseEnamel"
+   ]
+  },
+  "transformation": {
+   "members": [
+    [
+     62990,
+     "psqTransform_body",
+     6
+    ],
+    [
+     62993,
+     "psqTransform_chest",
+     6
+    ],
+    [
+     62996,
+     "psqTransform_hands",
+     6
+    ],
+    [
+     62999,
+     "psqTransform_accessory",
+     6
+    ],
+    [
+     63002,
+     "psqTransform_feet",
+     6
+    ],
+    [
+     63005,
+     "psqTransform_horn",
+     6
+    ],
+    [
+     63008,
+     "psqTransform_wings",
+     6
+    ],
+    [
+     63011,
+     "psqTransform_tail",
+     6
+    ],
+    [
+     63014,
+     "psqTransform_shape",
+     6
+    ],
+    [
+     63017,
+     "psqTransform_chevron",
+     6
+    ],
+    [
+     63020,
+     "psqTransform_bonus",
+     6
+    ],
+    [
+     63023,
+     "psqTransform_crown",
+     6
+    ],
+    [
+     63026,
+     "psqTransform_eye",
+     6
+    ],
+    [
+     63029,
+     "psqTransform_hair",
+     6
+    ],
+    [
+     63032,
+     "psqTransform_portrait",
+     6
+    ]
+   ],
+   "order": [
+    "psqTransform_body",
+    "psqTransform_chest",
+    "psqTransform_hands",
+    "psqTransform_accessory",
+    "psqTransform_feet",
+    "psqTransform_horn",
+    "psqTransform_wings",
+    "psqTransform_tail",
+    "psqTransform_shape",
+    "psqTransform_chevron",
+    "psqTransform_bonus",
+    "psqTransform_crown",
+    "psqTransform_eye",
+    "psqTransform_hair",
+    "psqTransform_portrait"
+   ]
+  },
+  "growth": {
+   "members": [
+    [
+     63098,
+     "psqGrowthArt4",
+     6
+    ],
+    [
+     63101,
+     "psqGrowthArt1",
+     6
+    ],
+    [
+     63104,
+     "psqGrowthArt5",
+     6
+    ],
+    [
+     63107,
+     "psqGrowthArt2",
+     6
+    ],
+    [
+     63110,
+     "psqGrowthArt3",
+     6
+    ],
+    [
+     63113,
+     "psqGrowthArt6",
+     6
+    ],
+    [
+     63116,
+     "psqGrowthArt7",
+     6
+    ],
+    [
+     63119,
+     "psqGrowthArt8",
+     6
+    ]
+   ],
+   "order": [
+    "psqGrowthArt4",
+    "psqGrowthArt1",
+    "psqGrowthArt5",
+    "psqGrowthArt2",
+    "psqGrowthArt3",
+    "psqGrowthArt6",
+    "psqGrowthArt7",
+    "psqGrowthArt8"
+   ]
+  },
+  "spells": {
+   "members": [
+    [
+     63122,
+     "psqSpellGemfire",
+     6
+    ],
+    [
+     63125,
+     "psqSpellGemfrost",
+     6
+    ],
+    [
+     63128,
+     "psqSpellGemshock",
+     6
+    ],
+    [
+     63131,
+     "psqSpellGemillusion",
+     6
+    ],
+    [
+     63134,
+     "psqSpellGemalteration",
+     6
+    ],
+    [
+     63137,
+     "psqSpellGemrestoration",
+     6
+    ],
+    [
+     63140,
+     "psqSpellGemright",
+     6
+    ],
+    [
+     63143,
+     "psqSpellGemlocked",
+     6
+    ],
+    [
+     63146,
+     "psqSpellGemknown",
+     6
+    ]
+   ],
+   "order": [
+    "psqSpellGemfire",
+    "psqSpellGemfrost",
+    "psqSpellGemshock",
+    "psqSpellGemillusion",
+    "psqSpellGemalteration",
+    "psqSpellGemrestoration",
+    "psqSpellGemright",
+    "psqSpellGemlocked",
+    "psqSpellGemknown"
+   ]
+  },
+  "drain": {
+   "members": [
+    [
+     63150,
+     "psqAlchemy_cauldron",
+     6
+    ],
+    [
+     63153,
+     "psqAlchemy_meter",
+     6
+    ],
+    [
+     63156,
+     "psqAlchemy_bottle",
+     6
+    ],
+    [
+     63159,
+     "psqAlchemy_juice",
+     6
+    ],
+    [
+     63162,
+     "psqAlchemy_venom",
+     6
+    ],
+    [
+     63165,
+     "psqAlchemy_alchemy",
+     6
+    ],
+    [
+     63168,
+     "psqAlchemy_souls",
+     6
+    ],
+    [
+     63171,
+     "psqAlchemy_growth",
+     6
+    ],
+    [
+     63174,
+     "psqAlchemy_feed",
+     6
+    ],
+    [
+     63177,
+     "psqAlchemy_normal",
+     6
+    ],
+    [
+     63180,
+     "psqAlchemy_focus",
+     6
+    ],
+    [
+     63183,
+     "psqAlchemy_disabled",
+     6
+    ]
+   ],
+   "order": [
+    "psqAlchemy_cauldron",
+    "psqAlchemy_meter",
+    "psqAlchemy_bottle",
+    "psqAlchemy_juice",
+    "psqAlchemy_venom",
+    "psqAlchemy_alchemy",
+    "psqAlchemy_souls",
+    "psqAlchemy_growth",
+    "psqAlchemy_feed",
+    "psqAlchemy_normal",
+    "psqAlchemy_focus",
+    "psqAlchemy_disabled"
+   ]
+  },
+  "headings": {
+   "members": [
+    [
+     37,
+     "psqHeading0",
+     6
+    ],
+    [
+     40,
+     "psqHeading1",
+     6
+    ],
+    [
+     43,
+     "psqHeading2",
+     6
+    ],
+    [
+     46,
+     "psqHeading3",
+     6
+    ],
+    [
+     49,
+     "psqHeading4",
+     6
+    ],
+    [
+     52,
+     "psqHeading5",
+     6
+    ],
+    [
+     55,
+     "psqHeading6",
+     6
+    ],
+    [
+     58,
+     "psqHeading7",
+     6
+    ],
+    [
+     61,
+     "psqHeading8",
+     6
+    ],
+    [
+     64,
+     "psqHeading9",
+     6
+    ],
+    [
+     67,
+     "psqHeading10",
+     6
+    ],
+    [
+     70,
+     "psqHeading11",
+     6
+    ],
+    [
+     73,
+     "psqHeading12",
+     6
+    ],
+    [
+     76,
+     "psqHeading13",
+     6
+    ],
+    [
+     79,
+     "psqHeading14",
+     6
+    ],
+    [
+     82,
+     "psqHeading15",
+     6
+    ],
+    [
+     85,
+     "psqHeading16",
+     6
+    ],
+    [
+     88,
+     "psqHeading17",
+     6
+    ],
+    [
+     91,
+     "psqHeading18",
+     6
+    ],
+    [
+     94,
+     "psqHeading19",
+     6
+    ],
+    [
+     97,
+     "psqHeading20",
+     6
+    ],
+    [
+     100,
+     "psqHeading21",
+     6
+    ],
+    [
+     103,
+     "psqHeading22",
+     6
+    ],
+    [
+     106,
+     "psqHeading23",
+     6
+    ],
+    [
+     109,
+     "psqHeading24",
+     6
+    ],
+    [
+     112,
+     "psqHeading25",
+     6
+    ],
+    [
+     115,
+     "psqHeading26",
+     6
+    ],
+    [
+     118,
+     "psqHeading27",
+     6
+    ],
+    [
+     121,
+     "psqHeading28",
+     6
+    ],
+    [
+     124,
+     "psqHeading29",
+     6
+    ],
+    [
+     127,
+     "psqHeading30",
+     6
+    ],
+    [
+     130,
+     "psqHeading31",
+     6
+    ],
+    [
+     133,
+     "psqHeading32",
+     6
+    ],
+    [
+     136,
+     "psqHeading33",
+     6
+    ],
+    [
+     139,
+     "psqHeading34",
+     6
+    ],
+    [
+     142,
+     "psqHeading35",
+     6
+    ],
+    [
+     145,
+     "psqHeading36",
+     6
+    ],
+    [
+     148,
+     "psqHeading37",
+     6
+    ],
+    [
+     151,
+     "psqHeading38",
+     6
+    ],
+    [
+     154,
+     "psqHeading39",
+     6
+    ],
+    [
+     157,
+     "psqHeading40",
+     6
+    ],
+    [
+     160,
+     "psqHeading41",
+     6
+    ],
+    [
+     163,
+     "psqHeading42",
+     6
+    ],
+    [
+     166,
+     "psqHeading43",
+     6
+    ],
+    [
+     169,
+     "psqHeading44",
+     6
+    ],
+    [
+     172,
+     "psqHeading45",
+     6
+    ],
+    [
+     175,
+     "psqHeading46",
+     6
+    ],
+    [
+     178,
+     "psqHeading47",
+     6
+    ],
+    [
+     181,
+     "psqHeading48",
+     6
+    ],
+    [
+     184,
+     "psqHeading49",
+     6
+    ],
+    [
+     187,
+     "psqHeading50",
+     6
+    ]
+   ],
+   "order": [
+    "psqHeading0",
+    "psqHeading1",
+    "psqHeading2",
+    "psqHeading3",
+    "psqHeading4",
+    "psqHeading5",
+    "psqHeading6",
+    "psqHeading7",
+    "psqHeading8",
+    "psqHeading9",
+    "psqHeading10",
+    "psqHeading11",
+    "psqHeading12",
+    "psqHeading13",
+    "psqHeading14",
+    "psqHeading15",
+    "psqHeading16",
+    "psqHeading17",
+    "psqHeading18",
+    "psqHeading19",
+    "psqHeading20",
+    "psqHeading21",
+    "psqHeading22",
+    "psqHeading23",
+    "psqHeading24",
+    "psqHeading25",
+    "psqHeading26",
+    "psqHeading27",
+    "psqHeading28",
+    "psqHeading29",
+    "psqHeading30",
+    "psqHeading31",
+    "psqHeading32",
+    "psqHeading33",
+    "psqHeading34",
+    "psqHeading35",
+    "psqHeading36",
+    "psqHeading37",
+    "psqHeading38",
+    "psqHeading39",
+    "psqHeading40",
+    "psqHeading41",
+    "psqHeading42",
+    "psqHeading43",
+    "psqHeading44",
+    "psqHeading45",
+    "psqHeading46",
+    "psqHeading47",
+    "psqHeading48",
+    "psqHeading49",
+    "psqHeading50"
+   ]
+  },
+  "scarlet": {
+   "members": [
+    [
+     64700,
+     "sgAura",
+     2
+    ],
+    [
+     64703,
+     "sgFigure",
+     2
+    ],
+    [
+     64706,
+     "sgInscription",
+     2
+    ],
+    [
+     64709,
+     "sgMark1",
+     2
+    ],
+    [
+     64712,
+     "sgMark10",
+     2
+    ],
+    [
+     64715,
+     "sgMark11",
+     2
+    ],
+    [
+     64718,
+     "sgMark12",
+     2
+    ],
+    [
+     64721,
+     "sgMark13",
+     2
+    ],
+    [
+     64724,
+     "sgMark14",
+     2
+    ],
+    [
+     64727,
+     "sgMark15",
+     2
+    ],
+    [
+     64730,
+     "sgMark16",
+     2
+    ],
+    [
+     64733,
+     "sgMark17",
+     2
+    ],
+    [
+     64736,
+     "sgMark18",
+     2
+    ],
+    [
+     64739,
+     "sgMark2",
+     2
+    ],
+    [
+     64742,
+     "sgMark20",
+     2
+    ],
+    [
+     64745,
+     "sgMark21",
+     2
+    ],
+    [
+     64748,
+     "sgMark22",
+     2
+    ],
+    [
+     64751,
+     "sgMark23",
+     2
+    ],
+    [
+     64754,
+     "sgMark3",
+     2
+    ],
+    [
+     64757,
+     "sgMark4",
+     2
+    ],
+    [
+     64760,
+     "sgMark5",
+     2
+    ],
+    [
+     64763,
+     "sgMark6",
+     2
+    ],
+    [
+     64766,
+     "sgMark7",
+     2
+    ],
+    [
+     64769,
+     "sgMark8",
+     2
+    ],
+    [
+     64772,
+     "sgMark9",
+     2
+    ],
+    [
+     64775,
+     "sgOrnament",
+     2
+    ],
+    [
+     64778,
+     "sgPage",
+     2
+    ],
+    [
+     64781,
+     "sgSky",
+     2
+    ]
+   ],
+   "order": [
+    "sgAura",
+    "sgFigure",
+    "sgInscription",
+    "sgMark1",
+    "sgMark10",
+    "sgMark11",
+    "sgMark12",
+    "sgMark13",
+    "sgMark14",
+    "sgMark15",
+    "sgMark16",
+    "sgMark17",
+    "sgMark18",
+    "sgMark2",
+    "sgMark20",
+    "sgMark21",
+    "sgMark22",
+    "sgMark23",
+    "sgMark3",
+    "sgMark4",
+    "sgMark5",
+    "sgMark6",
+    "sgMark7",
+    "sgMark8",
+    "sgMark9",
+    "sgOrnament",
+    "sgPage",
+    "sgSky"
+   ]
+  },
+  "transformation-EN": {
+   "members": [
+    [
+     63647,
+     "psqTransform_body",
+     6
+    ],
+    [
+     63650,
+     "psqTransform_chest",
+     6
+    ],
+    [
+     63653,
+     "psqTransform_hands",
+     6
+    ],
+    [
+     63656,
+     "psqTransform_accessory",
+     6
+    ],
+    [
+     63659,
+     "psqTransform_feet",
+     6
+    ],
+    [
+     63662,
+     "psqTransform_horn",
+     6
+    ],
+    [
+     63665,
+     "psqTransform_wings",
+     6
+    ],
+    [
+     63668,
+     "psqTransform_tail",
+     6
+    ],
+    [
+     63671,
+     "psqTransform_shape",
+     6
+    ],
+    [
+     63674,
+     "psqTransform_chevron",
+     6
+    ],
+    [
+     63677,
+     "psqTransform_bonus",
+     6
+    ],
+    [
+     63680,
+     "psqTransform_crown",
+     6
+    ],
+    [
+     63683,
+     "psqTransform_eye",
+     6
+    ],
+    [
+     63686,
+     "psqTransform_hair",
+     6
+    ],
+    [
+     63689,
+     "psqTransform_portrait",
+     6
+    ]
+   ],
+   "order": [
+    "psqTransform_body",
+    "psqTransform_chest",
+    "psqTransform_hands",
+    "psqTransform_accessory",
+    "psqTransform_feet",
+    "psqTransform_horn",
+    "psqTransform_wings",
+    "psqTransform_tail",
+    "psqTransform_shape",
+    "psqTransform_chevron",
+    "psqTransform_bonus",
+    "psqTransform_crown",
+    "psqTransform_eye",
+    "psqTransform_hair",
+    "psqTransform_portrait"
+   ]
+  },
+  "growth-EN": {
+   "members": [
+    [
+     63731,
+     "psqGrowthArt4",
+     6
+    ],
+    [
+     63734,
+     "psqGrowthArt1",
+     6
+    ],
+    [
+     63737,
+     "psqGrowthArt5",
+     6
+    ],
+    [
+     63740,
+     "psqGrowthArt2",
+     6
+    ],
+    [
+     63743,
+     "psqGrowthArt3",
+     6
+    ],
+    [
+     63746,
+     "psqGrowthArt6",
+     6
+    ],
+    [
+     63749,
+     "psqGrowthArt7",
+     6
+    ],
+    [
+     63752,
+     "psqGrowthArt8",
+     6
+    ]
+   ],
+   "order": [
+    "psqGrowthArt4",
+    "psqGrowthArt1",
+    "psqGrowthArt5",
+    "psqGrowthArt2",
+    "psqGrowthArt3",
+    "psqGrowthArt6",
+    "psqGrowthArt7",
+    "psqGrowthArt8"
+   ]
+  },
+  "spells-EN": {
+   "members": [
+    [
+     63755,
+     "psqSpellGemfire",
+     6
+    ],
+    [
+     63758,
+     "psqSpellGemfrost",
+     6
+    ],
+    [
+     63761,
+     "psqSpellGemshock",
+     6
+    ],
+    [
+     63764,
+     "psqSpellGemillusion",
+     6
+    ],
+    [
+     63767,
+     "psqSpellGemalteration",
+     6
+    ],
+    [
+     63770,
+     "psqSpellGemrestoration",
+     6
+    ],
+    [
+     63773,
+     "psqSpellGemright",
+     6
+    ],
+    [
+     63776,
+     "psqSpellGemlocked",
+     6
+    ],
+    [
+     63779,
+     "psqSpellGemknown",
+     6
+    ]
+   ],
+   "order": [
+    "psqSpellGemfire",
+    "psqSpellGemfrost",
+    "psqSpellGemshock",
+    "psqSpellGemillusion",
+    "psqSpellGemalteration",
+    "psqSpellGemrestoration",
+    "psqSpellGemright",
+    "psqSpellGemlocked",
+    "psqSpellGemknown"
+   ]
+  },
+  "drain-EN": {
+   "members": [
+    [
+     63783,
+     "psqAlchemy_cauldron",
+     6
+    ],
+    [
+     63786,
+     "psqAlchemy_meter",
+     6
+    ],
+    [
+     63789,
+     "psqAlchemy_bottle",
+     6
+    ],
+    [
+     63792,
+     "psqAlchemy_juice",
+     6
+    ],
+    [
+     63795,
+     "psqAlchemy_venom",
+     6
+    ],
+    [
+     63798,
+     "psqAlchemy_alchemy",
+     6
+    ],
+    [
+     63801,
+     "psqAlchemy_souls",
+     6
+    ],
+    [
+     63804,
+     "psqAlchemy_growth",
+     6
+    ],
+    [
+     63807,
+     "psqAlchemy_feed",
+     6
+    ],
+    [
+     63810,
+     "psqAlchemy_normal",
+     6
+    ],
+    [
+     63813,
+     "psqAlchemy_focus",
+     6
+    ],
+    [
+     63816,
+     "psqAlchemy_disabled",
+     6
+    ]
+   ],
+   "order": [
+    "psqAlchemy_cauldron",
+    "psqAlchemy_meter",
+    "psqAlchemy_bottle",
+    "psqAlchemy_juice",
+    "psqAlchemy_venom",
+    "psqAlchemy_alchemy",
+    "psqAlchemy_souls",
+    "psqAlchemy_growth",
+    "psqAlchemy_feed",
+    "psqAlchemy_normal",
+    "psqAlchemy_focus",
+    "psqAlchemy_disabled"
+   ]
+  },
+  "transformation-JP": {
+   "members": [
+    [
+     64511,
+     "psqTransform_body",
+     6
+    ],
+    [
+     64514,
+     "psqTransform_chest",
+     6
+    ],
+    [
+     64517,
+     "psqTransform_hands",
+     6
+    ],
+    [
+     64520,
+     "psqTransform_accessory",
+     6
+    ],
+    [
+     64523,
+     "psqTransform_feet",
+     6
+    ],
+    [
+     64526,
+     "psqTransform_horn",
+     6
+    ],
+    [
+     64529,
+     "psqTransform_wings",
+     6
+    ],
+    [
+     64532,
+     "psqTransform_tail",
+     6
+    ],
+    [
+     64535,
+     "psqTransform_shape",
+     6
+    ],
+    [
+     64538,
+     "psqTransform_chevron",
+     6
+    ],
+    [
+     64541,
+     "psqTransform_bonus",
+     6
+    ],
+    [
+     64544,
+     "psqTransform_crown",
+     6
+    ],
+    [
+     64547,
+     "psqTransform_eye",
+     6
+    ],
+    [
+     64550,
+     "psqTransform_hair",
+     6
+    ],
+    [
+     64553,
+     "psqTransform_portrait",
+     6
+    ]
+   ],
+   "order": [
+    "psqTransform_body",
+    "psqTransform_chest",
+    "psqTransform_hands",
+    "psqTransform_accessory",
+    "psqTransform_feet",
+    "psqTransform_horn",
+    "psqTransform_wings",
+    "psqTransform_tail",
+    "psqTransform_shape",
+    "psqTransform_chevron",
+    "psqTransform_bonus",
+    "psqTransform_crown",
+    "psqTransform_eye",
+    "psqTransform_hair",
+    "psqTransform_portrait"
+   ]
+  },
+  "growth-JP": {
+   "members": [
+    [
+     64595,
+     "psqGrowthArt4",
+     6
+    ],
+    [
+     64598,
+     "psqGrowthArt1",
+     6
+    ],
+    [
+     64601,
+     "psqGrowthArt5",
+     6
+    ],
+    [
+     64604,
+     "psqGrowthArt2",
+     6
+    ],
+    [
+     64607,
+     "psqGrowthArt3",
+     6
+    ],
+    [
+     64610,
+     "psqGrowthArt6",
+     6
+    ],
+    [
+     64613,
+     "psqGrowthArt7",
+     6
+    ],
+    [
+     64616,
+     "psqGrowthArt8",
+     6
+    ]
+   ],
+   "order": [
+    "psqGrowthArt4",
+    "psqGrowthArt1",
+    "psqGrowthArt5",
+    "psqGrowthArt2",
+    "psqGrowthArt3",
+    "psqGrowthArt6",
+    "psqGrowthArt7",
+    "psqGrowthArt8"
+   ]
+  },
+  "spells-JP": {
+   "members": [
+    [
+     64619,
+     "psqSpellGemfire",
+     6
+    ],
+    [
+     64622,
+     "psqSpellGemfrost",
+     6
+    ],
+    [
+     64625,
+     "psqSpellGemshock",
+     6
+    ],
+    [
+     64628,
+     "psqSpellGemillusion",
+     6
+    ],
+    [
+     64631,
+     "psqSpellGemalteration",
+     6
+    ],
+    [
+     64634,
+     "psqSpellGemrestoration",
+     6
+    ],
+    [
+     64637,
+     "psqSpellGemright",
+     6
+    ],
+    [
+     64640,
+     "psqSpellGemlocked",
+     6
+    ],
+    [
+     64643,
+     "psqSpellGemknown",
+     6
+    ]
+   ],
+   "order": [
+    "psqSpellGemfire",
+    "psqSpellGemfrost",
+    "psqSpellGemshock",
+    "psqSpellGemillusion",
+    "psqSpellGemalteration",
+    "psqSpellGemrestoration",
+    "psqSpellGemright",
+    "psqSpellGemlocked",
+    "psqSpellGemknown"
+   ]
+  },
+  "drain-JP": {
+   "members": [
+    [
+     64647,
+     "psqAlchemy_cauldron",
+     6
+    ],
+    [
+     64650,
+     "psqAlchemy_meter",
+     6
+    ],
+    [
+     64653,
+     "psqAlchemy_bottle",
+     6
+    ],
+    [
+     64656,
+     "psqAlchemy_juice",
+     6
+    ],
+    [
+     64659,
+     "psqAlchemy_venom",
+     6
+    ],
+    [
+     64662,
+     "psqAlchemy_alchemy",
+     6
+    ],
+    [
+     64665,
+     "psqAlchemy_souls",
+     6
+    ],
+    [
+     64668,
+     "psqAlchemy_growth",
+     6
+    ],
+    [
+     64671,
+     "psqAlchemy_feed",
+     6
+    ],
+    [
+     64674,
+     "psqAlchemy_normal",
+     6
+    ],
+    [
+     64677,
+     "psqAlchemy_focus",
+     6
+    ],
+    [
+     64680,
+     "psqAlchemy_disabled",
+     6
+    ]
+   ],
+   "order": [
+    "psqAlchemy_cauldron",
+    "psqAlchemy_meter",
+    "psqAlchemy_bottle",
+    "psqAlchemy_juice",
+    "psqAlchemy_venom",
+    "psqAlchemy_alchemy",
+    "psqAlchemy_souls",
+    "psqAlchemy_growth",
+    "psqAlchemy_feed",
+    "psqAlchemy_normal",
+    "psqAlchemy_focus",
+    "psqAlchemy_disabled"
+   ]
+  },
+  "transformation-TW": {
+   "members": [
+    [
+     64454,
+     "psqTransform_body",
+     6
+    ],
+    [
+     64457,
+     "psqTransform_chest",
+     6
+    ],
+    [
+     64460,
+     "psqTransform_hands",
+     6
+    ],
+    [
+     64463,
+     "psqTransform_accessory",
+     6
+    ],
+    [
+     64466,
+     "psqTransform_feet",
+     6
+    ],
+    [
+     64469,
+     "psqTransform_horn",
+     6
+    ],
+    [
+     64472,
+     "psqTransform_wings",
+     6
+    ],
+    [
+     64475,
+     "psqTransform_tail",
+     6
+    ],
+    [
+     64478,
+     "psqTransform_shape",
+     6
+    ],
+    [
+     64481,
+     "psqTransform_chevron",
+     6
+    ],
+    [
+     64484,
+     "psqTransform_bonus",
+     6
+    ],
+    [
+     64487,
+     "psqTransform_crown",
+     6
+    ],
+    [
+     64490,
+     "psqTransform_eye",
+     6
+    ],
+    [
+     64493,
+     "psqTransform_hair",
+     6
+    ],
+    [
+     64496,
+     "psqTransform_portrait",
+     6
+    ]
+   ],
+   "order": [
+    "psqTransform_body",
+    "psqTransform_chest",
+    "psqTransform_hands",
+    "psqTransform_accessory",
+    "psqTransform_feet",
+    "psqTransform_horn",
+    "psqTransform_wings",
+    "psqTransform_tail",
+    "psqTransform_shape",
+    "psqTransform_chevron",
+    "psqTransform_bonus",
+    "psqTransform_crown",
+    "psqTransform_eye",
+    "psqTransform_hair",
+    "psqTransform_portrait"
+   ]
+  },
+  "growth-TW": {
+   "members": [
+    [
+     64526,
+     "psqGrowthArt4",
+     6
+    ],
+    [
+     64529,
+     "psqGrowthArt1",
+     6
+    ],
+    [
+     64532,
+     "psqGrowthArt5",
+     6
+    ],
+    [
+     64535,
+     "psqGrowthArt2",
+     6
+    ],
+    [
+     64538,
+     "psqGrowthArt3",
+     6
+    ],
+    [
+     64541,
+     "psqGrowthArt6",
+     6
+    ],
+    [
+     64544,
+     "psqGrowthArt7",
+     6
+    ],
+    [
+     64547,
+     "psqGrowthArt8",
+     6
+    ]
+   ],
+   "order": [
+    "psqGrowthArt4",
+    "psqGrowthArt1",
+    "psqGrowthArt5",
+    "psqGrowthArt2",
+    "psqGrowthArt3",
+    "psqGrowthArt6",
+    "psqGrowthArt7",
+    "psqGrowthArt8"
+   ]
+  },
+  "spells-TW": {
+   "members": [
+    [
+     64550,
+     "psqSpellGemfire",
+     6
+    ],
+    [
+     64553,
+     "psqSpellGemfrost",
+     6
+    ],
+    [
+     64556,
+     "psqSpellGemshock",
+     6
+    ],
+    [
+     64559,
+     "psqSpellGemillusion",
+     6
+    ],
+    [
+     64562,
+     "psqSpellGemalteration",
+     6
+    ],
+    [
+     64565,
+     "psqSpellGemrestoration",
+     6
+    ],
+    [
+     64568,
+     "psqSpellGemright",
+     6
+    ],
+    [
+     64571,
+     "psqSpellGemlocked",
+     6
+    ],
+    [
+     64574,
+     "psqSpellGemknown",
+     6
+    ]
+   ],
+   "order": [
+    "psqSpellGemfire",
+    "psqSpellGemfrost",
+    "psqSpellGemshock",
+    "psqSpellGemillusion",
+    "psqSpellGemalteration",
+    "psqSpellGemrestoration",
+    "psqSpellGemright",
+    "psqSpellGemlocked",
+    "psqSpellGemknown"
+   ]
+  },
+  "drain-TW": {
+   "members": [
+    [
+     64578,
+     "psqAlchemy_cauldron",
+     6
+    ],
+    [
+     64581,
+     "psqAlchemy_meter",
+     6
+    ],
+    [
+     64584,
+     "psqAlchemy_bottle",
+     6
+    ],
+    [
+     64587,
+     "psqAlchemy_juice",
+     6
+    ],
+    [
+     64590,
+     "psqAlchemy_venom",
+     6
+    ],
+    [
+     64593,
+     "psqAlchemy_alchemy",
+     6
+    ],
+    [
+     64596,
+     "psqAlchemy_souls",
+     6
+    ],
+    [
+     64599,
+     "psqAlchemy_growth",
+     6
+    ],
+    [
+     64602,
+     "psqAlchemy_feed",
+     6
+    ],
+    [
+     64605,
+     "psqAlchemy_normal",
+     6
+    ],
+    [
+     64608,
+     "psqAlchemy_focus",
+     6
+    ],
+    [
+     64611,
+     "psqAlchemy_disabled",
+     6
+    ]
+   ],
+   "order": [
+    "psqAlchemy_cauldron",
+    "psqAlchemy_meter",
+    "psqAlchemy_bottle",
+    "psqAlchemy_juice",
+    "psqAlchemy_venom",
+    "psqAlchemy_alchemy",
+    "psqAlchemy_souls",
+    "psqAlchemy_growth",
+    "psqAlchemy_feed",
+    "psqAlchemy_normal",
+    "psqAlchemy_focus",
+    "psqAlchemy_disabled"
+   ]
+  },
+  "headings-ko": {
+   "members": [
+    [
+     63186,
+     "psqKoreanHeading0",
+     6
+    ],
+    [
+     63189,
+     "psqKoreanHeading1",
+     6
+    ],
+    [
+     63192,
+     "psqKoreanHeading2",
+     6
+    ],
+    [
+     63195,
+     "psqKoreanHeading3",
+     6
+    ],
+    [
+     63198,
+     "psqKoreanHeading4",
+     6
+    ],
+    [
+     63201,
+     "psqKoreanHeading5",
+     6
+    ],
+    [
+     63204,
+     "psqKoreanHeading6",
+     6
+    ],
+    [
+     63207,
+     "psqKoreanHeading7",
+     6
+    ],
+    [
+     63210,
+     "psqKoreanHeading8",
+     6
+    ],
+    [
+     63213,
+     "psqKoreanHeading9",
+     6
+    ],
+    [
+     63216,
+     "psqKoreanHeading10",
+     6
+    ],
+    [
+     63219,
+     "psqKoreanHeading11",
+     6
+    ],
+    [
+     63222,
+     "psqKoreanHeading12",
+     6
+    ]
+   ],
+   "order": [
+    "psqKoreanHeading0",
+    "psqKoreanHeading1",
+    "psqKoreanHeading2",
+    "psqKoreanHeading3",
+    "psqKoreanHeading4",
+    "psqKoreanHeading5",
+    "psqKoreanHeading6",
+    "psqKoreanHeading7",
+    "psqKoreanHeading8",
+    "psqKoreanHeading9",
+    "psqKoreanHeading10",
+    "psqKoreanHeading11",
+    "psqKoreanHeading12"
+   ]
+  }
+ },
+ "bitmaps": {
+  "rank1": "art/ranks/rank1.png",
+  "rank2": "art/ranks/rank2.png",
+  "rank3": "art/ranks/rank3.png",
+  "rank4": "art/ranks/rank4.png",
+  "rank5": "art/ranks/rank5.png",
+  "rank6": "art/ranks/rank6.png",
+  "rank7": "art/ranks/rank7.png",
+  "rank8": "art/ranks/rank8.png",
+  "rank9": "art/ranks/rank9.png",
+  "rank10": "art/ranks/rank10.png",
+  "titleCrest": "art/materials/titleCrest.png",
+  "nightSky": "art/materials/nightSky.png",
+  "roseLeather": "art/materials/roseLeather.png",
+  "plumSlate": "art/materials/plumSlate.png",
+  "roseMetal": "art/materials/roseMetal.png",
+  "roseEnamel": "art/materials/roseEnamel.png",
+  "psqTransform_body": "art/transformation/psqTransform_body.png",
+  "psqTransform_chest": "art/transformation/psqTransform_chest.png",
+  "psqTransform_hands": "art/transformation/psqTransform_hands.png",
+  "psqTransform_accessory": "art/transformation/psqTransform_accessory.png",
+  "psqTransform_feet": "art/transformation/psqTransform_feet.png",
+  "psqTransform_horn": "art/transformation/psqTransform_horn.png",
+  "psqTransform_wings": "art/transformation/psqTransform_wings.png",
+  "psqTransform_tail": "art/transformation/psqTransform_tail.png",
+  "psqTransform_shape": "art/transformation/psqTransform_shape.png",
+  "psqTransform_chevron": "art/transformation/psqTransform_chevron.png",
+  "psqTransform_bonus": "art/transformation/psqTransform_bonus.png",
+  "psqTransform_crown": "art/transformation/psqTransform_crown.png",
+  "psqTransform_eye": "art/transformation/psqTransform_eye.png",
+  "psqTransform_hair": "art/transformation/psqTransform_hair.png",
+  "psqTransform_portrait": "art/transformation/psqTransform_portrait.png",
+  "psqGrowthArt4": "art/growth/psqGrowthArt4.png",
+  "psqGrowthArt1": "art/growth/psqGrowthArt1.png",
+  "psqGrowthArt5": "art/growth/psqGrowthArt5.png",
+  "psqGrowthArt2": "art/growth/psqGrowthArt2.png",
+  "psqGrowthArt3": "art/growth/psqGrowthArt3.png",
+  "psqGrowthArt6": "art/growth/psqGrowthArt6.png",
+  "psqGrowthArt7": "art/growth/psqGrowthArt7.png",
+  "psqGrowthArt8": "art/growth/psqGrowthArt8.png",
+  "psqSpellGemfire": "art/spells/psqSpellGemfire.png",
+  "psqSpellGemfrost": "art/spells/psqSpellGemfrost.png",
+  "psqSpellGemshock": "art/spells/psqSpellGemshock.png",
+  "psqSpellGemillusion": "art/spells/psqSpellGemillusion.png",
+  "psqSpellGemalteration": "art/spells/psqSpellGemalteration.png",
+  "psqSpellGemrestoration": "art/spells/psqSpellGemrestoration.png",
+  "psqSpellGemright": "art/spells/psqSpellGemright.png",
+  "psqSpellGemlocked": "art/spells/psqSpellGemlocked.png",
+  "psqSpellGemknown": "art/spells/psqSpellGemknown.png",
+  "psqAlchemy_cauldron": "art/drain/psqAlchemy_cauldron.png",
+  "psqAlchemy_meter": "art/drain/psqAlchemy_meter.png",
+  "psqAlchemy_bottle": "art/drain/psqAlchemy_bottle.png",
+  "psqAlchemy_juice": "art/drain/psqAlchemy_juice.png",
+  "psqAlchemy_venom": "art/drain/psqAlchemy_venom.png",
+  "psqAlchemy_alchemy": "art/drain/psqAlchemy_alchemy.png",
+  "psqAlchemy_souls": "art/drain/psqAlchemy_souls.png",
+  "psqAlchemy_growth": "art/drain/psqAlchemy_growth.png",
+  "psqAlchemy_feed": "art/drain/psqAlchemy_feed.png",
+  "psqAlchemy_normal": "art/drain/psqAlchemy_normal.png",
+  "psqAlchemy_focus": "art/drain/psqAlchemy_focus.png",
+  "psqAlchemy_disabled": "art/drain/psqAlchemy_disabled.png",
+  "psqHeading0": "art/headings/psqHeading0.png",
+  "psqHeading1": "art/headings/psqHeading1.png",
+  "psqHeading2": "art/headings/psqHeading2.png",
+  "psqHeading3": "art/headings/psqHeading3.png",
+  "psqHeading4": "art/headings/psqHeading4.png",
+  "psqHeading5": "art/headings/psqHeading5.png",
+  "psqHeading6": "art/headings/psqHeading6.png",
+  "psqHeading7": "art/headings/psqHeading7.png",
+  "psqHeading8": "art/headings/psqHeading8.png",
+  "psqHeading9": "art/headings/psqHeading9.png",
+  "psqHeading10": "art/headings/psqHeading10.png",
+  "psqHeading11": "art/headings/psqHeading11.png",
+  "psqHeading12": "art/headings/psqHeading12.png",
+  "psqHeading13": "art/headings/psqHeading13.png",
+  "psqHeading14": "art/headings/psqHeading14.png",
+  "psqHeading15": "art/headings/psqHeading15.png",
+  "psqHeading16": "art/headings/psqHeading16.png",
+  "psqHeading17": "art/headings/psqHeading17.png",
+  "psqHeading18": "art/headings/psqHeading18.png",
+  "psqHeading19": "art/headings/psqHeading19.png",
+  "psqHeading20": "art/headings/psqHeading20.png",
+  "psqHeading21": "art/headings/psqHeading21.png",
+  "psqHeading22": "art/headings/psqHeading22.png",
+  "psqHeading23": "art/headings/psqHeading23.png",
+  "psqHeading24": "art/headings/psqHeading24.png",
+  "psqHeading25": "art/headings/psqHeading25.png",
+  "psqHeading26": "art/headings/psqHeading26.png",
+  "psqHeading27": "art/headings/psqHeading27.png",
+  "psqHeading28": "art/headings/psqHeading28.png",
+  "psqHeading29": "art/headings/psqHeading29.png",
+  "psqHeading30": "art/headings/psqHeading30.png",
+  "psqHeading31": "art/headings/psqHeading31.png",
+  "psqHeading32": "art/headings/psqHeading32.png",
+  "psqHeading33": "art/headings/psqHeading33.png",
+  "psqHeading34": "art/headings/psqHeading34.png",
+  "psqHeading35": "art/headings/psqHeading35.png",
+  "psqHeading36": "art/headings/psqHeading36.png",
+  "psqHeading37": "art/headings/psqHeading37.png",
+  "psqHeading38": "art/headings/psqHeading38.png",
+  "psqHeading39": "art/headings/psqHeading39.png",
+  "psqHeading40": "art/headings/psqHeading40.png",
+  "psqHeading41": "art/headings/psqHeading41.png",
+  "psqHeading42": "art/headings/psqHeading42.png",
+  "psqHeading43": "art/headings/psqHeading43.png",
+  "psqHeading44": "art/headings/psqHeading44.png",
+  "psqHeading45": "art/headings/psqHeading45.png",
+  "psqHeading46": "art/headings/psqHeading46.png",
+  "psqHeading47": "art/headings/psqHeading47.png",
+  "psqHeading48": "art/headings/psqHeading48.png",
+  "psqHeading49": "art/headings/psqHeading49.png",
+  "psqHeading50": "art/headings/psqHeading50.png",
+  "sgAura": "art/scarlet/sgAura.png",
+  "sgFigure": "art/scarlet/sgFigure.png",
+  "sgInscription": "art/scarlet/sgInscription.png",
+  "sgMark1": "art/ink/sgMark1.png",
+  "sgMark10": "art/ink/sgMark10.png",
+  "sgMark11": "art/ink/sgMark11.png",
+  "sgMark12": "art/ink/sgMark12.png",
+  "sgMark13": "art/ink/sgMark13.png",
+  "sgMark14": "art/ink/sgMark14.png",
+  "sgMark15": "art/ink/sgMark15.png",
+  "sgMark16": "art/ink/sgMark16.png",
+  "sgMark17": "art/ink/sgMark17.png",
+  "sgMark18": "art/ink/sgMark18.png",
+  "sgMark2": "art/ink/sgMark2.png",
+  "sgMark20": "art/ink/sgMark20.png",
+  "sgMark21": "art/ink/sgMark21.png",
+  "sgMark22": "art/ink/sgMark22.png",
+  "sgMark23": "art/ink/sgMark23.png",
+  "sgMark3": "art/ink/sgMark3.png",
+  "sgMark4": "art/ink/sgMark4.png",
+  "sgMark5": "art/ink/sgMark5.png",
+  "sgMark6": "art/ink/sgMark6.png",
+  "sgMark7": "art/ink/sgMark7.png",
+  "sgMark8": "art/ink/sgMark8.png",
+  "sgMark9": "art/ink/sgMark9.png",
+  "sgOrnament": "art/scarlet/sgOrnament.png",
+  "sgPage": "art/scarlet/sgPage.png",
+  "sgSky": "art/scarlet/sgSky.png",
+  "psqKoreanHeading0": "art/headings-ko/psqKoreanHeading0.png",
+  "psqKoreanHeading1": "art/headings-ko/psqKoreanHeading1.png",
+  "psqKoreanHeading2": "art/headings-ko/psqKoreanHeading2.png",
+  "psqKoreanHeading3": "art/headings-ko/psqKoreanHeading3.png",
+  "psqKoreanHeading4": "art/headings-ko/psqKoreanHeading4.png",
+  "psqKoreanHeading5": "art/headings-ko/psqKoreanHeading5.png",
+  "psqKoreanHeading6": "art/headings-ko/psqKoreanHeading6.png",
+  "psqKoreanHeading7": "art/headings-ko/psqKoreanHeading7.png",
+  "psqKoreanHeading8": "art/headings-ko/psqKoreanHeading8.png",
+  "psqKoreanHeading9": "art/headings-ko/psqKoreanHeading9.png",
+  "psqKoreanHeading10": "art/headings-ko/psqKoreanHeading10.png",
+  "psqKoreanHeading11": "art/headings-ko/psqKoreanHeading11.png",
+  "psqKoreanHeading12": "art/headings-ko/psqKoreanHeading12.png"
+ },
+ "fonts": {
+  "PSQ Engraved": "type/engraved.font"
+ }
+}
