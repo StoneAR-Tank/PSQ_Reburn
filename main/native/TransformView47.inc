@@ -509,8 +509,7 @@ static std::string defaultMark(double def,double lo,double hi){
         if(prefPage() && id>=panelMotion && id<=resetSection)return true;
         if(!pending && !deferDraw)return true;
         if(tab==3 && screen==Screen::rows && id>=60 && id<=64 && !writing && !rosterDetail())return true;
-        const bool navigation=(tab==1 && ((id>=sideToggle && id<subsectionFirst+5)||
-                (dsrTab() && id>=dsrFirst && id<dsrFirst+psq::seducer::count))) ||
+        const bool navigation=(tab==1 && id>=sideToggle && id<subsectionFirst+5) ||
             ((tab==2 || tab==4) && id>=0 && id<sectionCount());
         if(navigation && (writing || (screen==Screen::rows && (!pending || transform47::IsDrawing(pending)))))return true;
         const int row=rowIndex(id);
@@ -560,7 +559,7 @@ static std::string defaultMark(double def,double lo,double hi){
         }
         if(tab==1&&screen==Screen::rows&&(!pending||transform47::IsDrawing(pending))){
             if(transformSide==TransformSide::bonus&&id==subsectionFirst)id=sideAdvanced,advancedSection=0;
-            if(changeTransformSection(id))return Sound::accept;
+            if(changeTransformSection(id,step))return Sound::accept;
         }
         if((tab==2 || tab==4) && screen==Screen::rows && id>=0 && id<sectionCount() &&
            (!pending || transform47::IsDrawing(pending))){

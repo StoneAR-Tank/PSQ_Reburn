@@ -80,7 +80,37 @@ void headIds(){
     }
     std::cout<<"PASS 4096 ESL slots, regular 24-bit IDs, typed head parts and textures, stale IDs rejected\n";
 }
+void panelSources(){
+    std::array<int,count> mapped{};
+    for(int p=-1;p<=9;++p)for(int s=-1;s<=5;++s){
+        const int slot=sourceSlot(p,s);
+        if(slot>=0){CHECK(slot<count);++mapped[slot];}
+    }
+    CHECK(sourceSlot(5,3)==face && sourceSlot(0,0)==body && sourceSlot(2,0)==claws);
+    CHECK(sourceSlot(5,0)==horns && sourceSlot(6,0)==wings && sourceSlot(7,0)==tail);
+    CHECK(accessFor(-1,true,true,false)==Access::hidden && accessFor(count,true,true,false)==Access::hidden);
+    for(int i=0;i<count;++i){
+        CHECK(mapped[i]==1);
+        CHECK(accessFor(i,false,true,false)==Access::hidden);
+        CHECK(accessFor(i,true,true,true)==Access::locked);
+        CHECK(accessFor(i,true,false,false)==(i==body?Access::keepBase:Access::editable));
+        CHECK(accessFor(i,true,true,false)==Access::editable);
+        Settings state{};bool enabled=false;
+        auto before=state.parts;
+        int n=(i==face||i==body||i==claws)?2:3;
+        for(int step:{-1,1}){
+            for(int j=0;j<n;++j){
+                int v=state.choice(i,enabled);
+                CHECK(state.edit(i,enabled,step)&&state.valid()&&v!=state.choice(i,enabled));
+                CHECK(state.edit(i,enabled,-step)&&state.choice(i,enabled)==v);
+                CHECK(state.edit(i,enabled,step)&&state.valid());
+            }
+            CHECK(state.parts==before && !enabled);
+        }
+    }
+}
 int main(int argc,char**argv)try{
+    panelSources();
     headIds();
     unsigned matrix=0,profiles=0;
     for(unsigned bits=0;bits<32;bits++)for(auto r:{0xd62u,0x807u,0x123u,0u}){

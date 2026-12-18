@@ -131,20 +131,20 @@ bool safeBase(RE::Actor* a){
     return sd::allowShape(models,stockReady,stockReady);
 }
 bool preserveBody(RE::Actor* a){return choice(sd::body)!=sd::psq || !safeBase(a);}
-bool canEdit(){
+sd::Access sourceAccess(int i){
     auto* p=Player::GetSingleton();
-    if(!active(p))return false;
+    if(i<0 || i>=sd::count || !active(p))return sd::Access::hidden;
     auto q=GameplayQuest(psqQuest());
-    return q&&!working(q)&&!wearing(q);
+    return sd::accessFor(i,true,i!=sd::body||safeBase(p),!q||working(q)||wearing(q));
 }
-bool edit(int i){
-    if(!canEdit())return false;
+bool edit(int i,int step){
+    if(sourceAccess(i)!=sd::Access::editable)return false;
     auto q=GameplayQuest(psqQuest());
     auto* v=q?AutoField(q,"HenshinWings"):nullptr;
     if(!v||!v->IsBool())return false;
     bool enabled=v->GetBool();
     std::scoped_lock l(settingsLock);
-    if(!settings.edit(i,enabled))return false;
+    if(!settings.edit(i,enabled,step))return false;
     // A deliberate wing-source edit updates the existing toggle, never
     // AWUWingID, the static selection, or an external wing control spell.
     if(i==sd::wings)v->SetBool(enabled);

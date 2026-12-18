@@ -11,6 +11,25 @@
 namespace psq::seducer {
 enum Part : int { face, body, horns, tail, claws, wings, count };
 enum Source : std::uint8_t { psq, race, off };
+// The transform diagram owns navigation. These rows share the existing save indices.
+inline constexpr int sourceSlot(int part,int section){
+    if(part==5 && section==3)return face;
+    if(section!=0)return -1;
+    switch(part){
+    case 0:return body;
+    case 2:return claws;
+    case 5:return horns;
+    case 6:return wings;
+    case 7:return tail;
+    default:return -1;
+    }
+}
+enum class Access { hidden, locked, keepBase, editable };
+inline constexpr Access accessFor(int part,bool active,bool safe,bool busy){
+    if(!active || part<0 || part>=count)return Access::hidden;
+    if(part==body && !safe)return Access::keepBase;
+    return busy?Access::locked:Access::editable;
+}
 struct Settings {
     std::uint32_t profile{};
     std::array<std::uint8_t,count> parts{race,psq,race,race,race,race};
@@ -28,13 +47,15 @@ struct Settings {
         if(i==wings)return psqWing?psq:(parts[i]==psq?off:parts[i]);
         return parts[i];
     }
-    int next(int i,bool psqWing) const {
-        return (choice(i,psqWing)+1)%((i==face||i==body)?2:3);
+    int next(int i,bool psqWing,int step=1) const {
+        const int current=choice(i,psqWing);
+        if(i==claws)return current==race?off:race;
+        const int n=(i==face||i==body)?2:3;
+        return (current+(step<0?n-1:1))%n;
     }
-    bool edit(int i,bool& enabled) {
+    bool edit(int i,bool& enabled,int step=1) {
         if(i<0 || i>=count)return false;
-        int value=next(i,enabled);
-        if(i==claws && value==psq)value=race;
+        const int value=next(i,enabled,step);
         if(i==wings)enabled=value==psq;
         parts[i]=static_cast<std::uint8_t>(value);
         return true;

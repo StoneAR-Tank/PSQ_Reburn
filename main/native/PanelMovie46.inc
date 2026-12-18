@@ -428,7 +428,7 @@ struct Menu final : RE::IMenu {
                 ratio=std::clamp(v.GetNumber(),0.,1.);
             }
             int step=0;
-            if(mouse && (Settings::rowIndex(id)>=0 || id==Settings::panelStep || id==Settings::wheelDevice)){
+            if(mouse && (Settings::rowIndex(id)>=0 || (transform==1 && settings.sourceControl(id)) || id==Settings::panelStep || id==Settings::wheelDevice)){
                 Value v;
                 if(uiMovie->GetVariable(&v,"_root.sgStep") && v.IsNumber())step=std::clamp(panel46::inputInt(v.GetNumber(),0),-1,1);
             }
@@ -468,6 +468,9 @@ struct Menu final : RE::IMenu {
         auto dial=[&](int id,int ticks,bool wheel,bool reset=false){
             if(!known(id))return false;
             if(transform && settings.typing())return false;
+            if(transform==1 && !wheel && !reset && settings.sourceControl(id)){
+                Sound(settings.choose(id,-1,ticks));return true;
+            }
             const auto mods=keyModifiers.load();
             const int amount=panel46::railTicks(ticks,mods,wheel && scarlet::get().reverse);
             if(soulDialog && id==souls37::quantity){
