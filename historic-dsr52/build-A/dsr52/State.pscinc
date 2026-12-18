@@ -1,0 +1,145 @@
+; Entry/exit authority is PSQ. Editor previews do not change the quest state.
+Function PSQRequest052()
+    If dsStateChanging || UI.IsMenuOpen("RaceSex Menu")
+        Return
+    EndIf
+    Spell change = PSQDSR052.Power(PlayerRef)
+    If change
+        change.Cast(PlayerRef, PlayerRef)
+    EndIf
+EndFunction
+
+Bool Function PSQFace052(Int origin, Int target, Bool save, Bool editor, Int owner, Int epoch)
+    If PSQDSR052.Source(0) != 1
+        Return True
+    EndIf
+    String token = PSQDSR052.BeginFace(PlayerRef, getDsPresetFieldId(), origin, target, save, editor, owner, epoch)
+    If token == ""
+        Return False
+    EndIf
+    CharGen.SavePreset(token)
+    Int result = PSQDSR052.ComposeFace(token)
+    Bool applied = result == 0
+    If result == 1 && PSQDSR052.Valid(PlayerRef, owner, epoch)
+        ColorForm hairColor = Game.GetFormFromFile(0x801, "RaceMenu.esp") as ColorForm
+        applied = CharGen.LoadCharacterPresetEx(PlayerRef, token, hairColor, 0xFFFFFFFF)
+        If applied
+            PlayerRef.SendModEvent("RSM_RequestTintSave")
+        EndIf
+    EndIf
+    If result < 0
+        Debug.Trace("[PSQ-DSR] face unchanged, capture status=" + result, 1)
+    EndIf
+    Return PSQDSR052.FinishFace(token, applied)
+EndFunction
+
+Function PSQClaws052(Bool enable)
+    ; The original 61-slot unequip is unsafe even if the old Boolean is true.
+    ; Armor has already been decided by the PSQ inventory ledger.
+    If enable && PSQDSR052.Source(4) == 1 && dsClawStyle && PlayerRef.IsEquipped(dsClawStyle)
+        If DaedraClawEffects && !PlayerRef.HasSpell(DaedraClawEffects)
+            If PlayerRef.AddSpell(DaedraClawEffects, False)
+                PSQDSR052.Grant(2, 1)
+            EndIf
+        EndIf
+        If ClawsEquippedKeyword && !PlayerRef.HasKeyword(ClawsEquippedKeyword)
+            PO3_SKSEFunctions.AddKeywordToRef(PlayerRef, ClawsEquippedKeyword)
+            If PlayerRef.HasKeyword(ClawsEquippedKeyword)
+                PSQDSR052.Grant(3, 1)
+            EndIf
+        EndIf
+        dsClawsEquipped = True
+    Else
+        If PSQDSR052.Grant(2, -1) && DaedraClawEffects
+            PlayerRef.RemoveSpell(DaedraClawEffects)
+            PSQDSR052.Grant(2, 0)
+        EndIf
+        If PSQDSR052.Grant(3, -1) && ClawsEquippedKeyword
+            PO3_SKSEFunctions.RemoveKeywordFromRef(PlayerRef, ClawsEquippedKeyword)
+            PSQDSR052.Grant(3, 0)
+        EndIf
+        dsClawsEquipped = dsClawStyle && PlayerRef.IsEquipped(dsClawStyle)
+    EndIf
+EndFunction
+
+Int Function PSQApply052(Bool target, Int owner, Int epoch, Bool settled)
+    If !PSQDSR052.Valid(PlayerRef,owner,epoch) || UI.IsMenuOpen("RaceSex Menu")
+        PSQDSR052.Defer()
+        Return -1
+    EndIf
+    If settled
+        PSQClaws052(target || dsKeepClaws)
+        If WingStateController && PSQDSR052.Valid(PlayerRef,owner,epoch)
+            WingStateController.PSQWing052(target)
+        EndIf
+        Return 1
+    EndIf
+    dsStateChanging = True
+    dsRaceMenuOpen = False
+    Int origin = GetIndex()
+    Int wanted = 0
+    If target
+        wanted = 1
+    Else
+        PSQClaws052(False)
+        If WingStateController
+            WingStateController.PSQWing052(False)
+        EndIf
+    EndIf
+    Bool faceOK = True
+    If origin != wanted
+        faceOK = PSQFace052(origin,wanted,False,False,owner,epoch)
+    EndIf
+    If !PSQDSR052.Valid(PlayerRef,owner,epoch)
+        dsStateChanging = False
+        Return -1
+    EndIf
+    If target
+        If origin != wanted
+            GoToState(STATE_DAEDRA)
+        EndIf
+        EnableAgression()
+        SwitchToDaedraTraits()
+    Else
+        If origin != wanted
+            GoToState(STATE_HUMAN)
+        EndIf
+        DisableAgression()
+        SwitchToHumanTraits()
+    EndIf
+    dsStateChanging = False
+    If !faceOK
+        Return 0
+    EndIf
+    Return 1
+EndFunction
+
+Function PSQLoad052()
+    If !PSQDSR052.Active(PlayerRef)
+        Return
+    EndIf
+    If !PSQDSR052.Valid(PlayerRef,0,0) || !PSQDSR052.Grounded() || UI.IsMenuOpen("RaceSex Menu")
+        PSQDSR052.Defer()
+        Return
+    EndIf
+    dsStateChanging = False
+    dsRaceMenuOpen = False
+    Int target = PSQDSR052.WorldForm(PlayerRef)
+    If target < 0
+        Return
+    EndIf
+    If target != GetIndex()
+        PSQApply052(target == 1,0,0,False)
+    ElseIf target == 1
+        EnableAgression()
+        If !PlayerRef.HasSpell(DaedraFormTraits)
+            SwitchToDaedraTraits()
+        EndIf
+    Else
+        DisableAgression()
+        If PlayerRef.HasSpell(DaedraFormTraits)
+            SwitchToHumanTraits()
+        EndIf
+    EndIf
+    PSQApply052(target == 1,0,0,True)
+EndFunction
