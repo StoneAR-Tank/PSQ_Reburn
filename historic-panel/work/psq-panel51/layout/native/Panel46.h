@@ -1,0 +1,151 @@
+#pragma once
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstdio>
+#include <string_view>
+#include <string>
+#include <vector>
+
+namespace panel46 {
+struct Trait { std::string name,race; int status; };
+struct Report {
+    int rank{}, acquired{};
+    float xp{}, threshold{}, energy{}, capacity{}, daily{}, cooldown{}, cost{}, walk{}, transformed{};
+    std::array<float,4> attributes{};
+    std::array<float,18> skills{};
+    float skillTotal{};
+    std::array<int,4> records{};
+    std::vector<std::string> unlocks;
+};
+constexpr std::array skillNames{"单手武器","双手武器","弓术","格挡","锻造","重甲","轻甲","扒窃","开锁","潜行","炼金","口才","变幻","召唤","毁灭","幻术","恢复","附魔"};
+constexpr std::array titles{"尚未成为魅魔","初级魅魔","下等魅魔","次等魅魔","中等魅魔","高等魅魔","魅魔贵族","魅魔公主","魅魔皇后","魅魔女帝","魅魔女神"};
+inline std::string number(float x) {
+    if (!std::isfinite(x)) return "—";
+    char buf[64]; snprintf(buf,sizeof(buf),"%.1f",static_cast<double>(x));
+    std::string s(buf); if(s.ends_with(".0"))s.resize(s.size()-2); return s;
+}
+inline float fraction(float value,float cap) {
+    return std::isfinite(value)&&std::isfinite(cap)&&cap>0 ? std::clamp(value/cap,0.f,1.f) : 0.f;
+}
+inline float ease(float t) {t=std::clamp(t,0.f,1.f);return t*t*(3.f-2.f*t);}
+enum class Page {home,skills,traits,progress};
+enum class Sound {silent,focus,accept,back,flip};
+struct State {
+    Page page=Page::home;
+    int focus{}, group=1, sheet{};
+    static constexpr int traitsPerColumn=12, traitsPerSheet=2*traitsPerColumn;
+    bool close{};
+    std::vector<Trait> traits;
+    bool ready{},failed{};
+    int count(int status) const {
+        return static_cast<int>(std::count_if(traits.begin(),traits.end(),[=](auto& t){return t.status==status;}));
+    }
+    int pages() const {return (std::max)(1,(count(group)+traitsPerSheet-1)/traitsPerSheet);}
+    int buttons() const {return page==Page::home?4:page==Page::traits?6:1;}
+    Sound back() {
+        if(page==Page::home)close=true;
+        else {focus=page==Page::skills?0:page==Page::traits?1:2;page=Page::home;}
+        return Sound::back;
+    }
+    Sound flip(int by) {
+        int next=std::clamp(sheet+by,0,pages()-1);
+        if(next==sheet)return Sound::silent;
+        sheet=next;return Sound::flip;
+    }
+    Sound choose(int i) {
+        if(i<0||i>=buttons())return Sound::silent;
+        focus=i;
+        if(page==Page::home && i<3) {
+            page=std::array{Page::skills,Page::traits,Page::progress}[i];
+            focus=0;group=1;sheet=0;return Sound::accept;
+        }
+        if(page==Page::traits && i<3) {
+            int next=std::array{1,0,2}[i];
+            if(next==group)return Sound::silent;
+            group=next;sheet=0;return Sound::accept;
+        }
+        if(page==Page::traits && i<5)return flip(i==3?-1:1);
+        return back();
+    }
+    Sound key(std::string_view key) {
+        if(key=="back")return back();
+        if(key=="ok")return choose(focus);
+        if(page==Page::traits && (key=="left"||key=="right"))return flip(key=="left"?-1:1);
+        if(key!="up"&&key!="down"&&key!="left"&&key!="right")return Sound::silent;
+        int old=focus;focus=(focus+buttons()+(key=="up"||key=="left"?-1:1))%buttons();
+        return focus==old?Sound::silent:Sound::focus;
+    }
+};
+struct Op {std::string kind; int x,y,w,h,id;std::string a,b;};
+inline std::vector<Op> layout(const Report& r,const State& s) {
+    std::vector<Op> out;
+    auto add=[&](std::string k,int x,int y,int w,int h,std::string a={},std::string b={},int id=-1){
+        out.push_back({std::move(k),x,y,w,h,id,std::move(a),std::move(b)});
+    };
+    auto row=[&](int x,int y,int w,std::string a,std::string b){add("row",x,y,w,26,a,b);};
+    auto btn=[&](int id,int x,int y,int w,std::string a,std::string b="›"){add("button",x,y,w,36,a,b,id);};
+    auto head=[&](int x,int y,int w,std::string label){add("head",x,y,w,38,label);};
+    auto gain=[](float v){return "+"+number(v);};
+    const auto sub=s.page==Page::home?"成长概览":s.page==Page::skills?"全部技能":s.page==Page::traits?"种族特性":"等级与解锁";
+    add("header",0,0,1280,86,"魅魔面板",sub);
+    if(s.page==Page::home) {
+        add("emblem",48,120,152,152,"","",r.rank);
+        add("small",218,135,250,26,r.rank?"魅魔等级  "+std::to_string(r.rank):"魅魔身份");
+        add("title",216,176,292,52,titles[std::clamp(r.rank,0,10)]);
+        add("meter",54,301,448,56,"成长经验",number(r.xp)+(r.rank==10?"  ·  满级":r.threshold>0?" / "+number(r.threshold):""),0);
+        add("meter",54,391,448,56,"魅魔能量",number(r.energy)+" / "+number(r.capacity),1);
+        row(54,479,448,"距下一级",r.rank==10?"已满级":r.rank?number((std::max)(0.f,r.threshold-r.xp)):"—");
+        row(54,523,448,"每日能量消耗",number(r.daily));
+        btn(2,54,600,448,"等级加成与下一级解锁");
+        head(554,126,290,"累计属性成长");
+        constexpr std::array attr{"生命上限","法力上限","耐力上限","三项合计"};
+        for(int i=0;i<4;++i)row(554,190+42*i,289,attr[i],gain(r.attributes[i]));
+        head(554,389,290,"魅魔强体");
+        constexpr std::array strong{"法力上限","负重上限","技能点"};
+        for(int i=0;i<3;++i)row(554,452+42*i,289,strong[i],gain(float(r.records[i])));
+        head(900,126,324,"累计吸取技能");
+        std::array<int,18> order{};
+        for(int i=0;i<18;++i)order[i]=i;
+        std::stable_sort(order.begin(),order.end(),[&](int a,int b){return r.skills[a]>r.skills[b];});
+        for(int i=0;i<8;++i){int j=order[i];row(900,169+32*i,324,skillNames[j],gain(r.skills[j]));}
+        row(900,435,324,"累计技能等级",number(r.skillTotal));
+        btn(0,896,474,332,"查看全部技能");
+        row(900,532,324,"累计夺取种族特性",std::to_string(r.records[3])+" 项");
+        btn(1,896,600,332,"已获种族特性",std::to_string(r.acquired)+" 项  ›");
+        btn(3,1084,20,144,"关闭","×");
+    } else if(s.page==Page::skills) {
+        head(54,135,1168,"累计吸取技能");
+        for(int j=0;j<18;++j)row(54+j/6*407,215+j%6*54,349,skillNames[j],gain(r.skills[j]));
+        row(54,567,350,"累计技能等级",number(r.skillTotal));btn(0,993,600,235,"返回概览","‹");
+    } else if(s.page==Page::traits) {
+        constexpr std::array filters{"已获取","未获取","其他来源持有"};
+        constexpr std::array status{1,0,2};
+        for(int i=0;i<3;++i)btn(i,54+i*401,136,365,filters[i],(s.group==status[i]?"◆  ":"")+(s.ready&&!s.failed?std::to_string(s.count(status[i])):""));
+        if(!s.ready||s.failed||!s.count(s.group))add("small",58,270,800,38,!s.ready?"正在读取特性…":s.failed?"特性目录读取失败":"暂无此类特性");
+        int n=0;
+        for(const auto& t:s.traits)if(t.status==s.group){
+            int i=n++-s.sheet*State::traitsPerSheet;
+            if(i>=0&&i<State::traitsPerSheet)
+                row(55+i/State::traitsPerColumn*603,190+i%State::traitsPerColumn*34,553,t.name,t.race);
+        }
+        btn(3,54,600,188,"上一页","‹");btn(4,267,600,188,"下一页");
+        add("small",509,609,260,27,std::to_string(s.sheet+1)+" / "+std::to_string(s.pages()));
+        btn(5,993,600,235,"返回概览","‹");
+    } else {
+        head(54,128,475,"当前等级加成");
+        row(54,194,475,"龙吼冷却缩减",number(r.cooldown)+"%");
+        row(54,241,475,"当前法术减耗",number(r.cost)+"%");
+        row(54,288,475,"普通形态移速",gain(r.walk)+"%");
+        row(54,335,475,"变身形态移速",gain(r.transformed)+"%");
+        head(620,128,604,r.rank>0&&r.rank<10?"等级 "+std::to_string(r.rank+1)+" 解锁":"下一等级解锁");
+        for(size_t i=0;i<r.unlocks.size();++i)add("small",623,192+int(i)*37,598,29,r.unlocks[i]);
+        head(54,435,1170,"统计说明");
+        add("small",55,484,1168,26,"只记录吸取获得的基础属性和技能等级。普通练级、技能点兑换、装备、药剂和临时加成均不计入。");
+        add("small",55,519,1168,26,"记录随存档保存。关闭吸取或重置传奇技能会保留累计值。旧档启用统计前的成长无法追溯，卸载清理会清除记录。");
+        add("small",55,554,1168,26,"升级后自动获得能力需要启用按等级解锁模式。");
+        btn(0,993,600,235,"返回概览","‹");
+    }
+    return out;
+}
+}

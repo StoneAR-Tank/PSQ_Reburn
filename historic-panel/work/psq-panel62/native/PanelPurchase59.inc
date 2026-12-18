@@ -1,0 +1,54 @@
+bool CanBuy59(RE::StaticFunctionTag*, RE::TESQuest* owner, int choice, int ticket) {
+    if(!owner || choice<1 || choice>3)return false;
+    {
+        std::scoped_lock lock(mutex);
+        if(!current || current->owner!=owner->GetFormID() || current->ticket!=ticket || current->purchase!=choice)return false;
+    }
+    runtime34::Job j;j.quest=owner;j.q=GameplayQuest(owner);
+    if(!j.q)return false;
+    
+    auto* player=RE::PlayerCharacter::GetSingleton();
+    return player && runtime34::Rank(j)>=psq::rules::UnlockRank(10) && runtime34::Succubus(j) &&
+           !j.flag("UninstallPrepared") && !j.flag("UninstallCleanupBusy");
+}
+
+class PurchaseReply59 final : public RE::BSScript::IStackCallbackFunctor {
+    int ticket,choice;
+    RE::BSTSmartPointer<RE::BSScript::Object> object;
+public:
+    PurchaseReply59(int t,int c):ticket(t),choice(c){}
+    void SetObject(const RE::BSTSmartPointer<RE::BSScript::Object>& o)override{object=o;}
+    void operator()(RE::BSScript::Variable result)override{
+        SKSE::GetTaskInterface()->AddTask([t=ticket,c=choice,v=result.IsInt()?result.GetSInt():0]{
+            std::scoped_lock lock(mutex);
+            if(!current || current->ticket!=t || current->purchase!=c)return;
+            current->purchase=0;current->purchaseChanged=true;
+            if(v!=c){
+                current->purchaseMessage=v==-1?"魅魔能量不足":v==-2?"天赋点已满":v==-3?"负重强化暂不可用":"当前无法强化";
+                return;
+            }
+            constexpr std::array gain{10,50,1};
+            current->report.records[c-1]+=gain[c-1];
+            auto* q=RE::TESForm::LookupByID<RE::TESQuest>(current->owner);
+            runtime34::Job j;j.quest=q;j.q=q?GameplayQuest(q):nullptr;
+            if(j.q)current->report.energy=runtime34::Global(j,"SuccubusEnergy");
+            current->purchaseMessage="强化成功";
+        });
+    }
+};
+bool StartPurchase59(const std::shared_ptr<Snapshot>& view,int choice){
+    {
+        std::scoped_lock lock(mutex);
+        if(current!=view || view->purchase)return false;
+        view->purchase=choice;view->purchaseMessage="正在强化…";view->purchaseChanged=true;
+    }
+    SKSE::GetTaskInterface()->AddTask([t=view->ticket,id=view->owner,choice]{
+        auto* q=RE::TESForm::LookupByID<RE::TESQuest>(id);
+        auto* vm=transform47::VM::GetSingleton();
+        transform47::Link reply;reply.reset(new PurchaseReply59(t,choice));
+        if(q && vm && vm->DispatchStaticCall("PSQSettings59","Purchase",RE::MakeFunctionArguments(std::move(q),int(choice),int(t)),reply))return;
+        (*reply)(RE::BSScript::Variable{});
+    });
+    return true;
+}
+
