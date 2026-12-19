@@ -45,6 +45,14 @@ static float shapeSpan(Geo* g){
     const auto r=g->worldBound.radius;
     return std::isfinite(r)&&r>2.f&&r<125.f?r*2.f:160.f;
 }
+// Only borrow a lighting property's existing, per-instance emission.
+// Never allocate an engine-owned colour or enable a shader permutation.
+static RE::BSLightingShaderProperty* emission(Property* p){
+    if(!p||!p->flags.any(Property::EShaderPropertyFlag::kOwnEmit)||
+       !p->material||p->material->GetType()!=RE::BSShaderMaterial::Type::kLighting)return nullptr;
+    auto* light=netimmerse_cast<RE::BSLightingShaderProperty*>(p);
+    return light&&light->emissiveColor?light:nullptr;
+}
 // Animated projected light is private to the effect. Fixed-white fallback
 // keeps the same contact and release when the transfer texture is missing.
 static void project(Glow& shell,const rc::adapter::Surface& s,Geo* g){
@@ -72,8 +80,51 @@ struct Leaf {
     unsigned sourceGroup{rc::none};
     const void* leasedMaterial{};
     const void* leasedDiffuse{};
+    // An occupied effect slot is never replaced. Only a unique nonskin
+    // property can lend its own colour and gain during the real light cue.
+    const void* tint{};
+    const void* priorFx{};
+    std::array<float,4> originalGlow{},writtenGlow{};
+    bool emitting{};
+    bool matches()const{
+        if(!tint)return prop->effectData.get()==shell.get();
+        auto* p=emission(prop.get());
+        return p&&p->emissiveColor==tint&&prop->effectData.get()==priorFx;
+    }
+    bool glowing()const{return (emitting||shell)&&matches();}
+    void restoreGlow(){
+        if(!emitting)return;
+        emitting=false;
+        auto* p=emission(prop.get());
+        if(!p||p->emissiveColor!=tint)return;
+        auto& c=*p->emissiveColor;
+        float* fields[]{&c.red,&c.green,&c.blue,&p->emissiveMult};
+        // Yield to later writes, including a standalone edit of the gain.
+        for(unsigned i=0;i<4;++i)if(*fields[i]==writtenGlow[i])*fields[i]=originalGlow[i];
+    }
+    void light(const rc::adapter::Surface& stage){
+        if(stage.hide||geom->GetAppCulled()||(stage.fill<=0.f&&stage.edge<=0.f)){
+            restoreGlow();return;
+        }
+        auto* p=emission(prop.get());
+        if(!p||p->emissiveColor!=tint){retire();return;}
+        auto& c=*p->emissiveColor;
+        const std::array<float,4> now{c.red,c.green,c.blue,p->emissiveMult};
+        if(emitting&&now!=writtenGlow){retire();return;}
+        if(!emitting){
+            for(float x:now)if(!std::isfinite(x)){retire();return;}
+            originalGlow=now;
+        }
+        const auto glow=rc::adapter::radiance(gentle);
+        const float strength=std::clamp((std::max)(stage.fill,stage.edge),0.f,1.f);
+        auto blend=[&](unsigned i,float x){return originalGlow[i]+strength*(x-originalGlow[i]);};
+        c.red=blend(0,1.f);c.green=blend(1,glow.g/glow.r);c.blue=blend(2,glow.b/glow.r);
+        p->emissiveMult=blend(3,(std::max)(originalGlow[3],glow.r));
+        writtenGlow={c.red,c.green,c.blue,p->emissiveMult};emitting=true;
+    }
     void retire(){
         if(retired)return;
+        restoreGlow();
         if(shell&&prop&&prop->effectData.get()==shell.get())prop->SetEffectShaderData({});
         if(hidden&&geom&&geom->GetAppCulled()&&!ownership.Contains(geom.get()))geom->SetAppCulled(false);
         retired=true;
@@ -81,12 +132,13 @@ struct Leaf {
     void apply(float t,float firstAttach=0.f,const rc::Director* d=nullptr){
         if(retired)return;
         if(prop.get()!=geom->GetGeometryRuntimeData().shaderProperty.get() ||
-           (shell&&prop->effectData.get()!=shell.get())||(!shell&&prop->effectData)||ownership.Contains(geom.get())){
+           !matches()||ownership.Contains(geom.get())){
             retire();return;
         }
         const auto cue=rc::adapter::surface(t,group,original,gentle,delay,firstAttach,d);
         holding=bodyPart&&cue.hide;
         const auto stage=holding?rc::adapter::bodyLight(cue,original,gentle,d&&d->reverse,t):cue;
+        if(tint){light(stage);return;}
         if(stage.hide&&!bodyPart){
             // Retain no effect on an outward, already dissolved piece. Its
             // geometry may immediately be recycled by the equipment queue.
@@ -185,6 +237,7 @@ struct Wardrobe {
     unsigned outgoingPasses[6]{},outgoingFrame{},galleryFrames{};
     std::array<float,6> lastOutgoing{};
     unsigned originalLit{},sharedSkips{},foreignSkips{},maskedSkips{},unusable{},galleryRestored{};
+    unsigned emissionBinds{},emissionLit{},emissionOld{};
     // Ever-seen masks, not a final snapshot: most outgoing roots have already
     // gone when the return completes. A second Gallery pass is idempotent.
     unsigned heldOld{},heldNew{},selfCull{},otherCull{},blockedOnBind{};
@@ -200,6 +253,23 @@ struct Wardrobe {
     bool deferPlans{};
     IDs outgoingIDs;
     bool safe{},gallery{};
+    Form readyToShed(const rc::ShedWindow& window)const{
+        if(!safe||stripIssued||director.reverse)return 0;
+        for(const auto& part:leases){
+            const auto item=part.item;
+            if(!part.original||part.retired||!window.pending(item)||!before.contains(item)||
+               chosen.contains(item)||protectedIds.contains(item)||part.group<rc::wrist||
+               (!part.hidden&&!part.holding))continue;
+            // Every observed segment of a multi-mesh item has to pass the
+            // end of its own wipe. No guess based on the slot alone.
+            bool done=true;
+            for(const auto& piece:leases)if(piece.item==item&&
+                (piece.retired||!piece.original||(!piece.hidden&&!piece.holding)||
+                 ownership.Contains(piece.geom.get()))){done=false;break;}
+            if(done)return item;
+        }
+        return 0;
+    }
     unsigned classify(Form id,unsigned slot)const{
         for(unsigned i=0;i<6;i++)if(ids[i]&&ids[i]==id)return i;
         for(const auto& [form,g]:extra)if(form==id)return g;
@@ -295,6 +365,7 @@ struct Wardrobe {
     }
     void release(){
         for(auto& leaf:leases)leaf.retire();
+        director.mounted=0;
         leases.clear();branches.clear();watched.clear();withheld.clear();handedOff=false;slots={};visible=0;
     }
     void handover(AV* node){
@@ -306,6 +377,8 @@ struct Wardrobe {
     // Report the real attachment and last applied frame, independent of the
     // nominal score. All of these are read-only observations of the last model.
     void report(rc::Key key,float lag)const{
+        SKSE::log::info("{} emission owner={} epoch={} binds={} incoming={:02X} outgoing={:02X} mounted={:02X}",
+            trace,key.owner,key.epoch,emissionBinds,emissionLit,emissionOld,director.mounted);
         SKSE::log::info("{} coverage owner={} epoch={} dcf={} oldHeld={:02X} newHeld={:02X} selfCull={:02X} otherCull={:02X} blockedOnBind={:02X}",
             trace,key.owner,key.epoch,dynamicCover,heldOld,heldNew,selfCull,otherCull,blockedOnBind);
         SKSE::log::info("{} surfaces owner={} epoch={} oldLit={:02X} restoreLagMs={:.1f} galleryClears={} galleryBatches={} sharedSkips={} foreignSkips={} skinSkips={} unusable={} alphaWrites=0",
@@ -321,7 +394,7 @@ struct Wardrobe {
             }
             for(const auto& part:leases)if(!part.original&&part.group==k){
                 ++leaves;culled+=part.geom->GetAppCulled();
-                if(part.shell&&part.prop->effectData.get()==part.shell.get())++residual;
+                if(part.glowing())++residual;
                 if(part.prop->material){
                     const float alpha=part.prop->QMaterialAlpha();
                     minimum=(std::min)(minimum,alpha);maximum=(std::max)(maximum,alpha);
@@ -382,7 +455,7 @@ struct Wardrobe {
         // release the old reference without clearing the foreign effect. Watch
         // that property for its disappearance. Rebuilds reuse firstAttach.
         if(!changed)for(auto& part:leases){
-            if(!part.retired && (part.prop->effectData.get()!=part.shell.get()||
+            if(!part.retired && (!part.matches()||
                 part.prop->GetRefCount()!=part.references)){
                 changed=true;break;
             }
@@ -425,8 +498,8 @@ struct Wardrobe {
                         // changed form must pass the original eligibility tests.
                         reused=!old.retired&&p&&p==old.prop.get()&&p->material&&
                             p->material==old.leasedMaterial&&p->GetBaseTexture()==old.leasedDiffuse&&
-                            p->GetRefCount()==old.references&&p->effectData.get()==old.shell.get()&&
-                            p->AcceptsEffectData()&&old.item==s.item&&old.original==s.old&&old.sourceGroup==s.group&&
+                            p->GetRefCount()==old.references&&old.matches()&&
+                            (old.tint||p->AcceptsEffectData())&&old.item==s.item&&old.original==s.old&&old.sourceGroup==s.group&&
                             old.bodyPart==(s.bodyPart||(dynamicCover&&old.group!=s.group))&&
                             (old.hidden||!g->GetAppCulled())&&!sensitive(g,p);
                         if(!reused){
@@ -441,10 +514,13 @@ struct Wardrobe {
                         match->retired=true;++retained;return;
                     }
                     if(g->GetAppCulled())return;
-                    if(!p||!p->material||!p->AcceptsEffectData()){++skips;++unusable;return;}
+                    if(!p||!p->material){++skips;++unusable;return;}
                     if(p->GetRefCount()!=1){++skips;++sharedSkips;return;}
-                    rc::Policy rule{true,sensitive(g,p),false,protectedIds.contains(s.item),s.group<6,bool(p->effectData),false,false};
-                    if(!rule.canMask()){++skips;if(p->effectData)++foreignSkips;else ++maskedSkips;return;}
+                    const rc::Policy rule{true,sensitive(g,p),false,protectedIds.contains(s.item),s.group<6,bool(p->effectData),false,false};
+                    if(rule.body||rule.protectedPart||!rule.eligible){++skips;++maskedSkips;return;}
+                    const bool borrow=!rule.canMask()||!p->AcceptsEffectData();
+                    auto* lamp=borrow?emission(p):nullptr;
+                    if(borrow&&!lamp){++skips;if(p->effectData)++foreignSkips;else ++unusable;return;}
                     const auto suggested=static_cast<rc::Group>(s.group);
                     // A "Cuff" in a known ear/veil composite is an ear cuff,
                     // even if an unrelated outfit uses that name for sleeves.
@@ -460,6 +536,9 @@ struct Wardrobe {
                     auto& fresh=leases.back();
                     fresh.references=p->GetRefCount();fresh.sourceGroup=s.group;
                     fresh.leasedMaterial=p->material;fresh.leasedDiffuse=p->GetBaseTexture();
+                    if(lamp){
+                        fresh.tint=lamp->emissiveColor;fresh.priorFx=p->effectData.get();++emissionBinds;
+                    }
                     ++bound;
                     if(!s.old&&!(seen&rc::nth(k))){
                         mask|=rc::nth(k);
@@ -480,6 +559,13 @@ struct Wardrobe {
             for(bool body:{true,false})for(auto& s:slots)
                 if(s.bodyPart==body&&s.group!=rc::none&&s.model)visit(visit,s.model.get(),s,0);
         }
+        unsigned mounted=0,leaving=0;
+        for(const auto& s:slots){
+            if(s.group>=rc::none||!s.model||s.model->GetAppCulled()||ownership.Contains(s.model.get()))continue;
+            if(director.reverse&&s.old&&outgoingIDs.contains(s.item))leaving|=rc::nth(s.group);
+            if(!director.reverse&&!s.old&&chosen.contains(s.item))mounted|=rc::nth(s.group);
+        }
+        director.observeMounts(t,mounted,leaving);
         unsigned present=0,received=0;
         for(const auto& leaf:leases)if(!leaf.original&&!leaf.retired&&
             (leaf.hidden||!leaf.geom->GetAppCulled())&&!ownership.Contains(leaf.geom.get())){
@@ -522,8 +608,8 @@ struct Wardrobe {
                     continue; // standing light is not a contact, sound or shatter receipt
                 }
             }
-            if(leaf.hidden||!leaf.shell||leaf.geom->GetAppCulled()||
-               leaf.prop->effectData.get()!=leaf.shell.get())continue;
+            if(leaf.hidden||!leaf.glowing()||leaf.geom->GetAppCulled())continue;
+            if(leaf.emitting)(leaf.original?emissionOld:emissionLit)|=rc::nth(leaf.group);
             if(leaf.original){originalLit|=rc::nth(leaf.group);outgoingFrame|=rc::nth(leaf.group);continue;}
             if(row&&!row->lit&&row->attached>=0.f){
                 row->lit=true;

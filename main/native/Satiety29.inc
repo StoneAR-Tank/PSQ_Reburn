@@ -114,7 +114,10 @@ Task RefreshTransformSatietyCore(Job& j) {
     // and XP provider run while the paint is waiting for NiOverride. The
     // terminal receipt is consumed before applying movement or releasing edits.
     const auto paintEvent=TattooEventStamp();
-    const int ink=StartJob(nullptr,j.actor,j.quest,nullptr,j.owner,j.epoch,true,paint,false,ratio,{},false,0,j.fx,{},0,true);
+    const bool detached18=j.current()&&j.flag("AppearanceEditBusy")&&!j.flag("AppearanceRecoveryPending")&&
+        !j.flag("AppearanceRecoveryInProgress")&&!j.flag("UninstallPrepared")&&!j.flag("UninstallCleanupBusy");
+    if(detached18)DeferTattooPaint(j.quest->GetFormID());
+    const int ink=detached18?1:StartJob(nullptr,j.actor,j.quest,nullptr,j.owner,j.epoch,true,paint,false,ratio,{},false,0,j.fx,{},0,true);
     if(ink==-2)QueueSatietyPaint(nullptr,j.quest);
     if(!j.current())co_return -1;
     std::exception_ptr providerFailure;
@@ -123,7 +126,12 @@ Task RefreshTransformSatietyCore(Job& j) {
     try {
         // The widget owns visibility, style and palette, even when the ratio is unchanged.
         auto& bar = j.field("SEBU");
-        if (bar.IsObject() && bar.GetObject()) co_await j.method(bar.GetObject(), "UpdateEnergyBar", ratio);
+        if(bar.IsObject()&&bar.GetObject()){
+            auto update=j.method(bar.GetObject(),"UpdateEnergyBar",ratio);
+            auto completion=std::make_shared<TideBatch::Results>();completion->pending=1;
+            Callback cb{new TideBatch::Sink(completion,0)};
+            if(!update.submit(cb))co_await j.method(bar.GetObject(),"UpdateEnergyBar",ratio);
+        }
         widgetMs = timer.lap();
         legacy = satiety29::LegacySatiation(j);
         if (!legacy) {
@@ -134,7 +142,7 @@ Task RefreshTransformSatietyCore(Job& j) {
         }
         xpMs = timer.lap();
     } catch(const std::exception&) {providerFailure=std::current_exception();}
-    int painted=ink==-2?1:-1;
+    int painted=(detached18||ink==-2)?1:-1;
     if(ink>=2){
         if(PendingForPump(ink,j.owner,j.epoch))co_await Await31(j,-ink);
         painted=Poll(nullptr,ink,j.quest,j.owner,j.epoch);

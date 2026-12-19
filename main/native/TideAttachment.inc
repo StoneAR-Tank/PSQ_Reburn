@@ -3,7 +3,7 @@
 // mean completed success/refusal and -1 hands off to operation recovery.
 // Neither a delayed mesh nor a provider failure can replay inventory writes.
 namespace tide52 {
-static void stage501(Job&);
+static void stage501(Job&,bool exit=false);
 // Single, game-thread-only witness. This can never authorize an equip or
 // clear. If equipment changes, let the regular clothing path decide again.
 struct Concealed {int owner{},epoch{};unsigned item{};};
@@ -280,14 +280,7 @@ static Task leave(Job& j){
     if(!clear.ok()||!stored(clear[0],0)||!j.current())co_return -1;
     auto* power=j.prop<RE::SpellItem>("PowerOfFutanari");
     if(power&&j.actor->HasSpell(power))j.actor->RemoveSpell(power);
-#if defined(PSQ_TARGET_OSTIM)
-    // Match OStim PSQ44_RemoveTRXFuta: only clear the stale PSQ receipt.
-#else // PSQ_TARGET_OSTIM
-    auto provider=j.field("SexLab");
-    if(s.gender&&provider.IsObject()&&provider.GetObject()&&outfitPlanner28::Loaded(*data,"SexLab.esm"))
-        co_await j.method(provider.GetObject(),"ClearForcedGender",j.actor);
-#endif // PSQ_TARGET_OSTIM
-    if(s.gender)co_await unset(j,"PSQ_TRXFutaGenderOwned");
+    if(s.gender)stage501(j,true);
     if(restoreRefused){
         SKSE::log::warn("[PSQ-ROSE] native52 original restore declined owner={} preserving original claim",j.owner);
         co_return -1;
@@ -313,6 +306,23 @@ static bool stillCovered(Job& j,Armor* expected=nullptr){
        worn(j,bit52)==item||!covered(j,*data,item))return false;
     const auto state=ReadArmorState(nullptr,j.actor,item);
     return state.size()==2&&state[0]>0&&!state[1];
+}
+static bool exitReady18(Job& j){
+    return eligible(j)&&!j.flag("IsHenshined")&&!j.flag("AppearanceEditBusy")&&!j.flag("IsHenshinchu");
+}
+static Task clearGender18(Job& j){
+    if(!exitReady18(j))co_return -1;
+    auto owned=co_await j.global("StorageUtil","GetIntValue",j.form(),String("PSQ_TRXFutaGenderOwned"),0);
+    if(!exitReady18(j)||!owned.IsInt()||owned.GetSInt()!=1)co_return -1;
+#if !defined(PSQ_TARGET_OSTIM)
+    auto* data=Data::GetSingleton();
+    auto provider=j.field("SexLab");
+    if(data&&provider.IsObject()&&provider.GetObject()&&outfitPlanner28::Loaded(*data,"SexLab.esm"))
+        co_await j.method(provider.GetObject(),"ClearForcedGender",j.actor);
+#endif // PSQ_TARGET_OSTIM
+    if(!exitReady18(j))co_return -1;
+    co_await unset(j,"PSQ_TRXFutaGenderOwned");
+    co_return 1;
 }
 static Task providers501(Job& j){
     auto* data=Data::GetSingleton();

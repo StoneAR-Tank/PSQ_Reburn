@@ -1,7 +1,7 @@
 // Inside appearance22, after CurrentPlan31. Planning queues IDs only. At
 // contact the same checks run again, with current protection and worn masks.
 // Only the original inventory ledger may grant an item or record a receipt.
-static int PlanRose31(Job& j,bool headOnly,unsigned form=0,unsigned expectedSlots=0){
+static int PlanRose31(Job& j,bool headOnly,unsigned form=0,unsigned expectedSlots=0,bool earlyBody18=false){
     namespace lane=psq::coronation::lanes;
     using Armor=RE::TESObjectARMO;
     using Mask=lane::Mask;
@@ -65,6 +65,7 @@ static int PlanRose31(Job& j,bool headOnly,unsigned form=0,unsigned expectedSlot
         auto when=lane::classify(row,danger,isolated);
         if(when==lane::Lane::finalCheck){++deferred;continue;}
         if(headOnly&&when!=lane::Lane::afterStrip)continue;
+        if(earlyBody18&&(when!=lane::Lane::afterBody||row.crown||row.adornment))continue;
         auto* item=snapshot->parts[i];
         if(!form){
             if(coronation::stagePart(j,item->GetFormID(),row.slots,headOnly))++queued;

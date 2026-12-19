@@ -137,6 +137,10 @@ int StartJob(void*,RE::PlayerCharacter*,RE::TESQuest*,void*,int,int,bool,int,boo
 }
 void DeferTattooPaint(RE::FormID id){std::scoped_lock guard(jobsLock);tattooRequests.defer(id);}
 }
+namespace entry23 {
+    bool priority{};
+    bool playerFirst(int){return priority;}
+}
 #include "SatietyPaint039.inc"
 int main(){
     using namespace appearance22;
@@ -168,6 +172,10 @@ int main(){
     ReconcileTransformTattoo();scheduler->runOne();
     assert(starts==0 && tattooRequests.waiting==42);
     flags["AppearanceRecoveryInProgress"]=false;
+    entry23::priority=true;
+    ReconcileTransformTattoo();scheduler->runOne();
+    assert(starts==0 && tattooRequests.waiting==42 && scheduler->events.empty());
+    entry23::priority=false;
     SKSE::ModCallbackEvent swap{"PSQ_EquipmentSwapComplete",quest};
     tattooEquipmentSettled.ProcessEvent(&swap,nullptr);
     WakeDeferredTattoo();

@@ -149,6 +149,12 @@ void run(){
         j.roseSelected=snap.parts={&horns,&accessory,&armor};
         appearance22::active=&j;weilong::selected=&accessory;
         coronation::director.wave.mask=nth(rc::crown)|nth(rc::chest);
+        CHECK(appearance22::PlanRose31(j,false,0,0,true)==1&&coronation::schedule.count==1);
+        CHECK(coronation::schedule.rows[0].group==rc::chest);
+        CHECK(PrimeRose31(j,false)==1&&coronation::schedule.count==3);
+        reset();j.roseSelected=snap.parts={&horns,&accessory,&armor};
+        appearance22::active=&j;weilong::selected=&accessory;
+        coronation::director.wave.mask=nth(rc::crown)|nth(rc::chest);
         CHECK(PrimeRose31(j,true)==1&&coronation::schedule.count==2);
         CHECK(coronation::schedule.rows[1].group==rc::crown);
         CHECK(issue(j,2.10f)==1&&writes.size()==1);

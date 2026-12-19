@@ -1,6 +1,20 @@
 namespace entry23 {
 using Job = appearance22::Job;
 
+// Only low-priority refresh callers can yield. Their existing pending flags
+// are consumed by the normal refresh path. Do not steal a live generation.
+static bool playerFirst(const ScriptObject& q){
+    if(!q||!timeline49::lastSignal.load())return false;
+    auto* queued=q->GetVariable("QueuedTransformEpoch");
+    auto* epoch=q->GetVariable("PSQLoadEpoch");
+    if(!queued||!epoch||!queued->IsInt()||!epoch->IsInt()||epoch->GetSInt()<0)return false;
+    for(auto key:{"PSQReloadBusy","TransformLoadInitializing"}){
+        auto* f=q->GetVariable(key);
+        if(!f||!f->IsBool()||f->GetBool())return false;
+    }
+    return timeline49::priority(queued->GetSInt()==epoch->GetSInt(),false);
+}
+
 // The same generation is checked by legacy Papyrus writers. Acquire and
 // release it in one native call, including when a legacy caller takes it.
 int Begin(const ScriptObject& q,int owner,bool allow) {
@@ -11,6 +25,10 @@ int Begin(const ScriptObject& q,int owner,bool allow) {
     if (!id || !id->IsInt() || !busy || !busy->IsBool() || !gen || !gen->IsInt() ||
         id->GetSInt()!=owner || busy->GetBool()) return -1;
     if (!allow) {
+        if(playerFirst(q)){
+            SKSE::log::info("[PSQ-CAST] phase=yield writer=stat-refresh owner={}",owner);
+            return -1;
+        }
         for (auto name:{"AppearanceEditBusy","IsHenshinchu","AppearanceRecoveryPending",
                         "AppearanceRecoveryRequested","UninstallPrepared","UninstallCleanupBusy"}) {
             auto* f=AutoField(q,name);

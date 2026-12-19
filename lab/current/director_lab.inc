@@ -324,6 +324,7 @@ void labNormal(bool reverse,int fps,int late){
             scaleEdge50(j,false);c.change(!reverse,switched?c.b:c.a);scaleEdge50(j,true);
         }
         c.frame(seconds);
+        auto roots18=d.rootUpdates;
         auto count=d.rate.samples;
         if(n==fps){
             morph54::outfitRevision50.fetch_add(1);
@@ -333,6 +334,7 @@ void labNormal(bool reverse,int fps,int late){
         }
         d.rebind(&c.p,c.p.graph,seconds);
         require(d.rate.samples==count);
+        require(d.rootUpdates==roots18&&d.stackedUpdates==0);
         auto w=m::timing(reverse);
         if(seconds<w.shape.end)require(j.signals==0);
         if(j.signals&&!req.done()){
@@ -351,6 +353,7 @@ void labNormal(bool reverse,int fps,int late){
     }
     require(j.signals==1&&d.admit.submitted&&req.done()&&d.deferrals==1);
     require(d.rate.samples>15&&d.rate.previous==1&&d.rate.rebound>=2);
+    if(late==0)std::printf("G018 reverse=%d fps=%d samples=%u calls=%u roots=%u stacked=%u\n",int(reverse),fps,unsigned(d.rate.samples),d.nodeCalls,d.rootUpdates,d.stackedUpdates);
     require(c.body.attached>0&&c.body.attached==d.royalSamples);
     d.end(c.run.key,false,true,duration);
     require(bool(lateBody50)==bool(late));

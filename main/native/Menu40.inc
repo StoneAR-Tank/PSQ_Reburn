@@ -50,9 +50,53 @@ int Check(Tag*, RE::TESQuest* quest, int part, int choice) {
 // Keep edits that need race sync, migration or an appearance ticket on the full route.
 int SavedLegacyCrown(Job& j);
 scarlet::WardrobeSelection currentSet(Job& j,int part);
+Armor* wing18(Job& j,RE::TESDataHandler& data,int family,int choice){
+    if(choice<1||choice>19)return nullptr;
+    if(choice<=8)return outfitPlanner28::Choice(data,j.q,family==1,choice,5);
+    Armor* next=nullptr;
+        constexpr std::array wings{"SuccubusDragonWingsCommon", "SuccubusDragonWingsBoss", "SuccubusDragonWingsForest",
+            "SuccubusDragonWingOdaviing", "SuccubusDragonWingsParthurnax", "SuccubusDragonWingsSnow",
+            "SuccubusDragonWingsTundra", "SuccubusDragonWingsUnderskin", "SuccubusDragonWingsAlduin",
+            "SuccubusDragonWingsBloody", "SuccubusFairyWings"};
+        bool available = choice == 19 ? external33::HasFairyWings(nullptr) : external33::HasDragonWings(nullptr);
+        if (available) next = j.prop<Armor>(wings[choice - 9]);
+    return next;
+}
+auto headPlan18(Job& j,int action,int legacy,int family){
+    using namespace psq::scarlet;
+    const int oldChoice=weilong::crownChoice();
+    const auto oldHead=scarlet::current(legacy);
+    auto h=oldHead;
+    using Result=std::optional<decltype(h)>;
+    if(action==undoBase+3){
+        const auto recent=scarlet::history(3);
+        if(!recent.available(currentSet(j,3)))return Result{};
+        std::copy_n(recent.before.ids.begin(),4,h.piece.begin());
+    }else if(action==clearBase+3)h={};
+    else if(action>=headBase){
+        int col=(action-headBase)/100, index=(action-headBase)%100;
+        if(col<0 || col>=4)return Result{};
+        auto list=scarlet::headItems(col,family==1);
+        if(index>=int(list.size()))return Result{};
+        h.piece[col]=list[index];
+    }else{
+        // An outfit preset leaves independently chosen blindfold and horns alone.
+        h=scarlet::fromPreset(action-weilong::crownBase);
+        h.piece[3]=oldHead.piece[3];
+    }
+    if(family==1)for(auto& item:h.piece)if(item<65536)item=0;
+    if(!legacy && oldHead.piece==h.piece)return Result{oldHead};
+    h.proxy=h.empty()?0:oldChoice==12?11:12;
+    return Result{h};
+}
+void commitHead18(const auto& h){
+    scarlet::update([&](auto& state){state.head=h;});
+    scarlet::customUsed=h.proxy!=0;
+    weilong::write(32,h.proxy);
+}
 int SaveHumanSelection(RE::Actor* actor, RE::TESQuest* quest, int part, int choice) {
     if (!quest || !actor || !actor->Is3DLoaded() || actor->IsDead() || !IsReady(nullptr) ||
-        part < 0 || part > 4 || choice < 0 || choice > 8 || outfitPlanner28::MissingPart42(choice,part))
+        part < 0 || part > 5 || (part!=5 && (choice<0 || outfitPlanner28::MissingPart42(choice,part))))
         return -1;
     auto* data = RE::TESDataHandler::GetSingleton();
     auto* race = actor->GetRace();
@@ -75,14 +119,57 @@ int SaveHumanSelection(RE::Actor* actor, RE::TESQuest* quest, int part, int choi
             external33::Airborne(nullptr,quest) != 0 ||
             (!j.flag("AlternateStartReleased") && data->LookupForm<RE::TESQuest>(3503,"Alternate Start - Live Another Life.esp")))
             return -1;
+        if(part==5){
+            if(choice==INT_MIN||choice>19||j.integer("AWUWingID")>0)return -1;
+            if(choice>0&&choice<=8&&outfitPerks38::ChoiceAvailable(j,5,choice)!=outfitPerks38::Available)return -1;
+            auto* item=wing18(j,*data,family,choice);
+            if((choice>0&&!item)||(choice<0&&!runtime34::AnimatedWing(nullptr,-choice)))return 0;
+            auto& slot=j.field("PSQSuccubusWings");auto& on=j.field("HenshinWings");auto& id=j.field("AWUWingID");
+            if(!on.IsBool()||!id.IsInt()||(!slot.IsObject()&&!slot.IsNoneObject()))return -1;
+            if(choice)slot.Pack(item);
+            on.SetBool(choice!=0);id.SetSInt(choice<0?-choice:0);
+            return 1;
+        }
         auto sources=outfitPlanner28::ArrayField(j.q,"TransformPartSources");
         if (!sources || sources->size()!=5 || !(*sources)[part].IsInt()) return -1;
         if (part==3 && SavedLegacyCrown(j)) return -1;
         const int admission=Admission(j,part,choice);
         if (admission != 1) return admission;
+        if(choice>=weilong::menuBase){
+            const auto old=currentSet(j,part);
+            if(part==3){
+                if(choice<weilong::crownBase)return -1;
+                auto h=headPlan18(j,choice,0,family);
+                if(!h)return 0;
+                if(h->piece==scarlet::current(0).piece)return 1;
+                if(h->proxy&&!scarlet::compose(*h))return 0;
+                commitHead18(*h);
+            }else{
+                if(choice>=weilong::crownBase)return -1;
+                std::array<int,15> after{},before{};
+                if(!scarlet::mainBundle(part,choice-weilong::menuBase,after))return -1;
+                auto& item=j.field(outfitPlanner28::pieceFields[part]);
+                auto& flag=j.field(outfitPlanner28::toggleFields[part]);
+                if(!flag.IsBool()||(!item.IsObject()&&!item.IsNoneObject()))return -1;
+                for(int i=0;i<15;++i)if(weilong::groups[i]==part)before[i]=weilong::read(i);
+                auto apply=[&](auto& ids){
+                    for(int i=0;i<15;++i)if(weilong::groups[i]==part)weilong::write(i,ids[i]);
+                    return weilong::rebuild(part);
+                };
+                auto* next=apply(after);if(!next){apply(before);return 0;}
+                (*sources)[part].SetSInt(101);item.Pack(next);flag.SetBool(true);weilong::write(15,0);
+            }
+            scarlet::remember(part,old,currentSet(j,part),choice==scarlet::undoBase+part);
+            return 1;
+        }
         auto* previous=cache39::ResolvePart(nullptr,quest,nullptr,part,true);
         if (previous==quest) return -1;
-        auto* next=choice ? outfitPlanner28::Choice(*data,j.q,family==1,choice,part) : nullptr;
+        auto* next=choice && choice<=8 ? outfitPlanner28::Choice(*data,j.q,family==1,choice,part) : nullptr;
+        if(choice>8){
+            auto* resolved=cache39::CachedPart(nullptr,quest,choice,part,-1,false);
+            if(resolved==quest)return -1;
+            next=resolved?resolved->As<Armor>():nullptr;
+        }
         if (choice && !next) return 0;
         const bool selected=runtime34::PartSelected(j,part);
         if (selected==(choice>0) && (!choice || (previous==next && (*sources)[part].GetSInt()==choice))) return 1;
@@ -376,12 +463,7 @@ Task Wing(Job& j) {
             next = outfitPlanner28::Choice(*data, j.q, family == 1, choice, 5);
         else next = (co_await j.method(j.q, "GetOutfitWings", choice)).Unpack<Armor*>();
     } else if (choice > 0) {
-        constexpr std::array wings{"SuccubusDragonWingsCommon", "SuccubusDragonWingsBoss", "SuccubusDragonWingsForest",
-            "SuccubusDragonWingOdaviing", "SuccubusDragonWingsParthurnax", "SuccubusDragonWingsSnow",
-            "SuccubusDragonWingsTundra", "SuccubusDragonWingsUnderskin", "SuccubusDragonWingsAlduin",
-            "SuccubusDragonWingsBloody", "SuccubusFairyWings"};
-        bool available = choice == 19 ? external33::HasFairyWings(nullptr) : external33::HasDragonWings(nullptr);
-        if (available) next = j.prop<Armor>(wings[choice - 9]);
+        if(auto* d=RE::TESDataHandler::GetSingleton())next=wing18(j,*d,family,choice);
     }
     if (IsUBEActor(nullptr, j.actor) != family) co_return -1;
     auto* previous = j.prop<Armor>("PSQSuccubusWings");

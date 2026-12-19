@@ -31,6 +31,12 @@ for name,unit in tests.items():
     print('PASS',name,flush=True)
 
 
+for layer in (['/O2'],['/Zi','/MD','/fsanitize=address','/O1']):
+    run('cl',*flags,*layer,'visible18.cpp','vendor/pugixml.cpp','/Fevisible18.exe')
+    run(d/'visible18.exe')
+if 'PSQ_ASSETS' in os.environ:
+    run('cl',*flags,'/O2','nif18.cpp','/Fenif18.exe')
+    run(d/'nif18.exe',Path(os.environ['PSQ_ASSETS']).resolve(strict=True))
 # All the generated includes stay in the test directory.
 aura=d/'aura51'
 aura.mkdir()

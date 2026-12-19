@@ -37,10 +37,24 @@ Entry inspect(std::string path, MeshBytes& bytes) {
         std::all_of(refs.begin(),refs.end(),[](auto r){return key(std::string(r)).starts_with("meshes\\clothing physics\\3ba gt softbody\\");});
     return e;
 }
+std::map<std::string,MeshBytes> metadataCache18;
+MeshBytes& metadata18(const std::string& path){
+    auto [it,fresh]=metadataCache18.try_emplace(key(path));
+    if(!fresh)return it->second;
+    RE::BSResourceNiBinaryStream stream(dxOutfit52::ResourceName(path));
+    if(stream.good()&&stream.stream){
+        it->second=psq::outfit53::metadata18(stream.stream->totalSize,[&](unsigned off,unsigned char* out,unsigned n){
+            if(off!=stream.tell())stream.seek(int(off)-int(stream.tell()));
+            return off==stream.tell()&&stream.read(out,n)&&stream.tell()==off+n;
+        });
+        // Older BSA stream implementations may not support seeking.
+        if(it->second.empty())it->second=dxOutfit52::Read(path);
+    }
+    return it->second;
+}
 Entry one(const std::string& path) {
     if(auto it=files.find(key(path));it!=files.end())return it->second;
-    auto bytes=dxOutfit52::Read(path);
-    return inspect(path,bytes);
+    return inspect(path,metadata18(path));
 }
 Kind pair(std::string path,int flags) {
     auto high=one(path).kind;

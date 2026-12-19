@@ -31,6 +31,7 @@ struct Published31 {
     bool hide{};
     Forms parts, strip;
     int roseMode{-1},roseRevision{-1};
+    StripInputs52 inputs;
 };
 std::mutex planLock31;
 std::shared_ptr<const Published31> plan31;
@@ -71,6 +72,9 @@ Forms ReadPlan31(RE::StaticFunctionTag*, RE::Actor* actor,RE::TESQuest* quest,in
 // native inventory fallback. StorageUtil's three inputs have typed defaults.
 Task ReadSnapshotInputs50(Job& j,SnapshotInputs50& out) {
     if(!j.current())co_return -1;
+    auto* current52=j.actor->GetWornArmor(RE::BIPED_MODEL::BipedObjectSlot::kModPelvisSecondary);
+    const auto menu=storage21::menuRevision.load();
+    const auto worn52=current52?current52->GetFormID():0u;
     TideBatch read;
     read.add(j.global("StorageUtil","GetIntValue",j.form(),String("PSQ_RaceAppearanceMode"),0));
     read.add(j.global("StorageUtil","GetIntValue",static_cast<RE::TESForm*>(j.quest),String("PSQ_HideOriginalAccessories"),1));
@@ -86,6 +90,13 @@ Task ReadSnapshotInputs50(Job& j,SnapshotInputs50& out) {
     if(!j.current() || !read[0].IsInt() || !read[1].IsInt() || (!out.save52 && !read[2].IsInt()))co_return -1;
     out.mode=read[0].GetSInt();
     out.hide=read[1].GetSInt()==1;
+    // Remember this transaction's exact StorageUtil answer, even when
+    // HasPenis was false. managed52 is a different ownership decision.
+    if(menu&&read.ok()&&read[2].IsInt()&&(read[3].IsNoneObject()||read[3].IsObject())){
+        auto* stored=read[3].IsObject()&&read[3].GetObject()?read[3].Unpack<RE::TESForm*>():nullptr;
+        if(stored||read[3].IsNoneObject()||!read[3].GetObject())
+            out.strip={menu,stored?stored->GetFormID():0u,worn52,out.save52};
+    }
     if(!out.save52)out.save52=read[2].GetSInt()==1;
     if(read[2].IsInt()&&read[2].GetSInt()==1&&read[3].IsObject()&&read[3].GetObject())
         out.managed52=read[3].Unpack<RE::TESObjectARMO*>();
@@ -123,7 +134,7 @@ Task ReadExactSlots50(Job& j,Forms& slots,Forms& worn,bool full) {
     if(full)for(unsigned i=0;i<primary.size();++i)slots[i]=worn[primary[i]];
     co_return 1;
 }
-Task Publish31(Job& j) {
+Task PublishSnapshot31(Job& j,StripInputs52 inputs) {
     const auto started=Clock31::now();
     const auto split=std::find(j.packet.begin(),j.packet.end(),nullptr);
     if (split==j.packet.end() || split-j.packet.begin()>(dsr52::active(j.actor)?8:7) ||
@@ -132,6 +143,7 @@ Task Publish31(Job& j) {
         Forms(j.packet.begin(),split),Forms(split+1,j.packet.end())};
     auto* holder=static_cast<RE::TESForm*>(j.quest);
     next.roseMode=j.roseMode;next.roseRevision=j.roseRevision;
+    next.inputs=inputs;
     const auto revision=ClearPlan31();
     auto current=[&]{
         std::scoped_lock lock(planLock31);
@@ -178,6 +190,7 @@ Task Publish31(Job& j) {
     }
     co_return 1;
 }
+Task Publish31(Job& j){return PublishSnapshot31(j,{});}
 Task BuildSnapshotPlan31(Job& j,const Forms& originals,const Forms& protect,const SnapshotInputs50& inputs) {
     const int mode=inputs.mode;
     if(coronation::installed){
@@ -190,7 +203,7 @@ Task BuildSnapshotPlan31(Job& j,const Forms& originals,const Forms& protect,cons
         j.option=inputs.hide;
         j.packet=outfitPlanner28::PrepareOutfitPlan28(nullptr,j.actor,j.quest,j.race,j.owner,j.epoch,j.busy,
             originals,protect,policy[1]!=0,!j.flag("HenshinHair") || policy[2]!=0,j.option,j.family);
-        if (!j.packet.empty()) co_return co_await Publish31(j);
+        if (!j.packet.empty()) co_return co_await PublishSnapshot31(j,inputs.strip);
     }
     if (!j.current()) co_return -1;
     auto legacy=co_await j.method(j.q,"BuildEquipmentSwapPlan28",originals,protect,j.owner,j.busy);
@@ -202,6 +215,23 @@ int EquipPublished31(RE::StaticFunctionTag* tag,RE::Actor* actor,RE::TESQuest* q
     if (!snapshot) return 0;
     return execution21::EquipBatch(tag,actor,quest,snapshot->race,owner,epoch,busy,main,diagnostics,elapsed,
         snapshot->parts,std::move(protect),snapshot->race,snapshot->family);
+}
+static int ShedRose52(int job,int owner,int epoch,unsigned form){
+    auto j=Find(job);
+    if(!form||!j||j->id!=job||j->status!=2||!j->busy||j->owner!=owner||j->epoch!=epoch||
+       !j->current()||j->action!=stages31||!j->option||!j->rosePlayed||
+       !coronation::matches(coronation::id(*j))||!coronation::manual(*j)||!coronation::worthPreparing(*j)||
+       !j->flag("TransformInventoryLedgerReady")||j->flag("AppearanceRecoveryPending")||
+       j->flag("AppearanceRecoveryRequested")||j->flag("AppearanceRecoveryInProgress"))return -1;
+    const auto plan=CurrentPlan31(j->actor,j->quest,owner,epoch,true);
+    if(!plan||plan->parts!=j->roseSelected||plan->race!=j->race||
+       plan->roseRevision!=j->integer("AppearanceCacheRevision"))return 0;
+    auto protect=ReadProtectedArmor42(nullptr,j->actor);
+    if(protect.size()!=13)return 0;
+    // Never bypass conflicts, protection, or the old ledger. The unchanged
+    // terminal batch re-reads what is actually worn, even on a refused call.
+    return execution21::EquipChecked52(nullptr,j->actor,j->quest,j->race,owner,epoch,true,true,
+        false,0.f,plan->parts,std::move(protect),plan->race,plan->family,form);
 }
 int PublishPlan31(RE::StaticFunctionTag* tag,RE::Actor* a,RE::TESQuest* q,RE::TESRace* race,int owner,int epoch,bool busy,int family,bool hide,Forms packet) {
     if (!a || a->GetRace()!=race) return -1;
@@ -446,6 +476,7 @@ static Task DaedraStage52(Job& j,bool target,bool settled){
     if(!dsr52::active(j.actor))co_return 1;
     auto ds=dsr52::controller();
     if(!dsr52::has(ds,"PSQApply052"))co_return 1;
+    if(settled&&!dsr52::get().grants&&dsr52::choice(dsr52::sd::claws)!=dsr52::sd::race&&dsr52::choice(dsr52::sd::wings)!=dsr52::sd::race)co_return 1;
     auto start=Clock31::now();
     auto receipt=co_await j.method(ds,"PSQApply052",target,j.owner,j.epoch,settled);
     int status=receipt.IsInt()?receipt.GetSInt():-1;
@@ -506,11 +537,16 @@ Task Stages31(Job& j) {
                     result=co_await Pump31(j,0,0,0.f,&prelude);
                     if (result!=1 || !j.current()) { result=-1; break; }
                 }
+                if(j.rosePlayed&&coronation::matches(coronation::id(j)))
+                    coronation::live->shedding.job=j.id;
                 if(j.rosePlayed && (co_await coronation::gate(j,1.119f))!=1)co_return -1;
                 coronation::beforeStrip(j);
                 auto* clock=j.fx->GetVariable("TransformStageClock");
                 result=co_await Pump31(j,3,0,clock && clock->IsFloat()?clock->GetFloat():0.f);
-                if(result==1&&dsr52::active(j.actor)&&(co_await DaedraStage52(j,true,false))<0)co_return -1;
+                if(result==1&&dsr52::active(j.actor)){
+                    if(j.rosePlayed&&PlanRose31(j,false,0,0,true)<0)co_return -1;
+                    if((co_await DaedraStage52(j,true,false))<0)co_return -1;
+                }
                 if(result==1&&j.rosePlayed&&PrimeRose31(j,true)<0)co_return -1;
                 break;
             }

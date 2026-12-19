@@ -43,6 +43,9 @@ struct PaintPass40 {
     psq::tattoo::RegionResults regions;
     const char* receipt49{"full"};
 
+    auto storageInt18(const char* key,int fallback){
+        return j.global("StorageUtil","GetIntValue",j.form(),String(key),fallback);
+    }
     explicit PaintPass40(Job& job) : j(job), root(job.actor->Get3D(false)),
         revision(job.integer("TattooPresentationRevision")),
         visible(!editing && psq::tattoo::visible(tattooVisibility42::transformOnly, job.flag("IsHenshined"))) {
@@ -393,6 +396,19 @@ struct Overlay : PaintData {
         }
         publish();co_return changed;
     }
+    // Only a positive match on both native layers may bypass the old VM probe.
+    // A receipt alone is not evidence of current ownership. release() still
+    // verifies exclusivity and rechecks ownership before each individual write.
+    bool confirmedBuiltin18(String texture) {
+        auto* actor=RE::PlayerCharacter::GetSingleton();
+        if(!actor||j.actor!=actor||(!inkNative::legacy&&!inkNative::modern)||!pass.hasNode(node))return false;
+        inkNative::Entry e(female,node);
+        inkNative::Access a{actor,e,RE::BSFixedString(e.node)};
+        if(a.hasSet())return false;
+        auto stored=a.read(0);
+        if(!psq::tattoo::sameTexture(stored.path,texture.c_str()))return false;
+        return stored.matches(a.read(0,true));
+    }
     Task drawBuiltin(bool show,String texture,int glow,float ratio,const char* area,int slot){
         bool active=(co_await getInt(prefix+"_Active")).GetSInt()==1;
         const std::string region=area;
@@ -407,7 +423,9 @@ struct Overlay : PaintData {
             if(oldFemale!=female || !show){
                 const bool desiredFemale=female;
                 female=oldFemale;
-                const int released=co_await draw(false,texture,glow,ratio);
+                int released;
+                if(confirmedBuiltin18(texture))released=co_await release(true,texture);
+                else released=co_await draw(false,texture,glow,ratio);
                 female=desiredFemale;
                 if(!show)co_return released;
                 active=false;
@@ -559,9 +577,21 @@ Task PaintLayersB02(Job& j,PaintPass40& pass,bool confirmed,bool builtin,bool se
     // in one provider dispatch when the builtin set is off, including on UBE.
     int releaseMask=15;
     if(!builtin){
-        auto receipts=co_await pass.reader("BuiltinReceipts",j.form());
-        if(receipts.IsInt() && receipts.GetSInt()>=0 && receipts.GetSInt()<=15)
-            releaseMask=receipts.GetSInt();
+        // SKEE controls live overrides, not persisted receipt ownership.
+        // Never infer an empty receipt from an unloaded / hidden node.
+        if(inkNative::legacy||inkNative::modern){
+            TideBatch flags;
+            for(auto key:{"PSQ_BuiltinBody_Active","PSQ_BuiltinHands_Active","PSQ_BuiltinFeet_Active","PSQ_BuiltinFace_Active"})
+                flags.add(pass.storageInt18(key,0));
+            auto read=flags.issue(j);co_await read;
+            if(!j.current())co_return -1;
+            if(flags.ok())for(unsigned i=0;i<4;++i)
+                if(flags[i].IsInt()&&flags[i].GetSInt()!=1)releaseMask&=~(1<<i);
+        }else{
+            auto receipts=co_await pass.reader("BuiltinReceipts",j.form());
+            if(receipts.IsInt() && receipts.GetSInt()>=0 && receipts.GetSInt()<=15)
+                releaseMask=receipts.GetSInt();
+        }
     }
     bool reserveFive=false;
     for(int i=0;i<4;++i){
@@ -644,9 +674,13 @@ Task RecoverInk(Job& j,PaintPass40& pass,bool female){
     if(!OwnsTattooTexture(nullptr,texture))co_return 0;
     Overlay old{{j,pass},std::string(a.node),"PSQ_PlayerTattoo",female};
     auto stored=co_await old.getString("PSQ_PlayerTattoo_Node");
-    auto active=co_await old.getInt("PSQ_PlayerTattoo_Active");
-    auto slot=co_await old.getInt("PSQ_PlayerTattoo_Slot",-1);
-    auto sex=co_await old.getInt("PSQ_PlayerTattoo_Female");
+    TideBatch ink18;
+    for(auto key:{"PSQ_PlayerTattoo_Active","PSQ_PlayerTattoo_Slot","PSQ_PlayerTattoo_Female"})
+        ink18.add(pass.storageInt18(key,ink18.calls.size()==1?-1:0));
+    auto requests18=ink18.issue(j);
+    co_await requests18;
+    if(!j.current()||!ink18.ok()||!ink18[0].IsInt()||!ink18[1].IsInt()||!ink18[2].IsInt())co_return 0;
+    const auto& active=ink18[0];const auto& slot=ink18[1];const auto& sex=ink18[2];
     if(!stored.GetString().empty() && stored.GetString()!=label)co_return 0;
     if(slot.GetSInt()!=-1 && slot.GetSInt()!=a.slot)co_return 0;
     if(sex.GetSInt() && sex.GetSInt()!=psq::tattoo::receiptSex(female))co_return 0;

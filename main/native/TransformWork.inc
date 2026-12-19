@@ -42,7 +42,7 @@ int SubmitCheckedArmor55(RE::StaticFunctionTag* tag, RE::Actor* actor, RE::TESOb
                 if (!list || instance) return 0;
                 instance = list;
             }
-            if (!instance) return 0;
+            // Empty extraLists denotes a plain copy. EquipObject accepts nullptr.
             manager->EquipObject(actor, armor, instance, 1, nullptr, true, false, false);
             return 1;
         }

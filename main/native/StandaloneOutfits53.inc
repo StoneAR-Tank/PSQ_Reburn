@@ -90,12 +90,13 @@ bool StandardModel(std::string_view model,MeshCache* cache=nullptr) {
     if (model.empty()) return false;
     const std::string key(model);
     if (auto found=modelKinds.find(key);found!=modelKinds.end()) return found->second;
-    auto bytes=cache?MeshBytes(RawModel(*cache,model)):dxOutfit52::Read(model);
+    auto& bytes=physics049::metadata18(key);
     auto physics=physics049::inspect(key,bytes);
-    std::transform(bytes.begin(),bytes.end(),bytes.begin(),[](unsigned char c){
+    std::string folded(bytes.size(),0);
+    std::transform(bytes.begin(),bytes.end(),folded.begin(),[](unsigned char c){
         return static_cast<unsigned char>(c>='A' && c<='Z'?c+32:c);
     });
-    const std::string_view data(reinterpret_cast<const char*>(bytes.data()),bytes.size());
+    const std::string_view data(folded);
     const bool supported=!bytes.empty() && (physics.gt || (data.find("softbody")==std::string_view::npos && !HasSoftbodyBone(data))) &&
         data.find("!ube\\")==std::string_view::npos && data.find("!ube/")==std::string_view::npos ;
     modelKinds.emplace(key,supported);
@@ -390,6 +391,7 @@ void Configure() {
     }
     physics049::ube(*data);
     physics049::files.clear();
+    physics049::metadataCache18.clear();
     physics049::xml.clear();
     modelKinds.clear();
     initialized=true;

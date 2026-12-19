@@ -47,6 +47,19 @@ static void scan(){
     }
     SKSE::log::info("{} installed lowFlash={} mute={} cues={}/18",trace,gentle,silent,found);
 }
+// Prime only PSQ's own cold-start resources once, during the existing
+// DataLoaded task. A short file is valid. Neither an audio handle nor a
+// foreign animation graph is created here, and no cast waits on a loader.
+static unsigned readAhead(const char* relative,unsigned blocks) noexcept {
+    try{
+        RE::BSResourceNiBinaryStream stream(relative);
+        if(!stream.good())return 0;
+        std::array<char,8192> data;
+        unsigned done=0;
+        while(done<blocks&&stream.read(data.data(),std::uint32_t(data.size())))++done;
+        return done;
+    }catch(...){return 0;}
+}
 // Cache the read-only template. Clone only at the start of a valid, manual, third-person entry.
 static void warm() try {
     if(!installed||ready)return;
@@ -67,6 +80,13 @@ static void warm() try {
     ready=true;
     returnReady=external33::HasResource("Data/meshes/actors/character/animations/psqhenshinanim/psqdishenshinchu.hkx");
     if(!returnReady)SKSE::log::warn("{} missing return clip, using regular restoration",trace);
+    const auto begin=Clock::now();
+    const auto entry=readAhead("meshes\\actors\\character\\animations\\PSQHenshinAnim\\PSQHenshinchu.hkx",16);
+    const auto back=returnReady?readAhead("meshes\\actors\\character\\animations\\PSQHenshinAnim\\PSQDisHenshinchu.hkx",8):0;
+    unsigned audio=0;
+    if(sounds[0])audio+=readAhead("sound\\fx\\psq\\coronation\\RoseOath.wav",8);
+    if(sounds[1])audio+=readAhead("sound\\fx\\psq\\coronation\\RoseVeil.wav",8);
+    SKSE::log::info("{} readAhead blocks8K entry={} return={} intro={} ms={:.2f}",trace,entry,back,audio,ms(begin));
     SKSE::log::info("{} template ready in {:.3f}ms",trace,ms(start));
 }catch(const std::exception& problem){
     ready=returnReady=false;

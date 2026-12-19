@@ -132,10 +132,11 @@ private:
         return changed;
     }
     template<class Actor>
-    bool select(Actor* p,Batch& out,bool same,bool baked,bool changedBody,bool outfitChanged){
+    bool select(Actor* p,Batch& out,bool same,bool baked,bool changedBody,bool outfitChanged,bool transient){
         Name key("BODYTRI");
         ++cycle;
         for(bool first:{false,true}){
+            if(first&&transient)continue;
             const auto& rig=p->GetBiped(first);
             if(!rig)continue;
             auto* graph=p->Get3D(first);
@@ -146,6 +147,10 @@ private:
                     const auto& part=slots[i];
                     auto* av=part.partClone.get();
                     if(!av)continue;
+                    // Keep the body as the reference even while it is temporarily
+                    // hidden by an equip. Other culled clones rejoin at handoff.
+                    if constexpr(requires{av->GetAppCulled();})
+                        if(transient&&i!=2&&av->GetAppCulled())continue;
                     if(!av->parent){++stats.detached;continue;}
                     if(av==graph||av==skeleton)return false;
                     const bool primary=!first&&!buffered&&i==2;
@@ -193,7 +198,7 @@ private:
             };
             // Favour slot 32 over lower-numbered aliases. The active body
             // and buffered copy can transiently point to the same clone.
-            if(!collect(rig->objects,false)||!collect(rig->bufferedObjects,true))return false;
+            if(!collect(rig->objects,false)||(!transient&&!collect(rig->bufferedObjects,true)))return false;
         }
         std::erase_if(entries,[&](const Entry& e){return e.seen!=cycle;});
         if(!out.body)return false;
@@ -218,7 +223,7 @@ public:
     }
     template<class API,class Actor>
     bool draw(API& api,Actor* p,const m50::Plan& plan,float t,bool baked,
-              bool reverse,bool changedBody=false,bool outfitChanged=false){
+              bool reverse,bool changedBody=false,bool outfitChanged=false,bool transient=false){
         ++stats.batches;
         if(!p||!(t>=0.f&&t<=1.f)||plan.channels.empty())return false;
         if constexpr(requires{
@@ -231,7 +236,7 @@ public:
             const bool same=phase==t&&lastBaked==baked&&lastReverse==reverse;
             Batch batch{};
             if(!world)return false;
-            if(select(p,batch,same,baked,changedBody,outfitChanged)){
+            if(select(p,batch,same,baked,changedBody,outfitChanged,transient&&t<1.f)){
                 if(!batch.count){++stats.coalesced;return false;}
                 // Invalidate before the first potentially throwing subscriber.
                 phase=-1.f;

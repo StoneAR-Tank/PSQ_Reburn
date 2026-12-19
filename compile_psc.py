@@ -33,4 +33,11 @@ def compile_scripts():
  gaps={k:h for k,h in fom.items() if h in refs and h not in sources}
  print('PSC',len(sources),'of',len(refs),'gaps',len(gaps),flush=True)
  (out/'missing.json').write_text(json.dumps(gaps,indent=1,ensure_ascii=False),'utf8')
+ updated=load(out/'g018/contracts.json')
+ assert len(updated)==16 and set(updated)<=set(refs) and updated==load('contracts18.json')
+ for h,sig in updated.items():
+  p=out/'g018'/h
+  v=inspect(p.read_bytes())
+  assert digest((v['schema'],sorted(v['functions'].items())))==sig
+  sources[h]=p
  return sources,refs,fom,gaps

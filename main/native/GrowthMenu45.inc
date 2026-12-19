@@ -12,8 +12,10 @@ std::atomic<long long> castTime{};
 long long ticks(){return std::chrono::duration_cast<std::chrono::microseconds>(PanelClock::now().time_since_epoch()).count();}
 struct CastTiming final:RE::BSTEventSink<RE::TESSpellCastEvent>{
     RE::FormID spell{};
+    RE::FormID transform{};
     std::unordered_map<unsigned,int> repeats;
     RE::BSEventNotifyControl ProcessEvent(const RE::TESSpellCastEvent* e,RE::BSTEventSource<RE::TESSpellCastEvent>*) override{
+        if(e&&transform&&e->spell==transform&&e->object.get()==RE::PlayerCharacter::GetSingleton())timeline49::signal();
         if(e && spell && e->spell==spell && e->object.get()==RE::PlayerCharacter::GetSingleton())castTime.store(ticks());
         return RE::BSEventNotifyControl::kContinue;
     }

@@ -8,6 +8,64 @@
 #include <vector>
 
 namespace psq::outfit53 {
+// Sparse read-only NIF view for startup classification. Keep block indices,
+ // partition metadata and root references intact for the validating reader.
+template<class Read>
+std::vector<unsigned char> metadata18(unsigned length,Read read){
+    using Bytes=std::vector<unsigned char>;
+    if(length<64||length>64u*1024*1024)return {};
+    try{
+        Bytes b;
+        unsigned pos=0;
+        auto need=[&](unsigned n){
+            if(n>length-pos)throw false;
+            if(pos+n>b.size()){
+                auto old=unsigned(b.size());
+                unsigned end=pos+n;
+                if(end>4u*1024*1024)throw false;
+                if(end+4096<length)end+=4096;
+                b.resize(end);
+                if(!read(old,b.data()+old,end-old))throw false;
+            }
+            pos+=n;
+        };
+        auto num=[&](unsigned n=4){need(n);unsigned v=0;std::memcpy(&v,b.data()+pos-n,n);return v;};
+        need(unsigned(std::string_view("Gamebryo File Format, Version 20.2.0.7\n").size())+9);
+        unsigned count=num();if(!count||count>65535)return {};
+        need(4);
+        for(int i=0;i<3;++i)need(num(1));
+        std::vector<bool> keep(num(2));
+        for(unsigned i=0;i<keep.size();++i){
+            auto n=num();need(n);
+            std::string_view type(reinterpret_cast<char*>(b.data()+pos-n),n);
+            keep[i]=type=="BSShaderTextureSet"||type=="NiStringExtraData"||type=="BSDismemberSkinInstance";
+        }
+        std::vector<unsigned> ids(count),sizes(count);
+        for(auto& id:ids){id=num(2);if(id>=keep.size())return {};}
+        const auto table=pos;
+        for(auto& n:sizes)n=num();
+        auto strings=num();need(4);
+        if(strings>1000000)return {};
+        for(unsigned i=0;i<strings;++i)need(num());
+        auto groups=num();if(groups>length/4)return {};
+        need(groups*4);
+        b.resize(pos);
+        auto append=[&](unsigned size){
+            auto old=b.size();
+            if(size>length-pos||size>4u*1024*1024)return false;
+            b.resize(old+size);
+            return !size||read(pos,b.data()+old,size);
+        };
+        for(unsigned i=0;i<count;++i){
+            auto size=sizes[i];if(size>length-pos)return {};
+            if(!keep[ids[i]])std::memset(b.data()+table+4*i,0,4);
+            else if(!append(size))return {};
+            pos+=size;
+        }
+        if(!append(length-pos))return {};
+        return b;
+    }catch(bool){return {};}
+}
 using PartitionMap = std::pair<unsigned, unsigned>;
 // Optional read-only metadata for selecting a matched alternate. The
 // returned views live only as long as the caller's input bytes.

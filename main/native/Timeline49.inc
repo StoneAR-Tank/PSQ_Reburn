@@ -17,10 +17,26 @@ const auto origin=Clock::now()-std::chrono::seconds(1);
 auto lastReset=origin;
 std::array<Run,4> finishing{};
 size_t nextFinishing{};
+static std::atomic<std::int64_t> lastSignal{};
+static std::int64_t micros(){
+    return std::chrono::duration_cast<std::chrono::microseconds>(Clock::now()-origin).count();
+}
+static void signal(){
+    lastSignal.store(micros());
+    SKSE::log::info("[PSQ-CAST] phase=player-spell");
+}
+static bool priority(bool queued,bool maintenance){
+    const auto signalAt=lastSignal.load();
+    return signalAt>0&&psq::coronation::castPriority(micros()-signalAt,queued,maintenance);
+}
 float CastClock(RE::StaticFunctionTag*) {
+    // Called by a tasklet. Only touch the monotonic clock and atomic stamp.
+    const auto now=micros(),previous=lastSignal.exchange(now);
+    SKSE::log::info("[PSQ-CAST] phase=effect spellToVmMs={:.2f}",
+        previous>0&&now>=previous&&now-previous<5000000?(now-previous)/1000.:-1.);
     return std::chrono::duration<float>(Clock::now()-origin).count();
 }
-void Reset(){std::scoped_lock lock(mutex);run={};finishing={};nextFinishing=0;lastReset=Clock::now();}
+void Reset(){std::scoped_lock lock(mutex);lastSignal.store(0);run={};finishing={};nextFinishing=0;lastReset=Clock::now();}
 void Align(RE::StaticFunctionTag*,int owner,int epoch,float stamp) {
     if(!std::isfinite(stamp) || stamp<=0)return;
     std::scoped_lock lock(mutex);

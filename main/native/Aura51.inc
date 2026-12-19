@@ -33,7 +33,8 @@ struct Aura51 {
         RE::BSResource::ID id{};id.GenerateFromPath(path.c_str());
         auto& h=sound[i];engine->GetSoundHandleByFile(h,id,0x1A,128);
         if(!h.IsValid())return false;
-        h.SetPosition(root->world.translate);h.SetObjectToFollow(root);h.SetVolume(i?.69f:.48f);
+        // Auxiliary stems never replace the original spatial score.
+        h.SetPosition(root->world.translate);h.SetObjectToFollow(root);h.SetVolume(i?.20f:.14f);
         return started[i]=h.Play();
     }
     void release(){

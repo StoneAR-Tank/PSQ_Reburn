@@ -840,9 +840,9 @@ std::vector<int> ExecuteTransform(RE::StaticFunctionTag* tag, RE::ActiveEffect* 
         int owner,int epoch,int group,int start,float clock,std::vector<int> cursor) {
     return ExecuteHeld31({},tag,effect,actor,quest,owner,epoch,group,start,clock,std::move(cursor));
 }
-int EquipBatch(RE::StaticFunctionTag* tag,RE::Actor* actor,RE::TESQuest* quest,RE::TESRace* race,
+static int EquipChecked52(RE::StaticFunctionTag* tag,RE::Actor* actor,RE::TESQuest* quest,RE::TESRace* race,
     int owner,int epoch,bool busy,bool main,bool diagnostics,float elapsed, std::vector<RE::TESForm*> parts,
-    std::vector<RE::TESForm*> protectedForms,RE::TESRace* plannedRace,int family) {
+    std::vector<RE::TESForm*> protectedForms,RE::TESRace* plannedRace,int family,RE::FormID single) {
     QuestObject q;
     if(GuardTransformWrite(actor,quest,race,owner,epoch,busy,&q)!=1) return -1;
     if(CheckEquipmentContext(tag,actor,race,plannedRace,family)!=1) return 0;
@@ -890,10 +890,14 @@ int EquipBatch(RE::StaticFunctionTag* tag,RE::Actor* actor,RE::TESQuest* quest,R
         unsigned removed=0;
         for(auto* item:worn) {
             if(!(item->GetSlotMask().underlying()&slots)) continue;
+            if(single&&(item->GetFormID()!=single||item==actor->GetSkin()||
+               !psq::coronation::ShedWindow::allowed(item->GetSlotMask().underlying())))continue;
             if(GuardTransformWrite(actor,quest,race,owner,epoch,busy)!=1) return -1;
             manager->UnequipObject(actor,item,nullptr,1,nullptr,false,false,false,false);
+            if(single)return actor->GetWornArmor(single)!=item?1:0;
             ++removed;
         }
+        if(single)return 0;
         if(diagnostics) SKSE::log::info("[PSQ-PERF] enter.undress owner={} epoch={} slots={:08X} removed={}",owner,epoch,slots,removed);
         return 1;
     }
@@ -932,6 +936,12 @@ int EquipBatch(RE::StaticFunctionTag* tag,RE::Actor* actor,RE::TESQuest* quest,R
     }
     if(diagnostics) SKSE::log::info("[PSQ-PERF] enter.gear56 owner={} epoch={} primary={} checked={} equipRequests={} alreadyWorn={}",owner,epoch,main,checks,writes,checks-writes);
     return 1;
+}
+int EquipBatch(RE::StaticFunctionTag* tag,RE::Actor* actor,RE::TESQuest* quest,RE::TESRace* race,
+    int owner,int epoch,bool busy,bool main,bool diagnostics,float elapsed,std::vector<RE::TESForm*> parts,
+    std::vector<RE::TESForm*> protectedForms,RE::TESRace* plannedRace,int family){
+    return EquipChecked52(tag,actor,quest,race,owner,epoch,busy,main,diagnostics,elapsed,
+        std::move(parts),std::move(protectedForms),plannedRace,family,0);
 }
 int StripBatch(RE::StaticFunctionTag* tag,RE::Actor* actor,RE::TESQuest* quest,RE::TESRace* race,
     int owner,int epoch,bool busy,bool hiding,std::vector<RE::TESForm*> pieces) {

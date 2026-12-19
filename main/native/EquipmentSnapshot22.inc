@@ -2,7 +2,13 @@
 #undef AddForm
 #endif
 namespace appearance22 {
+struct StripInputs52 {
+    std::uint64_t menu{};
+    RE::FormID protect{},worn{};
+    bool enabled{};
+};
 struct SnapshotInputs50 {
+    StripInputs52 strip;
     Forms worn;
     int mode{};
     bool hide{},save52{}; RE::TESObjectARMO* managed52{};

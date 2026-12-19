@@ -18,10 +18,30 @@ bool CanHide32(Job& j) {
 
 Task Strip32(Job& j) {
     const auto begin=Clock31::now();
-    RE::TESForm* stored=nullptr;
-    int hide=co_await ReadHide32(j,stored);
     if(!j.current())co_return -1;
+    RE::TESForm* stored=nullptr;
     auto plan=CurrentPlan31(j.actor,j.quest,j.owner,j.epoch,true);
+    int hide=-1;
+    if(plan&&j.current()&&coronation::matches(coronation::id(j))&&
+       !coronation::live->reversing&&coronation::live->suit.stripIssued&&
+       !j.flag("AppearanceRecoveryPending")&&!j.flag("AppearanceRecoveryInProgress")){
+        const auto& inputs=plan->inputs;
+        auto* worn=j.actor->GetWornArmor(RE::BIPED_MODEL::BipedObjectSlot::kModPelvisSecondary);
+        auto* ui=RE::UI::GetSingleton();
+        if(ui&&!ui->GameIsPaused()&&psq::coronation::sameStripInputs(inputs.menu,storage21::menuRevision.load(),
+           plan->roseRevision,j.integer("AppearanceCacheRevision"),inputs.worn,worn?worn->GetFormID():0u,
+           inputs.enabled,j.flag("HenshinPenis"))){
+            if(inputs.protect)stored=RE::TESForm::LookupByID(inputs.protect);
+            if(!inputs.protect||stored)hide=int(plan->hide);
+        }
+    }
+    const bool reused=hide>=0;
+    if(!reused){
+        plan.reset();
+        hide=co_await ReadHide32(j,stored);
+        if(!j.current())co_return -1;
+        plan=CurrentPlan31(j.actor,j.quest,j.owner,j.epoch,true);
+    }
     int result=0;
     if (hide>=0 && plan && plan->hide==bool(hide)) {
         if(hide && CanHide32(j))vis50::HideRecorded(j.actor,j.q,"entry");
@@ -48,7 +68,7 @@ Task Strip32(Job& j) {
             SetHidden(nullptr,j.actor,list?ListContents(list):Forms{},std::move(protect),std::move(selected));
         }
     }
-    if (j.diagnostics) SKSE::log::info("[PSQ-PERF] entry.strip32 owner={} epoch={} candidates={} legacy={} elapsedMs={:.3f}",
-        j.owner,j.epoch,plan?plan->strip.size():0,result==0,Ms31(begin,Clock31::now()));
+    if (j.diagnostics) SKSE::log::info("[PSQ-PERF] entry.strip32 owner={} epoch={} candidates={} legacy={} elapsedMs={:.3f} reusedInputs={}",
+        j.owner,j.epoch,plan?plan->strip.size():0,result==0,Ms31(begin,Clock31::now()),reused);
     co_return 1;
 }

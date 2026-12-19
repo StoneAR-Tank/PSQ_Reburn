@@ -249,7 +249,7 @@ namespace psq::paneltext {inline std::string Resolve(const char* key){return key
 namespace appearance22{
 #include "TideAttachment.inc"
 static int staged501=0;
-void tide52::stage501(Job&){++staged501;}
+int exits18=0;void tide52::stage501(Job&,bool exit){if(exit)++exits18;else ++staged501;}
 namespace transformBreastScale{std::array names{"left","right"};std::atomic<int> percent{100};}
 std::array scaleNodes41{"height","buttL","buttR","genA","genB"};
 int scaleHints49[10]{};

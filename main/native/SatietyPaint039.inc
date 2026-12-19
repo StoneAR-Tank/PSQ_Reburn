@@ -111,6 +111,10 @@ void PumpSatietyPaint(std::uint64_t generation) {
     if(!state.q){DeferTattooPaint(questID);return;}
     try{
         if(state.flag("UninstallPrepared") || state.flag("UninstallCleanupBusy"))return;
+        if(entry23::playerFirst(state.q)){
+            SKSE::log::info("[PSQ-CAST] phase=yield writer={}","satiety-ink");
+            DeferTattooPaint(questID);return;
+        }
         for(const auto* key:{"AppearanceEditBusy","IsHenshinchu","AppearanceRecoveryPending","AppearanceRecoveryInProgress"}){
             if(state.flag(key)){DeferTattooPaint(questID);return;}
         }

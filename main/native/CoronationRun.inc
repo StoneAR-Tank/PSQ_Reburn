@@ -1,5 +1,6 @@
 namespace galleryCompat { extern std::atomic_bool active; }
 namespace appearance22 { static int IssueRose31(int,int,int,unsigned,unsigned,bool); }
+namespace appearance22 { static int ShedRose52(int,int,int,unsigned); }
 namespace coronation {
 using Callback=appearance22::Callback;
 using Value=appearance22::Value;
@@ -53,6 +54,7 @@ struct Live {
     Audio sound;
     Rosette rose;
     Wardrobe suit;
+    rc::ShedWindow shedding;
     rc::Unweave reverseGear;
     unsigned flightSeen{},missed{};
     Clock::time_point last{},begin{};
@@ -111,6 +113,9 @@ struct Live {
             trace,session.key.owner,session.key.epoch,reversing,work.maxGap,work.gap33,work.gap50,work.gap100,
             work.morph.sum,work.arms.sum,work.cloth.sum,work.rose.sum,work.post.sum,work.post.calls,
             work.morph.peak,work.arms.peak,work.cloth.peak,work.rose.peak,work.post.peak);
+        SKSE::log::info("{} score owner={} epoch={} return={} requested={:05X} played={:05X} count={} catchUp={:05X} expired={:05X} mountOnly={:05X}",
+            trace,session.key.owner,session.key.epoch,reversing,session.delivered,audible,std::popcount(audible),
+            session.caughtUp,session.expiredSound,session.mountSound);
         if(interrupted)sound.detach();
         const auto& key=session.key;
         SKSE::log::info("{} end owner={} epoch={} canceled={} wallMs={:.2f} localMs={:.1f} seen={:02X} parts={:02X} meshBinds={} skipLeaves={} rebuilds={} delivered={:05X} dropped={:05X} frames={} avgCpuMs={:.3f} peakCpuMs={:.3f}",
@@ -132,17 +137,16 @@ struct Live {
                 trace,key.owner,key.epoch,k,timing.local*1000,ms(begin),(timing.local-rc::strike[k])*1000);
         }
     }
-    int mantle=-1;
     void emit(Player* p){
         const auto key=session.key;
         float step=(std::max)(0.f,timing.local-session.t);
         if(reversing){
             session.withdraw(key,timing.local,suit.director,
-                [&](unsigned i,const rc::Cue& cue){if(cue.form==0x810)mantle=int(i);else sound.play(p,i,cue,session.mask);});
+                [&](unsigned i,const rc::Cue& cue){sound.play(p,i,cue,session.mask);});
             return;
         }
         session.advance(key,step,false,
-          [&](unsigned i,const rc::Cue& cue){if(cue.form==0x810)mantle=int(i);else sound.play(p,i,cue,session.mask);},
+          [&](unsigned i,const rc::Cue& cue){sound.play(p,i,cue,session.mask);},
           [&](unsigned group,bool burst){SKSE::log::info("{} owner={} epoch={} {} group={} localMs={:.1f} hasMesh={} lit={} spell={}",
               trace,key.owner,key.epoch,burst?"restoreColor":"bind",group,timing.local*1000,
               bool(suit.director.present&rc::nth(group)),bool(suit.director.lit&rc::nth(group)),bool(suit.director.spell&rc::nth(group)));},&suit.director);
@@ -159,10 +163,6 @@ struct Live {
         measure04(work.cloth,[&]{dress(p);});
         emit(p);
         measure04(work.rose,[&]{rose.draw(p,host,session.t,session.mask,rank,suit.visible,suit);});
-        if(mantle>=0){
-            if(!rose.aura.started[1])sound.play(p,mantle,rc::cues[mantle],session.mask);
-            mantle=-1;
-        }
         // Inspect what the renderer actually submitted, not the due time.
         for(unsigned k=0;k<rc::none;++k){
             const auto bit=rc::nth(k);
@@ -335,6 +335,17 @@ static void tick(uint64_t n){
                 if(!live||n!=serial||n!=live->number)return;
                 SKSE::log::info("{} unweave owner={} epoch={} form={:08X} group={} localMs={:.1f} issued={}",
                     trace,key.owner,key.epoch,item.form,item.k,next.local*1000.f,sent);
+            }
+        }
+        if(!run.reversing&&!run.suit.stripIssued&&run.shedding.open(run.timing.local)&&
+           run.timing.local+dt<1.111f){
+            if(auto form=run.suit.readyToShed(run.shedding)){
+                if(run.frames%6&&blockedNow()){close(key,true,"undress interrupted");return;}
+                run.shedding.mark(form,run.timing.local);
+                const int result=appearance22::ShedRose52(run.shedding.job,key.owner,key.epoch,form);
+                if(!live||n!=serial||n!=live->number)return;
+                SKSE::log::info("{} shed owner={} epoch={} form={:08X} result={} localMs={:.1f}",
+                    trace,key.owner,key.epoch,form,result,run.timing.local*1000);
             }
         }
         unsigned submittedThisTick=0;

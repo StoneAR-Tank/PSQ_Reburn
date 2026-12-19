@@ -114,6 +114,106 @@ public:
     void SetObject(const RE::BSTSmartPointer<RE::BSScript::Object>& obj) override {object=obj;}
 };
 
+// Barrier callbacks retain values and form IDs, never UI nodes or the caller's job.
+struct Snapshot18 final : RE::BSScript::IStackCallbackFunctor{
+    using Batch=appearance22::TideBatch;
+    int id;
+    std::string key;
+    std::array<RE::FormID,4> actors{};
+    RE::BSTSmartPointer<RE::BSScript::Object> bound;
+    std::weak_ptr<Batch::Results> results;
+    Snapshot18(int i,std::string k):id(i),key(std::move(k)){}
+    void SetObject(const RE::BSTSmartPointer<RE::BSScript::Object>& obj)override{bound=obj;}
+    static String label(int index){
+        if(index<=0)return String("$PSQ_EyeNoChange");
+        std::ifstream input("Data/SKSE/Plugins/StorageUtilData/PSQ/EyeMaterials.json",std::ios::binary);
+        const auto root=nlohmann::json::parse(input);
+        auto& list=root.at("stringList");
+        for(auto k:{"displaynames","names"})if(list.contains(k)&&list.at(k).size()>=unsigned(index))
+            return String(list.at(k).at(index-1).get<std::string>());
+        throw std::runtime_error("external eye");
+    }
+    void operator()(RE::BSScript::Variable)override{
+        auto r=results.lock();
+        SKSE::GetTaskInterface()->AddTask([r,id=id,key=key,actors=actors]{
+            if(!Valid(nullptr,id))return;
+            auto* q=weilong::form<RE::TESQuest>(0xd62);
+            snapshot50::Job j;
+            bool done=false;
+            if(r&&!r->failed&&snapshot50::job(j,q,id))try{
+                auto& v=r->values;
+                if(key=="RosterMembers"){
+                    std::vector<RE::Actor*> members(4);
+                    std::vector<String> tattoos(4),eyes(4);
+                    std::vector<float> joined(4);
+                    auto* holder=weilong::form<RE::TESQuest>(41485);
+                    if(!holder)throw std::runtime_error("holder");
+                    unsigned pos=0;
+                    constexpr std::array names{"$PSQ_ThrallTattooChoose","淫纹01_肉壶","淫纹02_恶魔","淫纹03_便器","淫纹04_欲望","淫纹05_公主","淫纹06_榨取","淫纹07_雌豚","淫纹08_恶堕"};
+                    for(int i=0;i<4;++i){
+                        auto* a=members[i]=ThrallAt(holder,i);
+                        if((a?a->GetFormID():0)!=actors[i])throw std::runtime_error("alias");
+                        if(!a)continue;
+                        if(!v[pos].IsInt()||!v[pos+1].IsInt()||!v[pos+2].IsFloat())throw std::runtime_error("receipt");
+                        int n=v[pos++].GetSInt();
+                        tattoos[i]=n>=9&&n<=18?String(std::format("$PSQ_RankTattoo{}",n-8)):String(names[n>0&&n<9?n:0]);
+                        eyes[i]=label(v[pos++].GetSInt());joined[i]=v[pos++].GetFloat();
+                    }
+                    bool po3=external33::PluginVersion(nullptr,"powerofthree's Papyrus Extender")>=0||external33::PluginVersion(nullptr,"po3_PapyrusExtender")>=0;
+                    done=snapshot50::Thralls(nullptr,id,q,members,tattoos,eyes,joined,{0,0,int(external33::HasNiOverride(nullptr)),int(po3)});
+                }else if(key=="Look"){
+                    if(v[0].IsString()&&v[0].GetString().empty()&&v[1].IsBool()){
+                        String eye;if(j.flag("HenshinEyes"))eye=label(j.integer("SuccubusEyeMaterialSelection"));
+                        done=transform51::Transform(nullptr,id,q,String("保留当前皮肤"),v[1].GetBool(),false,{},eye);
+                    }
+                }else if(v[0].IsInt()){
+                    String name;
+                    if(j.flag("HenshinWings")&&j.integer("AWUWingID")>0){
+                        if(!v[1].IsString()||!v[2].IsInt()||v[2].GetSInt()!=j.integer("AWUWingID"))throw std::runtime_error("wing");
+                        name=String(v[1].GetString());
+                    }
+                    done=transform51::Transform(nullptr,id,q,{},false,v[0].GetSInt()==1,name,{});
+                }
+            }catch(const std::exception&){}
+            if(done){edit(id,[](Result& out){out.done=true;});return;}
+            auto* vm=VM::GetSingleton();auto* menu=weilong::form<RE::TESQuest>(0xd63);
+            auto* policy=vm?vm->GetObjectHandlePolicy():nullptr;
+            if(policy&&menu){
+                Link cb{new Reply(id)};
+                if(vm->DispatchMethodCall(policy->GetHandleForObject(menu->GetFormType(),menu),"PlayerSuccubusMenu",
+                    key=="RosterMembers"?"Panel50_Thralls":"Panel51_Transform",RE::MakeFunctionArguments(int(id)),cb))return;
+            }
+            edit(id,[](Result& out){out.error=out.done=true;});
+        });
+    }
+    static bool start(int id,const std::string& key){
+        snapshot50::Job j;
+        if(!snapshot50::job(j,weilong::form<RE::TESQuest>(0xd62),id))return false;
+        Batch b;
+        auto* s=new Snapshot18(id,key);Link cb{s};s->results=b.receipts;
+        auto* owner=static_cast<RE::TESForm*>(j.quest);
+        if(key=="RosterMembers"){
+            auto* holder=weilong::form<RE::TESQuest>(41485);if(!holder)return false;
+            for(int i=0;i<4;++i)if(auto* a=ThrallAt(holder,i)){
+                s->actors[i]=a->GetFormID();auto* f=static_cast<RE::TESForm*>(a);
+                for(auto k:{"PSQ_ThrallTattooSelection","PSQ_ThrallEyeSelection"})b.add(j.global("StorageUtil","GetIntValue",f,String(k),0));
+                b.add(j.global("StorageUtil","GetFloatValue",f,String("PSQ_ThrallJoinedDay"),0.f));
+            }
+        }else if(key=="Look"){
+            b.add(j.global("StorageUtil","GetStringValue",owner,String("PSQ_BCNGTransformSkin"),String("")));
+            b.add(j.method(j.q,"HasBCNGSkinAPI"));
+        }else{
+            b.add(j.global("StorageUtil","GetIntValue",owner,String("PSQ_HideOriginalAccessories"),1));
+            int wing=j.integer("AWUWingID");
+            if(j.flag("HenshinWings")&&wing>0){
+                b.receipts->values[2].SetSInt(wing);
+                b.add(j.method(j.q,"GetAWUWingName",wing));
+            }
+        }
+        return !b.empty()&&b.issue(j).submit(cb);
+    }
+};
+
 static const char* BodyReadMessage(unsigned reason){
  switch(reason){
 case 0: return psq::localization::Display("Body Change NG 未加载。请确认已在 MO2 启用。","Body Change NG is not loaded. Enable it in MO2.","Body Change NG が読み込まれていません。MO2 で有効にしてください。","Body Change NG 未載入。請確認已在 MO2 啟用。", "Body Change NG가 로드되지 않았습니다. MO2에서 활성화하세요.");
@@ -376,6 +476,61 @@ int send(Task task,const Row& row,double val=0,int tab=1,bool confirmed=false){
             edit(id,[](Result& r){r.message=translate("$PSQ_RequiredToFluidInfo");r.done=true;});
             return;
         }
+        if(task==Task::commit&&row.key=="WingSource18"){
+            auto* actor=RE::PlayerCharacter::GetSingleton();
+            auto* quest=weilong::form<RE::TESQuest>(0xd62);
+            if(actor&&quest&&actor->GetRace()&&actor->GetRace()->GetFormID()==row.owner){
+                int saved=menu40::SaveHumanSelection(actor,quest,5,int(val));
+                if(saved<0&&StartLiveAppearance(quest,id,LiveAppearanceEdit::outfit,5,int(val)))return;
+                if(saved>=0){appearance22::Value v;v.SetBool(saved==1);Reply(id,true)(std::move(v));return;}
+            }
+            edit(id,[](Result& r){r.error=r.done=true;});return;
+        }
+        if(task==Task::open&&row.key=="SwitchWings"&&d){
+            auto* actor=RE::PlayerCharacter::GetSingleton();
+            snapshot50::Job j;j.actor=actor;j.quest=weilong::form<RE::TESQuest>(0xd62);
+            if(j.quest)j.q=GameplayQuest(j.quest);
+            if(actor&&j.q&&actor->GetRace())try{
+                int family=IsUBEActor(nullptr,actor);
+                bool complete=family>=0;
+                Dialog list;list.outfitRace=actor->GetRace()->GetFormID();
+                const bool enabled=j.flag("HenshinWings");
+                const int awu=j.integer("AWUWingID");
+                auto* worn=j.prop<RE::TESObjectARMO>("PSQSuccubusWings");
+                auto add=[&](int code,std::string name,bool active){
+                    if(active&&enabled)list.start=list.options.size();
+                    list.sources.push_back(code);list.options.push_back(std::move(name));
+                };
+                add(0,translate("$PSQ_WingsSwitchOff"),false);
+                for(int i=1;complete&&i<=19;++i){
+                    auto* item=menu40::wing18(j,*d,family,i);if(!item)continue;
+                    if(i<=8){
+                        const int state=outfitPerks38::ChoiceAvailable(j,5,i);
+                        if(state==outfitPerks38::Unavailable)continue;
+                        if(state!=outfitPerks38::Available){complete=false;break;}
+                    }
+                    const char* label=item->GetName();
+                    add(i,i<=8?translate(std::format("$PSQ_OutfitWing{}",i).c_str()):std::string(label?label:""),worn==item);
+                }
+                if(complete&&outfitPlanner28::Loaded(*d,"Animated Wings Ultimate.esp")){
+                    std::ifstream input("Data/SKSE/Plugins/StorageUtilData/PSQ/AWUWings.json",std::ios::binary);
+                    const auto json=nlohmann::json::parse(input);
+                    auto& ids=json.at("intList").at("ids");auto& names=json.at("stringList").at("names");
+                    for(size_t i=0;i<ids.size();++i){
+                        int raw=ids.at(i).get<int>();
+                        if(raw>0&&runtime34::AnimatedWing(nullptr,raw))
+                            add(-raw,"AWU · "+names.at(i).get<std::string>(),awu==raw);
+                    }
+                }
+                if(complete){
+                    edit(id,[&](Result& r){
+                        SKSE::log::info("[PSQ-PERF] panel.wings options={} requestMs={:.2f}",list.options.size(),
+                            std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-r.drawRequested).count());
+                        r.dialog=std::move(list);r.done=true;
+                    });return;
+                }
+            }catch(const std::exception&){/* use the entire VM route, including its index list */}
+        }
         if(task==Task::open && partKey("TransformPart")){
             auto* quest=weilong::form<RE::TESQuest>(0xd62);
             snapshot50::Job j;j.quest=quest;j.q=quest?GameplayQuest(quest):nullptr;
@@ -431,6 +586,9 @@ int send(Task task,const Row& row,double val=0,int tab=1,bool confirmed=false){
             return;
         }
         bool ok=false;
+        if(task==Task::draw&&(row.key=="RosterMembers"||row.key=="Look"||row.key=="Gear"||row.key=="WingRow")){
+            try{if(Snapshot18::start(id,row.key))return;}catch(const std::exception&){}
+        }
         if(task==Task::draw && (tab==2 || (tab==3 && row.key=="RosterOverview"))){
             auto* owner=weilong::form<RE::TESQuest>(0xd62);
             bool ready=tab==2?snapshot50::Drain(nullptr,id,owner):snapshot50::RosterOverview(id,owner);

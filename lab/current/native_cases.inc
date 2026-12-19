@@ -51,6 +51,11 @@ void roundTrip(int flags){
     if(skin)j.data["PSQ_BCNGFutaOwned"]=Value::integer(1);
     actor.hasPower=true;exiting(j);
     CHECK(j.execute(tide52::leave(j))==1);
+    if(autoGender&&!baseMale){
+        CHECK(exits18>0&&j.counts["ClearForcedGender"]==0);--exits18;
+        j.valid=false;CHECK(j.execute(tide52::clearGender18(j))<0);j.valid=true;
+        CHECK(j.execute(tide52::clearGender18(j))==1);
+    }
     CHECK(j.counts["RestoreBCNGFutaSkin"]==int(skin));
     CHECK(j.counts["RemoveNodeTransformScale"]==4*scales);
     CHECK(actor.takes==int(!existing)&&actor.qty[want]==int(existing)&&saved==actor.clothes);

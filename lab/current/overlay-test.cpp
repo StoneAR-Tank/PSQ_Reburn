@@ -59,14 +59,38 @@ constexpr Attribute attributes[]={{9,0,Kind::texture},{7,-1,Kind::color},{8,-1,K
 bool Same(const Value& a,const Value& b,Kind k){return k==Kind::texture?psq::tattoo::sameTexture(a.str,b.str):a.num==b.num;}
 bool EmptyTexture(const String& s){return psq::tattoo::emptyTexture(s);}
 namespace external33{bool enabled=true;bool PluginLoaded(void*,const char*){return enabled;}}
+namespace RE {
+using BSFixedString=std::string;
+struct PlayerCharacter{static PlayerCharacter* GetSingleton(){static PlayerCharacter p;return &p;}};
+}
+namespace inkNative{
+bool legacy=false,modern=false,txst=false;
+struct Data{String path;bool matches(const Data& other)const{return psq::tattoo::sameTexture(path,other.path);}};
+Data stored,visible;
+struct Entry{bool female;String node;};
+struct Access{
+ RE::PlayerCharacter* actor;const Entry& e;String name;
+ bool hasSet(){return txst;}
+ Data read(int,bool live=false){return live?visible:stored;}
+};
+}
 struct Job{
+    bool current()const{return true;}
     struct DispatchRejected{};
     bool option=false,diagnostics=true;
     bool flag(const char*){return false;}
     Value apply,key;Value& field(const char* name){return std::string_view(name)=="TattooPresentationKey"?key:apply;}
-    int actor=1;int ref(){return 1;}int form(){return 1;}
+    struct Actor{operator int()const{return 1;}bool operator!=(RE::PlayerCharacter* other)const{return other!=RE::PlayerCharacter::GetSingleton();}}actor;int ref(){return 1;}int form(){return 1;}
+};
+struct TideBatch{
+    std::vector<Value> calls;
+    void add(Value v){calls.push_back(v);}
+    Value issue(Job&){return Color(1);}
+    bool ok(){return true;}
+    Value& operator[](unsigned i){return calls.at(i);}
 };
 struct PaintPass40{
+    Value storageInt18(const char* key,int fallback){return db.contains(key)?db.at(key):Color(fallback);}
     enum class Hole{none,reject,wrongType};Hole lookup=Hole::none;
     bool repair=true; int differences=0; template<class... T>Value reader(T...){return Color(differences);} int newPlayerSlot=-1; psq::tattoo::SlotAudit body; std::map<int,int> slotClaims;
     String activeNodes;bool missingPlayerNode=false;int limit=6;int claim=0;bool explicitTx=false,model=true;
@@ -205,6 +229,19 @@ int main(){fixedNames();repairTests();
     PlayerSlot(j,p,false,false,false,node,committed,observed).await_resume();
     assert(p.writes.empty() && o.read(attributes[0]).str=="other/ink.dds");
     o.prefix="PSQ_BuiltinBody";o.node="Body [Ovl5]";
+    inkNative::stored.path="PSQ/body.dds";
+    inkNative::visible.path="textures/PSQ/body.dds";
+    assert(!o.confirmedBuiltin18("PSQ/body.dds"));
+    for(bool old:{true,false}){
+        inkNative::legacy=old;inkNative::modern=!old;
+        assert(o.confirmedBuiltin18("PSQ/body.dds"));
+        assert(!o.confirmedBuiltin18("other/body.dds"));
+        inkNative::txst=true;assert(!o.confirmedBuiltin18("PSQ/body.dds"));inkNative::txst=false;
+        inkNative::visible.path="other/body.dds";assert(!o.confirmedBuiltin18("PSQ/body.dds"));
+        inkNative::visible.path="PSQ/body.dds";
+        p.model=false;assert(!o.confirmedBuiltin18("PSQ/body.dds"));p.model=true;
+    }
+    inkNative::legacy=inkNative::modern=false;
     o.setInt(o.prefix+"_Active",1);o.female=true;o.write(attributes[0],Text("textures/PSQ/body.dds"));o.female=false;
     assert(o.drawBuiltin(true,"PSQ/body.dds",0,1,"Body",5).await_resume()==1);
     assert(o.read(attributes[0]).str=="PSQ/body.dds" && o.getInt(o.prefix+"_Sex").num==2);

@@ -164,6 +164,7 @@ struct Wardrobe{bool wingSpell{};
     rc::Director director;
     rc::Dressing dressing;
     unsigned classify(unsigned,unsigned i){return rc::adapter::bySlot(i);}
+    unsigned readyToShed(const rc::ShedWindow&)const{return 0;}
     bool deferPlans{};
     void configure(Job&,const auto&,const auto&){safe=w.safe;}
     void configureReturn(Job&){safe=w.safe;director.reverse=true;}
@@ -189,6 +190,7 @@ bool actualWing(Job&){return false;}
 namespace appearance22 {
 struct {std::atomic_int epoch{};} inkCycle;
 std::function<int(int,int,int,unsigned,unsigned,bool)> issue;
+static int ShedRose52(int,int,int,unsigned){CHECK(false);return -1;}
 static int IssueRose31(int id,int owner,int epoch,unsigned form,unsigned slots,bool early){
     CHECK(issue);return issue(id,owner,epoch,form,slots,early);
 }

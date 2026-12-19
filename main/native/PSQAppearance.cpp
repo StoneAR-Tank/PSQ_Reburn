@@ -358,6 +358,7 @@ constexpr auto record = 'TDSH';
 #include "EquipmentSnapshot22.inc"
 #include "Accents.inc"
 #include "InkPulse.inc"
+#include "TideBatch.inc"
 #include "TattooPaint22.inc"
 #include "Daily51.inc"
 #include "SatietyPaint039.inc"
@@ -368,7 +369,6 @@ constexpr auto record = 'TDSH';
 #include "Refresh37.inc"
 #include "OutfitPerks38.inc"
 #include "Catalog38.inc"
-#include "TideBatch.inc"
 #include "Satiety40.inc"
 #include "Satiety29.inc"
 #include "ExitLedger41.inc"
@@ -424,6 +424,8 @@ bool Register(RE::BSScript::IVirtualMachine* vm) {
  vm->RegisterFunction("SameWeight","PSQFlow50",flow50::SameWeight);
  vm->RegisterFunction("Covered","PSQFlow50",flow50::Covered);
  vm->RegisterFunction("ClearPath","PSQFlow50",flow50::ClearPath);
+ vm->RegisterFunction("Prepare18","PSQFlow50",flow50::prepare18);
+ vm->RegisterLatentFunction<bool>("Finish18","PSQFlow50",flow50::finish18);
  vm->RegisterFunction("NeedsDelay","PSQVis50",refresh50::NeedsDelay);
  vm->RegisterFunction("CanRetry","PSQVis50",refresh50::CanRetry);
  vm->RegisterFunction("Park","PSQVis50",refresh50::Park);
@@ -667,7 +669,7 @@ void OnMessage(SKSE::MessagingInterface::Message* message) {
   }
   if(!galleryCompat::before.empty())SKSE::GetTaskInterface()->AddTask(galleryCompat::install);
  }
- if(message->type==SKSE::MessagingInterface::kPreLoadGame || message->type==SKSE::MessagingInterface::kNewGame)galleryCompat::load(false);
+ if(message->type==SKSE::MessagingInterface::kPreLoadGame || message->type==SKSE::MessagingInterface::kNewGame){galleryCompat::load(false);std::scoped_lock lock(appearance22::planLock31);flow50::clean18={};}
  if(message->type==SKSE::MessagingInterface::kPostLoadGame)galleryCompat::load(message->data!=nullptr);
  if(message->type==SKSE::MessagingInterface::kPreLoadGame) potion42::Loading(true);
  if(message->type==SKSE::MessagingInterface::kNewGame) {potion42::Revert(nullptr);potion42::Loading(false);}
@@ -705,7 +707,10 @@ void OnMessage(SKSE::MessagingInterface::Message* message) {
   if(auto* controls=RE::ControlMap::GetSingleton())controls->AddEventSink(&timeline49::input);
   if(auto* nodes=SKSE::GetNiNodeUpdateEventSource())nodes->AddEventSink(&exit41::nodeTiming);
   if(auto* events=RE::ScriptEventSourceHolder::GetSingleton()) {
-   if(auto* spell=weilong::form<RE::SpellItem>(0xdda)){growth45::castTiming.spell=spell->GetFormID();events->AddEventSink<RE::TESSpellCastEvent>(&growth45::castTiming);}
+   if(auto* spell=weilong::form<RE::SpellItem>(0xdda))growth45::castTiming.spell=spell->GetFormID();
+   if(auto* spell=weilong::form<RE::SpellItem>(0x1241))growth45::castTiming.transform=spell->GetFormID();
+   if(growth45::castTiming.spell||growth45::castTiming.transform)
+    events->AddEventSink<RE::TESSpellCastEvent>(&growth45::castTiming);
    events->AddEventSink<RE::TESEquipEvent>(&primaryEvents);
    events->AddEventSink<RE::TESSwitchRaceCompleteEvent>(&externalFormCompat::raceEvents);
    psqTdf66::Listen(events);

@@ -235,6 +235,17 @@ struct Admission {
 struct Director {
     std::array<float,6> contact{},launch{},firstLight{},shatter=burst;
     unsigned assigned{},expired{},present{},lit{},spell{};
+    // Sound has its own evidence. A live, selected ARMO on the biped can
+    // acknowledge a contact even if all of its shaders are already occupied.
+    // Neither a predicted ray nor a queued equip counts as a receipt.
+    unsigned mounted{},outbound{};
+    std::array<float,6> mountedAt{};
+    void observeMounts(float t,unsigned now,unsigned leaving){
+        outbound|=leaving&all;
+        for(unsigned bits=(now&all)&~mounted;bits;bits&=bits-1)
+            mountedAt[std::countr_zero(bits)]=t;
+        mounted=now&all;
+    }
     // A travelling ray is not an equipment receipt. Keep it separate from
     // both the request to the engine and the first renderable clothing leaf.
     Wave wave;
@@ -354,6 +365,16 @@ struct Director {
         }
         if(cue.form==0x810)return (std::max)(cue.start,contact[wing]+.025f);
         return shatter[k]-.046f;
+    }
+    float soundAt(const Cue& cue)const{
+        if(!cue.required||!(mounted&cue.required))return at(cue);
+        const auto k=std::countr_zero(cue.required);
+        const auto hit=(std::max)(mountedAt[k],wave.mask?wave.cross[k]:strike[k]);
+        if(cue.form==0x810)return (std::max)(cue.start,hit+.025f);
+        if(cue.form>=0x80a)return (std::max)(shatter[k]-.046f,hit+.21f);
+        // Keep the authored renderer sync when available. A missed contact
+        // cannot delay the sound until the entire suit has finished lighting.
+        return (lit&cue.required)&&has(k)?at(cue):hit;
     }
 };
 // Lifetime = one manual performance. No retained actor, model or coroutine
@@ -501,9 +522,44 @@ struct Unweave {
         return list[cursor++];
     }
 };
+// Cover the small gap from the actual spell event to the quest's own
+// reservation. No wait, retry or replay. A missing script cannot retain
+// priority, and an existing writer or load recovery is never displaced.
+constexpr bool castPriority(std::int64_t elapsedUs,bool queued,bool maintenance){
+    return !maintenance&&elapsedUs>=0&&elapsedUs<(queued?1500000:300000);
+}
+// The final undress still owns the body, head, slot 52 and every uncertain
+// item. Only lend time already occupied by the bottom-up dissolve.
+struct ShedWindow {
+    int job{};
+    std::array<unsigned,3> tried{};
+    unsigned count{};
+    float last=-1.f;
+    bool open(float t)const{
+        return job>0&&count<tried.size()&&t>=.86f&&t<1.088f&&t-last>=.045f;
+    }
+    bool pending(unsigned form)const{
+        return form&&std::find(tried.begin(),tried.end(),form)==tried.end();
+    }
+    void mark(unsigned form,float t){
+        if(open(t)&&pending(form)){tried[count++]=form;last=t;}
+    }
+    static bool allowed(unsigned bits){
+        constexpr unsigned held=(1u<<0)|(1u<<1)|(1u<<2)|(1u<<11)|(1u<<12)|(1u<<22);
+        return bits&&!(bits&held);
+    }
+};
+// The owner, race and outfit family are validated by CurrentPlan31. Never
+// reuse provider reads across a menu, change of slot 52, or legacy plan.
+inline bool sameStripInputs(std::uint64_t menu,std::uint64_t currentMenu,int revision,int currentRevision,
+                            unsigned worn,unsigned currentWorn,bool enabled,bool currentEnabled){
+    return menu&&menu==currentMenu&&revision>=0&&revision==currentRevision&&
+           worn==currentWorn&&enabled==currentEnabled;
+}
 struct Session {
     Key key{};
     unsigned mask{},delivered{},muted{},done{},events{},sheds{};
+    unsigned caughtUp{},expiredSound{},mountSound{};
     float t{};
     bool active{},paused{};
     void restart(Key id,unsigned candidates){
@@ -511,28 +567,43 @@ struct Session {
     }
     bool owns(Key id)const{return active&&key==id;}
     bool stop(Key id){if(!owns(id))return false;active=false;paused=false;return true;}
+    // A single biped rebuild can span 300-400 ms. Recover one overdue
+    // accent per update. Never replay a multi-second backlog after a hitch.
+    bool due(unsigned bit,float at,float step,bool& recovered,float end){
+        const float late=t-at;
+        if(late<-.00001f)return false;
+        if(late>.107f){
+            if(step>.60f||late>.52f){
+                done|=bit;muted|=bit;expiredSound|=bit;return false;
+            }
+            if(recovered&&t<end)return false;
+            recovered=true;caughtUp|=bit;
+        }
+        done|=bit;delivered|=bit;
+        return true;
+    }
     template<class Audio>
     void withdraw(Key id,float now,const Director& d,Audio&& fire){
         if(!owns(id)||!d.reverse||paused||!std::isfinite(now)||now<t)return;
+        const auto step=now-t;
+        bool recovered=false;
         t=(std::min)(returnEnd,now);
         for(unsigned i=0;i<std::size(cues);++i){
             const unsigned flag=1u<<i;
             if(done&flag)continue;
             auto c=cues[i];
             // The quiet return keeps one floor pulse and a hand-back cue.
-            // Additional material transients only follow lit outgoing shapes.
+            // Material transients follow confirmed outgoing pieces, even
+            // when another effect prevents changing their shader.
             if(c.form==0x801)c.start=.04f;
             else if(c.form==0x809){c.start=.035f;c.gain=.47f;}
             else if(c.form==0x811)c.start=(std::max)(1.58f,d.wave.reverseAt(crown)+.08f);
             else if(c.form>=0x80a&&c.form<=0x80f){
                 unsigned group=c.form-0x80a;
-                if(!(mask&d.outgoing&(1u<<group)))continue;
+                if(!(mask&(d.outgoing|d.outbound)&(1u<<group)))continue;
                 c.start=d.wave.reverseAt(group)-.046f;c.gain=.38f;
             }else continue;
-            if(t+.00001f<c.start)continue;
-            done|=flag;
-            if(t-c.start>.107f){muted|=flag;continue;}
-            delivered|=flag;fire(i,c);
+            if(due(flag,c.start,step,recovered,returnEnd))fire(i,c);
         }
     }
     template<class Audio,class Event>
@@ -541,18 +612,25 @@ struct Session {
         paused=pause;
         if(pause||!std::isfinite(seconds)||seconds<0.f)return;
         t=(std::min)(finish,t+seconds);
+        bool recovered=false;
         for(unsigned i=0;i<std::size(cues);i++){
             const Cue& c=cues[i];auto bit=1u<<i;
-            const float at=d?d->at(c):c.start;
             if(done&bit)continue;
+            const float at=d?d->soundAt(c):c.start;
             if(t+.00001f<at){
                 if(t>=finish){done|=bit;muted|=bit;}
                 continue;
             }
-            done|=bit;
-            // Drop expired audio instead of discharging several beats on a long frame.
-            if((c.required && !(mask&c.required)) || t-at>.107f || (d&&c.required&&!(c.required&(d->spell|(c.form>=0x80a?d->lit:d->present))))){muted|=bit;continue;}
-            delivered|=bit;fire(i,c);
+            if(c.required&&!(mask&c.required)){done|=bit;muted|=bit;continue;}
+            const unsigned evidence=d?(d->spell|(c.form>=0x80a?d->lit:d->present)):all;
+            const bool byMount=d&&c.required&&!(c.required&evidence);
+            if(byMount&&!(d->mounted&c.required)){
+                if(t>=finish){done|=bit;muted|=bit;}
+                continue;
+            }
+            if(!due(bit,at,seconds,recovered,finish))continue;
+            if(byMount)mountSound|=bit;
+            fire(i,c);
         }
         for(unsigned i=0;i<6;i++){
             unsigned bit=1u<<i;

@@ -271,6 +271,7 @@ struct MorphPerformance50 {
     std::array<m50::ScaleSample,5> evaluated{};
     unsigned stableBones{},rootUpdates{},nodeCalls{},stackedUpdates{};
     bool deferredRoot06{};
+    float lastRoot18=-10.f, meshTick18=-10.f, swapTick18=-10.f;
     void nodes(AV* root,float time,bool release,bool meshChanged=false){
         if(!root||!activeScale)return;
         const auto clock=m50::timing(admit.reverse);
@@ -292,26 +293,31 @@ struct MorphPerformance50 {
             // Coalesce only sub-pixel height deltas. Never mask a new graph,
             // external scale write, changed endpoint, commit or cancellation.
             if(!i && !release && !meshChanged && at>0.f && at<1.f && s.sampled &&
-               !s.started && last.repeat(stamp(root),stamp(n),last.phase,n->local.scale,s.to,s.segment,s.anchor)
-               && std::abs(at-last.phase)*std::abs(s.to-s.from)<.00065f && !s.segment){
-                smallHeight06=!deferredRoot06;
+               last.repeat(stamp(root),stamp(n),last.phase,n->local.scale,s.to,s.segment,s.anchor)
+               && std::abs(at-last.phase)*std::abs(s.to-s.from)<.004f && !s.segment){
+                smallHeight06=time-lastRoot18<.075f;
             }
             auto next=release?s.release(stamp(root),stamp(n),n->local.scale):
                 s.draw(stamp(root),stamp(n),n->local.scale,i?body:height);
             if(next){n->local.scale=*next;changed[i]=n;touched=true;}
             last={stamp(root),stamp(n),at,n->local.scale,s.to,s.segment,s.anchor};
         }
-        // Never skip a local write. Let the regular animation traversal
-        // propagate at most one small intermediate height-only change.
-        if(smallHeight06 && changed[0] && !changed[1] && !changed[2] && !changed[3] && !changed[4]){
+        // Local writes are immediately visible to animation traversal. Flush pending
+        // hierarchy work on a quiet tick or at the ownership handoff.
+        if(!release && meshChanged){
+            deferredRoot06|=touched;
+            return;
+        }
+        if(smallHeight06 && changed[0]){
             deferredRoot06=true;return;
         }
-        if(deferredRoot06 && (release||meshChanged||height>=1.f||pose[0].started||touched)){
+        if(deferredRoot06 && (release||height>=1.f||time-lastRoot18>=.075f)){
             changed[0]=scaleBone(root,0);
             touched=true;
         }
         if(touched){
             deferredRoot06=false;
+            if(changed[0])lastRoot18=time;
             // Only one subtree refresh after writing all local scales.
             // Keep heel offsets, translation, rotation and the actor unchanged.
             auto* top=scaleBone(root,0);
@@ -363,7 +369,9 @@ struct MorphPerformance50 {
             admit.success();visibleSample=false;return;
         }
         if(!admit.transit.enabled&&!(admit.phase(time)>0.f))return;
+        const auto priorForm=assessedForm;
         const bool changedBody=inspect501(p);
+        if(changedBody&&priorForm!=assessedForm)swapTick18=time;
         const bool attached=assessed&&assessedClone&&assessedClone!=stamp(host);
         admit.transit.observe(time,assessedForm,attached,assessedArmor);
         const float u=admit.phase(time);
@@ -383,6 +391,9 @@ struct MorphPerformance50 {
             restoreGeometry(p);
             return; // height, placement and BCNG's final authoritative request remain independent
         }
+        if(time==swapTick18&&u<1.f){
+            topology.invalidate();fast.reset();return;
+        }
         if(!rate.draw(plan,u,time,changed,usingRoyal))return;
         if(api.HasBodyMorphKey(p,m50::renderKey)){
             // Another synchronous draw owns it. Never clear an unowned key.
@@ -398,7 +409,7 @@ struct MorphPerformance50 {
         const float at=attachOnly?rate.previous:u;
         // Installed temporary keys are scoped to the synchronous callback.
         visibleSample=true;
-        if(!fast.draw(api,p,plan,at,bool(baked.clone),admit.reverse,changedBody,outfitChanged))return;
+        if(!fast.draw(api,p,plan,at,bool(baked.clone),admit.reverse,changedBody,outfitChanged,u<1.f&&(!boundary||admit.hold(time))))return;
         if(baked.clone)++royalSamples;
         const auto cost=ms(start);
         if(attachOnly){
@@ -409,7 +420,7 @@ struct MorphPerformance50 {
     // The existing gallery observer can see newly attached clones after
     // actor update. Rebind at the SAME clock point. It cannot submit a
     // provider job, advance time, consume a contact or replay audio.
-    void rebind(Player* p,AV* host,float time){
+    void rebind(Player* p,AV* host,float time,bool observer=true){
         if(!p||!host)return;
         const auto before=rate.samples;
         try{drawBody(p,host,time);}
@@ -417,10 +428,11 @@ struct MorphPerformance50 {
             admit.reject();
             SKSE::log::warn("[PSQ-MORPH] sample stopped {}",e.what());
         }
-        if(p->Get3D(false)==host)nodes(host,time,false,before!=rate.samples);
+        if(before!=rate.samples)meshTick18=time;
+        if(p->Get3D(false)==host)nodes(host,time,false,observer||meshTick18==time);
     }
     void frame(Player* p,AV* host,float time){
-        rebind(p,host,time);
+        rebind(p,host,time,false);
         if(boundary&&!admit.hold(time))wake();
     }
     void end(Key key,bool interrupted,bool sameWorld,float time){

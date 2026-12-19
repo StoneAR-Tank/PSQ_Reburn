@@ -20,6 +20,65 @@ def compile(d,files,imports,loc,extra=[]):
  loc.mkdir(exist_ok=True)
  cmd=[compiler,'--dump-asm','--game=skyrim','--flags='+str(sdk/'flags.flg'),'--import='+';'.join(map(str,imports)),'--output='+str(loc),*extra,*files]
  subprocess.run(cmd,cwd=d,check=True)
+# G018 is a source IR pass. The reference export remains immutable.
+# Source trees are assembled twice. Never load instructions from a PEX.
+import legacy_backend
+from flow_ir import graph,finish,redirect,F,jf,jt,goto
+from contracts import resume_contract
+newdir=root/'out/g018';newdir.mkdir()
+updated={}
+def emit18(v,tree):
+ old=legacy_backend.assemble(tree)
+ assert emit(v,old),v
+ before=inspect(old)
+ tree=copy.deepcopy(tree)
+ for name,fn in functions(tree):
+  if name not in ('/acquireappearanceeditticket','/endappearanceedit'):continue
+  ops=graph(fn)
+  original=copy.deepcopy(ops)
+  changes=set()
+  if name=='/acquireappearanceeditticket':
+   for i,r in enumerate(original):
+    if r[:2]!=['CALLMETHOD','CancelDeferredTransformRefill']:continue
+    assert original[i+8][1]=='ClearEquipmentSwapPlan' and original[i+16][2]=='GetCurrentRealTime'
+    assert original[i+1][0]==original[i+2][0]=='ARRAYGETELEMENT'
+    changes.add(i)
+    redirect(ops,i,original[i+1],original[i+2],F('Prepare18','::temp0',original[i+1][1],original[i+2][1]),
+             jt('::temp0',i+16),r,goto(i+1))
+  else:
+   for i,r in enumerate(original):
+    if r[:2]!=['CALLMETHOD','ClearEquipmentSwapPlan']:continue
+    changes.add(i)
+    redirect(ops,i,F('Finish18','::temp0','Owner','PSQLoadEpoch'),jt('::temp0',i+1),r,goto(i+1))
+  assert changes and all(ops[i]==r or (i in changes and ops[i][0]=='JUMP' and ops[i][1]>=len(original)) for i,r in enumerate(original))
+  finish(fn,ops)
+  assert graph(fn)==ops
+ blob=legacy_backend.assemble(tree)
+ after=inspect(blob)
+ assert before['schema']==after['schema']
+ assert set(before['functions'])==set(after['functions'])
+ assert {k for k,vv in before['functions'].items() if after['functions'][k]!=vv}=={'/acquireappearanceeditticket','/endappearanceedit'}
+ frames=resume_contract(blob)
+ for k,prior in resume_contract(old).items():
+  assert prior[:2]==frames[k][:2] and prior[2]<=frames[k][2],(k,prior,frames[k])
+ updated[v]=sign(after)
+ (newdir/v).write_bytes(blob)
+ return True
+def flow18():
+ key=next(k for k in A if k.lower().endswith('/psqflow50.pex'))
+ v=A[key]
+ folder=newdir/'api';folder.mkdir()
+ src='PSQFlow50.psc'
+ (folder/src).write_text((root/'main/papyrus'/src).read_text('utf8')+'\n'+(root/'main/flow18.pscinc').read_text('utf8'),'utf8')
+ compile(folder,[src],[sdk/'legacy'],folder)
+ new=verify_frontend(folder/'PSQFlow50.pas')
+ a=inspect((out/v).read_bytes());b=inspect(new)
+ assert a['schema']==b['schema'] and all(b['functions'][k]==sig for k,sig in a['functions'].items())
+ assert set(b['functions'])-set(a['functions'])=={'/prepare18','/finish18'}
+ updated[v]=sign(b);(newdir/v).write_bytes(new)
+ assert len(updated)==16,len(updated)
+ (newdir/'contracts.json').write_text(json.dumps(updated,sort_keys=True,indent=1),'utf8')
+ print('G018 verified 15 quest layouts + flow API, all prior frames preserved')
 def emit(v,blob):
  if sign(inspect(blob))!=C[v]:return False
  (out/v).write_bytes(blob);return True
@@ -28,7 +87,7 @@ def run():
  compile(root/'main/papyrus',names,[sdk/'legacy'],asm)
  cache={}
  for v,(n,t,cat) in rows.items():
-  if t=='default':assert emit(v,base[n].read_bytes()),n;continue
+  if t=='default' and n!='playersuccubusquestscript.pex':assert emit(v,base[n].read_bytes()),n;continue
   if n not in cache:
    p=asm/(base[n].stem+'.pas')
    cache[n]=lower_ir(p) if n in LAYOUT else parse(p.read_text('utf8'))
@@ -43,6 +102,7 @@ def run():
     for j,s in enumerate(row):
      if s.startswith('"') and unquote(s) in cat.get(key,{}):row[j]=json.dumps(cat[key][unquote(s)],ensure_ascii=False)
    if t=='standard':standard(m,fn)
+  if n=='playersuccubusquestscript.pex':emit18(v,ir);continue
   if not emit(v,assemble(ir)):print('not matched',n,t,v[:8])
  assert set(rows)<=set(p.name for p in out.iterdir())
 def plus():
@@ -272,4 +332,4 @@ def final_routes():
 
 if __name__=='__main__':
  if not __debug__:raise SystemExit('Assertions required')
- run();plus();optional();adapters();build_standalone();npc44();final_routes()
+ run();plus();optional();adapters();build_standalone();npc44();final_routes();flow18()

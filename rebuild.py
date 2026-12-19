@@ -58,12 +58,12 @@ def assemble(assets,scripts,adapter):
         shutil.copyfile(by_id[key],p)
         assert sha_file(p)==key
     sys.path.insert(0,str(root/'records'))
-    from merge import merge
+    from merge import merge,clean_intro
     for p in sorted(Path('inputs/records').rglob('*.esm')):
         raw=merge(p.read_bytes())
         h=hashlib.sha256(raw).hexdigest()
         assert h in f.values()
-        register(h,emit(out/'masters'/h,raw))
+        register(h,emit(out/'masters'/h,clean_intro(raw)))
     for k,h in f.items():
         name=Path(k).name
         if not name.startswith('PSQ') or not name.endswith('.dll'):continue
@@ -184,7 +184,7 @@ def finish(sets):
         work={name:workers.submit(pack,name,files,specs[name]) for name,files in sets.items()}
         for name,job in work.items():
             readback[name],archives[name]=job.result()
-    check_pex(readback,load('contracts.json'),load(out/'dsr/contracts.json'))
+    check_pex(readback,load('contracts.json')|load(out/'g018/contracts.json'),load(out/'dsr/contracts.json'))
     assert check(readback,specs)==tests
     proof={'release':'0.52','offline':True,'prior_contracts':original,'delivery':tests,
             'dsr':load(out/'dsr/contracts.json'),'replays':load(out/'dsr/replay.json'),'plugin':load(out/'DSR-plugin.json'),'stock':load(out/'DSR-stock.json'),'archives':archives}

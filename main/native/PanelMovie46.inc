@@ -1,5 +1,13 @@
 #include "PanelSouls37.inc"
 struct Menu final : RE::IMenu {
+    bool logPerf18(){
+        auto* quest=data?RE::TESForm::LookupByID<RE::TESQuest>(data->owner):nullptr;
+        if(auto q=quest?GameplayQuest(quest):nullptr){
+            auto* flag=AutoField(q,"EnableEquipmentDiagnostics");
+            return flag&&flag->IsBool()&&flag->GetBool();
+        }
+        return false;
+    }
     using Clock=std::chrono::steady_clock;
     std::shared_ptr<Snapshot> data;
     panel46::State state;
@@ -234,7 +242,7 @@ struct Menu final : RE::IMenu {
         const double invokeMs=std::chrono::duration<double,std::milli>(presented-presentStart).count();
         const bool presentedAll=std::string_view(route)=="present";
         const int built=presentedAll?metric("_root.cellsBuilt"):0, reused=presentedAll?metric("_root.cellsKept"):int(previousRows.size());
-        SKSE::log::info("[PSQ-PERF] panel.render tab={} route={} presentMs={:.2f} built={} reused={} fields={}/{}",
+        if(logPerf18())SKSE::log::info("[PSQ-PERF] panel.render tab={} route={} presentMs={:.2f} built={} reused={} fields={}/{}",
             transform,route,invokeMs,built,reused,fields,previousRows.size()*8);
 
         const bool tabResult=timingTab && transform && !settings.pending && !settings.deferDraw;
@@ -309,7 +317,7 @@ struct Menu final : RE::IMenu {
             firstPaint=0;
         }
         int press=Mouse("_root.pressID");
-        if(press>=0)SKSE::log::info("[PSQ-PERF] panel.feedback tab={} button={} pressToVisualUpdateMs={}",transform,press,Mouse("_root.feedbackMs"));
+        if(press>=0&&logPerf18())SKSE::log::info("[PSQ-PERF] panel.feedback tab={} button={} pressToVisualUpdateMs={}",transform,press,Mouse("_root.feedbackMs"));
         int click=Mouse("_root.clicked"),hover=Mouse("_root.hovered");
         if(click>=0 && clickQueue){
             Value next;

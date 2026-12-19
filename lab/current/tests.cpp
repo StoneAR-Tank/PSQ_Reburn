@@ -75,6 +75,9 @@ int whiteInt;void* white=&whiteInt;
 template<class T>using Ref=std::shared_ptr<T>;
 using Glow=Ref<RE::BSEffectShaderData>;
 struct Property{
+    struct Tint{float red{},green{},blue{};};
+    Tint* emissiveColor{};
+    float emissiveMult{};
     int surface{};
     void* material=&surface;
     float alpha=1.f;
@@ -100,6 +103,7 @@ struct Ownership{
 }ownership;
 bool keepCutouts(Geo*,Property* prop){return prop->cutout;}
 float shapeSpan(Geo*){return 90.f;}
+Property* emission(Property* p){return p&&p->emissiveColor?p:nullptr;}
 #include "LeafUnderTest.inc"
 namespace SKSE::log {template<class...A> void info(A&&...){} }
 #include "CoronationMarks.inc"
@@ -327,6 +331,8 @@ int main(){
         cases("late gear smooth reveal, no replay on rebuild and no waiting at settle",lateTest);
         cases("NIF catalogue including Shattered Royal and both native PSQ bodies",catalogueTest);
         cases("captured Ageha/DX/Helena assembly and gallery occlusion under 4 trace inputs",recordedScenes);
+        cases("v052 main score, DSR foreign effects, shared property, interruption and no body glow",recorded52);
+        cases("v052 cast priority, transient settings and one-shot original removal",reservations52);
         cases("immutable alpha and shader takeover, shared materials, slot turnover and transient property references",immutableGear);
         cases("late restoration clock, six shatter cues, no gameplay time drift or premature expiry",releaseTests);
         cases("Gallery post-task rebind, protected accessories, switch, cancel and world guard",galleryTests);

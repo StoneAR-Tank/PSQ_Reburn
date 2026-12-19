@@ -88,15 +88,15 @@ bool NormalSlotExit43(Job& j) {
 
 #include "TideAttachment.inc"
 // This mailbox owns no VM or actor pointers. Mark can run on a Papyrus tasklet.
-struct Unlock501 {RE::FormID quest{};int owner{},epoch{};};
+struct Unlock501 {RE::FormID quest{};int owner{},epoch{};bool exit{};};
 static Unlock501 pending501;
 static std::mutex unlockLock501;
-static void tide52::stage501(Job& j){
+static void tide52::stage501(Job& j,bool exit){
     std::scoped_lock lock(unlockLock501);
-    pending501={j.quest->GetFormID(),j.owner,j.epoch};
+    pending501={j.quest->GetFormID(),j.owner,j.epoch,exit};
 }
 void ClearUnlock501(){std::scoped_lock lock(unlockLock501);pending501={};}
-Task Follow501(Job& j){co_return co_await tide52::providers501(j);}
+Task Follow501(Job& j){if(j.option)co_return co_await tide52::clearGender18(j);co_return co_await tide52::providers501(j);}
 void ResumeSkin501(int,int);
 void PostUnlock501(int owner,int epoch,int stage){
     auto* tasks=SKSE::GetTaskInterface();
@@ -114,13 +114,13 @@ void PostUnlock501(int owner,int epoch,int stage){
         auto* p=RE::PlayerCharacter::GetSingleton();
         Job check;check.actor=p;check.quest=q;check.owner=owner;check.epoch=epoch;
         if(!p||!q||GuardTransformWrite(p,q,nullptr,owner,epoch,false,&check.q)!=1)return;
-        try{if(!tide52::ready501(check))return;}catch(...){return;}
+        try{if(!(key.exit?tide52::exitReady18(check):tide52::ready501(check)))return;}catch(...){return;}
         {
             std::scoped_lock lock(unlockLock501);
             if(pending501.owner!=owner||pending501.epoch!=epoch||pending501.quest!=key.quest)return;
             pending501={};
         }
-        StartJob(nullptr,p,q,nullptr,owner,epoch,false,follow501,false,0.f,{},false,0,{}, {},0,true);
+        StartJob(nullptr,p,q,nullptr,owner,epoch,false,follow501,key.exit,0.f,{},false,0,{}, {},0,true);
     });
 }
 

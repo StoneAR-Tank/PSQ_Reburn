@@ -44,5 +44,5 @@ print('Fresh controller fixture from' ,hashlib.sha256(src.read_bytes()).hexdiges
 src=(N/'TattooPaint22.inc').read_text('utf8')
 assert 'const String texture{std::string(a.texture)},label{std::string(a.node)};' in src
 def extract(a,b):return src[src.index(a):src.index(b,src.index(a))]
-(T/'overlay.inc').write_text(extract('    Task exclusive','    // Snapshot StorageUtil')+extract('    Task release','    Task draw(bool')+extract('    Task drawBuiltin','\n};\nbool EmptyTexture'),'utf8')
+(T/'overlay.inc').write_text(extract('    Task exclusive','    // Snapshot StorageUtil')+extract('    Task release','    Task draw(bool')+extract('    bool confirmedBuiltin18','\n};\nbool EmptyTexture'),'utf8')
 (T/'player.inc').write_text(extract('Task PlayerSlot','void Invalidate')+extract('Task RecoverInk','Task PaintFrame40'),'utf8')

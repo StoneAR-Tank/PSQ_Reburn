@@ -217,17 +217,31 @@ std::vector<int> ClaimEditTicket(RE::StaticFunctionTag* tag, RE::Actor* player, 
     auto* recovering=AutoField(script,"AppearanceRecoveryInProgress");
     if (!owner||!owner->IsInt()||!busy||!busy->IsBool()||!epochField||!epochField->IsInt()||
         !entryLoad||!entryLoad->IsInt()||!pending||!pending->IsBool()||!recovering||!recovering->IsBool()) return {};
-    if (epochField->GetSInt()!=epoch || busy->GetBool() || (pending->GetBool()&&!recovering->GetBool())) return {-1,epoch};
+    auto* queue=script->GetVariable("QueuedTransformEpoch");
+    const bool manual=queue&&queue->IsInt()&&queue->GetSInt()==epoch;
+    if (epochField->GetSInt()!=epoch || busy->GetBool() || (pending->GetBool()&&!recovering->GetBool())){
+        if(manual)SKSE::log::info("[PSQ-CAST] phase=refused epoch={} currentEpoch={} edit={} pending={}",
+            epoch,epochField->GetSInt(),busy->GetBool(),pending->GetBool());
+        return {-1,epoch};
+    }
     for (auto* name: {"::IsHenshinchu_var", "BodySelectionRefreshBusy", "StatPoolEditBusy", "::UninstallPrepared_var", "::UninstallCleanupBusy_var"}) {
         auto* blocked=script->GetVariable(name);
         if (!blocked || !blocked->IsBool()) return {};
-        if (blocked->GetBool()) return {-1,epoch};
+        if (blocked->GetBool()){
+            if(manual)SKSE::log::info("[PSQ-CAST] phase=refused epoch={} writer={}",epoch,name);
+            return {-1,epoch};
+        }
     }
     int oldOwner=owner->GetSInt();
     if (oldOwner<0 || oldOwner==INT_MAX) return {-1,epoch};
     owner->SetSInt(oldOwner+1);
     entryLoad->SetSInt(epoch);
     busy->SetBool(true);
+    if(manual){
+        const auto stamp=timeline49::lastSignal.exchange(0);
+        SKSE::log::info("[PSQ-CAST] phase=claim epoch={} owner={} vmToClaimMs={:.2f}",
+            epoch,oldOwner+1,stamp>0?(timeline49::micros()-stamp)/1000.:-1.);
+    }
     return {oldOwner+1,epoch};
 }
 
@@ -249,6 +263,7 @@ int OpenTransformDirection(RE::StaticFunctionTag* tag,RE::Actor* player,RE::TESQ
     snapshot->SetBool(next==2);
     auto* original = next==2 ? AutoField(script,"OrgArmor") : nullptr;
     timeline49::Begin(player,owner,epoch,next,original&&original->IsObject()?original->Unpack<RE::TESObjectARMO*>():nullptr);
+    SKSE::log::info("[PSQ-CAST] phase=direction owner={} epoch={} direction={}",owner,epoch,next);
     return next;
 }
 int GearSubstage(RE::StaticFunctionTag* tag, RE::Actor* player, RE::TESQuest* quest, int owner, int epoch,

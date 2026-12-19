@@ -223,7 +223,13 @@ static std::string defaultMark(double def,double lo,double hi){
         auto r=transform47::take(pending);if(!r)return false;
         pending=0;writing=false;dirty=true;
         if(finishScale(*r)||finishBody(*r))return true;
-        if(r->task==Task::commit){otherPage.reset();memberPage.reset();rosterSummary=false;pages={};triedSummary={};}
+        if(r->task==Task::commit){
+            if(tab==3||r->key.starts_with("Thrall")){memberPage.reset();rosterSummary=false;}
+            if(tab==4)otherPage.reset();
+            const bool gear=r->key.starts_with("OutfitSource")||r->key=="WingSource18"||r->key=="SwitchWings";
+            if(gear){pages[0].reset();triedSummary[0]=false;if(summaryTicket&&summarySection==0)stopSummary();}
+            else if(tab==1||tab==4||tab==5){stopSummary();pages={};triedSummary={};}
+        }
         if(r->task==Task::commit && choiceBeforeWrite){
             dialog.start=r->error?*choiceBeforeWrite:choiceWritten;
             choiceBeforeWrite.reset();
@@ -365,7 +371,6 @@ static std::string defaultMark(double def,double lo,double hi){
                     pages[0]=rows;screen=Screen::rows;if(originatingRow>=0)focus=originatingRow;return true;
                 }
             }
-            pages={};
             if(selected.key.starts_with("ThrallSkill")||selected.key.starts_with("ThrallRelease"))sheet=0;screen=Screen::rows;request(Task::draw);}
         return true;
     }
@@ -487,7 +492,11 @@ static std::string defaultMark(double def,double lo,double hi){
         choiceBeforeWrite=dialog.start;
         choiceWritten=i;
         dialog.start=i;
-        if(i<int(dialog.sources.size()) && selected.key.starts_with("SG:")){
+        if(i<int(dialog.sources.size()) && selected.key=="SwitchWings"){
+            auto command=selected;command.key="WingSource18";command.owner=dialog.outfitRace;
+            pending=transform47::send(Task::commit,command,dialog.sources[i],tab);
+            writing=dirty=true;
+        }else if(i<int(dialog.sources.size()) && selected.key.starts_with("SG:")){
             auto command=selected;command.key="OutfitSource"+std::to_string(selected.slot);command.owner=dialog.outfitRace;
             pending=transform47::send(Task::commit,command,dialog.sources[i],tab);
             writing=dirty=true;

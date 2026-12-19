@@ -51,7 +51,7 @@ bool schedule(std::uint64_t ticket) {
     if(vm) {
         auto b=std::make_shared<Cycle>();b->ticket=ticket;
         Link cb{new Reply(b,0)};
-        if(vm->DispatchStaticCall("Utility","Wait",RE::MakeFunctionArguments(15.f),cb))return true;
+        if(vm->DispatchStaticCall("Utility","Wait",RE::MakeFunctionArguments(30.f),cb))return true;
     }
     stop(ticket);return false;
 }
@@ -69,7 +69,7 @@ void step(Batch b,int slot) {
         bool cached;
         {std::scoped_lock l(guard);const auto& s=samples[slot];
          cached=s.id==a->GetFormID() && gen>=0 && s.generation==gen && s.levels.size()==18 &&
-              s.levels==levels && Clock::now()-s.verified<std::chrono::seconds(60);}
+              s.levels==levels;}
         if(cached){++b->skipped;continue;}
         auto handle=vm->GetObjectHandlePolicy()->GetHandleForObject(q->GetFormType(),q);
         Link cb{new Reply(b,slot+1)};

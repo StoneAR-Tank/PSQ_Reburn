@@ -118,7 +118,7 @@ bool StartLiveAppearance(RE::TESQuest* quest,int id,LiveAppearanceEdit kind,int 
     auto* actor=RE::PlayerCharacter::GetSingleton();
     auto* race=actor?actor->GetRace():nullptr;
     auto* vm=VM::GetSingleton();
-    if(!transformed || !transformed->IsBool() || !transformed->GetBool() || !race || !vm)return false;
+    if(!transformed || !transformed->IsBool() || (!transformed->GetBool() && part!=5) || !race || !vm)return false;
     Link acquired{new AppearanceAcquired(quest->GetFormID(),race->GetFormID(),part,choice,id,kind,ratio)};
     return vm->DispatchMethodCall(script,"AcquireAppearanceEditTicket",RE::MakeFunctionArguments(),acquired);
 }

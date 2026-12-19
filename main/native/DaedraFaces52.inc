@@ -51,10 +51,17 @@ bool header(Json& j){
 Json readHead(const fs::path& p){
     std::error_code ec;
     if(fs::is_symlink(p,ec)||fs::file_size(p,ec)>sd::maximumPreset||ec)return nullptr;
+    struct Cached { fs::path path; fs::file_time_type stamp; std::uintmax_t size; Json value; };
+    static thread_local std::array<Cached,2> cache{};
+    static thread_local unsigned cursor{};
+    const auto stamp=fs::last_write_time(p,ec);if(ec)return nullptr;
+    const auto size=fs::file_size(p,ec);if(ec||size>sd::maximumPreset)return nullptr;
+    for(auto& hit:cache)if(hit.path==p&&hit.stamp==stamp&&hit.size==size)return hit.value;
     std::ifstream f(p,std::ios::binary);
     if(!f)return nullptr;
     auto j=Json::parse(f,nullptr,false);
     if(j.is_discarded()||!sd::supported(j))return nullptr;
+    cache[cursor++%2]={p,stamp,size,j};
     return j;
 }
 bool put(const fs::path& p,const Json& j){

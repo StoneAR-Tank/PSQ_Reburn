@@ -47,9 +47,13 @@ void Detach() {
     attached.reset();
     original = nullptr;
 }
+// Invalidate in-flight outfit reads on either side of MCM and panel edits.
+// A missing listener leaves this at zero and disables reuse.
+std::atomic<std::uint64_t> menuRevision{};
 class MenuListener final : public RE::BSTEventSink<RE::MenuOpenCloseEvent> {
 public:
     RE::BSEventNotifyControl ProcessEvent(const RE::MenuOpenCloseEvent* event, RE::BSTEventSource<RE::MenuOpenCloseEvent>*) override {
+        if(event)++menuRevision;
         if (event && event->menuName == RE::ContainerMenu::MENU_NAME) {
             Detach();
             if (event->opening && chest && energy && RE::ContainerMenu::GetTargetRefHandle() == chest->GetHandle().native_handle()) {
@@ -77,6 +81,6 @@ void Register() {
     if(!ui||!data)return;
     chest = data->LookupForm<RE::TESObjectREFR>(0xF93,plugin);
     energy = data->LookupForm<RE::TESGlobal>(0xDAD,plugin);
-    if (chest && energy) ui->AddEventSink(&listener);
+    if (chest && energy){ui->AddEventSink(&listener);++menuRevision;}
 }
 }

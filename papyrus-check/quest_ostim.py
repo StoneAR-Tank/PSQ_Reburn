@@ -117,7 +117,7 @@ def build(s,removed):
  z[108:111]=[method('RegisterCandidate044',guard,'FishActor'),jf(guard,len(z)),['NOP']]
  finish(f,z)
 
- assert s.emit(s.A['11_OStim/scripts/'+n+'.pex'],s.assemble(tree))
+ assert s.emit18(s.A['11_OStim/scripts/'+n+'.pex'],tree)
  extra=json.loads((v/'ui-terms.json').read_bytes())
  for i in range(4):
   h=next(v for k,v in s.A.items() if k.lower()=='20_options/ostim/group00'+str(i+1)+'/scripts/'+n+'.pex')
@@ -129,5 +129,5 @@ def build(s,removed):
     for j,x in enumerate(r):
      if x.startswith('"') and s.unquote(x) in terms:r[j]=json.dumps(terms[s.unquote(x)],ensure_ascii=False)
 
-  assert s.emit(h,s.assemble(ir)),i
+  assert s.emit18(h,ir),i
  print('verified OStim quest x5')
