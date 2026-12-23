@@ -1,0 +1,151 @@
+ScriptName PlayerSuccubusQuestScript Extends Quest
+Actor[] EmptyActorArray
+Float[] EmptyFloatArray
+Int[] EmptyIntArray
+Int FastModeCallbackGeneration
+Int FishCount
+Int PPlusCallbacksPending
+Float[] PPlusDrainTimes
+Int[] PPlusOrgasmCounts
+Actor[] PPlusSceneActors
+Bool PPlusSceneClosed
+Bool PPlusSettlementBusy
+Int PPlusThreadID
+Bool PSQOStimEnding
+Int PSQOStimOwner
+Int PSQOStimThread
+String PSQOStimToken
+Int PSQSexSceneEpoch
+Bool Property AllowKill Auto
+Bool Property ChargeFull Auto
+Float Property ChargeValueAuto Auto
+Spell Property CumInflationSpell Auto
+Float Property CumInflationValue Auto
+Bool Property EnableSoulTrap Auto
+Faction Property FamiliarDebuffFaction Auto
+Faction Property FamiliarLoyaltyFaction Auto
+Spell Property PSQLureCastSpell Auto
+GlobalVariable Property PlayerIsSuccubus Auto
+Actor Property PlayerRef Auto
+GlobalVariable Property SuccubusEnergy Auto
+GlobalVariable Property SuccubusRank Auto
+Spell Property SuccubusSoulTrap Auto
+Bool Property UseArousalAtDrain Auto
+Function BeginDeferredDrain(actor target, int tid)
+EndFunction
+Function ClearClosedTarget044(actor target, int tid, int epoch, int gen)
+EndFunction
+Function Fishery()
+EndFunction
+int Function GetActorArousal(actor target)
+EndFunction
+string Function GetFastModeCallbackKey(int tid, int generation, int epoch)
+EndFunction
+Function PSQOStimStart(string eventname, string args, float threadid, form sender)
+EndFunction
+float Function ProcessingArousal(actor target, float drainvalue)
+EndFunction
+Function ReadRoster044(int tid, int epoch, int gen)
+EndFunction
+int Function RosterCount044(int tid, actor target)
+EndFunction
+bool Function SceneMatches044(int tid, int epoch, int generation)
+EndFunction
+Function SetBellyScale()
+EndFunction
+Function SetEnergy(actor victim)
+EndFunction
+Function SettlePPlusOrgasm(actor source, int tid, actor[] actors, int count, float scenetime, bool realpenis, int contactmask, bool playerisvictim, bool playerisaggressor)
+EndFunction
+Bool Function LiveMember044(Actor target,Int tid,Int gen)
+  If !target || target == PlayerRef || gen != FastModeCallbackGeneration || tid != PPlusThreadID || PPlusSceneClosed
+    Return False
+  EndIf
+  Return PSQSceneQueue.MemberState(target) > 0 && gen == FastModeCallbackGeneration && tid == PPlusThreadID && !PPlusSceneClosed && PPlusSceneActors && PPlusSceneActors.Find(target) >= 0
+EndFunction
+
+Float Function ChargeMember044(Actor target,Int tid,Int gen)
+  If Self.LiveMember044(target,tid,gen)
+    Return Self.ChargeFamiliarCore044(target,tid,gen)
+  EndIf
+  Return 0.0
+EndFunction
+
+Function CaptiveMember044(Actor target,Float amount,Int tid,Int gen)
+  If Self.LiveMember044(target,tid,gen)
+    Self.ApplyCaptive044(target,amount,tid,gen)
+  EndIf
+EndFunction
+
+Function Captive(Actor target,Float drainValue)
+  Self.ApplyCaptive044(target,drainValue,-1,0)
+EndFunction
+
+Function ApplyCaptive044(Actor target,Float amount,Int tid,Int gen)
+  If !PlayerRef || !SuccubusRank || !target || target == PlayerRef || PSQSceneQueue.MemberState(target) == 0
+    Return
+  EndIf
+  If UseArousalAtDrain
+    amount = Self.ProcessingArousal(target,amount)
+  EndIf
+  Int before = target.GetRelationshipRank(PlayerRef)
+  If before >= 4 || before < -4
+    Return
+  EndIf
+  Int after = PSQSceneQueue.Disposition(before,amount,SuccubusRank.GetValue(),Utility.RandomFloat(0.0,100.0))
+  If after > before && (tid < 0 || Self.LiveMember044(target,tid,gen)) && target.GetRelationshipRank(PlayerRef) == before
+    target.SetRelationshipRank(PlayerRef,after)
+  EndIf
+EndFunction
+
+Function StoreMember044(ObjectReference caster,ObjectReference recipient,Int tid,Int gen,Actor donor)
+EndFunction
+
+Function StoreSlot044(ObjectReference caster,ObjectReference recipient,Int tid,Int gen,Actor[] actors,Int slot)
+  If actors && slot >= 0 && slot < actors.Length
+    Self.StoreMember044(caster,recipient,tid,gen,actors[slot])
+  EndIf
+EndFunction
+
+Function StoreState044(ObjectReference caster,ObjectReference recipient,Int tid,Int gen,Actor[] actors,Int[] steps)
+  If steps && steps.Length > 8
+    Self.StoreSlot044(caster,recipient,tid,gen,actors,steps[8])
+  EndIf
+EndFunction
+
+Function DeliverStore044(ObjectReference caster,ObjectReference recipient,Int tid,Int settlementGeneration044)
+  Self.StoreOwned044(caster,recipient,tid,settlementGeneration044,None)
+EndFunction
+
+Float Function ChargeFamiliar(Actor FamiliarActor)
+  Return Self.ChargeFamiliarCore044(FamiliarActor,-1,0)
+EndFunction
+
+Actor[] Function CopyRoster044(Actor[] actors)
+  If actors
+    Return PSQSceneQueue.UniqueMembers(actors)
+  EndIf
+  Return None
+EndFunction
+
+Bool Function SameRoster044(Actor[] people)
+  Actor[] saved = PPlusSceneActors
+  If !people || !saved || !PPlusOrgasmCounts || !PPlusDrainTimes || people.Length != saved.Length || PPlusOrgasmCounts.Length != saved.Length || PPlusDrainTimes.Length != saved.Length
+    Return False
+  EndIf
+  Return PSQSceneQueue.SameMembers(people,saved)
+EndFunction
+
+
+Float Function ChargeFamiliarCore044(Actor FamiliarActor,Int tid,Int gen)
+EndFunction
+Function StoreOwned044(ObjectReference caster, ObjectReference recipient,Int tid,Int settlementGeneration044,Actor donor)
+EndFunction
+Function FlushDeferredDrain(Actor Target, Int TID)
+EndFunction
+Bool Function SyncRoster044(Actor[] raw, Int tid, Int epoch, Int gen, Float now, Bool membershipEvent)
+EndFunction
+Function FinishScene044(Int tid, Int epoch, Int generation, String key)
+EndFunction
+Function PayReceipt044(Actor source, Int tid, Int epoch, Int gen, Int count, Int flags, Float elapsed)
+EndFunction

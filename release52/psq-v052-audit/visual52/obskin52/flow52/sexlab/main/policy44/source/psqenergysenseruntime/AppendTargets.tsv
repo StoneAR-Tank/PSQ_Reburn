@@ -1,0 +1,31 @@
+pc	entry	before	cpp	if_true	next
+1	normal		write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 2
+2			if(B(c.local(3,"::temp0")))	goto 5	yield 3
+4	normal		write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 5
+5			if(!(B(c.local(3,"::temp0"))))	goto 8	yield 6
+8			write(c.local(4,"i"),0);		goto 9
+9			write(c.local(5,"::temp1"),static_cast<int>(Array(c.local(0,"Source"))->size()));		goto 10
+10			write(c.local(3,"::temp0"),(I(c.local(4,"i")) < I(c.local(5,"::temp1"))));		goto 11
+11			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 12
+12			if(!(B(c.local(3,"::temp0"))))	goto 15	goto 13
+13			write(c.local(3,"::temp0"),(I(c.local(4,"i")) < 40));		goto 14
+14			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 15
+15			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 16
+16			if(!(B(c.local(3,"::temp0"))))	goto 20	goto 17
+17			write(c.local(5,"::temp1"),static_cast<int>(Array(c.local(1,"Targets"))->size()));		goto 18
+18			write(c.local(3,"::temp0"),(I(c.local(2,"Count")) < I(c.local(5,"::temp1"))));		goto 19
+19			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 20
+20			if(!(B(c.local(3,"::temp0"))))	yield 40	yield 21
+25	normal		write(c.local(3,"::temp0"),(Form(c.local(6,"Target")) == Form(c.local(8,"::temp3"))));		goto 26
+26			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 27
+27			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 28
+28			if(!(B(c.local(3,"::temp0"))))	goto 32	yield 29
+30	normal		write(c.local(3,"::temp0"),(I(c.local(5,"::temp1")) < 0));		goto 31
+31			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 32
+32			if(!(B(c.local(3,"::temp0"))))	goto 37	yield 33
+34	normal		write(c.local(5,"::temp1"),lifecycle35::IntOp(I(c.local(2,"Count")),1,'+'));		goto 35
+35			write(c.local(2,"Count"),I(c.local(5,"::temp1")));		goto 36
+36					goto 37
+37			write(c.local(5,"::temp1"),lifecycle35::IntOp(I(c.local(4,"i")),1,'+'));		goto 38
+38			write(c.local(4,"i"),I(c.local(5,"::temp1")));		goto 39
+39					loop 9

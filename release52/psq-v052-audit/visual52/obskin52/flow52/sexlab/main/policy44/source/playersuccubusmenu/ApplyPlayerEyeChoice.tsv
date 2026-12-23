@@ -1,0 +1,134 @@
+pc	entry	before	cpp	if_true	next
+0	normal		write(c.local(3,"::temp0"),(I(c.local(1,"Owner")) < 0));		goto 1
+1			if(!(B(c.local(3,"::temp0"))))	goto 7	goto 2
+2			write(c.local(4,"::temp1"),I(QuestProperty(c.field("::PSQ_var"),"AppearanceOperationId","::appearanceoperationid_var")));		goto 3
+3			write(c.local(1,"Owner"),I(c.local(4,"::temp1")));		goto 4
+4			write(c.local(3,"::temp0"),B(QuestProperty(c.field("::PSQ_var"),"AppearanceEditBusy","::appearanceeditbusy_var")));		goto 5
+5			write(c.local(2,"RequireBusy"),B(c.local(3,"::temp0")));		goto 6
+6					goto 7
+7			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 8
+8			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 9
+9			if(!(B(c.local(3,"::temp0"))))	goto 12	yield 10
+12			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 13
+13			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777236));		goto 14
+14			if(!(B(c.local(3,"::temp0"))))	goto 70	yield 15
+42	normal		write(c.local(10,"Result"),I(c.local(4,"::temp1")));		goto 43
+43			write(c.local(3,"::temp0"),(I(c.local(10,"Result")) == 0));		goto 44
+44			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 45
+45			if(!(B(c.local(3,"::temp0"))))	goto 69	goto 46
+46			write(c.local(3,"::temp0"),(I(c.local(10,"Result")) == -2));		goto 47
+47			if(!(B(c.local(3,"::temp0"))))	goto 51	yield 48
+51			write(c.local(3,"::temp0"),(I(c.local(10,"Result")) > 0));		goto 52
+52			if(!(B(c.local(3,"::temp0"))))	yield 67	goto 53
+53			write(c.local(3,"::temp0"),(I(c.local(10,"Result")) == 2));		goto 54
+54			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 55
+55			if(!(B(c.local(3,"::temp0"))))	goto 58	yield 56
+57	normal		write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 58
+58			if(!(B(c.local(3,"::temp0"))))	yield 61	yield 59
+69					goto 70
+70			write(c.local(3,"::temp0"),(I(c.local(0,"i")) < 0));		goto 71
+71			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 72
+72			if(B(c.local(3,"::temp0")))	goto 76	yield 73
+74	normal		write(c.local(3,"::temp0"),(I(c.local(0,"i")) > I(c.local(4,"::temp1"))));		goto 75
+75			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 76
+76			if(!(B(c.local(3,"::temp0"))))	goto 79	yield 77
+79			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 80
+80			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 81
+81			if(!(B(c.local(3,"::temp0"))))	goto 84	yield 82
+84			write(c.local(3,"::temp0"),(I(c.local(0,"i")) > 0));		goto 85
+85			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 86
+86			if(!(B(c.local(3,"::temp0"))))	goto 91	yield 87
+90	normal		write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 91
+91			if(!(B(c.local(3,"::temp0"))))	goto 96	yield 92
+96			write(c.local(3,"::temp0"),(I(c.local(0,"i")) == 0));		goto 97
+97			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 98
+98			if(!(B(c.local(3,"::temp0"))))	goto 102	goto 99
+99			write(c.local(3,"::temp0"),B(QuestProperty(c.field("::PSQ_var"),"HenshinEyes","::henshineyes_var")));		goto 100
+100			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 101
+101			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 102
+102			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 103
+103			if(!(B(c.local(3,"::temp0"))))	goto 108	goto 104
+104			CopyObject(c.local(16,"::temp7"),QuestProperty(c.field("::PSQ_var"),"OrgEyes","::orgeyes_var"));		yield 105
+106	normal		write(c.local(3,"::temp0"),(Form(c.local(16,"::temp7")) == Form(c.local(17,"::temp8"))));		goto 107
+107			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 108
+108			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 109
+109			if(B(c.local(3,"::temp0")))	goto 121	goto 110
+110			write(c.local(3,"::temp0"),(I(c.local(0,"i")) > 0));		goto 111
+111			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 112
+112			if(!(B(c.local(3,"::temp0"))))	goto 116	goto 113
+113			write(c.local(4,"::temp1"),I(QuestProperty(c.field("::PSQ_var"),"SuccubusEyeMaterialSelection","::succubuseyematerialselection_var")));		goto 114
+114			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) == I(c.local(0,"i"))));		goto 115
+115			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 116
+116			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 117
+117			if(!(B(c.local(3,"::temp0"))))	goto 120	yield 118
+119	normal		write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 120
+120			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 121
+121			if(!(B(c.local(3,"::temp0"))))	goto 131	goto 122
+122			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 123
+123			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 124
+124			if(!(B(c.local(3,"::temp0"))))	yield 127	yield 125
+131			write(c.local(3,"::temp0"),(I(c.local(0,"i")) == 0));		goto 132
+132			if(!(B(c.local(3,"::temp0"))))	goto 151	goto 133
+133			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 134
+134			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 135
+135			if(!(B(c.local(3,"::temp0"))))	goto 138	yield 136
+138			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 139
+139			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 140
+140			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 141
+141			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 142
+142			if(B(c.local(3,"::temp0")))	goto 147	yield 143
+145	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 146
+146			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 147
+147			if(!(B(c.local(3,"::temp0"))))	goto 150	goto 148
+148			write(QuestProperty(c.field("::PSQ_var"),"HenshinEyes","::henshineyes_var"),false);		goto 149
+149					goto 150
+150					goto 185
+151			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 152
+152			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 153
+153			if(!(B(c.local(3,"::temp0"))))	goto 156	yield 154
+156			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 157
+157			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 158
+158			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 159
+159			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 160
+160			if(B(c.local(3,"::temp0")))	goto 165	yield 161
+163	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 164
+164			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 165
+165			if(!(B(c.local(3,"::temp0"))))	goto 168	goto 166
+166			write(QuestProperty(c.field("::PSQ_var"),"SuccubusEyeMaterialSelection","::succubuseyematerialselection_var"),I(c.local(0,"i")));		goto 167
+167					goto 168
+168			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 169
+169			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 170
+170			if(!(B(c.local(3,"::temp0"))))	goto 173	yield 171
+173			write(c.local(4,"::temp1"),static_cast<int>(kSKSEVersion.pack()));		goto 174
+174			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) >= 16777231));		goto 175
+175			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 176
+176			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 177
+177			if(B(c.local(3,"::temp0")))	goto 182	yield 178
+180	normal		write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 181
+181			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 182
+182			if(!(B(c.local(3,"::temp0"))))	goto 185	goto 183
+183			write(QuestProperty(c.field("::PSQ_var"),"HenshinEyes","::henshineyes_var"),true);		goto 184
+184					goto 185
+185			write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 186
+186			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 187
+187			if(!(B(c.local(3,"::temp0"))))	yield 190	yield 188
+18	both		write(c.local(6,"Count"),I(c.local(4,"::temp1")));		goto 19
+19			write(c.local(8,"Applied"),false);		goto 20
+20			write(c.local(3,"::temp0"),(I(c.local(0,"i")) > 0));		goto 21
+21			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 22
+22			if(!(B(c.local(3,"::temp0"))))	goto 25	goto 23
+23			write(c.local(3,"::temp0"),(I(c.local(0,"i")) <= I(c.local(6,"Count"))));		goto 24
+24			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 25
+25			if(!(B(c.local(3,"::temp0"))))	yield 39	yield 26
+29	normal		write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 30
+30			if(!(B(c.local(3,"::temp0"))))	goto 34	goto 31
+31			write(c.local(4,"::temp1"),I(QuestProperty(c.field("::PSQ_var"),"SuccubusEyeMaterialSelection","::succubuseyematerialselection_var")));		goto 32
+32			write(c.local(3,"::temp0"),(I(c.local(4,"::temp1")) == I(c.local(0,"i"))));		goto 33
+33			write(c.local(3,"::temp0"),B(c.local(3,"::temp0")));		goto 34
+34			if(!(B(c.local(3,"::temp0"))))	goto 38	yield 35
+36	normal		write(c.local(8,"Applied"),B(c.local(3,"::temp0")));		goto 37
+37					goto 38
+38					yield 39
+191	normal		write(c.local(3,"::temp0"),Owner(c.field("::PSQ_var"),I(c.local(1,"Owner")),B(c.local(2,"RequireBusy"))));		goto 192
+192			write(c.local(3,"::temp0"),!B(c.local(3,"::temp0")));		goto 193
+193			if(!(B(c.local(3,"::temp0"))))	yield 196	yield 194

@@ -1,0 +1,79 @@
+{
+ "2": [
+  "scenematches044"
+ ],
+ "3": [
+  "clearclosedtarget044",
+  "readroster044",
+  "rostercount044",
+  "settlepplusorgasm"
+ ],
+ "4": [
+  "beginpplusscene",
+  "drainafteraudit044",
+  "psqostimclimax",
+  "psqostimend",
+  "psqostimstart",
+  "pumproster044",
+  "reconcilefast044",
+  "signalroster044"
+ ],
+ "6": [
+  "begindeferreddrain",
+  "drainmember044",
+  "ensuredeferreddrain",
+  "ensuredeferreddrain35",
+  "ensuredeferreddraincompat34",
+  "flushdeferreddrain35",
+  "flushdeferreddraincompat34",
+  "needsreceipt044",
+  "queuedeferreddraindamage",
+  "resetpsqsexscenestate"
+ ],
+ "8": [
+  "applycaptive044",
+  "captive",
+  "captivemember044",
+  "chargefamiliar",
+  "chargemember044",
+  "copyroster044",
+  "deliverstore044",
+  "livemember044",
+  "sameroster044",
+  "storeslot044",
+  "storestate044"
+ ],
+ "F": [
+  "chargefamiliarcore044",
+  "dischargefish",
+  "drainreceipts044",
+  "finishscene044",
+  "fisheligible044",
+  "fishlisted044",
+  "fishmenucurrent044",
+  "flushdeferreddrain",
+  "payreceipt044",
+  "registercandidate044",
+  "storemember044",
+  "storeowned044",
+  "syncroster044",
+  "takereserve044"
+ ],
+ "47": [
+  "fishery",
+  "onupdate",
+  "psqactorchange044",
+  "queueostimstart045",
+  "sampleostim044",
+  "startpsqostim",
+  "startpsqostimmode045",
+  "startpsqostimwithcharge044",
+  "trystartpsqostim044",
+  "trystartpsqostim045"
+ ],
+ "48": [
+  "claimend048",
+  "commitend048",
+  "finishtargets048"
+ ]
+}

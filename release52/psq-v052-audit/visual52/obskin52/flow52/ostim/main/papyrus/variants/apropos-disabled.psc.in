@@ -1,0 +1,5 @@
+Scriptname PSQAproposRepairScript Extends ActiveMagicEffect
+
+Event OnEffectStart(Actor akTarget, Actor akCaster)
+  Return
+EndEvent

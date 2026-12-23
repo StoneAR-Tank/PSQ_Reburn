@@ -1,0 +1,182 @@
+Scriptname PSQOStimNPCDrain
+Spell Function OrderPower() Global
+    return Game.GetFormFromFile(0x801, "PSQ OStim NPC Drain.esp") as Spell
+EndFunction
+
+Function ClearOrder(Actor PlayerActor) Global
+    StorageUtil.UnsetFormValue(PlayerActor, "PSQ_OStimNPCOrder046")
+EndFunction
+
+Bool Function IsSuccubus(Actor Person) Global
+    if !Person
+        return False
+    endif
+    Faction registered = Game.GetFormFromFile(0xF78, "PSQ PlayerSuccubusQuest.esm") as Faction
+    return registered && Person.IsInFaction(registered)
+EndFunction
+
+Bool Function CanJoin(Actor Person) Global
+    return Person && Person != Game.GetPlayer() && PSQOStimBridge.CanPrepare044(Person)
+EndFunction
+
+Function IssueOrder(Actor PlayerActor) Global
+    if !PlayerActor || !PSQOStimBridge.Installed() || OActor.IsInOStim(PlayerActor)
+        return
+    endif
+    Actor selected = Game.GetCurrentCrosshairRef() as Actor
+    Actor succubus = StorageUtil.GetFormValue(PlayerActor, "PSQ_OStimNPCOrder046") as Actor
+    if succubus && succubus == selected
+        ClearOrder(PlayerActor)
+        Debug.Notification("PSQ：已取消独立吸取指令。")
+        return
+    endif
+    if !CanJoin(succubus) || !IsSuccubus(succubus)
+        ClearOrder(PlayerActor)
+        if CanJoin(selected) && IsSuccubus(selected)
+            StorageUtil.SetFormValue(PlayerActor, "PSQ_OStimNPCOrder046", selected)
+            Debug.Notification("PSQ：已选中 " + selected.GetDisplayName() + "。对准另一名 NPC，再使用一次指令。")
+        else
+            Debug.Notification("PSQ：先对准已在 PSQ 注册的魅魔 NPC。")
+        endif
+        return
+    endif
+    if !CanJoin(selected) || IsSuccubus(selected)
+        Debug.Notification("PSQ：请对准一名可参与的非魅魔 NPC。")
+        return
+    endif
+    ClearOrder(PlayerActor)
+    if !StartPair(succubus, selected)
+        if CanJoin(succubus) && IsSuccubus(succubus) && !StorageUtil.GetFormValue(PlayerActor, "PSQ_OStimNPCOrder046")
+            StorageUtil.SetFormValue(PlayerActor, "PSQ_OStimNPCOrder046", succubus)
+        endif
+        Debug.Notification("PSQ：NPC 场景未能启动。请确认两名 NPC 都可用并且有匹配的动画。")
+    endif
+EndFunction
+
+Bool Function StartPair(Actor Succubus, Actor Partner) Global
+    if !PSQOStimBridge.Installed() || !CanJoin(Succubus) || !CanJoin(Partner) || Succubus == Partner || !IsSuccubus(Succubus) || IsSuccubus(Partner)
+        return False
+    endif
+    Actor[] people = new Actor[2]
+    people[0] = Succubus
+    people[1] = Partner
+    Actor[] ordered = OActorUtil.Sort(people, OActorUtil.EmptyArray())
+    if !ordered || ordered.Length != 2 || !OActor.VerifyActors(ordered)
+        return False
+    endif
+    Actor[] prepared = new Actor[2]
+    Bool forceFloor = PSQOStimBridge.PrepareFurniture047(people, None, prepared)
+    Bool started = False
+    if CanJoin(Succubus) && CanJoin(Partner) && IsSuccubus(Succubus) && !IsSuccubus(Partner)
+        Int builder = OThreadBuilder.Create(ordered)
+        if builder >= 0
+            String request = "PSQ.NPCOrder." + StorageUtil.AdjustIntValue(None, "PSQ_OStimNPCSerial046", 1)
+            OThreadBuilder.SetMetadataCSV(builder, "PSQ.NPCDrain046," + request)
+            if forceFloor
+                OThreadBuilder.NoFurniture(builder)
+            endif
+            Int thread = OThreadBuilder.Start(builder)
+            if forceFloor
+                Debug.Trace("[PSQ OStim Handoff] NPC scene start returned " + thread)
+            endif
+            if thread > 0
+                started = PSQOStimBridge.WaitForLaunch044(thread, request, ordered)
+            endif
+        endif
+    endif
+    PSQOStimBridge.ReleaseFurniture047(prepared)
+    return started
+EndFunction
+
+Bool Function ValidMember(Actor Person, Int Thread) Global
+    return Person && !Person.IsDead() && !Person.IsChild() && !Person.IsDisabled() && Person.Is3DLoaded() && Person.HasKeywordString("ActorTypeNPC") && OActor.GetThreadID(Person) == Thread
+EndFunction
+
+Function RecordOrgasm(Actor Donor, Int Thread, String Scene) Global
+    ; The native listener captures the event before OStim changes or ends the scene.
+    ; A repeated Papyrus notification can only wake a pending worker.
+    PSQNPCReceipts.Wake()
+EndFunction
+
+Function SettleLocked(Actor Donor, Int Thread, String Scene) Global
+    PSQNPCReceipts.Wake()
+EndFunction
+
+Bool Function HasPairAction(String Scene, Int First, Int Second) Global
+    String[] types = OMetadata.GetActionTypes(Scene)
+    if !types
+        return False
+    endif
+    Int i = 0
+    while i < types.Length
+        Int sourceSlot = OMetadata.GetActionActor(Scene, i)
+        Int destinationSlot = OMetadata.GetActionTarget(Scene, i)
+        if (sourceSlot == First && destinationSlot == Second) || (sourceSlot == Second && destinationSlot == First)
+            return True
+        endif
+        i += 1
+    endwhile
+    return False
+EndFunction
+
+Function ProcessReceipts044(Int worker) Global
+    Int[] item = PSQNPCReceipts.Next(worker)
+    While item && item.Length >= 4
+        Float amount = PSQOStimNPCDrain.TransferCaptured044(worker, item)
+        If PSQNPCReceipts.Finish(worker, item[0], amount)
+            Debug.Trace("[PSQ OStim NPC] paid receipt=" + item[0] + " thread=" + item[1] + " donor=" + item[2] + " energy=" + amount)
+        EndIf
+        item = PSQNPCReceipts.Next(worker)
+    EndWhile
+EndFunction
+
+Float Function TransferCaptured044(Int worker, Int[] item) Global
+    Actor donor = PSQSceneQueue.ResolveMember(item[2])
+    If !donor || donor.IsDead() || donor.IsDisabled() || donor.IsChild() || !donor.HasKeywordString("ActorTypeNPC") || PSQOStimNPCDrain.IsSuccubus(donor)
+        Return 0.0
+    EndIf
+    PlayerSuccubusQuestScript psq = PSQOStimBridge.GetPSQ()
+    If !psq || !psq.GameDaysPassed
+        Return 0.0
+    EndIf
+    Float[] from = psq.GetNPCEnergySnapshot(donor)
+    If !from || from.Length < 2 || from[0] <= 0.0
+        Return 0.0
+    EndIf
+    String key = "PSQ_OStimNPCEnergy046"
+    Float available = PSQSceneQueue.Affordable(50.0, from[0])
+    Float stored
+    Float amount
+    Actor receiver
+    Int i = 3
+    While i < item.Length && !receiver
+        Actor candidate = PSQSceneQueue.ResolveMember(item[i])
+        If candidate && candidate != donor && !candidate.IsDead() && !candidate.IsDisabled() && !candidate.IsChild() && candidate.HasKeywordString("ActorTypeNPC") && PSQOStimNPCDrain.IsSuccubus(candidate)
+            Float[] to = psq.GetNPCEnergySnapshot(candidate)
+            If to && to.Length >= 2
+                stored = StorageUtil.GetFloatValue(candidate, key)
+                amount = PSQSceneQueue.Affordable(available, to[1] - stored)
+                If amount > 0.0
+                    receiver = candidate
+                EndIf
+            EndIf
+        EndIf
+        i += 1
+    EndWhile
+    If !receiver || !PSQNPCReceipts.Current(worker, item[0])
+        Return 0.0
+    EndIf
+    Float now = psq.GameDaysPassed.GetValue()
+    Float credited = StorageUtil.SetFloatValue(receiver, key, stored + amount)
+    If credited != stored + amount
+        Return 0.0
+    EndIf
+    Float balance = from[0] - amount
+    If StorageUtil.SetFloatValue(donor, "PSQ_EnergyOfActor", balance) != balance
+        StorageUtil.SetFloatValue(receiver, key, stored)
+        Return 0.0
+    EndIf
+    StorageUtil.SetFloatValue(donor, "PSQ_LastEnergyCalcTime", now)
+    receiver.RestoreActorValue("Magicka", amount)
+    Return amount
+EndFunction

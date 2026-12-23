@@ -1,0 +1,38 @@
+{
+ "PSQ：已取消独立吸取指令。": [
+  "PSQ: Independent drain order cancelled.",
+  "PSQ：自律吸収の指令を取り消しました。",
+  "PSQ：已取消獨立吸取指令。",
+  "PSQ: 자율 흡수 명령을 취소했습니다."
+ ],
+ "PSQ：已选中 ": [
+  "PSQ: Selected ",
+  "PSQ：選択した対象：",
+  "PSQ：已選取 ",
+  "PSQ: 선택한 대상: "
+ ],
+ "。对准另一名 NPC，再使用一次指令。": [
+  ". Aim at another NPC and use the order again.",
+  "。別のNPCに照準を合わせ、もう一度指令を使ってください。",
+  "。瞄準另一名 NPC，再使用一次指令。",
+  ". 다른 NPC를 조준한 뒤 명령을 다시 사용하세요."
+ ],
+ "PSQ：先对准已在 PSQ 注册的魅魔 NPC。": [
+  "PSQ: First aim at a succubus NPC registered with PSQ.",
+  "PSQ：まず登録済みのサキュバスNPCに照準を合わせてください。",
+  "PSQ：先瞄準已在 PSQ 註冊的魅魔 NPC。",
+  "PSQ: 먼저 PSQ에 등록한 서큐버스 NPC를 조준하세요."
+ ],
+ "PSQ：请对准一名可参与的非魅魔 NPC。": [
+  "PSQ: Aim at an eligible NPC who is not a succubus.",
+  "PSQ：参加可能なサキュバス以外のNPCに照準を合わせてください。",
+  "PSQ：請瞄準一名可參與的非魅魔 NPC。",
+  "PSQ: 참여 가능한 서큐버스 이외의 NPC를 조준하세요."
+ ],
+ "PSQ：NPC 场景未能启动。请确认两名 NPC 都可用并且有匹配的动画。": [
+  "PSQ: The NPC scene could not start. Check both NPCs and their available animations.",
+  "PSQ：NPCのシーンを開始できませんでした。両者の状態と対応するアニメーションを確認してください。",
+  "PSQ：NPC 場景無法啟動。請確認兩名 NPC 均可參與，且有對應的動畫。",
+  "PSQ: NPC 장면을 시작할 수 없습니다. 두 NPC의 상태와 호환 애니메이션을 확인하세요."
+ ]
+}

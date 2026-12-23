@@ -1,0 +1,24 @@
+pc	entry	before	cpp	if_true	next
+0	normal		write(c.local(1,"::temp0"),(I(c.local(0,"Ticket")) <= 0));		goto 1
+1			write(c.local(1,"::temp0"),B(c.local(1,"::temp0")));		goto 2
+2			if(B(c.local(1,"::temp0")))	goto 6	goto 3
+3			write(c.local(1,"::temp0"),(I(c.local(0,"Ticket")) == I(c.field("StrongBodyMenuTicket"))));		goto 4
+4			write(c.local(1,"::temp0"),!B(c.local(1,"::temp0")));		goto 5
+5			write(c.local(1,"::temp0"),B(c.local(1,"::temp0")));		goto 6
+6			write(c.local(1,"::temp0"),B(c.local(1,"::temp0")));		goto 7
+7			if(B(c.local(1,"::temp0")))	goto 11	goto 8
+8			write(c.local(1,"::temp0"),(I(c.field("StrongBodyMenuLoad")) == I(c.field("PSQLoadEpoch"))));		goto 9
+9			write(c.local(1,"::temp0"),!B(c.local(1,"::temp0")));		goto 10
+10			write(c.local(1,"::temp0"),B(c.local(1,"::temp0")));		goto 11
+11			write(c.local(1,"::temp0"),B(c.local(1,"::temp0")));		goto 12
+12			if(B(c.local(1,"::temp0")))	goto 14	goto 13
+13			write(c.local(1,"::temp0"),B(c.field("::UninstallPrepared_var")));		goto 14
+14			write(c.local(1,"::temp0"),B(c.local(1,"::temp0")));		goto 15
+15			if(B(c.local(1,"::temp0")))	goto 17	goto 16
+16			write(c.local(1,"::temp0"),B(c.field("::UninstallCleanupBusy_var")));		goto 17
+17			write(c.local(1,"::temp0"),B(c.local(1,"::temp0")));		goto 18
+18			if(B(c.local(1,"::temp0")))	goto 23	yield 19
+20	normal		write(c.local(1,"::temp0"),(I(c.local(2,"::temp1")) == 1));		goto 21
+21			write(c.local(1,"::temp0"),!B(c.local(1,"::temp0")));		goto 22
+22			write(c.local(1,"::temp0"),B(c.local(1,"::temp0")));		goto 23
+23			if(!(B(c.local(1,"::temp0"))))	yield 26	yield 24

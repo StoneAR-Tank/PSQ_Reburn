@@ -1,0 +1,23 @@
+pc	entry	before	cpp	if_true	next
+1	normal		write(c.local(2,"::temp1"),(Form(c.local(0,"Item")) == Form(c.local(1,"::temp0"))));		goto 2
+2			write(c.local(2,"::temp1"),!B(c.local(2,"::temp1")));		goto 3
+3			write(c.local(2,"::temp1"),B(c.local(2,"::temp1")));		goto 4
+4			if(!(B(c.local(2,"::temp1"))))	yield 23	goto 5
+5			write(c.local(2,"::temp1"),(Form(c.local(0,"Item")) == Form(c.field("::FemaleSchlongA_var"))));		goto 6
+6			write(c.local(2,"::temp1"),B(c.local(2,"::temp1")));		goto 7
+7			if(B(c.local(2,"::temp1")))	goto 10	goto 8
+8			write(c.local(2,"::temp1"),(Form(c.local(0,"Item")) == Form(c.field("::FemaleSchlongB_var"))));		goto 9
+9			write(c.local(2,"::temp1"),B(c.local(2,"::temp1")));		goto 10
+10			write(c.local(2,"::temp1"),B(c.local(2,"::temp1")));		goto 11
+11			if(B(c.local(2,"::temp1")))	goto 14	goto 12
+12			write(c.local(2,"::temp1"),(Form(c.local(0,"Item")) == Form(c.field("::FemaleSchlongC_var"))));		goto 13
+13			write(c.local(2,"::temp1"),B(c.local(2,"::temp1")));		goto 14
+14			write(c.local(2,"::temp1"),B(c.local(2,"::temp1")));		goto 15
+15			if(B(c.local(2,"::temp1")))	goto 18	goto 16
+16			write(c.local(2,"::temp1"),(Form(c.local(0,"Item")) == Form(c.field("::FemaleSchlongD_var"))));		goto 17
+17			write(c.local(2,"::temp1"),B(c.local(2,"::temp1")));		goto 18
+18			write(c.local(2,"::temp1"),B(c.local(2,"::temp1")));		goto 19
+19			if(B(c.local(2,"::temp1")))	goto 22	goto 20
+20			write(c.local(2,"::temp1"),(Form(c.local(0,"Item")) == Form(c.field("::FemaleSchlongE_var"))));		goto 21
+21			write(c.local(2,"::temp1"),B(c.local(2,"::temp1")));		goto 22
+22			write(c.local(2,"::temp1"),B(c.local(2,"::temp1")));		yield 23

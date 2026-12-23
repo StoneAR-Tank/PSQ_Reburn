@@ -1,0 +1,13 @@
+{
+  "ostim": {
+    "PSQ-v0.52-OStim-InkV5": "aa1cc720d27e0b350d86c059f0791203bd813afe39e692520b38cdd8713c4007",
+    "PSQ-v0.52-OStim-RosterHint": "ca0f27fd4888a78e5434458de5be3f25e96d8caf031535db1757bc1f1cd7d304",
+    "PSQ-Reburn-v0.52-OStim-OBody-OSkin": "8bc59b0f68da25205eaf24dfb069d1a4f2296388d411b8db0eb90618567cd5ce"
+  },
+  "sexlab": {
+    "PSQ-v0.52-PPlus-InkV5": "79ca7d909867d93d53c5ab6f17b3bcffc5ffbffd5c1ddc8385092bbcdf937c1f",
+    "PSQ-v0.52-PPlus-RosterHint": "e6cdd6f89a549dbba30d0b97d50687254ea44bd68a7747e97bab5442888071b3",
+    "PSQ-v0.52-PPlus-TattooSlotFix1": "900cb3286897eb7f66a4b96e5d3d76f50c4af5601cdcb52f46ba032c6cf4e6f4",
+    "PSQ-Reburn-v0.52-PPlus": "2a413827f945ff5fcb69df8d4ec8b27753ce1041236994ede7e6c74316fdebbf"
+  }
+}

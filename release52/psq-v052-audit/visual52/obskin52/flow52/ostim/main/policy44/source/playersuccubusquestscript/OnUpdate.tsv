@@ -1,0 +1,203 @@
+pc	entry	before	cpp	if_true	next
+0	normal		write(c.local(0,"::temp0"),!B(c.field("PSQReloadBusy")));		goto 1
+1			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 2
+2			if(!(B(c.local(0,"::temp0"))))	goto 5	goto 3
+3			write(c.local(0,"::temp0"),!B(c.field("::UninstallCleanupBusy_var")));		goto 4
+4			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 5
+5			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 6
+6			if(!(B(c.local(0,"::temp0"))))	goto 11	goto 7
+7			write(c.local(0,"::temp0"),B(c.field("AWUMayRemoveSpell")));		goto 8
+8			if(B(c.local(0,"::temp0")))	goto 10	goto 9
+9			write(c.local(0,"::temp0"),B(c.field("AWUMayRemovePower")));		goto 10
+10			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 11
+11			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 12
+12			if(!(B(c.local(0,"::temp0"))))	goto 16	yield 13
+14	normal		write(c.local(0,"::temp0"),(Form(c.field("AWUOwnedWing")) == Form(c.local(1,"::temp1"))));		goto 15
+15			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 16
+16			if(!(B(c.local(0,"::temp0"))))	goto 19	yield 17
+18	normal				goto 19
+19			if(!(B(c.field("PSQReloadBusy"))))	yield 23	yield 20
+25	normal		write(c.local(0,"::temp0"),B(c.field("::UninstallPrepared_var")));		goto 26
+26			if(B(c.local(0,"::temp0")))	goto 28	goto 27
+27			write(c.local(0,"::temp0"),B(c.field("::UninstallCleanupBusy_var")));		goto 28
+28			if(!(B(c.local(0,"::temp0"))))	yield 33	yield 29
+34	normal		if(!(B(c.local(0,"::temp0"))))	goto 42	yield 35
+42			if(!(B(c.field("AlternateStartResumePending"))))	yield 53	goto 43
+43			write(c.field("AlternateStartResumePending"),false);		goto 44
+44			write(c.local(3,"::temp2"),Object<RE::TESGlobal>(c.field("::GameDaysPassed_var"))->value);		goto 45
+45			write(c.field("::LastConsumeTime_var"),F(c.local(3,"::temp2")));		yield 46
+36	normal		write(c.local(3,"::temp2"),Object<RE::TESGlobal>(c.field("::GameDaysPassed_var"))->value);		goto 37
+37			write(c.field("::LastConsumeTime_var"),F(c.local(3,"::temp2")));		goto 38
+38			write(c.field("AlternateStartResumePending"),true);		yield 39
+57	normal		write(c.local(3,"::temp2"),Object<RE::TESGlobal>(c.field("::GameDaysPassed_var"))->value);		goto 58
+58			write(c.field("::LastConsumeTime_var"),F(c.local(3,"::temp2")));		yield 59
+63	normal	externalFormCompat::RequestFastUpdate(nullptr);	write(c.local(4,"TransformSeconds"),F(c.local(3,"::temp2")));		goto 64
+64			write(c.local(0,"::temp0"),(I(c.field("PendingRankAnimation")) > 0));		goto 65
+65			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 66
+66			if(B(c.local(0,"::temp0")))	goto 68	goto 67
+67			write(c.local(0,"::temp0"),B(c.field("RankAnimationPreviewPending")));		goto 68
+68			if(!(B(c.local(0,"::temp0"))))	yield 71	yield 69
+72	normal		write(c.local(0,"::temp0"),B(c.field("::AppearanceEditBusy_var")));		goto 73
+73			if(B(c.local(0,"::temp0")))	goto 75	goto 74
+74			write(c.local(0,"::temp0"),B(c.field("::IsHenshinchu_var")));		goto 75
+75			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 76
+76			if(B(c.local(0,"::temp0")))	goto 78	goto 77
+77			write(c.local(0,"::temp0"),B(c.field("BodySelectionRefreshBusy")));		goto 78
+78			write(c.local(0,"::temp0"),!B(c.local(0,"::temp0")));		goto 79
+79			if(!(B(c.local(0,"::temp0"))))	goto 82	yield 80
+81	normal				goto 82
+82			write(c.local(0,"::temp0"),B(c.field("::AppearanceEditBusy_var")));		goto 83
+83			if(B(c.local(0,"::temp0")))	goto 85	goto 84
+84			write(c.local(0,"::temp0"),B(c.field("::IsHenshinchu_var")));		goto 85
+85			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 86
+86			if(B(c.local(0,"::temp0")))	goto 88	goto 87
+87			write(c.local(0,"::temp0"),B(c.field("BodySelectionRefreshBusy")));		goto 88
+88			write(c.local(0,"::temp0"),!B(c.local(0,"::temp0")));		goto 89
+89			if(!(B(c.local(0,"::temp0"))))	goto 92	yield 90
+91	normal				goto 92
+92			write(c.local(0,"::temp0"),B(c.field("::AppearanceEditBusy_var")));		goto 93
+93			if(B(c.local(0,"::temp0")))	goto 95	goto 94
+94			write(c.local(0,"::temp0"),B(c.field("::IsHenshinchu_var")));		goto 95
+95			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 96
+96			if(B(c.local(0,"::temp0")))	goto 98	goto 97
+97			write(c.local(0,"::temp0"),B(c.field("BodySelectionRefreshBusy")));		goto 98
+98			write(c.local(0,"::temp0"),!B(c.local(0,"::temp0")));		goto 99
+99			if(!(B(c.local(0,"::temp0"))))	yield 102	yield 100
+103	normal		write(c.local(0,"::temp0"),!B(c.field("::AppearanceEditBusy_var")));		goto 104
+104			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 105
+105			if(!(B(c.local(0,"::temp0"))))	goto 108	goto 106
+106			write(c.local(0,"::temp0"),!B(c.field("::IsHenshinchu_var")));		goto 107
+107			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 108
+108			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 109
+109			if(!(B(c.local(0,"::temp0"))))	goto 113	yield 110
+111	normal		write(c.local(0,"::temp0"),!B(c.local(0,"::temp0")));		goto 112
+112			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 113
+113			if(!(B(c.local(0,"::temp0"))))	goto 144	yield 114
+115	normal		write(c.local(0,"::temp0"),(I(c.local(5,"::temp3")) == 1));		goto 116
+116			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 117
+117			if(!(B(c.local(0,"::temp0"))))	goto 122	goto 118
+118			write(c.local(3,"::temp2"),Object<RE::TESGlobal>(c.field("::GameDaysPassed_var"))->value);		goto 119
+119			write(c.local(3,"::temp2"),(F(c.local(3,"::temp2")) - F(c.field("::LastConsumeTime_var"))));		goto 120
+120			write(c.local(0,"::temp0"),(F(c.local(3,"::temp2")) >= 0.02500000037252903f));		goto 121
+121			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 122
+122			if(!(B(c.local(0,"::temp0"))))	goto 140	yield 123
+139	normal				goto 140
+140			if(!(B(c.field("StrongCarryPending"))))	goto 143	yield 141
+142	normal				goto 143
+143					goto 144
+144			write(c.local(0,"::temp0"),B(c.field("::AppearanceEditBusy_var")));		goto 145
+145			if(B(c.local(0,"::temp0")))	goto 147	goto 146
+146			write(c.local(0,"::temp0"),B(c.field("::IsHenshinchu_var")));		goto 147
+147			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 148
+148			if(B(c.local(0,"::temp0")))	goto 150	goto 149
+149			write(c.local(0,"::temp0"),B(c.field("BodySelectionRefreshBusy")));		goto 150
+150			write(c.local(0,"::temp0"),!B(c.local(0,"::temp0")));		goto 151
+151			if(!(B(c.local(0,"::temp0"))))	goto 154	yield 152
+153	normal				goto 154
+154			write(c.local(3,"::temp2"),Object<RE::TESGlobal>(c.field("::PlayerIsSuccubus_var"))->value);		goto 155
+155			write(c.local(0,"::temp0"),(F(c.local(3,"::temp2")) == 1.0f));		goto 156
+156			if(!(B(c.local(0,"::temp0"))))	yield 289	goto 157
+157			write(c.local(3,"::temp2"),Object<RE::TESGlobal>(c.field("::GameDaysPassed_var"))->value);		goto 158
+158			write(c.local(3,"::temp2"),(F(c.local(3,"::temp2")) - F(c.field("::LastConsumeTime_var"))));		goto 159
+159			write(c.field("::ConsumeTimer_var"),F(c.local(3,"::temp2")));		goto 160
+160			write(c.local(0,"::temp0"),!B(c.field("::StopEnergyConsuming_var")));		goto 161
+161			if(!(B(c.local(0,"::temp0"))))	yield 203	goto 162
+162			write(c.local(0,"::temp0"),(F(c.field("::EnergyConsumption_var")) == 0.0f));		goto 163
+163			write(c.local(0,"::temp0"),!B(c.local(0,"::temp0")));		goto 164
+164			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 165
+165			if(!(B(c.local(0,"::temp0"))))	goto 169	goto 166
+166			write(c.local(0,"::temp0"),(F(c.field("::ConsumeTimer_var")) == 0.0f));		goto 167
+167			write(c.local(0,"::temp0"),!B(c.local(0,"::temp0")));		goto 168
+168			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 169
+169			if(!(B(c.local(0,"::temp0"))))	goto 174	goto 170
+170			write(c.local(3,"::temp2"),(-1.0f * F(c.field("::EnergyConsumption_var"))));		goto 171
+171			write(c.local(3,"::temp2"),(F(c.local(3,"::temp2")) * F(c.field("::ConsumeTimer_var"))));		yield 172
+173	normal				goto 174
+174			write(c.local(0,"::temp0"),B(c.field("::IsHenshined_var")));		goto 175
+175			if(!(B(c.local(0,"::temp0"))))	goto 177	goto 176
+176			write(c.local(0,"::temp0"),B(c.field("::AllowHenshinConsumeEnergy_var")));		goto 177
+177			if(!(B(c.local(0,"::temp0"))))	goto 202	goto 178
+178			write(c.local(0,"::temp0"),(F(c.local(4,"TransformSeconds")) == 0.0f));		goto 179
+179			write(c.local(0,"::temp0"),!B(c.local(0,"::temp0")));		goto 180
+180			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 181
+181			if(!(B(c.local(0,"::temp0"))))	goto 185	goto 182
+182			write(c.local(0,"::temp0"),(F(c.field("::HenshinConsumeEnergy_var")) == 0.0f));		goto 183
+183			write(c.local(0,"::temp0"),!B(c.local(0,"::temp0")));		goto 184
+184			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 185
+185			if(!(B(c.local(0,"::temp0"))))	goto 190	yield 186
+189	normal				goto 190
+190			write(c.local(3,"::temp2"),Object<RE::TESGlobal>(c.field("::SuccubusEnergy_var"))->value);		goto 191
+191			write(c.local(0,"::temp0"),(F(c.local(3,"::temp2")) <= 0.0f));		goto 192
+192			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 193
+193			if(!(B(c.local(0,"::temp0"))))	goto 196	goto 194
+194			write(c.local(0,"::temp0"),!B(c.field("::IsHenshinchu_var")));		goto 195
+195			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 196
+196			if(!(B(c.local(0,"::temp0"))))	goto 201	yield 197
+200	normal				goto 201
+201					goto 202
+202					yield 203
+124	normal		write(c.field("ReviewStrongCarry"),true);		goto 125
+125			write(c.field("ReviewContinuousCarry"),true);		goto 126
+126			write(c.field("ReviewTransformCarry"),true);		goto 127
+127			write(c.local(3,"::temp2"),ActorValue(Object<RE::Actor>(c.field("::PlayerRef_var")),RE::BSFixedString("InventoryWeight"),false));		yield 128
+129	normal		write(c.local(6,"::temp4"),Join(RE::BSFixedString("[PSQ Carry] time jump; inventory="),S(c.local(6,"::temp4"))));		goto 130
+130			write(c.local(6,"::temp4"),Join(S(c.local(6,"::temp4")),RE::BSFixedString("; capacity=")));		goto 131
+131			write(c.local(3,"::temp2"),ActorValue(Object<RE::Actor>(c.field("::PlayerRef_var")),RE::BSFixedString("CarryWeight"),false));		yield 132
+133	normal		write(c.local(7,"::temp5"),Join(S(c.local(6,"::temp4")),S(c.local(7,"::temp5"))));		goto 134
+134			write(c.local(7,"::temp5"),Join(S(c.local(7,"::temp5")),RE::BSFixedString("; base=")));		goto 135
+135			write(c.local(3,"::temp2"),ActorValue(Object<RE::Actor>(c.field("::PlayerRef_var")),RE::BSFixedString("CarryWeight"),true));		yield 136
+204	normal		write(c.local(0,"::temp0"),(I(c.local(5,"::temp3")) == 2));		goto 205
+205			write(c.local(0,"::temp0"),!B(c.local(0,"::temp0")));		goto 206
+206			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 207
+207			if(!(B(c.local(0,"::temp0"))))	goto 210	goto 208
+208			write(c.local(0,"::temp0"),!B(c.field("ManualDigestionBusy")));		goto 209
+209			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 210
+210			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 211
+211			if(!(B(c.local(0,"::temp0"))))	goto 214	goto 212
+212			write(c.local(0,"::temp0"),!B(c.field("FHUActiveDigestionWaiting")));		goto 213
+213			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 214
+214			if(!(B(c.local(0,"::temp0"))))	goto 246	yield 215
+225	normal		write(c.local(10,"Decrement"),F(c.local(3,"::temp2")));		goto 226
+226					goto 235
+229	normal		write(c.local(0,"::temp0"),(F(c.local(10,"Decrement")) > F(c.local(3,"::temp2"))));		goto 230
+230			if(!(B(c.local(0,"::temp0"))))	goto 235	yield 231
+233	normal		write(c.local(10,"Decrement"),F(c.local(3,"::temp2")));		goto 234
+234					goto 235
+235			write(c.local(0,"::temp0"),(F(c.local(10,"Decrement")) == 0.0f));		goto 236
+236			write(c.local(0,"::temp0"),!B(c.local(0,"::temp0")));		goto 237
+237			if(!(B(c.local(0,"::temp0"))))	goto 245	yield 238
+244	normal				goto 245
+245					goto 246
+246			write(c.local(0,"::temp0"),B(c.field("::AppearanceEditBusy_var")));		goto 247
+247			if(B(c.local(0,"::temp0")))	goto 249	goto 248
+248			write(c.local(0,"::temp0"),B(c.field("::IsHenshinchu_var")));		goto 249
+249			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 250
+250			if(B(c.local(0,"::temp0")))	goto 252	goto 251
+251			write(c.local(0,"::temp0"),B(c.field("BodySelectionRefreshBusy")));		goto 252
+252			if(!(B(c.local(0,"::temp0"))))	yield 257	yield 253
+216	normal		write(c.local(3,"::temp2"),(F(c.local(3,"::temp2")) * F(c.field("::ConsumeTimer_var"))));		goto 217
+217			write(c.local(3,"::temp2"),(F(c.local(3,"::temp2")) * 24.0f));		goto 218
+218			write(c.local(10,"Decrement"),F(c.local(3,"::temp2")));		goto 219
+219			write(c.local(5,"::temp3"),static_cast<int>(kSKSEVersion.pack()));		goto 220
+220			write(c.local(0,"::temp0"),(I(c.local(5,"::temp3")) >= 16777231));		goto 221
+221			if(!(B(c.local(0,"::temp0"))))	yield 227	yield 222
+254	normal		write(c.field("TransformBuffRefreshPending"),true);		goto 255
+255			write(c.field("SatiationRefreshPending"),true);		goto 256
+256					goto 258
+258	normal		write(c.local(3,"::temp2"),Object<RE::TESGlobal>(c.field("::GameDaysPassed_var"))->value);		goto 259
+259			write(c.field("::LastConsumeTime_var"),F(c.local(3,"::temp2")));		goto 260
+260			write(c.local(0,"::temp0"),B(c.field("::IsHenshined_var")));		goto 261
+261			if(!(B(c.local(0,"::temp0"))))	goto 263	goto 262
+262			write(c.local(0,"::temp0"),B(c.field("::AllowHenshinAddExposure_var")));		goto 263
+263			if(!(B(c.local(0,"::temp0"))))	yield 266	yield 264
+267	normal		if (!B(c.field("::AllowHybrid_var"))) write(c.field("::AllowHybrid_var"),true);		goto 280
+278	normal				goto 279
+279					goto 280
+280			write(c.local(0,"::temp0"),B(c.field("::EnableFortifyBartar_var")));		goto 281
+281			if(!(B(c.local(0,"::temp0"))))	goto 285	goto 282
+282			write(c.local(0,"::temp0"),Object<RE::Actor>(c.field("::PlayerRef_var"))->HasPerk(Object<RE::BGSPerk>(c.field("::FortifyBartarPerk_var"))));		goto 283
+283			write(c.local(0,"::temp0"),!B(c.local(0,"::temp0")));		goto 284
+284			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 285
+285			if(!(B(c.local(0,"::temp0"))))	goto 288	yield 286
+287	normal				goto 288
+288					yield 299

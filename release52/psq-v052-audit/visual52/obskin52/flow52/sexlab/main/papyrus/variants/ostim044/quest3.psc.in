@@ -1,0 +1,154 @@
+ScriptName PlayerSuccubusQuestScript extends Quest
+Actor[] EmptyActorArray
+Float[] EmptyFloatArray
+Int[] EmptyIntArray
+Int FastModeCallbackGeneration
+Int FastModeSceneSerial
+Int FishCount
+Int PPlusCallbacksPending
+Float[] PPlusDrainTimes
+Int[] PPlusOrgasmCounts
+Actor[] PPlusSceneActors
+Bool PPlusSceneClosed
+Bool PPlusSettlementBusy
+Int PPlusThreadID
+Bool PSQOStimEnding
+Int PSQOStimOwner
+Int PSQOStimThread
+String PSQOStimToken
+Int PSQSexSceneEpoch
+Bool Property FastMode Auto
+Spell Property PSQLureCastSpell Auto
+Message Property PSQLureMSGBox Auto
+GlobalVariable Property PlayerIsSuccubus Auto
+Actor Property PlayerRef Auto
+Float Property SexTimer Auto
+Bool Property UninstallCleanupBusy Auto
+Bool Property UninstallPrepared Auto
+Function BeginDeferredDrain(actor Target, Int TID)
+EndFunction
+Function CleanupRetiredFastModeKeys()
+EndFunction
+Bool Function EnsureDeferredDrain35(actor Target, Int TID)
+EndFunction
+Bool Function FastModeTargetsExhausted(actor[] Actors, Int TID)
+EndFunction
+Function Fishery()
+EndFunction
+Function FlushDeferredDrain(actor Target, Int TID)
+EndFunction
+Int Function GetActorArousal(actor Target)
+EndFunction
+String Function GetFastModeCallbackKey(Int TID, Int Generation, Int Epoch)
+EndFunction
+Int Function GetSceneFramework()
+EndFunction
+Bool Function OStimSceneCurrent(Int Owner, Int Epoch, String Token)
+EndFunction
+Function ResetFastModeEndState(Bool NewScene)
+EndFunction
+Bool Function SceneMatches044(Int tid, Int epoch, Int generation)
+EndFunction
+Function SetEnergy(actor Victim)
+EndFunction
+Function SettlePPlusOrgasm35(actor Source, Int TID, actor[] actors, Int Count, Float SceneTime, Bool RealPenis, Int ContactMask, Bool PlayerIsVictim, Bool PlayerIsAggressor)
+EndFunction
+Actor[] Function CopyRoster044(Actor[] actors)
+EndFunction
+
+Bool Function SameRoster044(Actor[] people)
+EndFunction
+
+Bool Function SyncRoster044(Actor[] raw, Int tid, Int epoch, Int gen, Float now, Bool membershipEvent)
+EndFunction
+
+Function PumpRoster044(Int tid, Int epoch, Int gen, String key)
+EndFunction
+
+Bool Function EnsureDeferredDrain(Actor target, Int tid)
+EndFunction
+
+Function ClearClosedTarget044(Actor target, Int tid, Int epoch, Int gen)
+  If !Self.SceneMatches044(tid,epoch,gen) || StorageUtil.GetIntValue(target,"PSQ_DrainClosedThread",-1) != tid || StorageUtil.GetIntValue(target,"PSQ_DrainDamageThread",-1) >= 0
+    Return
+  EndIf
+  If Self.SceneMatches044(tid,epoch,gen)
+    StorageUtil.UnsetIntValue(target,"PSQ_DrainFlushClaims")
+  EndIf
+  If Self.SceneMatches044(tid,epoch,gen)
+    StorageUtil.UnsetIntValue(target,"PSQ_ArousalAtBeginning")
+  EndIf
+  If Self.SceneMatches044(tid,epoch,gen)
+    StorageUtil.UnsetIntValue(target,"PSQ_DrainDamageThread")
+  EndIf
+  If Self.SceneMatches044(tid,epoch,gen)
+    StorageUtil.UnsetIntValue(target,"PSQ_DrainClosedThread")
+  EndIf
+EndFunction
+
+Function SignalRoster044(Int tid)
+EndFunction
+
+
+Function SettlePPlusOrgasm(Actor Source, Int TID, Actor[] actors, Int Count, Float SceneTime, Bool RealPenis, Int ContactMask, Bool PlayerIsVictim, Bool PlayerIsAggressor)
+  Int gen = FastModeCallbackGeneration
+  Int epoch = PSQSexSceneEpoch
+  If !Source || Count <= 0 || TID != PPlusThreadID || PPlusSceneClosed || !actors
+    Return
+  EndIf
+  Actor[] roster = PPlusSceneActors
+  If actors != roster
+    ; CHECK_ROSTER
+    If !Self.SyncRoster044(actors,TID,epoch,gen,SceneTime,False)
+      Return
+    EndIf
+    roster = PPlusSceneActors
+  EndIf
+  Int slot = roster.Find(Source)
+  If !PPlusOrgasmCounts || !PPlusDrainTimes || PPlusOrgasmCounts.Length != roster.Length || PPlusDrainTimes.Length != roster.Length
+    If !Self.SyncRoster044(roster,TID,epoch,gen,SceneTime,False)
+      Return
+    EndIf
+    roster = PPlusSceneActors
+    slot = roster.Find(Source)
+  EndIf
+  If slot < 0 || slot >= PPlusOrgasmCounts.Length || slot >= PPlusDrainTimes.Length || Count <= PPlusOrgasmCounts[slot]
+    Return
+  EndIf
+  If SceneTime < PPlusDrainTimes[slot]
+    SceneTime = PPlusDrainTimes[slot]
+  EndIf
+  If Self.SceneMatches044(TID,epoch,gen) && !PPlusSceneClosed
+    Self.SettlePPlusOrgasm35(Source,TID,roster,Count,SceneTime,RealPenis,ContactMask,PlayerIsVictim,PlayerIsAggressor)
+  EndIf
+EndFunction
+
+
+Function BeginPPlusScene(Actor[] actors, Int TID, Bool NewScene = True)
+EndFunction
+Function FinishScene044(Int tid, Int epoch, Int generation, String key)
+EndFunction
+Function ResetPSQSexSceneState()
+EndFunction
+Function PSQOStimStart(String EventName, String Args, Float ThreadID, Form Sender)
+EndFunction
+Function PSQActorChange044(String eventName,String args,Float frameworkID,Form sender)
+EndFunction
+
+Function ReadRoster044(Int tid, Int epoch, Int gen)
+  Int thread = PSQOStimThread
+  String token = PSQOStimToken
+  Actor[] actors = OThread.GetActors(thread)
+  If PSQOStimBridge.Owns(thread,token) && Self.SceneMatches044(tid,epoch,gen)
+    Self.SyncRoster044(actors,tid,epoch,gen,Utility.GetCurrentRealTime()-SexTimer,True)
+  EndIf
+EndFunction
+
+Int Function RosterCount044(Int tid, Actor target)
+  Return PSQOStimBridge.Count(target)
+EndFunction
+
+
+Function PSQOStimClimax(String EventName,String SceneName,Float ThreadID,Form Sender)
+EndFunction
+

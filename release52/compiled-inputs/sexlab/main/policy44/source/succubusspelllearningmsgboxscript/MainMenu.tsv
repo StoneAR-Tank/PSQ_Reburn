@@ -1,0 +1,651 @@
+pc	entry	before	cpp	if_true	next
+20	normal		write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;40;;43;;2;;0")));		goto 21
+21			write(Element(c.local(8,"sOptions"),45),S(c.local(10,"::temp7")));		goto 22
+22					goto 25
+25	normal		write(c.local(10,"::temp7"),Join(RE::BSFixedString(psq::localization::Display("毁灭系", "Destruction", "破壊", "毀滅系", "파괴마법")),RE::BSFixedString(";;")));		goto 26
+26			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(-1)));		goto 27
+27			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 28
+28			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 29
+29			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(1)));		goto 30
+30			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 31
+31			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 32
+32			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(0)));		goto 33
+33			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 34
+34			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;1")));		goto 35
+35			write(Element(c.local(8,"sOptions"),0),S(c.local(11,"::temp8")));		goto 36
+36			write(c.local(11,"::temp8"),Join(RE::BSFixedString(psq::localization::Display("幻术系", "Illusion", "幻惑", "幻術系", "환영마법")),RE::BSFixedString(";;")));		goto 37
+37			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(-1)));		goto 38
+38			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 39
+39			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 40
+40			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(2)));		goto 41
+41			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 42
+42			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 43
+43			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(0)));		goto 44
+44			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 45
+45			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;1")));		goto 46
+46			write(Element(c.local(8,"sOptions"),1),S(c.local(10,"::temp7")));		goto 47
+47			write(c.local(10,"::temp7"),Join(RE::BSFixedString(psq::localization::Display("变化系", "Alteration", "変性", "變化系", "변화마법")),RE::BSFixedString(";;")));		goto 48
+48			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(-1)));		goto 49
+49			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 50
+50			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 51
+51			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(3)));		goto 52
+52			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 53
+53			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 54
+54			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(0)));		goto 55
+55			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 56
+56			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;1")));		goto 57
+57			write(Element(c.local(8,"sOptions"),2),S(c.local(11,"::temp8")));		goto 58
+58			write(c.local(11,"::temp8"),Join(RE::BSFixedString(psq::localization::Display("恢复系", "Restoration", "回復", "恢復系", "회복마법")),RE::BSFixedString(";;")));		goto 59
+59			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(-1)));		goto 60
+60			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 61
+61			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 62
+62			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(4)));		goto 63
+63			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 64
+64			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 65
+65			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(0)));		goto 66
+66			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 67
+67			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;1")));		goto 68
+68			write(Element(c.local(8,"sOptions"),3),S(c.local(10,"::temp7")));		goto 69
+69			write(c.local(10,"::temp7"),Join(RE::BSFixedString(psq::localization::Display("学徒级", "Apprentice", "見習い", "學徒級", "견습생")),RE::BSFixedString(";;")));		goto 70
+70			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(1)));		goto 71
+71			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 72
+72			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 73
+73			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(10)));		goto 74
+74			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 75
+75			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 76
+76			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(0)));		goto 77
+77			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 78
+78			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;1")));		goto 79
+79			write(Element(c.local(8,"sOptions"),4),S(c.local(11,"::temp8")));		goto 80
+80			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuFirebolt","::succufirebolt_var"));		yield 81
+82	normal		write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 83
+83			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(10)));		goto 84
+84			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 85
+85			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 86
+86			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(11)));		goto 87
+87			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 88
+88			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 89
+89			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(0)));		goto 90
+90			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 91
+91			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;0")));		goto 92
+92			write(Element(c.local(8,"sOptions"),5),S(c.local(10,"::temp7")));		goto 93
+93			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuIceSpike","::succuicespike_var"));		yield 94
+95	normal		write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 96
+96			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(10)));		goto 97
+97			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 98
+98			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 99
+99			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(12)));		goto 100
+100			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 101
+101			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 102
+102			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(1)));		goto 103
+103			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 104
+104			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;0")));		goto 105
+105			write(Element(c.local(8,"sOptions"),6),S(c.local(11,"::temp8")));		goto 106
+106			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuLightningBolt","::succulightningbolt_var"));		yield 107
+108	normal		write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 109
+109			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(10)));		goto 110
+110			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 111
+111			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 112
+112			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(13)));		goto 113
+113			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 114
+114			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 115
+115			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(2)));		goto 116
+116			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 117
+117			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;0")));		goto 118
+118			write(Element(c.local(8,"sOptions"),7),S(c.local(10,"::temp7")));		goto 119
+119			write(c.local(10,"::temp7"),Join(RE::BSFixedString(psq::localization::Display("精通级", "Adept", "精鋭", "精通級", "숙련자")),RE::BSFixedString(";;")));		goto 120
+120			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(1)));		goto 121
+121			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 122
+122			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 123
+123			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(20)));		goto 124
+124			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 125
+125			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 126
+126			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(0)));		goto 127
+127			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 128
+128			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;1")));		goto 129
+129			write(Element(c.local(8,"sOptions"),8),S(c.local(11,"::temp8")));		goto 130
+130			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuFireball","::succufireball_var"));		yield 131
+132	normal		write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 133
+133			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(20)));		goto 134
+134			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 135
+135			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 136
+136			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(21)));		goto 137
+137			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 138
+138			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 139
+139			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(0)));		goto 140
+140			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 141
+141			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;0")));		goto 142
+142			write(Element(c.local(8,"sOptions"),9),S(c.local(10,"::temp7")));		goto 143
+143			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuIceStorm","::succuicestorm_var"));		yield 144
+145	normal		write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 146
+146			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(20)));		goto 147
+147			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 148
+148			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 149
+149			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(22)));		goto 150
+150			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 151
+151			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 152
+152			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(1)));		goto 153
+153			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 154
+154			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;0")));		goto 155
+155			write(Element(c.local(8,"sOptions"),10),S(c.local(11,"::temp8")));		goto 156
+156			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuChainLightning","::succuchainlightning_var"));		yield 157
+158	normal		write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 159
+159			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(20)));		goto 160
+160			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 161
+161			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 162
+162			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(23)));		goto 163
+163			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 164
+164			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 165
+165			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(2)));		goto 166
+166			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 167
+167			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;0")));		goto 168
+168			write(Element(c.local(8,"sOptions"),11),S(c.local(10,"::temp7")));		goto 169
+169			write(c.local(10,"::temp7"),Join(RE::BSFixedString(psq::localization::Display("专家级", "Expert", "熟練者", "專家級", "전문가")),RE::BSFixedString(";;")));		goto 170
+170			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(1)));		goto 171
+171			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 172
+172			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 173
+173			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(30)));		goto 174
+174			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 175
+175			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 176
+176			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(0)));		goto 177
+177			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 178
+178			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;1")));		goto 179
+179			write(Element(c.local(8,"sOptions"),12),S(c.local(11,"::temp8")));		goto 180
+180			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuIncinerate","::succuincinerate_var"));		yield 181
+182	normal		write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 183
+183			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(30)));		goto 184
+184			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 185
+185			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 186
+186			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(31)));		goto 187
+187			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 188
+188			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 189
+189			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(0)));		goto 190
+190			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 191
+191			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;0")));		goto 192
+192			write(Element(c.local(8,"sOptions"),13),S(c.local(10,"::temp7")));		goto 193
+193			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuIcySpear","::succuicyspear_var"));		yield 194
+195	normal		write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 196
+196			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(30)));		goto 197
+197			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 198
+198			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 199
+199			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(32)));		goto 200
+200			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 201
+201			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 202
+202			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(1)));		goto 203
+203			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 204
+204			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;0")));		goto 205
+205			write(Element(c.local(8,"sOptions"),14),S(c.local(11,"::temp8")));		goto 206
+206			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuThunderbolt","::succuthunderbolt_var"));		yield 207
+208	normal		write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 209
+209			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(30)));		goto 210
+210			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 211
+211			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 212
+212			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(33)));		goto 213
+213			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 214
+214			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 215
+215			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(2)));		goto 216
+216			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 217
+217			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;0")));		goto 218
+218			write(Element(c.local(8,"sOptions"),15),S(c.local(10,"::temp7")));		goto 219
+219			write(c.local(10,"::temp7"),Join(RE::BSFixedString(psq::localization::Display("大师级", "Master", "達人", "大師級", "달인")),RE::BSFixedString(";;")));		goto 220
+220			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(1)));		goto 221
+221			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 222
+222			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 223
+223			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(40)));		goto 224
+224			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 225
+225			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 226
+226			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(0)));		goto 227
+227			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 228
+228			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;1")));		goto 229
+229			write(Element(c.local(8,"sOptions"),16),S(c.local(11,"::temp8")));		goto 230
+230			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuFireStorm","::succufirestorm_var"));		yield 231
+232	normal		write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 233
+233			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(40)));		goto 234
+234			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 235
+235			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 236
+236			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(41)));		goto 237
+237			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 238
+238			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 239
+239			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(0)));		goto 240
+240			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 241
+241			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;0")));		goto 242
+242			write(Element(c.local(8,"sOptions"),17),S(c.local(10,"::temp7")));		goto 243
+243			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuBlizzard","::succublizzard_var"));		yield 244
+245	normal		write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 246
+246			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(40)));		goto 247
+247			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 248
+248			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 249
+249			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(42)));		goto 250
+250			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 251
+251			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 252
+252			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(1)));		goto 253
+253			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 254
+254			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;0")));		goto 255
+255			write(Element(c.local(8,"sOptions"),18),S(c.local(11,"::temp8")));		goto 256
+256			write(c.local(11,"::temp8"),Join(RE::BSFixedString(psq::localization::Display("单体法术", "Single-Target Spells", "単体魔法", "單體法術", "단일 대상 주문")),RE::BSFixedString(";;")));		goto 257
+257			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(2)));		goto 258
+258			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 259
+259			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 260
+260			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(50)));		goto 261
+261			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 262
+262			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 263
+263			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(0)));		goto 264
+264			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 265
+265			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;1")));		goto 266
+266			write(Element(c.local(8,"sOptions"),19),S(c.local(10,"::temp7")));		goto 267
+267			write(c.local(10,"::temp7"),Join(RE::BSFixedString(psq::localization::Display("魅魔·勇气术", "Succubus: Courage", "サキュバス：勇気", "魅魔·勇氣術", "서큐버스 · 용기")),RE::BSFixedString(";;")));		goto 268
+268			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(50)));		goto 269
+269			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 270
+270			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 271
+271			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(51)));		goto 272
+272			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 273
+273			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 274
+274			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(0)));		goto 275
+275			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 276
+276			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;0")));		goto 277
+277			write(Element(c.local(8,"sOptions"),20),S(c.local(11,"::temp8")));		goto 278
+278			write(c.local(11,"::temp8"),Join(RE::BSFixedString(psq::localization::Display("魅魔·平静术", "Succubus: Calm", "サキュバス：鎮静", "魅魔·平靜術", "서큐버스 · 진정")),RE::BSFixedString(";;")));		goto 279
+279			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(50)));		goto 280
+280			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 281
+281			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 282
+282			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(52)));		goto 283
+283			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 284
+284			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 285
+285			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(1)));		goto 286
+286			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 287
+287			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;0")));		goto 288
+288			write(Element(c.local(8,"sOptions"),21),S(c.local(10,"::temp7")));		goto 289
+289			write(c.local(10,"::temp7"),Join(RE::BSFixedString(psq::localization::Display("魅魔·恐惧术", "Succubus: Fear", "サキュバス：恐怖", "魅魔·恐懼術", "서큐버스 · 공포")),RE::BSFixedString(";;")));		goto 290
+290			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(50)));		goto 291
+291			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 292
+292			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 293
+293			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(53)));		goto 294
+294			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 295
+295			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 296
+296			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(2)));		goto 297
+297			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 298
+298			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;0")));		goto 299
+299			write(Element(c.local(8,"sOptions"),22),S(c.local(11,"::temp8")));		goto 300
+300			write(c.local(11,"::temp8"),Join(RE::BSFixedString(psq::localization::Display("魅魔·狂怒术", "Succubus: Fury", "サキュバス：激昂", "魅魔·狂怒術", "서큐버스 · 분노")),RE::BSFixedString(";;")));		goto 301
+301			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(50)));		goto 302
+302			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 303
+303			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 304
+304			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(54)));		goto 305
+305			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 306
+306			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 307
+307			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(3)));		goto 308
+308			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 309
+309			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;0")));		goto 310
+310			write(Element(c.local(8,"sOptions"),23),S(c.local(10,"::temp7")));		goto 311
+311			write(c.local(10,"::temp7"),Join(RE::BSFixedString(psq::localization::Display("范围法术", "Area Spells", "範囲魔法", "範圍法術", "범위 주문")),RE::BSFixedString(";;")));		goto 312
+312			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(2)));		goto 313
+313			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 314
+314			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 315
+315			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(60)));		goto 316
+316			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 317
+317			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 318
+318			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(0)));		goto 319
+319			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 320
+320			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;1")));		goto 321
+321			write(Element(c.local(8,"sOptions"),24),S(c.local(11,"::temp8")));		goto 322
+322			write(c.local(11,"::temp8"),Join(RE::BSFixedString(psq::localization::Display("魅魔·激励术", "Succubus: The motivation.", "サキュバス：インスピレーション", "魅魔·激勵術", "서큐버스 · 격려")),RE::BSFixedString(";;")));		goto 323
+323			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(60)));		goto 324
+324			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 325
+325			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 326
+326			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(61)));		goto 327
+327			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 328
+328			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 329
+329			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(0)));		goto 330
+330			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 331
+331			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;0")));		goto 332
+332			write(Element(c.local(8,"sOptions"),25),S(c.local(10,"::temp7")));		goto 333
+333			write(c.local(10,"::temp7"),Join(RE::BSFixedString(psq::localization::Display("魅魔·安抚术", "Succubus: The calming.", "サキュバス：安らぎ手術", "魅魔·安撫術", "서큐버스 · 평온")),RE::BSFixedString(";;")));		goto 334
+334			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(60)));		goto 335
+335			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 336
+336			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 337
+337			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(62)));		goto 338
+338			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 339
+339			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 340
+340			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(1)));		goto 341
+341			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 342
+342			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;0")));		goto 343
+343			write(Element(c.local(8,"sOptions"),26),S(c.local(11,"::temp8")));		goto 344
+344			write(c.local(11,"::temp8"),Join(RE::BSFixedString(psq::localization::Display("魅魔·驱散术", "Succubus: dispersed", "サキュバス：分散芸術", "魅魔·驅散術", "서큐버스 · 도주")),RE::BSFixedString(";;")));		goto 345
+345			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(60)));		goto 346
+346			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 347
+347			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 348
+348			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(63)));		goto 349
+349			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 350
+350			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 351
+351			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(2)));		goto 352
+352			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 353
+353			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;0")));		goto 354
+354			write(Element(c.local(8,"sOptions"),27),S(c.local(10,"::temp7")));		goto 355
+355			write(c.local(10,"::temp7"),Join(RE::BSFixedString(psq::localization::Display("魅魔·暴怒术", "Succubus: Art of Anger.", "サキュバス：怒りの芸術", "魅魔·暴怒術", "서큐버스 · 격분")),RE::BSFixedString(";;")));		goto 356
+356			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(60)));		goto 357
+357			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 358
+358			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 359
+359			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(64)));		goto 360
+360			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 361
+361			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 362
+362			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(3)));		goto 363
+363			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 364
+364			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;0")));		goto 365
+365			write(Element(c.local(8,"sOptions"),28),S(c.local(11,"::temp8")));		goto 366
+366			write(c.local(11,"::temp8"),Join(RE::BSFixedString(psq::localization::Display("群体法术", "Group Spells", "集団魔法", "群體法術", "광역 주문")),RE::BSFixedString(";;")));		goto 367
+367			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(2)));		goto 368
+368			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 369
+369			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 370
+370			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(70)));		goto 371
+371			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 372
+372			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 373
+373			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(0)));		goto 374
+374			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 375
+375			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;1")));		goto 376
+376			write(Element(c.local(8,"sOptions"),29),S(c.local(10,"::temp7")));		goto 377
+377			write(c.local(10,"::temp7"),Join(RE::BSFixedString(psq::localization::Display("魅魔·战斗号召", "Succubus: Call of Fighting", "サキュバス：戦闘呼びかけ", "魅魔·戰鬥號召", "서큐버스 · 전투의 함성")),RE::BSFixedString(";;")));		goto 378
+378			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(70)));		goto 379
+379			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 380
+380			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 381
+381			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(71)));		goto 382
+382			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 383
+383			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 384
+384			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(0)));		goto 385
+385			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 386
+386			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;0")));		goto 387
+387			write(Element(c.local(8,"sOptions"),30),S(c.local(11,"::temp8")));		goto 388
+388			write(c.local(11,"::temp8"),Join(RE::BSFixedString(psq::localization::Display("魅魔·和谐术", "Succubus: Harmony", "サキュバス：調和", "魅魔·和諧術", "서큐버스 · 조화")),RE::BSFixedString(";;")));		goto 389
+389			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(70)));		goto 390
+390			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 391
+391			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 392
+392			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(72)));		goto 393
+393			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 394
+394			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 395
+395			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(1)));		goto 396
+396			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 397
+397			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;0")));		goto 398
+398			write(Element(c.local(8,"sOptions"),31),S(c.local(10,"::temp7")));		goto 399
+399			write(c.local(10,"::temp7"),Join(RE::BSFixedString(psq::localization::Display("魅魔·歇斯底里", "Succubus: Hysteria", "サキュバス：畏怖", "魅魔·歇斯底里", "서큐버스 · 광란")),RE::BSFixedString(";;")));		goto 400
+400			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(70)));		goto 401
+401			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 402
+402			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 403
+403			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(73)));		goto 404
+404			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 405
+405			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 406
+406			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(2)));		goto 407
+407			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 408
+408			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;0")));		goto 409
+409			write(Element(c.local(8,"sOptions"),32),S(c.local(11,"::temp8")));		goto 410
+410			write(c.local(11,"::temp8"),Join(RE::BSFixedString(psq::localization::Display("魅魔·暴乱术", "Succubus: Mayhem", "サキュバス：騒乱", "魅魔·暴亂術", "서큐버스 · 소요")),RE::BSFixedString(";;")));		goto 411
+411			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(70)));		goto 412
+412			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 413
+413			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 414
+414			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(74)));		goto 415
+415			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 416
+416			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 417
+417			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(3)));		goto 418
+418			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 419
+419			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;0")));		goto 420
+420			write(Element(c.local(8,"sOptions"),33),S(c.local(10,"::temp7")));		goto 421
+421			write(c.local(10,"::temp7"),Join(RE::BSFixedString(psq::localization::Display("魅魔·橡木甲", "Succubus: Oakflesh", "サキュバス：オークフレッシュ", "魅魔·橡木甲", "서큐버스 · 참나무 피부")),RE::BSFixedString(";;")));		goto 422
+422			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(3)));		goto 423
+423			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 424
+424			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 425
+425			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(81)));		goto 426
+426			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 427
+427			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 428
+428			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(0)));		goto 429
+429			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 430
+430			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;0")));		goto 431
+431			write(Element(c.local(8,"sOptions"),34),S(c.local(11,"::temp8")));		goto 432
+432			write(c.local(11,"::temp8"),Join(RE::BSFixedString(psq::localization::Display("魅魔·石甲术", "Succubus: Stoneflesh", "サキュバス：ストーンフレッシュ", "魅魔·石甲術", "서큐버스 · 돌 피부")),RE::BSFixedString(";;")));		goto 433
+433			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(3)));		goto 434
+434			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 435
+435			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 436
+436			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(82)));		goto 437
+437			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 438
+438			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 439
+439			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(1)));		goto 440
+440			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 441
+441			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;0")));		goto 442
+442			write(Element(c.local(8,"sOptions"),35),S(c.local(10,"::temp7")));		goto 443
+443			write(c.local(10,"::temp7"),Join(RE::BSFixedString(psq::localization::Display("魅魔·铁甲术", "Succubus: Ironflesh", "サキュバス：アイアンフレッシュ", "魅魔·鐵甲術", "서큐버스 · 강철 피부")),RE::BSFixedString(";;")));		goto 444
+444			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(3)));		goto 445
+445			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 446
+446			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 447
+447			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(83)));		goto 448
+448			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 449
+449			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 450
+450			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(2)));		goto 451
+451			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 452
+452			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;0")));		goto 453
+453			write(Element(c.local(8,"sOptions"),36),S(c.local(11,"::temp8")));		goto 454
+454			write(c.local(11,"::temp8"),Join(RE::BSFixedString(psq::localization::Display("魅魔·乌木甲", "Succubus: Ebonyflesh", "サキュバス：エボニーフレッシュ", "魅魔·烏木甲", "서큐버스 · 에보니 피부")),RE::BSFixedString(";;")));		goto 455
+455			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(3)));		goto 456
+456			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 457
+457			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 458
+458			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(84)));		goto 459
+459			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 460
+460			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 461
+461			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(3)));		goto 462
+462			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 463
+463			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;0")));		goto 464
+464			write(Element(c.local(8,"sOptions"),37),S(c.local(10,"::temp7")));		goto 465
+465			write(c.local(10,"::temp7"),Join(RE::BSFixedString(psq::localization::Display("魅魔·龙皮术", "Succubus: Dragonhide", "サキュバス：ドラゴンスケイル", "魅魔·龍皮術", "서큐버스 · 용가죽")),RE::BSFixedString(";;")));		goto 466
+466			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(3)));		goto 467
+467			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 468
+468			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 469
+469			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(85)));		goto 470
+470			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 471
+471			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 472
+472			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(4)));		goto 473
+473			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 474
+474			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;0")));		goto 475
+475			write(Element(c.local(8,"sOptions"),38),S(c.local(11,"::temp8")));		goto 476
+476			write(c.local(11,"::temp8"),Join(RE::BSFixedString(psq::localization::Display("魅魔·麻痹术", "Succubus: Paralyze", "サキュバス：麻痺", "魅魔·麻痺術", "서큐버스 · 마비")),RE::BSFixedString(";;")));		goto 477
+477			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(3)));		goto 478
+478			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 479
+479			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 480
+480			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(86)));		goto 481
+481			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 482
+482			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 483
+483			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(5)));		goto 484
+484			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 485
+485			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;0")));		goto 486
+486			write(Element(c.local(8,"sOptions"),39),S(c.local(10,"::temp7")));		goto 487
+487			write(c.local(10,"::temp7"),Join(RE::BSFixedString(psq::localization::Display("魅魔·快速治疗", "Succubus: Fast Healing", "サキュバス：治癒の光", "魅魔·快速治療", "서큐버스 · 빠른 치유")),RE::BSFixedString(";;")));		goto 488
+488			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(4)));		goto 489
+489			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 490
+490			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 491
+491			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(91)));		goto 492
+492			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 493
+493			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 494
+494			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(0)));		goto 495
+495			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 496
+496			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;0")));		goto 497
+497			write(Element(c.local(8,"sOptions"),40),S(c.local(11,"::temp8")));		goto 498
+498			write(c.local(11,"::temp8"),Join(RE::BSFixedString(psq::localization::Display("魅魔·治愈伤口", "Succubus: Close Wounds", "サキュバス：治癒の息吹", "魅魔·治癒傷口", "서큐버스 · 상처 치유")),RE::BSFixedString(";;")));		goto 499
+499			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(4)));		goto 500
+500			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 501
+501			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 502
+502			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(92)));		goto 503
+503			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 504
+504			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 505
+505			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(1)));		goto 506
+506			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 507
+507			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;0")));		goto 508
+508			write(Element(c.local(8,"sOptions"),41),S(c.local(10,"::temp7")));		goto 509
+509			write(c.local(10,"::temp7"),Join(RE::BSFixedString(psq::localization::Display("魅魔·治疗他人", "Succubus: Heal Other", "サキュバス：他者治癒", "魅魔·治療他人", "서큐버스 · 타인 치유")),RE::BSFixedString(";;")));		goto 510
+510			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(4)));		goto 511
+511			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 512
+512			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 513
+513			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(93)));		goto 514
+514			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 515
+515			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 516
+516			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(2)));		goto 517
+517			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 518
+518			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;0")));		goto 519
+519			write(Element(c.local(8,"sOptions"),42),S(c.local(11,"::temp8")));		goto 520
+520			write(c.local(11,"::temp8"),Join(RE::BSFixedString(psq::localization::Display("魅魔·大治疗术", "Succubus: Grand Healing", "サキュバス：大治癒", "魅魔·大治療術", "서큐버스 · 광역 치유")),RE::BSFixedString(";;")));		goto 521
+521			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(4)));		goto 522
+522			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 523
+523			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 524
+524			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(94)));		goto 525
+525			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 526
+526			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 527
+527			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(3)));		goto 528
+528			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 529
+529			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;0")));		goto 530
+530			write(Element(c.local(8,"sOptions"),43),S(c.local(10,"::temp7")));		goto 531
+531			write(c.local(10,"::temp7"),Join(RE::BSFixedString(psq::localization::Display("取消", "Cancel", "キャンセル", "取消", "취소")),RE::BSFixedString(";;")));		goto 532
+532			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(-1)));		goto 533
+533			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 534
+534			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;")));		goto 535
+535			write(c.local(10,"::temp7"),RE::BSFixedString(std::to_string(5)));		goto 536
+536			write(c.local(10,"::temp7"),Join(S(c.local(11,"::temp8")),S(c.local(10,"::temp7"))));		goto 537
+537			write(c.local(10,"::temp7"),Join(S(c.local(10,"::temp7")),RE::BSFixedString(";;")));		goto 538
+538			write(c.local(11,"::temp8"),RE::BSFixedString(std::to_string(0)));		goto 539
+539			write(c.local(11,"::temp8"),Join(S(c.local(10,"::temp7")),S(c.local(11,"::temp8"))));		goto 540
+540			write(c.local(11,"::temp8"),Join(S(c.local(11,"::temp8")),RE::BSFixedString(";;0")));		goto 541
+541			write(Element(c.local(8,"sOptions"),44),S(c.local(11,"::temp8")));		yield 542
+547	normal		write(c.local(14,"sButton"),I(c.local(13,"::temp9")));		goto 548
+548			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 11));		goto 549
+549			if(!(B(c.local(2,"::temp2"))))	goto 553	goto 550
+550			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuFirebolt","::succufirebolt_var"));		yield 551
+552	normal				goto 721
+553			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 12));		goto 554
+554			if(!(B(c.local(2,"::temp2"))))	goto 558	goto 555
+555			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuIceSpike","::succuicespike_var"));		yield 556
+557	normal				goto 721
+558			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 13));		goto 559
+559			if(!(B(c.local(2,"::temp2"))))	goto 563	goto 560
+560			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuLightningBolt","::succulightningbolt_var"));		yield 561
+562	normal				goto 721
+563			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 21));		goto 564
+564			if(!(B(c.local(2,"::temp2"))))	goto 568	goto 565
+565			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuFireball","::succufireball_var"));		yield 566
+567	normal				goto 721
+568			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 22));		goto 569
+569			if(!(B(c.local(2,"::temp2"))))	goto 573	goto 570
+570			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuIceStorm","::succuicestorm_var"));		yield 571
+572	normal				goto 721
+573			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 23));		goto 574
+574			if(!(B(c.local(2,"::temp2"))))	goto 578	goto 575
+575			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuChainLightning","::succuchainlightning_var"));		yield 576
+577	normal				goto 721
+578			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 31));		goto 579
+579			if(!(B(c.local(2,"::temp2"))))	goto 583	goto 580
+580			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuIncinerate","::succuincinerate_var"));		yield 581
+582	normal				goto 721
+583			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 32));		goto 584
+584			if(!(B(c.local(2,"::temp2"))))	goto 588	goto 585
+585			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuIcySpear","::succuicyspear_var"));		yield 586
+587	normal				goto 721
+588			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 33));		goto 589
+589			if(!(B(c.local(2,"::temp2"))))	goto 593	goto 590
+590			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuThunderbolt","::succuthunderbolt_var"));		yield 591
+592	normal				goto 721
+593			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 41));		goto 594
+594			if(!(B(c.local(2,"::temp2"))))	goto 598	goto 595
+595			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuFireStorm","::succufirestorm_var"));		yield 596
+597	normal				goto 721
+598			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 42));		goto 599
+599			if(!(B(c.local(2,"::temp2"))))	goto 603	goto 600
+600			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuBlizzard","::succublizzard_var"));		yield 601
+602	normal				goto 721
+603			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 43));		goto 604
+604			write(c.local(2,"::temp2"),B(c.local(2,"::temp2")));		goto 605
+605			if(!(B(c.local(2,"::temp2"))))	goto 608	goto 606
+606			write(c.local(2,"::temp2"),(Form(c.local(6,"RoseStorm"))!=nullptr));		goto 607
+607			write(c.local(2,"::temp2"),B(c.local(2,"::temp2")));		goto 608
+608			if(!(B(c.local(2,"::temp2"))))	goto 611	yield 609
+610	normal				goto 721
+611			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 51));		goto 612
+612			if(!(B(c.local(2,"::temp2"))))	goto 616	goto 613
+613			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuCourage","::succucourage_var"));		yield 614
+615	normal				goto 721
+616			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 52));		goto 617
+617			if(!(B(c.local(2,"::temp2"))))	goto 621	goto 618
+618			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuCalm","::succucalm_var"));		yield 619
+620	normal				goto 721
+621			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 53));		goto 622
+622			if(!(B(c.local(2,"::temp2"))))	goto 626	goto 623
+623			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuFear","::succufear_var"));		yield 624
+625	normal				goto 721
+626			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 54));		goto 627
+627			if(!(B(c.local(2,"::temp2"))))	goto 631	goto 628
+628			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuFury","::succufury_var"));		yield 629
+630	normal				goto 721
+631			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 61));		goto 632
+632			if(!(B(c.local(2,"::temp2"))))	goto 636	goto 633
+633			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuRally","::succurally_var"));		yield 634
+635	normal				goto 721
+636			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 62));		goto 637
+637			if(!(B(c.local(2,"::temp2"))))	goto 641	goto 638
+638			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuPacify","::succupacify_var"));		yield 639
+640	normal				goto 721
+641			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 63));		goto 642
+642			if(!(B(c.local(2,"::temp2"))))	goto 646	goto 643
+643			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuRout","::succurout_var"));		yield 644
+645	normal				goto 721
+646			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 64));		goto 647
+647			if(!(B(c.local(2,"::temp2"))))	goto 651	goto 648
+648			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuFrenzy","::succufrenzy_var"));		yield 649
+650	normal				goto 721
+651			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 71));		goto 652
+652			if(!(B(c.local(2,"::temp2"))))	goto 656	goto 653
+653			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuCallToArms","::succucalltoarms_var"));		yield 654
+655	normal				goto 721
+656			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 72));		goto 657
+657			if(!(B(c.local(2,"::temp2"))))	goto 661	goto 658
+658			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuHarmony","::succuharmony_var"));		yield 659
+660	normal				goto 721
+661			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 73));		goto 662
+662			if(!(B(c.local(2,"::temp2"))))	goto 666	goto 663
+663			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuHysteria","::succuhysteria_var"));		yield 664
+665	normal				goto 721
+666			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 74));		goto 667
+667			if(!(B(c.local(2,"::temp2"))))	goto 671	goto 668
+668			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuMayhem","::succumayhem_var"));		yield 669
+670	normal				goto 721
+671			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 81));		goto 672
+672			if(!(B(c.local(2,"::temp2"))))	goto 676	goto 673
+673			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuOakflesh","::succuoakflesh_var"));		yield 674
+675	normal				goto 721
+676			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 82));		goto 677
+677			if(!(B(c.local(2,"::temp2"))))	goto 681	goto 678
+678			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuStoneflesh","::succustoneflesh_var"));		yield 679
+680	normal				goto 721
+681			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 83));		goto 682
+682			if(!(B(c.local(2,"::temp2"))))	goto 686	goto 683
+683			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuIronflesh","::succuironflesh_var"));		yield 684
+685	normal				goto 721
+686			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 84));		goto 687
+687			if(!(B(c.local(2,"::temp2"))))	goto 691	goto 688
+688			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuEbonyflesh","::succuebonyflesh_var"));		yield 689
+690	normal				goto 721
+691			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 85));		goto 692
+692			if(!(B(c.local(2,"::temp2"))))	goto 696	goto 693
+693			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuDragonhide","::succudragonhide_var"));		yield 694
+695	normal				goto 721
+696			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 86));		goto 697
+697			if(!(B(c.local(2,"::temp2"))))	goto 701	goto 698
+698			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuParalyze","::succuparalyze_var"));		yield 699
+700	normal				goto 721
+701			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 91));		goto 702
+702			if(!(B(c.local(2,"::temp2"))))	goto 706	goto 703
+703			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuFastHealing","::succufasthealing_var"));		yield 704
+705	normal				goto 721
+706			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 92));		goto 707
+707			if(!(B(c.local(2,"::temp2"))))	goto 711	goto 708
+708			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuCloseWounds","::succuclosewounds_var"));		yield 709
+710	normal				goto 721
+711			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 93));		goto 712
+712			if(!(B(c.local(2,"::temp2"))))	goto 716	goto 713
+713			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuHealOther","::succuhealother_var"));		yield 714
+715	normal				goto 721
+716			write(c.local(2,"::temp2"),(I(c.local(14,"sButton")) == 94));		goto 717
+717			if(!(B(c.local(2,"::temp2"))))	goto 721	goto 718
+718			CopyObject(c.local(7,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccuGrandHealing","::succugrandhealing_var"));		yield 719
+720	normal				goto 721
+721					yield 722

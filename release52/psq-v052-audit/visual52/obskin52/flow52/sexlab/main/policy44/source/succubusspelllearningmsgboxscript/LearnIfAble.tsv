@@ -1,0 +1,39 @@
+pc	entry	before	cpp	if_true	next
+5	normal		write(c.local(7,"Result"),I(c.local(5,"::temp0")));		goto 6
+6			write(c.local(6,"::temp1"),(I(c.local(7,"Result")) == 1));		goto 7
+7			if(!(B(c.local(6,"::temp1"))))	goto 10	yield 8
+10			write(c.local(6,"::temp1"),(I(c.local(7,"Result")) == 2));		goto 11
+11			if(!(B(c.local(6,"::temp1"))))	goto 16	goto 12
+12			write(c.local(10,"::temp3"),RE::BSFixedString(std::to_string(I(c.local(1,"RequiredRank")))));		goto 13
+13			write(c.local(10,"::temp3"),Join(RE::BSFixedString(psq::localization::Display("魅魔等级需要达到：", "Succubus grade needs to reach:", "魅力のレベルは達成する必要があります:", "魅魔等級需要達到：", "필요한 서큐버스 레벨:")),S(c.local(10,"::temp3"))));		yield 14
+16			write(c.local(6,"::temp1"),(I(c.local(7,"Result")) == 3));		goto 17
+17			if(!(B(c.local(6,"::temp1"))))	goto 25	yield 18
+25			write(c.local(6,"::temp1"),(I(c.local(7,"Result")) == 4));		goto 26
+26			if(!(B(c.local(6,"::temp1"))))	goto 32	yield 27
+32			write(c.local(6,"::temp1"),(I(c.local(7,"Result")) == 5));		goto 33
+33			write(c.local(6,"::temp1"),B(c.local(6,"::temp1")));		goto 34
+34			if(!(B(c.local(6,"::temp1"))))	goto 38	goto 35
+35			CopyObject(c.local(12,"::temp5"),QuestProperty(c.field("::PSQ_var"),"PlayerRef","::playerref_var"));		yield 36
+37	normal		write(c.local(6,"::temp1"),B(c.local(6,"::temp1")));		goto 38
+38			if(!(B(c.local(6,"::temp1"))))	yield 47	goto 39
+39			CopyObject(c.local(12,"::temp5"),QuestProperty(c.field("::PSQ_var"),"PlayerRef","::playerref_var"));		yield 40
+50	normal		CopyObject(c.local(12,"::temp5"),QuestProperty(c.field("::PSQ_var"),"PlayerRef","::playerref_var"));		yield 51
+52	normal		write(c.local(6,"::temp1"),!B(c.local(6,"::temp1")));		goto 53
+53			if(!(B(c.local(6,"::temp1"))))	yield 97	goto 54
+54			CopyObject(c.local(16,"::temp9"),QuestProperty(c.field("::PSQ_var"),"SuccubusRank","::succubusrank_var"));		yield 55
+56	normal		write(c.local(6,"::temp1"),(I(c.local(5,"::temp0")) >= I(c.local(1,"RequiredRank"))));		goto 57
+57			if(!(B(c.local(6,"::temp1"))))	goto 93	goto 58
+58			CopyObject(c.local(12,"::temp5"),QuestProperty(c.field("::PSQ_var"),"PlayerRef","::playerref_var"));		goto 59
+59			write(c.local(14,"::temp7"),ActorValue(Object<RE::Actor>(c.local(12,"::temp5")),S(c.local(4,"MagicSchool")),true));		goto 60
+60			write(c.local(6,"::temp1"),(F(c.local(14,"::temp7")) >= F(c.local(3,"RequiredSkillLevel"))));		goto 61
+61			if(!(B(c.local(6,"::temp1"))))	yield 86	goto 62
+62			CopyObject(c.local(16,"::temp9"),QuestProperty(c.field("::PSQ_var"),"SuccubusEnergy","::succubusenergy_var"));		goto 63
+63			write(c.local(14,"::temp7"),Object<RE::TESGlobal>(c.local(16,"::temp9"))->value);		goto 64
+64			write(c.local(6,"::temp1"),(F(c.local(14,"::temp7")) >= F(c.local(2,"RequiredEnergy"))));		goto 65
+65			if(!(B(c.local(6,"::temp1"))))	yield 81	goto 66
+66			CopyObject(c.local(12,"::temp5"),QuestProperty(c.field("::PSQ_var"),"PlayerRef","::playerref_var"));		yield 67
+93			write(c.local(10,"::temp3"),RE::BSFixedString(std::to_string(I(c.local(1,"RequiredRank")))));		goto 94
+94			write(c.local(10,"::temp3"),Join(RE::BSFixedString(psq::localization::Display("魅魔等级需要达到：", "Succubus grade needs to reach:", "魅力のレベルは達成する必要があります:", "魅魔等級需要達到：", "필요한 서큐버스 레벨:")),S(c.local(10,"::temp3"))));		yield 95
+68	normal		write(c.local(6,"::temp1"),!B(c.local(6,"::temp1")));		goto 69
+69			if(!(B(c.local(6,"::temp1"))))	goto 72	yield 70
+72			CopyObject(c.local(12,"::temp5"),QuestProperty(c.field("::PSQ_var"),"PlayerRef","::playerref_var"));		yield 73

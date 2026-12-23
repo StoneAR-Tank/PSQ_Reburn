@@ -199,19 +199,19 @@ struct Overlay : PaintData {
     }
     Task freeSlot(const char* area,int slot){
         using Reason=psq::tattoo::Rejection;
+        if(slot<0 || !pass.hasNode(node))co_return 0;
         auto stored=co_await read(attributes[0]);
+        if(!stored.IsString())co_return 0;
         std::string path(stored.GetString());
         Reason why=Reason::stored;
         if(psq::tattoo::availableTexture(path,psq::tattoo::configuredBlank())){
             auto live=co_await pass.global("NiOverride","GetNodePropertyString",j.ref(),false,String(node),9,0);
+            if(!live.IsString())co_return 0;
             path=live.GetString();why=Reason::liveDiffuse;
             if(psq::tattoo::availableTexture(path,psq::tattoo::configuredBlank())){
-                bool hasSet=false;
-                if((co_await has({6,-1,Kind::texture})).GetBool()){
-                    auto set=co_await pass.global("NiOverride","GetNodeOverrideTextureSet",j.ref(),female,String(node),6,-1);
-                    hasSet=set.IsObject() && set.GetObject();
-                }
-                if(hasSet)why=Reason::txst;
+                // A missing or ambiguous TextureSet response is not a lease.
+                auto set=co_await has({6,-1,Kind::texture});
+                if(!set.IsBool() || set.GetBool())why=Reason::txst;
                 else if(external33::PluginLoaded(nullptr,"SlaveTats.esp")){
                     why=Reason::slaveTats;
                     try {
@@ -236,16 +236,23 @@ struct Overlay : PaintData {
         // provider default still needs an explicit override if the key is absent.
         auto old=co_await read(a);
         if(expectedTexture){
+            if(!old.IsString())co_return -1;
             String live(old.GetString());
             if(expectedTexture->empty()){
                 // Backup and journal writes yield to the VM. Recheck third-party
                 // claims, including a blank SlaveTats slot, at acquisition time.
                 if(slot<0 || !(co_await freeSlot(area,slot)))co_return -1;
+                // SlaveTats is asynchronous. Re-read the stored diffuse last.
+                auto latest=co_await read(attributes[0]);
+                if(!pass.hasNode(node) || !latest.IsString() ||
+                   !psq::tattoo::availableTexture(latest.GetString(),psq::tattoo::configuredBlank()) ||
+                   !psq::tattoo::sameTexture(latest.GetString(),live))co_return -1;
             }else if(allowMissing && EmptyTexture(live)){
                 if(!psq::tattoo::availableTexture(live,psq::tattoo::configuredBlank()))co_return -1;
                 auto material=co_await pass.global("NiOverride","GetNodePropertyString",j.ref(),false,String(node),9,0);
                 if(!psq::tattoo::availableTexture(material.GetString(),psq::tattoo::configuredBlank()) && !psq::tattoo::sameTexture(material.GetString(),*expectedTexture))co_return -1;
             }else if(!psq::tattoo::sameTexture(live,*expectedTexture))co_return -1;
+            else if(!(co_await exclusive(*expectedTexture)))co_return -1;
         }
         if(Same(old,desired,a.kind) && (co_await has(a)).GetBool())co_return 0;
         PaintPass40::Scope phase(pass,PaintPhase40::write);
@@ -323,7 +330,8 @@ struct Overlay : PaintData {
                 else v=co_await pass.global("StorageUtil","GetFloatValue",j.form(),String(key),0.f);
             }
             auto current=co_await read(attributes[0]);
-            if(!psq::tattoo::sameTexture(current.GetString(),marker))co_return 0;
+            if(!current.IsString() || !psq::tattoo::sameTexture(current.GetString(),marker))co_return 0;
+            if(!(co_await exclusive(marker)))co_return 0;
             co_await write(a,v);
         }
         // Keep receipts until every original value has been restored.
@@ -357,7 +365,12 @@ struct Overlay : PaintData {
         int textureResult=0;
         if(!confirmedPlayer)
             textureResult=co_await update(attributes[0],Text(texture),expected,active && !expectedTexture,area,slot);
-        if(textureResult<0)co_return -1;
+        if(textureResult<0){
+            // Preserve the pre-write journal for interrupted VM calls, but
+            // drop a rejected lease without restoring anything to the node.
+            if(!active)co_await release(false);
+            co_return -1;
+        }
         changed|=textureResult!=0;
         if(active && !textureResult){
             // A rebuilt mesh can still be blank while the stored override
@@ -385,11 +398,17 @@ struct Overlay : PaintData {
             // An older or absent read helper may not recognize a normalized
             // path. Re-check ownership before falling back to direct reads.
             auto current=co_await read(attributes[0]);
-            if(!psq::tattoo::sameTexture(current.GetString(),texture))co_return -1;
-            for(unsigned i=0;i<4;++i)changed|=(co_await update(attributes[i+1],values[i]))>0;
+            if(!current.IsString() || !psq::tattoo::sameTexture(current.GetString(),texture))co_return -1;
+            for(unsigned i=0;i<4;++i){
+                auto owner=co_await read(attributes[0]);
+                if(!owner.IsString() || !psq::tattoo::sameTexture(owner.GetString(),texture))co_return -1;
+                changed|=(co_await update(attributes[i+1],values[i]))>0;
+            }
             publish();co_return changed;
         }
         for(unsigned i=0;i<4;++i)if(mask.GetSInt() & (1<<i)){
+            auto owner=co_await read(attributes[0]);
+            if(!owner.IsString() || !psq::tattoo::sameTexture(owner.GetString(),texture))co_return -1;
             PaintPass40::Scope phase(pass,PaintPhase40::write);
             co_await write(attributes[i+1],values[i]);
             changed=true;
@@ -453,9 +472,8 @@ struct Overlay : PaintData {
         if(active)co_return co_await draw(true,texture,glow,ratio,&texture,true);
         }
         bool missing=false,found=false;
-        for(int i=-1;i<limit;++i){
-            slot=i<0?preferred:i;
-            if(slot>=limit || (i>=0 && slot==preferred))continue;
+        for(int i=limit;i>0;){
+            slot=--i;
             node=std::format("{} [Ovl{}]",region,slot);
             if(!pass.hasNode(node)){missing=true;if(region=="Body")pass.body.reject(slot,psq::tattoo::Rejection::missingNodes,node,"n/a");if(j.diagnostics)transformCaller::Report(std::format("[PSQ-TATTOO] {} slot={} missingNode",area,slot));continue;}
             
@@ -527,7 +545,8 @@ Task PlayerSlot(Job& j,PaintPass40& pass,bool show,bool reserveFive,bool female,
         co_await layer.unset("UnsetIntValue","PSQ_PlayerTattoo_Slot");
     }
     layer.female=female;
-    for(int i=0;i<limit;++i){
+    for(int next=limit;next>0;){
+        const int i=--next;
         if(i==5 && reserveFive)continue;
         layer.node=std::format("Body [Ovl{}]",i);
         if(!pass.hasNode(layer.node)){pass.missingPlayerNode=true;pass.body.reject(i,psq::tattoo::Rejection::missingNodes,layer.node,"n/a");if(j.diagnostics)transformCaller::Report(std::format("[PSQ-TATTOO] Body slot={} missingNode",i));continue;}
@@ -651,14 +670,21 @@ static unsigned finishPaintB02(PaintPass40& pass,bool builtin,bool selected,bool
         bool missing=pass.regions.missingNodes || (pass.selectedMissing && pass.missingPlayerNode);
         tattooStatus=!pass.visible?"Hidden":!succubus?"Inactive":missingAsset?"Changed":missing?"Covered":pass.regions.failedDraws?"Changed":!ready?"Full":(!builtin&&!selected)?"Inactive":"Active";
         tattooNodes=pass.activeNodes;
-        bodySlotLimit=pass.body.limit;
+        // Do not present a failed hand/face/foot allocation as body exhaustion.
+        bodySlotLimit=(pass.selectedMissing || (pass.regions.unavailableSlots&1u))?pass.body.limit:-1;
         if(!ready){
             auto summary=std::format("{} selectedMissing={} regionMissing={} regionFull={} regionFailed={}",pass.body.summary(),
                 pass.selectedMissing,pass.regions.missingNodes,pass.regions.unavailableSlots,pass.regions.failedDraws);
             if(missingAsset)summary+=" missing PSQ overlay texture";
             if(psq::tattoo::newFailure(lastTattooFailure,summary))SKSE::log::warn("[PSQ-TATTOO] slot search failed: {}",summary);
         }else lastTattooFailure.clear();
-        if(ready)mountRetry.cancel();else retryMs=mountRetry.delay(pass.added,missing);
+        if(ready)mountRetry.cancel();
+        else if(!missingAsset && !pass.regions.failedDraws){
+            // RaceMenu may already have registered overlays while geometry
+            // and ownership are still changing. Never clear them to make room.
+            const bool unresolved=missing || pass.selectedMissing || pass.regions.unavailableSlots;
+            retryMs=mountRetry.delay(pass.added || pass.repair || pass.j.option,unresolved);
+        }
      }}
     return retryMs;
 }

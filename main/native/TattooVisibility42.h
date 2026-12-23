@@ -49,12 +49,24 @@ inline const std::string& configuredBlank(){
     static const auto value=[] {std::ifstream in("Data/SKSE/Plugins/skee64.ini");return readBlank(in);}();
     return value;
 }
+// A filename alone does not identify a placeholder. Only normalize
+// separators, never discard a foreign directory or resolve traversal.
+inline std::string overlayPath(std::string_view path){
+    std::string out;
+    for(char c:path){
+        c=pathChar(c);
+        if(c=='\\' && (out.empty() || out.back()=='\\'))continue;
+        out+=c;
+    }
+    return std::string(relativeTexture(out));
+}
 inline bool availableTexture(std::string_view path,std::string_view configured){
-    if(equalPathChars(relativeTexture(path).substr(0,4),"PSQ\\"))return false;
-    if(emptyTexture(path)||sameTexture(path,configured))return true;
-    auto at=path.find_last_of("/\\");auto leaf=path.substr(at==path.npos?0:at+1);
-    return equalPathChars(leaf,"default.dds") || equalPathChars(leaf,"blank.dds") ||
-           equalPathChars(leaf,"transparent.dds") || equalPathChars(leaf,"empty.dds");
+    if(path.empty())return true;
+    const auto key=overlayPath(path);
+    if(key.empty() || key.starts_with("psq\\") || key.find("..")!=key.npos)return false;
+    return equalPathChars(key,blankTexture) ||
+           equalPathChars(key,R"(actors\character\slavetats\blank.dds)") ||
+           (!configured.empty() && key==overlayPath(configured));
 }
 enum class Rejection { missingNodes, stored, liveDiffuse, txst, slaveTats };
 inline constexpr std::array reasonNames{"missingNodes","stored","liveDiffuse","txst","slaveTats"};

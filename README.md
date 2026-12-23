@@ -1,4 +1,15 @@
-# PSQ Reburn v0.52
+# PSQ Reburn v0.52 · 正式版源码
+
+本分支长期保存各版本源码。v0.52 正式版的增量代码和最终编译输入在 [release52](release52/)，根目录保留原构建工程和纹身槽位修复。仅执行根目录旧构建流程不会包含后续全部更新。
+
+- [最终编译输入](release52/compiled-inputs/) 含 ostim 和 sexlab（P+）两套原生源码，build-proof.json 记录源码及 DLL 的 SHA-256。
+- [外观与变身](release52/psq-atelier/live/) 包含差异实现、测试及构建工具。另见 [实机验证说明](release52/psq-atelier/docs/Live52.md)。
+- [脚本与适配](release52/psq-v052-audit/) 保留 Papyrus 修复、OBody / OSkin 适配、V5 纹身生成和构建脚本。历史部署工具含本机路径，使用前须先调整。源码分发仅校验上游源码指纹，不依赖旧 DLL。
+- [打包脚本](release52/package.py) 从 MO2 当前两个配置生成 FOMOD，需自行准备素材、已编译的模组、对应配置及 outputs 目录。两个 JSON 清单记录各安装选项的文件散列。SDK、私人素材库和游戏本体不随源码分发。
+- 在根目录运行 `python -B source_index.py` 校验源码。正式安装包通过逐文件验证，尚未完成游戏内验收。
+
+## 基础工程
+
 
 本目录保存当前可编译源码和构建清单。将私有的 `assets` 与 `deps` 放到和 `src` 同级的位置。使用自定义路径时，设置 `PSQ_ASSETS` 和 `PSQ_DEPS` 即可。只需要一份命名素材库，两种安装包根据清单引用同一份内容。
 

@@ -1,0 +1,14 @@
+pc	entry	before	cpp	if_true	next
+0	normal		write(c.local(0,"::temp0"),B(c.field("Finished")));		goto 1
+1			if(B(c.local(0,"::temp0")))	goto 4	goto 2
+2			write(c.local(0,"::temp0"),!B(c.field("OwnWorker")));		goto 3
+3			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 4
+4			if(!(B(c.local(0,"::temp0"))))	goto 7	yield 5
+7			write(c.field("Finished"),true);		goto 8
+8			write(c.field("TickBusy"),false);		yield 9
+15	normal		write(c.local(0,"::temp0"),(I(c.local(3,"::temp3")) == I(c.field("RuntimeEpoch"))));		goto 16
+16			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 17
+17			if(!(B(c.local(0,"::temp0"))))	goto 22	yield 18
+20	normal		write(c.local(0,"::temp0"),(I(c.local(3,"::temp3")) == 1));		goto 21
+21			write(c.local(0,"::temp0"),B(c.local(0,"::temp0")));		goto 22
+22			if(!(B(c.local(0,"::temp0"))))	yield 25	yield 23

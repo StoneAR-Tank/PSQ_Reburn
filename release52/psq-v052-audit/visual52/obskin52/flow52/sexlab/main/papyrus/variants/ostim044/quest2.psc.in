@@ -1,0 +1,77 @@
+ScriptName PlayerSuccubusQuestScript extends Quest
+Actor[] EmptyActorArray
+Float[] EmptyFloatArray
+Int[] EmptyIntArray
+Int FastModeCallbackGeneration
+Int FastModeSceneSerial
+Int FishCount
+Int PPlusCallbacksPending
+Float[] PPlusDrainTimes
+Int[] PPlusOrgasmCounts
+Actor[] PPlusSceneActors
+Bool PPlusSceneClosed
+Bool PPlusSettlementBusy
+Int PPlusThreadID
+Bool PSQOStimEnding
+Int PSQOStimOwner
+Int PSQOStimThread
+String PSQOStimToken
+Int PSQSexSceneEpoch
+Bool Property FastMode Auto
+Spell Property PSQLureCastSpell Auto
+Message Property PSQLureMSGBox Auto
+GlobalVariable Property PlayerIsSuccubus Auto
+Actor Property PlayerRef Auto
+Float Property SexTimer Auto
+Bool Property UninstallCleanupBusy Auto
+Bool Property UninstallPrepared Auto
+Function BeginDeferredDrain(actor Target, Int TID)
+EndFunction
+Function CleanupRetiredFastModeKeys()
+EndFunction
+Bool Function FastModeTargetsExhausted(actor[] Actors, Int TID)
+EndFunction
+Function Fishery()
+EndFunction
+Function FlushDeferredDrain(actor Target, Int TID)
+EndFunction
+Int Function GetActorArousal(actor Target)
+EndFunction
+String Function GetFastModeCallbackKey(Int TID, Int Generation, Int Epoch)
+EndFunction
+Int Function GetSceneFramework()
+EndFunction
+Bool Function OStimSceneCurrent(Int Owner, Int Epoch, String Token)
+EndFunction
+Function RegisterSuccubusEvents()
+EndFunction
+Function ResetFastModeEndState(Bool NewScene)
+EndFunction
+Function SetEnergy(actor Victim)
+EndFunction
+Function SettlePPlusOrgasm(actor Source, Int TID, actor[] actors, Int Count, Float SceneTime, Bool RealPenis, Int ContactMask, Bool PlayerIsVictim, Bool PlayerIsAggressor)
+EndFunction
+Bool Function SceneMatches044(Int tid, Int epoch, Int generation)
+  Return tid >= 0 && tid == PPlusThreadID && epoch == PSQSexSceneEpoch && generation == FastModeCallbackGeneration
+EndFunction
+
+Function BeginPPlusScene(Actor[] actors, Int TID, Bool NewScene = True)
+EndFunction
+
+Function ResetPSQSexSceneState()
+EndFunction
+
+Function FinishScene044(Int tid, Int epoch, Int generation, String key)
+EndFunction
+
+Function PSQOStimEnd(String EventName, String Receipt, Float ThreadID, Form Sender)
+EndFunction
+
+Function PSQOStimStart(String EventName, String Args, Float ThreadID, Form Sender)
+EndFunction
+
+Function PSQOStimClimax(String EventName, String SceneName, Float ThreadID, Form Sender)
+EndFunction
+
+Bool Function StartPSQOStim(Actor[] People)
+EndFunction

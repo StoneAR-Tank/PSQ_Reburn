@@ -1,0 +1,177 @@
+pc	entry	before	cpp	if_true	next
+1	normal		write(c.local(2,"::temp1"),(Form(c.local(0,"Succu")) == Form(c.local(1,"::temp0"))));		goto 2
+2			write(c.local(2,"::temp1"),B(c.local(2,"::temp1")));		goto 3
+3			if(B(c.local(2,"::temp1")))	goto 7	goto 4
+4			CopyObject(c.local(1,"::temp0"),QuestProperty(c.field("::PSQ_var"),"PlayerRef","::playerref_var"));		goto 5
+5			write(c.local(2,"::temp1"),(Form(c.local(0,"Succu")) == Form(c.local(1,"::temp0"))));		goto 6
+6			write(c.local(2,"::temp1"),B(c.local(2,"::temp1")));		goto 7
+7			if(!(B(c.local(2,"::temp1"))))	yield 10	yield 8
+13	normal		write(QuestProperty(c.field("::PSQ_var"),"IsHenshinchu","::ishenshinchu_var"),true);		yield 14
+15	normal		CopyObject(c.local(8,"::temp5"),QuestProperty(c.field("::PSQ_var"),"SuccubusTransFXS","::succubustransfxs_var"));		yield 16
+18	normal		write(c.local(10,"::temp6"),ActorValue(Object<RE::Actor>(c.local(0,"Succu")),RE::BSFixedString("Health"),false));		goto 19
+19			write(c.local(9,"SavedHealth"),F(c.local(10,"::temp6")));		goto 20
+20			write(c.local(2,"::temp1"),(F(c.local(9,"SavedHealth")) > 0.0f));		goto 21
+21			write(c.local(2,"::temp1"),B(c.local(2,"::temp1")));		goto 22
+22			if(!(B(c.local(2,"::temp1"))))	goto 26	goto 23
+23			write(c.local(2,"::temp1"),Object<RE::Actor>(c.local(0,"Succu"))->IsDead());		goto 24
+24			write(c.local(2,"::temp1"),!B(c.local(2,"::temp1")));		goto 25
+25			write(c.local(2,"::temp1"),B(c.local(2,"::temp1")));		goto 26
+26			write(c.local(11,"PreserveHealth"),B(c.local(2,"::temp1")));		goto 27
+27			if(!(B(c.local(11,"PreserveHealth"))))	yield 31	yield 28
+32	normal		write(c.local(2,"::temp1"),(Form(c.local(3,"NPCTransformBonus")) == Form(c.local(5,"::temp3"))));		goto 33
+33			write(c.local(2,"::temp1"),!B(c.local(2,"::temp1")));		goto 34
+34			if(!(B(c.local(2,"::temp1"))))	goto 37	yield 35
+36	normal				goto 37
+37			CopyObject(c.local(5,"::temp3"),QuestProperty(c.field("::PSQ_var"),"SuccubusHenshinBonusSpell","::succubushenshinbonusspell_var"));		yield 38
+40	normal		if(!(B(c.local(2,"::temp1"))))	goto 44	goto 41
+41			CopyObject(c.local(5,"::temp3"),QuestProperty(c.field("::PSQ_var"),"SuccubusHenshinBonusSpell","::succubushenshinbonusspell_var"));		yield 42
+43	normal				goto 44
+44			write(c.local(2,"::temp1"),B(c.local(11,"PreserveHealth")));		goto 45
+45			if(!(B(c.local(2,"::temp1"))))	goto 49	goto 46
+46			write(c.local(2,"::temp1"),Object<RE::Actor>(c.local(0,"Succu"))->IsDead());		goto 47
+47			write(c.local(2,"::temp1"),!B(c.local(2,"::temp1")));		goto 48
+48			write(c.local(2,"::temp1"),B(c.local(2,"::temp1")));		goto 49
+49			if(!(B(c.local(2,"::temp1"))))	goto 52	yield 50
+51	normal				goto 52
+52			CopyObject(c.local(5,"::temp3"),QuestProperty(c.field("::PSQ_var"),"SuccubusWaterWalking","::succubuswaterwalking_var"));		yield 53
+54	normal		CopyObject(c.local(5,"::temp3"),QuestProperty(c.field("::PSQ_var"),"SuccubusArmorSpell","::succubusarmorspell_var"));		yield 55
+57	normal		write(c.local(2,"::temp1"),B(QuestProperty(c.field("::PSQ_var"),"EnableBreastChangeSuccubus","::enablebreastchangesuccubus_var")));		goto 58
+58			if(!(B(c.local(2,"::temp1"))))	goto 61	yield 59
+60	normal				goto 61
+61			CopyObject(c.local(12,"::temp7"),QuestProperty(c.field("::PSQ_var"),"OrgEyes","::orgeyes_var"));		yield 62
+63	normal		write(c.local(2,"::temp1"),(Form(c.local(12,"::temp7")) == Form(c.local(13,"::temp8"))));		goto 64
+64			write(c.local(2,"::temp1"),!B(c.local(2,"::temp1")));		goto 65
+65			if(!(B(c.local(2,"::temp1"))))	goto 69	goto 66
+66			CopyObject(c.local(13,"::temp8"),QuestProperty(c.field("::PSQ_var"),"OrgEyes","::orgeyes_var"));		yield 67
+68	normal				goto 69
+69			write(c.local(2,"::temp1"),B(QuestProperty(c.field("::PSQ_var"),"HenshinBody","::henshinbody_var")));		goto 70
+70			if(!(B(c.local(2,"::temp1"))))	goto 88	goto 71
+71			CopyObject(c.local(14,"::temp9"),QuestProperty(c.field("::PSQ_var"),"PSQHumanSkin","::psqhumanskin_var"));		yield 72
+79	normal		write(c.local(2,"::temp1"),B(c.local(2,"::temp1")));		goto 80
+80			if(!(B(c.local(2,"::temp1"))))	goto 84	goto 81
+81			write(c.local(18,"::temp13"),I(QuestProperty(c.field("::PSQ_var"),"OrgSkinColor","::orgskincolor_var")));		goto 82
+82			write(c.local(2,"::temp1"),(I(c.local(18,"::temp13")) == 0));		goto 83
+83			write(c.local(2,"::temp1"),B(c.local(2,"::temp1")));		goto 84
+84			if(!(B(c.local(2,"::temp1"))))	goto 87	yield 85
+86	normal				goto 87
+87					goto 88
+88			CopyObject(c.local(13,"::temp8"),QuestProperty(c.field("::PSQ_var"),"OrgHair","::orghair_var"));		yield 89
+74	normal		CopyObject(c.local(13,"::temp8"),QuestProperty(c.field("::PSQ_var"),"PSQHumanHead","::psqhumanhead_var"));		yield 75
+90	normal		write(c.local(2,"::temp1"),(Form(c.local(13,"::temp8")) == Form(c.local(12,"::temp7"))));		goto 91
+91			write(c.local(2,"::temp1"),!B(c.local(2,"::temp1")));		goto 92
+92			if(!(B(c.local(2,"::temp1"))))	yield 96	goto 93
+93			CopyObject(c.local(12,"::temp7"),QuestProperty(c.field("::PSQ_var"),"OrgHair","::orghair_var"));		yield 94
+108	normal		write(c.local(2,"::temp1"),(I(c.local(18,"::temp13")) == 1));		goto 109
+109			if(!(B(c.local(2,"::temp1"))))	goto 168	yield 110
+111	normal				goto 112
+112					goto 113
+113					goto 114
+114					goto 115
+115					goto 116
+116					goto 117
+117					goto 118
+118					goto 119
+119					goto 120
+120					goto 121
+121					goto 122
+122					goto 123
+123					goto 124
+124					goto 125
+125					goto 126
+126					goto 127
+127					goto 128
+128					goto 129
+129					goto 130
+130					goto 131
+131					goto 132
+132					goto 133
+133					goto 134
+134					goto 135
+135					goto 136
+136					goto 137
+137					goto 138
+138					goto 139
+139					goto 140
+140					goto 141
+141					goto 142
+142					goto 143
+143					goto 144
+144					goto 145
+145					goto 146
+146					goto 147
+147					goto 148
+148					goto 149
+149					goto 150
+150					goto 151
+151					goto 152
+152					goto 153
+153					goto 154
+154					goto 155
+155					goto 156
+156					goto 157
+157					goto 158
+158					goto 159
+159					goto 160
+160					goto 161
+161					goto 162
+162					goto 163
+163					goto 164
+164					goto 165
+165					goto 166
+166					goto 167
+167					goto 168
+168			CopyObject(c.local(14,"::temp9"),QuestProperty(c.field("::PSQ_var"),"PSQSuccubusBoots","::psqsuccubusboots_var"));		yield 169
+170	normal		CopyObject(c.local(14,"::temp9"),QuestProperty(c.field("::PSQ_var"),"PSQSuccubusBoots","::psqsuccubusboots_var"));		yield 171
+172	normal		write(c.local(18,"::temp13"),ArmorRead(Object<RE::Actor>(c.local(0,"Succu")),c.local(19,"::temp14"),false));		yield 173
+175	normal		CopyObject(c.local(14,"::temp9"),QuestProperty(c.field("::PSQ_var"),"PSQSuccubusCuirass","::psqsuccubuscuirass_var"));		yield 176
+177	normal		CopyObject(c.local(14,"::temp9"),QuestProperty(c.field("::PSQ_var"),"PSQSuccubusCuirass","::psqsuccubuscuirass_var"));		yield 178
+179	normal		write(c.local(18,"::temp13"),ArmorRead(Object<RE::Actor>(c.local(0,"Succu")),c.local(19,"::temp14"),false));		yield 180
+182	normal		CopyObject(c.local(14,"::temp9"),QuestProperty(c.field("::PSQ_var"),"PSQSuccubusGauntlets","::psqsuccubusgauntlets_var"));		yield 183
+184	normal		CopyObject(c.local(14,"::temp9"),QuestProperty(c.field("::PSQ_var"),"PSQSuccubusGauntlets","::psqsuccubusgauntlets_var"));		yield 185
+186	normal		write(c.local(18,"::temp13"),ArmorRead(Object<RE::Actor>(c.local(0,"Succu")),c.local(19,"::temp14"),false));		yield 187
+189	normal		CopyObject(c.local(14,"::temp9"),QuestProperty(c.field("::PSQ_var"),"OrgArmor","::orgarmor_var"));		yield 190
+191	normal		write(c.local(2,"::temp1"),(Form(c.local(14,"::temp9")) == Form(c.local(21,"::temp16"))));		goto 192
+192			write(c.local(2,"::temp1"),!B(c.local(2,"::temp1")));		goto 193
+193			if(!(B(c.local(2,"::temp1"))))	goto 204	goto 194
+194			CopyObject(c.local(21,"::temp16"),QuestProperty(c.field("::PSQ_var"),"OrgArmor","::orgarmor_var"));		yield 195
+196	normal		write(c.local(18,"::temp13"),ArmorRead(Object<RE::Actor>(c.local(0,"Succu")),c.local(4,"::temp2"),false));		goto 197
+197			write(c.local(2,"::temp1"),(I(c.local(18,"::temp13")) > 0));		goto 198
+198			if(!(B(c.local(2,"::temp1"))))	goto 203	goto 199
+199			CopyObject(c.local(21,"::temp16"),QuestProperty(c.field("::PSQ_var"),"OrgArmor","::orgarmor_var"));		yield 200
+202	normal				goto 203
+203					goto 204
+204			CopyObject(c.local(21,"::temp16"),QuestProperty(c.field("::PSQ_var"),"OrgGloves","::orggloves_var"));		yield 205
+206	normal		write(c.local(2,"::temp1"),(Form(c.local(21,"::temp16")) == Form(c.local(14,"::temp9"))));		goto 207
+207			write(c.local(2,"::temp1"),!B(c.local(2,"::temp1")));		goto 208
+208			if(!(B(c.local(2,"::temp1"))))	goto 219	goto 209
+209			CopyObject(c.local(14,"::temp9"),QuestProperty(c.field("::PSQ_var"),"OrgGloves","::orggloves_var"));		yield 210
+211	normal		write(c.local(18,"::temp13"),ArmorRead(Object<RE::Actor>(c.local(0,"Succu")),c.local(4,"::temp2"),false));		goto 212
+212			write(c.local(2,"::temp1"),(I(c.local(18,"::temp13")) > 0));		goto 213
+213			if(!(B(c.local(2,"::temp1"))))	goto 218	goto 214
+214			CopyObject(c.local(14,"::temp9"),QuestProperty(c.field("::PSQ_var"),"OrgGloves","::orggloves_var"));		yield 215
+217	normal				goto 218
+218					goto 219
+219			CopyObject(c.local(14,"::temp9"),QuestProperty(c.field("::PSQ_var"),"OrgBoots","::orgboots_var"));		yield 220
+221	normal		write(c.local(2,"::temp1"),(Form(c.local(14,"::temp9")) == Form(c.local(21,"::temp16"))));		goto 222
+222			write(c.local(2,"::temp1"),!B(c.local(2,"::temp1")));		goto 223
+223			if(!(B(c.local(2,"::temp1"))))	goto 234	goto 224
+224			CopyObject(c.local(21,"::temp16"),QuestProperty(c.field("::PSQ_var"),"OrgBoots","::orgboots_var"));		yield 225
+226	normal		write(c.local(18,"::temp13"),ArmorRead(Object<RE::Actor>(c.local(0,"Succu")),c.local(4,"::temp2"),false));		goto 227
+227			write(c.local(2,"::temp1"),(I(c.local(18,"::temp13")) > 0));		goto 228
+228			if(!(B(c.local(2,"::temp1"))))	goto 233	goto 229
+229			CopyObject(c.local(21,"::temp16"),QuestProperty(c.field("::PSQ_var"),"OrgBoots","::orgboots_var"));		yield 230
+232	normal				goto 233
+233					goto 234
+234			CopyObject(c.local(21,"::temp16"),QuestProperty(c.field("::PSQ_var"),"PSQSuccubusHorns","::psqsuccubushorns_var"));		yield 235
+236	normal		CopyObject(c.local(21,"::temp16"),QuestProperty(c.field("::PSQ_var"),"PSQSuccubusHorns","::psqsuccubushorns_var"));		yield 237
+238	normal		write(c.local(18,"::temp13"),ArmorRead(Object<RE::Actor>(c.local(0,"Succu")),c.local(19,"::temp14"),false));		yield 239
+241	normal		CopyObject(c.local(21,"::temp16"),QuestProperty(c.field("::PSQ_var"),"PSQSuccubusWings","::psqsuccubuswings_var"));		yield 242
+243	normal		CopyObject(c.local(21,"::temp16"),QuestProperty(c.field("::PSQ_var"),"PSQSuccubusWings","::psqsuccubuswings_var"));		yield 244
+245	normal		write(c.local(18,"::temp13"),ArmorRead(Object<RE::Actor>(c.local(0,"Succu")),c.local(19,"::temp14"),false));		yield 246
+248	normal		CopyObject(c.local(21,"::temp16"),QuestProperty(c.field("::PSQ_var"),"PSQSuccubusTail","::psqsuccubustail_var"));		yield 249
+250	normal		CopyObject(c.local(21,"::temp16"),QuestProperty(c.field("::PSQ_var"),"PSQSuccubusTail","::psqsuccubustail_var"));		yield 251
+252	normal		write(c.local(18,"::temp13"),ArmorRead(Object<RE::Actor>(c.local(0,"Succu")),c.local(19,"::temp14"),false));		yield 253
+255	normal		CopyObject(c.local(22,"::temp17"),QuestProperty(c.field("::PSQ_var"),"TransformBooster","::transformbooster_var"));		yield 256
+257	normal		CopyObject(c.local(23,"::temp18"),QuestProperty(c.field("::PSQ_var"),"SuccubusFoeFaction","::succubusfoefaction_var"));		yield 258
+268	normal		write(QuestProperty(c.field("::PSQ_var"),"IsHenshined","::ishenshined_var"),false);		goto 269
+269			write(QuestProperty(c.field("::PSQ_var"),"IsHenshinchu","::ishenshinchu_var"),false);		yield 270

@@ -1,0 +1,15 @@
+pc	entry	before	cpp	if_true	next
+1	normal		write(c.local(2,"::temp1"),(Form(c.field("::PlayerRef_var")) == Form(c.local(1,"::temp0"))));		goto 2
+2			write(c.local(2,"::temp1"),B(c.local(2,"::temp1")));		goto 3
+3			if(B(c.local(2,"::temp1")))	goto 5	goto 4
+4			write(c.local(2,"::temp1"),B(c.field("::UninstallPrepared_var")));		goto 5
+5			write(c.local(2,"::temp1"),B(c.local(2,"::temp1")));		goto 6
+6			if(B(c.local(2,"::temp1")))	goto 8	goto 7
+7			write(c.local(2,"::temp1"),B(c.field("::UninstallCleanupBusy_var")));		goto 8
+8			if(!(B(c.local(2,"::temp1"))))	goto 11	yield 9
+11			write(c.local(2,"::temp1"),(I(c.local(0,"Choice")) == 1));		goto 12
+12			if(!(B(c.local(2,"::temp1"))))	goto 16	yield 13
+16			write(c.local(2,"::temp1"),(I(c.local(0,"Choice")) == 2));		goto 17
+17			if(!(B(c.local(2,"::temp1"))))	goto 24	yield 18
+24			write(c.local(2,"::temp1"),(I(c.local(0,"Choice")) == 3));		goto 25
+25			if(!(B(c.local(2,"::temp1"))))	yield 29	yield 26

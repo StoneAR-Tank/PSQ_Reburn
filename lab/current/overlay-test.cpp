@@ -93,7 +93,7 @@ struct PaintPass40{
     Value storageInt18(const char* key,int fallback){return db.contains(key)?db.at(key):Color(fallback);}
     enum class Hole{none,reject,wrongType};Hole lookup=Hole::none;
     bool repair=true; int differences=0; template<class... T>Value reader(T...){return Color(differences);} int newPlayerSlot=-1; psq::tattoo::SlotAudit body; std::map<int,int> slotClaims;
-    String activeNodes;bool missingPlayerNode=false;int limit=6;int claim=0;bool explicitTx=false,model=true;
+    String activeNodes;bool missingPlayerNode=false;int limit=6;int claim=0;bool explicitTx=false,model=true,takeover=false;
     std::map<String,Value> db;
     std::map<std::tuple<bool,String,int>,Value> nio;
     std::map<String,String> material;
@@ -106,6 +106,7 @@ struct PaintPass40{
         assert(key==9&&index==0);return Text(material[node]);
     }
     Value global(const char*,const char*,int,String,int slot){
+        if(takeover)nio[{true,std::format("Body [Ovl{}]",slot),9}]=Text("Player/late.dds");
         if(lookup==Hole::reject)throw Job::DispatchRejected{};
         return {"",slotClaims.contains(slot)?slotClaims.at(slot):claim,lookup!=Hole::wrongType};
     }
@@ -198,7 +199,7 @@ void repairTests(){
 }
 int main(){fixedNames();repairTests();
     assert(!psq::tattoo::availableTexture("/DATA/textures/psq/blank.dds", ""));
-    assert(psq::tattoo::availableTexture("Data/textures/Other/Blank.dds", ""));
+    assert(!psq::tattoo::availableTexture("Data/textures/Other/Blank.dds", ""));
     using namespace psq::tattoo;
     static_assert(sameTexture("TeXtUrEs/PSQ/Ink.dds","psq\\ink.dds"));
     static_assert(!sameTexture("textures/foreign/ink.dds","psq/ink.dds"));
@@ -250,8 +251,8 @@ int main(){fixedNames();repairTests();
     std::istringstream ini("[Other]\nsDefaultTexture=wrong.dds\n[Overlays/Data]\nsDefaultTexture=textures/custom/blank_skin.dds ; provider default\n");
     auto blank=readBlank(ini);
     assert(availableTexture("custom/blank_skin.dds",blank));
-    assert(availableTexture("foreign/default.dds",blank));
-    assert(availableTexture("foreign/default.dds",blank));
+    assert(!availableTexture("foreign/default.dds",blank));
+    assert(!availableTexture("foreign/transparent.dds",blank));
     assert(!availableTexture("foreign/ink.dds",blank));
     assert(opacity(true,0)==.15f && opacity(false,0)==1.f);
     PaintPass40 fresh;Job actor;String label,saved,seen;
@@ -260,15 +261,15 @@ int main(){fixedNames();repairTests();
     fresh.material.clear();fresh.limit=4;
     Overlay builtin{{actor,fresh},"Body [Ovl5]","PSQ_BuiltinBody",true};
     assert(builtin.drawBuiltin(true,"PSQ/body.dds",0,1,"Body",5).await_resume()==1);
-    assert(builtin.node=="Body [Ovl0]" && fresh.db["PSQ_BuiltinBody_Node"].str==builtin.node);
+    assert(builtin.node=="Body [Ovl3]" && fresh.db["PSQ_BuiltinBody_Node"].str==builtin.node);
     builtin.node="Body [Ovl5]";
     assert(builtin.drawBuiltin(false,"PSQ/body.dds",0,1,"Body",5).await_resume()==1);
     fresh.limit=6;fresh.material["Body [Ovl5]"]="foreign.dds";
-    assert(builtin.drawBuiltin(true,"PSQ/body.dds",0,1,"Body",5).await_resume()==1 && builtin.node=="Body [Ovl0]");
+    assert(builtin.drawBuiltin(true,"PSQ/body.dds",0,1,"Body",5).await_resume()==1 && builtin.node=="Body [Ovl4]");
     std::istringstream bom("\xEF\xBB\xBF[Overlays/Data]\r\nsDefaultTexture=textures/custom/skin_blank.dds\r\n");
     assert(readBlank(bom)=="custom/skin_blank.dds");
     assert(!availableTexture("Textures/psq/DEFAULT.dds","PSQ/DEFAULT.dds"));
-    for(const auto placeholder:{"","Custom/blank.dds","Preset/default.dds","Overlay/transparent.dds","Custom/empty.dds"}){
+    for(const auto placeholder:{"","textures/actors/character/overlays/default.dds","actors/character/slavetats/blank.dds",R"(Data\\textures\\actors\\character\\overlays\\default.dds)"}){
         PaintPass40 high;high.limit=24;Job actor;actor.diagnostics=false;
         for(int i=0;i<24;++i){
             auto n=std::format("Body [Ovl{}]",i);
@@ -277,8 +278,8 @@ int main(){fixedNames();repairTests();
             if(i<4)high.slotClaims[i]=5;
         }
         String node,saved,seen;
-        assert(PlayerSlot(actor,high,true,false,true,node,saved,seen).await_resume()==1 && node=="Body [Ovl4]");
-        assert(high.body.limit==24 && high.body.counts[1]==1 && high.body.counts[2]==1 && high.body.counts[4]==2);
+        assert(PlayerSlot(actor,high,true,false,true,node,saved,seen).await_resume()==1 && node=="Body [Ovl23]");
+        assert(high.body.limit==24 && high.writes.empty());
     }
     for(int limit:{4,24}){
         PaintPass40 full;Job actor;actor.diagnostics=false;full.limit=limit;full.explicitTx=true;
@@ -286,21 +287,50 @@ int main(){fixedNames();repairTests();
         for(int repeat=0;repeat<2;++repeat){
             assert(!PlayerSlot(actor,full,true,false,true,node,saved,seen).await_resume());
             assert(full.body.limit==limit && full.body.counts[3]==limit);
-            assert(full.body.sample==(limit==4?1:4) && full.body.alpha=="0.000");
+            assert(full.body.sample==limit-1 && full.body.alpha=="0.000");
             assert(newFailure(last,full.body.summary())==(repeat==0));
         }
         full.explicitTx=false;full.model=false;
         assert(!PlayerSlot(actor,full,true,false,true,node,saved,seen).await_resume());
         assert(full.body.counts[0]==limit && newFailure(last,full.body.summary()));
     }
+    for(int safe=-1;safe<24;safe++){
+        PaintPass40 p;p.limit=24;
+        for(int i=0;i<24;i++){
+            if(i==safe)continue;
+            auto n=std::format("Body [Ovl{}]",i);
+            if(i%3==0)p.nio[{true,n,9}]=Text("Player/default.dds");
+            if(i%3==1)p.material[n]="Player/blank.dds";
+            if(i%3==2)p.slotClaims[i]=1;
+        }
+        String label,saved,seen;
+        assert(PlayerSlot(actor,p,true,false,true,label,saved,seen).await_resume()==(safe>=0));
+        if(safe>=0)assert(label==std::format("Body [Ovl{}]",safe));
+        assert(p.writes.empty());
+    }
     PaintPass40 late;Overlay tested{{actor,late},"Body [Ovl4]","PSQ_PlayerTattoo",true};
     String empty;auto ink=Text("PSQ/ink.dds");
     assert(tested.freeSlot("Body",4).await_resume());
     late.slotClaims[4]=10;late.material[tested.node]="preset/blank.dds";
     assert(tested.update(attributes[0],ink,&empty,false,"Body",4).await_resume()==-1 && late.writes.empty());
-    late.slotClaims.clear();late.explicitTx=true;
+    late.slotClaims.clear();
+    assert(tested.update(attributes[0],ink,&empty,false,"Body",4).await_resume()==-1 && late.writes.empty());
+    late.material.clear();late.explicitTx=true;
     assert(tested.update(attributes[0],ink,&empty,false,"Body",4).await_resume()==-1 && late.writes.empty());
     late.explicitTx=false;
+    late.takeover=true;
+    assert(tested.update(attributes[0],ink,&empty,false,"Body",4).await_resume()==-1 && late.writes.empty());
+    assert(tested.read(attributes[0]).str=="Player/late.dds");
+    tested.setInt(tested.prefix+"_Active",1);
+    assert(tested.release(false).await_resume()==0 && late.writes.empty());
+    assert(!tested.getInt(tested.prefix+"_Active").num && tested.read(attributes[0]).str=="Player/late.dds");
+    late.takeover=false;late.nio.clear();
+    MountRetry retry;
+    assert(retry.delay(true,true)==250 && retry.delay(false,true)==0);
+    assert(retry.fire(0) && retry.delay(false,true)==500);
+    assert(retry.fire(0) && retry.delay(false,true)==1000);
+    assert(retry.fire(0) && retry.delay(false,true)==0);
+    retry.cancel();assert(!retry.fire(0));
     assert(tested.update(attributes[0],ink,&empty,false,"Body",4).await_resume()==1);
     std::puts("PASS: high-slot allocation, explicit blanks, BOM, foreign ownership, effective limits, failure deduplication.");
     std::puts("PASS: slot guards, optional reservation, journal recovery, legacy zero male/slot, covered body, interrupted restore, foreign owner, builtin table migration.");

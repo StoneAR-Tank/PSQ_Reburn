@@ -1,0 +1,304 @@
+ScriptName PlayerSuccubusQuestScript extends Quest
+Actor[] EmptyActorArray
+Float[] EmptyFloatArray
+Int[] EmptyIntArray
+Int FastModeCallbackGeneration
+Int FastModeSceneSerial
+Int FishCount
+Int PPlusCallbacksPending
+Float[] PPlusDrainTimes
+Int[] PPlusOrgasmCounts
+Actor[] PPlusSceneActors
+Bool PPlusSceneClosed
+Bool PPlusSettlementBusy
+Int PPlusThreadID
+Bool PSQOStimEnding
+Int PSQOStimOwner
+Int PSQOStimThread
+String PSQOStimToken
+Int PSQSexSceneEpoch
+Bool Property FastMode Auto
+Spell Property PSQLureCastSpell Auto
+Message Property PSQLureMSGBox Auto
+GlobalVariable Property PlayerIsSuccubus Auto
+Actor Property PlayerRef Auto
+Float Property SexTimer Auto
+Bool Property UninstallCleanupBusy Auto
+Bool Property UninstallPrepared Auto
+Function BeginDeferredDrain(actor Target, Int TID)
+EndFunction
+Function CleanupRetiredFastModeKeys()
+EndFunction
+Function ClearClosedTarget044(Actor target, Int tid, Int epoch, Int gen)
+EndFunction
+Actor[] Function CopyRoster044(Actor[] actors)
+EndFunction
+Bool Function FastModeTargetsExhausted(actor[] Actors, Int TID)
+EndFunction
+Function Fishery()
+EndFunction
+Function FlushDeferredDrain(actor Target, Int TID)
+EndFunction
+Int Function GetActorArousal(actor Target)
+EndFunction
+String Function GetFastModeCallbackKey(Int TID, Int Generation, Int Epoch)
+EndFunction
+Int Function GetSceneFramework()
+EndFunction
+Bool Function OStimSceneCurrent(Int Owner, Int Epoch, String Token)
+EndFunction
+Function ReadRoster044(Int tid, Int epoch, Int gen)
+EndFunction
+Function ResetFastModeEndState(Bool NewScene)
+EndFunction
+Int Function RosterCount044(Int tid, Actor target)
+EndFunction
+Bool Function SameRoster044(Actor[] people)
+EndFunction
+Bool Function SceneMatches044(Int tid, Int epoch, Int generation)
+EndFunction
+Function SetEnergy(actor Victim)
+EndFunction
+Function SettlePPlusOrgasm(Actor Source, Int TID, Actor[] actors, Int Count, Float SceneTime, Bool RealPenis, Int ContactMask, Bool PlayerIsVictim, Bool PlayerIsAggressor)
+EndFunction
+Function BeginPPlusScene(Actor[] actors, Int TID, Bool NewScene = True)
+  If TID < 0 || !actors || actors.Find(PlayerRef) < 0
+    Return
+  EndIf
+  Int epoch = PSQSexSceneEpoch
+  Int generation = FastModeCallbackGeneration
+  If !NewScene
+    Self.SignalRoster044(TID)
+    Return
+  EndIf
+  actors = Self.CopyRoster044(actors)
+  If NewScene
+    generation += 1
+    PPlusSceneClosed = True
+    PPlusThreadID = -1
+  EndIf
+  Self.ResetFastModeEndState(NewScene)
+  Int size = actors.Length
+  Float[] times = Utility.CreateFloatArray(size, 0.0)
+  Int[] counts = Utility.CreateIntArray(size, 0)
+  If epoch != PSQSexSceneEpoch || generation != FastModeCallbackGeneration
+    Return
+  EndIf
+  If NewScene
+    PPlusSettlementBusy = False
+    PPlusCallbacksPending = 0
+  EndIf
+  PPlusSceneActors = actors
+  PPlusDrainTimes = times
+  PPlusOrgasmCounts = counts
+  PPlusThreadID = TID
+  PSQSceneQueue.Open(TID,epoch,generation)
+  PPlusSceneClosed = False
+  Self.RegisterForModEvent("ostim_thread_scenechanged","PSQActorChange044")
+EndFunction
+Function ResetPSQSexSceneState()
+EndFunction
+Function FinishScene044(Int tid, Int epoch, Int generation, String key)
+EndFunction
+Bool Function SyncRoster044(Actor[] raw, Int tid, Int epoch, Int gen, Float now, Bool membershipEvent)
+EndFunction
+Bool Function NeedsReceipt044(Actor source, Int count, Int ticket)
+EndFunction
+
+Function SignalRoster044(Int tid)
+  Int epoch = PSQSexSceneEpoch
+  Int gen = FastModeCallbackGeneration
+  Int handle = PSQSceneQueue.Current(tid,epoch,gen)
+  If handle && !PPlusSceneClosed
+    PSQSceneQueue.Roster(handle)
+    Self.DrainReceipts044(tid,epoch,gen,handle)
+  EndIf
+EndFunction
+
+Function DrainAfterAudit044(Int tid,Int epoch,Int gen,Int handle)
+  If PSQSceneQueue.Busy(handle)
+    Self.DrainReceipts044(tid,epoch,gen,handle)
+  EndIf
+EndFunction
+
+Function PumpRoster044(Int tid, Int epoch, Int gen, String key)
+  Int handle = PSQSceneQueue.Current(tid,epoch,gen)
+  If handle
+    Self.DrainReceipts044(tid,epoch,gen,handle)
+  EndIf
+EndFunction
+
+Function DrainReceipts044(Int tid, Int epoch, Int gen, Int handle)
+EndFunction
+
+Function PayReceipt044(Actor source, Int tid, Int epoch, Int gen, Int count, Int flags, Float elapsed)
+EndFunction
+
+Function PSQOStimStart(String EventName, String Args, Float ThreadID, Form Sender)
+  If Self.GetSceneFramework() != 2 || UninstallPrepared || UninstallCleanupBusy || PlayerIsSuccubus.GetValueInt() != 1
+    Return 
+  EndIf
+  Int Thread = ThreadID as Int
+  Actor[] People = psqostimbridge.Participants(Thread)
+  If !People || People.find(PlayerRef, 0) < 0
+    Return 
+  EndIf
+  If PSQOStimOwner > 0
+    If PSQOStimEnding
+      If Thread != PSQOStimThread || !psqostimbridge.Owns(Thread, PSQOStimToken)
+        StorageUtil.SetIntValue(Self, "PSQ_RecheckOStim044", 1)
+      EndIf
+      Return
+    EndIf
+    If psqostimbridge.Owns(PSQOStimThread, PSQOStimToken)
+      Return 
+    EndIf
+    If PPlusThreadID == PSQOStimOwner && !PPlusSceneClosed && (PPlusCallbacksPending > 0 || PPlusSettlementBusy || PSQSceneQueue.Busy(PSQSceneQueue.Current(PSQOStimOwner,PSQSexSceneEpoch,FastModeCallbackGeneration)))
+      Int previous = PSQOStimOwner
+      Int priorEpoch = PSQSexSceneEpoch
+      Int priorGen = FastModeCallbackGeneration
+      PSQOStimEnding = True
+      StorageUtil.SetIntValue(Self, "PSQ_RecheckOStim044", 1)
+      String priorKey = Self.GetFastModeCallbackKey(previous, priorGen, priorEpoch)
+      StorageUtil.SetIntValue(Self, priorKey + "_end", 1)
+      Self.FinishScene044(previous, priorEpoch, priorGen, priorKey)
+      Return
+    EndIf
+    Self.ResetPSQSexSceneState()
+  EndIf
+  Int Epoch = PSQSexSceneEpoch
+  Int Owner = 1000000 + FastModeSceneSerial % 1000000
+  String Token = "b2:" + ((Epoch as String + ":") + Owner as String) + ":" + Utility.GetCurrentRealTime() as String
+  PSQOStimOwner = Owner
+  PSQOStimThread = Thread
+  PSQOStimToken = Token
+  PSQOStimEnding = False
+  psqostimbridge.Stamp(Thread, Token)
+  If Owner != PSQOStimOwner || Token != PSQOStimToken || Epoch != PSQSexSceneEpoch
+    Return
+  EndIf
+  Self.BeginPPlusScene(People, Owner, True)
+  If Owner != PSQOStimOwner || Token != PSQOStimToken || Epoch != PSQSexSceneEpoch
+    Return
+  EndIf
+  If PSQOStimEnding
+    Int gen = FastModeCallbackGeneration
+    String key = Self.GetFastModeCallbackKey(Owner, gen, Epoch)
+    StorageUtil.SetIntValue(Self, key + "_end", 1)
+    Self.FinishScene044(Owner, Epoch, gen, key)
+    Return
+  EndIf
+  If !PSQOStimBridge.Owns(Thread, Token)
+    If Owner == PSQOStimOwner && Token == PSQOStimToken && Epoch == PSQSexSceneEpoch
+      Self.ResetPSQSexSceneState()
+    EndIf
+    Return
+  EndIf
+  People = PPlusSceneActors
+  SexTimer = Utility.GetCurrentRealTime()
+  Int Index = 0
+  While !PSQOStimEnding && !PPlusSceneClosed && Index < People.Length && Self.OStimSceneCurrent(Owner, Epoch, Token)
+    Actor Person = People[Index]
+    If Person != None
+      Int Arousal = Self.GetActorArousal(Person)
+      If PSQOStimEnding || PPlusSceneClosed || !Self.OStimSceneCurrent(Owner, Epoch, Token)
+        Return 
+      EndIf
+      storageutil.SetIntValue(Person as Form, "PSQ_ArousalAtBeginning", Arousal)
+      If Person != PlayerRef
+        Self.BeginDeferredDrain(Person, Owner)
+        If !PSQOStimEnding && !PPlusSceneClosed && Self.OStimSceneCurrent(Owner, Epoch, Token)
+          Self.SetEnergy(Person)
+        EndIf
+      EndIf
+    EndIf
+    Index += 1
+  EndWhile
+  If People.Length == 1 && Self.OStimSceneCurrent(Owner, Epoch, Token)
+    If PSQLureMSGBox.Show(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0) == 0 && Self.OStimSceneCurrent(Owner, Epoch, Token) && !PSQOStimEnding && psqostimbridge.Owns(Thread, Token)
+      PlayerRef.AddSpell(PSQLureCastSpell, False)
+    EndIf
+  EndIf
+EndFunction
+Function PSQOStimClimax(String EventName,String SceneName,Float ThreadID,Form Sender)
+  Self.SampleOStim044(SceneName,ThreadID as Int,Sender as Actor,0)
+EndFunction
+
+Function SampleOStim044(String SceneName, Int thread, Actor source, Int expectedHandle)
+EndFunction
+
+Function ReconcileFast044(Int tid,Int epoch,Int gen,Int handle,Bool finalCheck)
+  If !FastMode || !handle || !Self.SceneMatches044(tid,epoch,gen) || PPlusSceneClosed
+    Return
+  EndIf
+  Int ticket = PSQSceneQueue.Audit(handle,finalCheck)
+  If !ticket
+    Return
+  EndIf
+  Actor[] roster = PPlusSceneActors
+  Int thread = PSQOStimThread
+  String token = PSQOStimToken
+  If roster && PSQOStimBridge.Owns(thread,token)
+    Actor[] live = OThread.GetActors(thread)
+    String stage = OThread.GetScene(thread)
+    Int i = 0
+    While live && i < roster.Length && Self.OStimSceneCurrent(tid,epoch,token) && !PSQOStimEnding
+      Actor who = roster[i]
+      If who && live.Find(who) >= 0 && PPlusOrgasmCounts && i < PPlusOrgasmCounts.Length && PSQOStimBridge.Count(who) > PPlusOrgasmCounts[i]
+        Self.SampleOStim044(stage,thread,who,handle)
+      EndIf
+      i += 1
+    EndWhile
+  EndIf
+
+  PSQSceneQueue.Publish(ticket,-1,0.0)
+EndFunction
+
+Function PSQOStimEnd(String EventName, String Receipt, Float ThreadID, Form Sender)
+  Int thread = ThreadID as Int
+  Int owner = PSQOStimOwner
+  Int epoch = PSQSexSceneEpoch
+  String token = PSQOStimToken
+  If owner <= 0 || thread != PSQOStimThread || token == "" || Receipt == "" || PSQOStimEnding
+    Return
+  EndIf
+  If StringUtil.Find(token, "b2:", 0) == 0
+    String[] tags = OJSON.GetMetadata(Receipt)
+    If !tags || tags.Find("psq.scene." + token) < 0
+      Return
+    EndIf
+  Else
+    ; A scene begun by the earlier v0.44 build did not carry a receipt tag.
+    Actor[] people = PSQOStimBridge.EndParticipants(Receipt)
+    If !people || !PPlusSceneActors || people.Length != PPlusSceneActors.Length || PSQOStimBridge.Owns(thread, token) || PSQOStimBridge.Active(PlayerRef)
+      Return
+    EndIf
+    Int i = 0
+    While i < people.Length
+      If !people[i] || people.Find(people[i]) != i || PPlusSceneActors.Find(people[i]) < 0
+        Return
+      EndIf
+      i += 1
+    EndWhile
+  EndIf
+  If owner != PSQOStimOwner || epoch != PSQSexSceneEpoch || token != PSQOStimToken
+    Return
+  EndIf
+  Int gen = FastModeCallbackGeneration
+  Int handle = PSQSceneQueue.Current(owner,epoch,gen)
+  Self.ReconcileFast044(owner,epoch,gen,handle,True)
+  If !Self.OStimSceneCurrent(owner,epoch,token)
+    ; A start can be cancelled before its scene has published PPlusThreadID.
+    If owner != PSQOStimOwner || token != PSQOStimToken || epoch != PSQSexSceneEpoch
+      Return
+    EndIf
+  EndIf
+  PSQOStimEnding = True
+  If PPlusThreadID == owner
+    Int generation = FastModeCallbackGeneration
+    String key = Self.GetFastModeCallbackKey(owner, generation, epoch)
+    StorageUtil.SetIntValue(Self, key + "_end", 1)
+    Self.DrainAfterAudit044(owner,epoch,gen,handle)
+    Self.FinishScene044(owner, epoch, generation, key)
+  EndIf
+EndFunction

@@ -1,0 +1,15 @@
+ScriptName psqplayeraliasscript Extends ReferenceAlias
+Bool BodyMorphRefreshForce
+Float BodyMorphIgnoreNodeUntil
+Bool BodyMorphRefreshQueued
+Int BodyMorphRefreshRetries
+Bool PSQRuneRestorePending
+playersuccubusquestscript Property PSQ Auto
+Bool Function PSQOriginal_IsRaper(actor Target) Native
+Bool Function IsRaper(Actor Target)
+    if PSQ.GetSceneFramework() != 1
+        return False
+    endif
+    return Self.PSQOriginal_IsRaper(Target)
+EndFunction
+

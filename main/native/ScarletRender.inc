@@ -79,11 +79,11 @@ struct Canvas {
         tray(c,x,w,previousPrefs.has_value(),true);
     }
     std::string inkFeedback()const{
-        std::string state,nodes;int limit;
-        {std::scoped_lock guard(appearance22::jobsLock);state=appearance22::tattooStatus;nodes=appearance22::tattooNodes;limit=appearance22::bodySlotLimit;}
+        std::string state,nodes;
+        {std::scoped_lock guard(appearance22::jobsLock);state=appearance22::tattooStatus;nodes=appearance22::tattooNodes;}
         if(!external33::HasNiOverride(nullptr))state="Missing";
         if(state=="Active")return nodes.empty()?psq::paneltext::Resolve("生效中"):psq::paneltext::Format("生效中 · {}",nodes);
-        return psq::paneltext::Resolve("$PSQPanel_Ink"+state)+(state=="Full" && limit>=0?std::format(" (0/{})",limit):"");
+        return psq::paneltext::Resolve("$PSQPanel_Ink"+state)+(state=="Full" && !nodes.empty()?" · "+nodes:"");
     }
     std::string observedInk;
     const Row* gearUndo()const{

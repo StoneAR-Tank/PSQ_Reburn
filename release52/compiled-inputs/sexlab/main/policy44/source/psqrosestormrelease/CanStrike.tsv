@@ -1,0 +1,33 @@
+pc	entry	before	cpp	if_true	next
+0	normal		write(c.local(2,"::temp0"),(Form(c.local(0,"enemy"))!=nullptr));		goto 1
+1			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 2
+2			if(!(B(c.local(2,"::temp0"))))	goto 6	goto 3
+3			write(c.local(2,"::temp0"),(Form(c.local(0,"enemy")) == Form(c.local(1,"caster"))));		goto 4
+4			write(c.local(2,"::temp0"),!B(c.local(2,"::temp0")));		goto 5
+5			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 6
+6			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 7
+7			if(!(B(c.local(2,"::temp0"))))	goto 10	goto 8
+8			write(c.local(2,"::temp0"),Object<RE::Actor>(c.local(0,"enemy"))->IsHostileToActor(Object<RE::Actor>(c.local(1,"caster"))));		goto 9
+9			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 10
+10			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 11
+11			if(!(B(c.local(2,"::temp0"))))	goto 15	goto 12
+12			write(c.local(2,"::temp0"),Object<RE::Actor>(c.local(0,"enemy"))->IsDead());		goto 13
+13			write(c.local(2,"::temp0"),!B(c.local(2,"::temp0")));		goto 14
+14			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 15
+15			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 16
+16			if(!(B(c.local(2,"::temp0"))))	goto 20	goto 17
+17			write(c.local(2,"::temp0"),Object<RE::Actor>(c.local(0,"enemy"))->IsPlayerTeammate());		goto 18
+18			write(c.local(2,"::temp0"),!B(c.local(2,"::temp0")));		goto 19
+19			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 20
+20			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 21
+21			if(!(B(c.local(2,"::temp0"))))	goto 25	goto 22
+22			write(c.local(2,"::temp0"),Object<RE::Actor>(c.local(0,"enemy"))->IsInFaction(Object<RE::TESFaction>(c.field("::Followers_var"))));		goto 23
+23			write(c.local(2,"::temp0"),!B(c.local(2,"::temp0")));		goto 24
+24			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 25
+25			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 26
+26			if(!(B(c.local(2,"::temp0"))))	goto 30	goto 27
+27			write(c.local(2,"::temp0"),Object<RE::Actor>(c.local(0,"enemy"))->IsInFaction(Object<RE::TESFaction>(c.field("::Thralls_var"))));		goto 28
+28			write(c.local(2,"::temp0"),!B(c.local(2,"::temp0")));		goto 29
+29			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 30
+30			write(c.local(2,"::temp0"),B(c.local(2,"::temp0")));		goto 31
+31			if(!(B(c.local(2,"::temp0"))))	yield 35	yield 32
