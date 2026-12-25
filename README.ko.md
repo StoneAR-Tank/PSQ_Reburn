@@ -57,11 +57,11 @@
 
 | 분류 | 필수 모드 | 역할 및 안내 |
 | --- | --- | --- |
-| **게임 및 네이티브 기반** | **SKSE64** + **Address Library for SKSE Plugins** | `v0.51`에 포함된 C++ 네이티브 DLL(서큐버스 패널, 변신 처리, 독립 의상 연동) 구동에 필수. |
-| **메뉴 및 스크립트 기반** | **SkyUI** + **PapyrusUtil** | MCM 설정, 패널 스크립트 통신, 세이브 데이터 저장에 사용(제거 정리에도 PapyrusUtil 필요). |
-| **하이힐 효과음** | **Heels Sound** | 변신 부츠 및 하이힐 장비에 필요한 사운드 선행. |
-| **상호작용 프레임워크(택 1)** | **SexLab SE 1.63** / **SexLab P+ 2.19.0** / **OStim Standalone 7.5.2a**(및 호환 버전) | 핵심 흡수 상호작용을 구동합니다. FOMOD에서 **하나를 선택**하고 해당 프레임워크의 애니메이션·선행 모드를 별도 설치하세요. |
-| **흥분도 시스템** | **SLO Aroused NG** 또는 **OSL Aroused**(및 선행) | 흥분도 흡수 보너스, 욕망의 독 등 욕망 관련 기능 사용 시 필수. |
+| **게임 및 네이티브 기반** | **[SKSE64](https://skse.silverlock.org/)** + **[Address Library for SKSE Plugins](https://www.nexusmods.com/skyrimspecialedition/mods/32444)** | `v0.51`에 포함된 C++ 네이티브 DLL(서큐버스 패널, 변신 처리, 독립 의상 연동) 구동에 필수. |
+| **메뉴 및 스크립트 기반** | **[SkyUI](https://www.nexusmods.com/skyrimspecialedition/mods/12604)** + **[PapyrusUtil](https://www.nexusmods.com/skyrimspecialedition/mods/13048)** | MCM 설정, 패널 스크립트 통신, 세이브 데이터 저장에 사용(제거 정리에도 PapyrusUtil 필요). |
+| **하이힐 효과음** | **[Heels Sound](https://www.nexusmods.com/skyrimspecialedition/mods/62502)** | 변신 부츠 및 하이힐 장비에 필요한 사운드 선행. |
+| **상호작용 프레임워크(택 1)** | **[SexLab SE 1.63](https://www.loverslab.com/topic/91861-sexlab-framework-se/)** / **[SexLab P+ 2.19.0](https://www.loverslab.com/files/file/25318-sexlab-p/)** / **[OStim Standalone 7.5.2a](https://www.nexusmods.com/skyrimspecialedition/mods/98163)**(및 호환 버전) | 핵심 흡수 상호작용을 구동합니다. FOMOD에서 **하나를 선택**하고 해당 프레임워크의 애니메이션·선행 모드를 별도 설치하세요. |
+| **흥분도 시스템** | **[SLO Aroused NG](https://www.nexusmods.com/skyrimspecialedition/mods/151502)** 또는 **[OSL Aroused](https://www.nexusmods.com/skyrimspecialedition/mods/65454)**(및 선행) | 흥분도 흡수 보너스, 욕망의 독 등 욕망 관련 기능 사용 시 필수. |
 
 ### 선택 확장 및 연동 (필요에 따라 설치)
 
@@ -69,19 +69,19 @@
 
 | 분류 | 대응 모드 | 상세 안내 및 설정 요점 |
 | --- | --- | --- |
-| **체형, 뼈대 및 물리** | **RaceMenu**, **CBBE 3BA**(또는 **UBE**), **XPMSSE**, **BodySlide**, **CBPC / FSMP** | 변신 의상, 문신 오버레이, 물리 흔들림의 기반 환경. **UBE** 사용 시 UBE 본체와 대응 스킨/프리셋을 설치하고 FOMOD에서 UBE 의상 옵션을 선택하세요. |
-| **애니메이션 및 비헤이비어** | **Open Animation Replacer(OAR)**, **Nemesis / Pandora** | 변신 및 프레임워크 동작에 필요. 일부 독립 애니메이션(키스 팩 등)은 별도 설치 후 비헤이비어를 생성해야 합니다. |
-| **형태별 체형·스킨 전환** | **Body Change NG 1.3.8**(및 선행) | 일반/변신 형태별로 체형 프리셋과 스킨을 따로 지정합니다. PSQ에 `1.3.8.1 / API4` 호환 파일이 포함되므로 본체를 별도 설치하고 PSQ가 덮어쓰도록 하세요. 일치하는 RaceMenu·Address Library·`iBodyMorphMode = 0`, BodySlide에서 `Zeroed Sliders` + **Build Morphs**가 필요합니다. |
-| **변신 헤어 및 눈 외형** | **BDOR Hairstyles**, **Tullius Eyes** | 변신 헤어 전환과 하트 눈 머티리얼을 제공합니다(플레이어 변신·권속 눈 공용, 권속 눈은 Papyrus Extender도 필요). |
-| **날개 및 뿔 확장** | **Animated Wings Ultimate(AWU)**, **Pei Style Horns**(`DPstylehorn.esp`) | AWU는 80종 이상의 움직이는 날개를, Pei Style Horns는 추가 악마 뿔(완전/부러진 뿔) 옵션을 제공합니다. |
-| **비행** | **Wingflight** 또는 **OSYRN**(및 선행) | 별도 설치 후 자체 메뉴·조작키를 사용합니다. MO2 왼쪽 목록에서 **PSQ Reburn 아래**에 배치해 `Wingflight.dll`이 PSQ 호환 브리지를 덮어쓰도록 하세요. |
-| **후타나리 외형** | **SOS - TRX - Futanari Addon**(및 선행) | 여성 캐릭터 전용(미설치 시 비활성화). UBE 캐릭터는 UBE 자체 신체 부착물을 사용합니다. |
-| **마법 이펙트 호환** | **Mysticism 2.4.2**, **Strange Runes 3.7.3** | 필요에 따라 설치하고 FOMOD 호환 패치를 선택하면 원소 이펙트와 룬 연출이 적용됩니다(일부 이펙트도 대응 Address Library 필요). |
-| **감지 및 UI 보조** | **powerofthree's Papyrus Extender**, **UIExtensions** | Papyrus Extender는 「에너지 감지」와 「권속 눈」에 필수. UIExtensions는 구형 팝업 메뉴에서 필요합니다. |
-| **Apropos 2 손상 복구** | **Apropos 2**(원본 / Patch 1.0023) | SexLab / P+ 전용. 설치 버전에 맞춰 FOMOD에서 **택 1**. `Patch 1.0023` 사용 시 손상 복구와 함께 손상 체형 변형도 초기화됩니다. |
-| **TDF 연동** | **TDF Enhanced Prostitution** | SexLab / P+ 전용. TDF 설치 시 FOMOD 호환 컴포넌트로 백그라운드 스캔을 최적화할 수 있습니다. |
-| **팽창 및 임신 연동** | **FHU(Fill Her Up)**, **SLIF**, **Fertility Mode Reloaded** | FHU는 저장량 PSQ 이전과 자동/단축키 소화를 지원. SLIF는 복부 변형 통합, Fertility Mode는 공개 상태 읽기 전용 연동을 지원합니다. |
-| **기타 생태계 호환** | **SLSO**, **EFF / NFF**, **iNeed**, **Mannaz**, **GT Softbody**, **Alternate Start(LAL)** | Mannaz는 종족 특성 흡수를 지원. GT Softbody는 59/60번 슬롯 보조 장비를 보호. LAL은 커스터마이징·초기 감방 구간에서 자동 소모와 변신을 보류합니다. |
+| **체형, 뼈대 및 물리** | **[RaceMenu](https://www.nexusmods.com/skyrimspecialedition/mods/19080)**, **[CBBE 3BA](https://www.nexusmods.com/skyrimspecialedition/mods/30174)**(또는 **[UBE](https://www.nexusmods.com/skyrimspecialedition/mods/92989)**), **[XPMSSE](https://www.nexusmods.com/skyrimspecialedition/mods/1988)**, **[BodySlide](https://www.nexusmods.com/skyrimspecialedition/mods/201)**, **[CBPC](https://www.nexusmods.com/skyrimspecialedition/mods/21224)** / **[FSMP](https://www.nexusmods.com/skyrimspecialedition/mods/57339)** | 변신 의상, 문신 오버레이, 물리 흔들림의 기반 환경. **UBE** 사용 시 UBE 본체와 대응 스킨/프리셋을 설치하고 FOMOD에서 UBE 의상 옵션을 선택하세요. |
+| **애니메이션 및 비헤이비어** | **[Open Animation Replacer(OAR)](https://www.nexusmods.com/skyrimspecialedition/mods/92109)**, **[Nemesis](https://www.nexusmods.com/skyrimspecialedition/mods/60033)** / **[Pandora](https://www.nexusmods.com/skyrimspecialedition/mods/133232)** | 변신 및 프레임워크 동작에 필요. 일부 독립 애니메이션(키스 팩 등)은 별도 설치 후 비헤이비어를 생성해야 합니다. |
+| **형태별 체형·스킨 전환** | **[Body Change NG 1.3.8](https://github.com/compilecraftworks/Body-Change-NG)**(및 선행) | 일반/변신 형태별로 체형 프리셋과 스킨을 따로 지정합니다. PSQ에 `1.3.8.1 / API4` 호환 파일이 포함되므로 본체를 별도 설치하고 PSQ가 덮어쓰도록 하세요. 일치하는 RaceMenu·Address Library·`iBodyMorphMode = 0`, BodySlide에서 `Zeroed Sliders` + **Build Morphs**가 필요합니다. |
+| **변신 헤어 및 눈 외형** | **[BDOR Hairstyles](https://www.patreon.com/dint999/posts/wip-bdor-hair-se-67159749)**, **[Tullius Eyes](https://gall.dcinside.com/mgallery/board/view/?id=tullius&no=454007)** | 변신 헤어 전환과 하트 눈 머티리얼을 제공합니다(플레이어 변신·권속 눈 공용, 권속 눈은 Papyrus Extender도 필요). |
+| **날개 및 뿔 확장** | **[Animated Wings Ultimate(AWU)](https://www.nexusmods.com/skyrimspecialedition/mods/34571)**, **[Pei Style Horns](https://www.loverslab.com/files/file/19056-daedric-peisexybono-style-horn-pack/)**(`DPstylehorn.esp`) | AWU는 80종 이상의 움직이는 날개를, Pei Style Horns는 추가 악마 뿔(완전/부러진 뿔) 옵션을 제공합니다. |
+| **비행** | **[Wingflight](https://www.nexusmods.com/skyrimspecialedition/mods/194587)** 또는 **[OSYRN](https://www.nexusmods.com/skyrimspecialedition/mods/196155)**(및 선행) | 별도 설치 후 자체 메뉴·조작키를 사용합니다. MO2 왼쪽 목록에서 **PSQ Reburn 아래**에 배치해 `Wingflight.dll`이 PSQ 호환 브리지를 덮어쓰도록 하세요. |
+| **후타나리 외형** | **[SOS - TRX - Futanari Addon](https://www.nexusmods.com/skyrimspecialedition/mods/113455)**(및 선행) | 여성 캐릭터 전용(미설치 시 비활성화). UBE 캐릭터는 UBE 자체 신체 부착물을 사용합니다. |
+| **마법 이펙트 호환** | **[Mysticism 2.4.2](https://www.nexusmods.com/skyrimspecialedition/mods/27839)**, **[Strange Runes 3.7.3](https://www.nexusmods.com/skyrimspecialedition/mods/19456)** | 필요에 따라 설치하고 FOMOD 호환 패치를 선택하면 원소 이펙트와 룬 연출이 적용됩니다(일부 이펙트도 대응 Address Library 필요). |
+| **감지 및 UI 보조** | **[powerofthree's Papyrus Extender](https://www.nexusmods.com/skyrimspecialedition/mods/22854)**, **[UIExtensions](https://www.nexusmods.com/skyrimspecialedition/mods/17561)** | Papyrus Extender는 「에너지 감지」와 「권속 눈」에 필수. UIExtensions는 구형 팝업 메뉴에서 필요합니다. |
+| **Apropos 2 손상 복구** | **[Apropos 2](https://www.loverslab.com/files/file/7289-apropos-2/)**(원본 / Patch 1.0023) | SexLab / P+ 전용. 설치 버전에 맞춰 FOMOD에서 **택 1**. `Patch 1.0023` 사용 시 손상 복구와 함께 손상 체형 변형도 초기화됩니다. |
+| **TDF 연동** | **[TDF Enhanced Prostitution](https://www.loverslab.com/files/file/19593-tdf-enhanced-prostitution/)** | SexLab / P+ 전용. TDF 설치 시 FOMOD 호환 컴포넌트로 백그라운드 스캔을 최적화할 수 있습니다. |
+| **팽창 및 임신 연동** | **[FHU(Fill Her Up)](https://www.loverslab.com/files/file/14920-fill-her-up-baka-edition/)**, **[SLIF](https://www.loverslab.com/files/file/6938-sexlab-inflation-framework-se/)**, **[Fertility Mode Reloaded](https://www.nexusmods.com/skyrimspecialedition/mods/165569)** | FHU는 저장량 PSQ 이전과 자동/단축키 소화를 지원. SLIF는 복부 변형 통합, Fertility Mode는 공개 상태 읽기 전용 연동을 지원합니다. |
+| **기타 생태계 호환** | **[SLSO](https://www.loverslab.com/files/file/5929-sexlab-separate-orgasm-se/)**, **[EFF](https://www.nexusmods.com/skyrimspecialedition/mods/7003)** / **[NFF](https://www.nexusmods.com/skyrimspecialedition/mods/55653)**, **[iNeed](https://www.nexusmods.com/skyrimspecialedition/mods/645)**, **[Mannaz](https://www.nexusmods.com/skyrimspecialedition/mods/87219)**, **[GT Softbody](https://www.nexusmods.com/skyrimspecialedition/mods/152103)**, **[Alternate Start(LAL)](https://www.nexusmods.com/skyrimspecialedition/mods/272)** | Mannaz는 종족 특성 흡수를 지원. GT Softbody는 59/60번 슬롯 보조 장비를 보호. LAL은 커스터마이징·초기 감방 구간에서 자동 소모와 변신을 보류합니다. |
 
 ---
 
@@ -105,7 +105,7 @@
 
 ## 변신 의상 다운로드
 
-PSQ 본체에는 **Hiroshi / X 서큐버스** 변신 리소스가 기본 포함되어 있습니다(별도 다운로드 불필요). 아래 외부 의상은 취향에 따라 선택 설치하면 됩니다(일부 페이지는 로그인 또는 성인 콘텐츠 표시 설정이 필요합니다).
+PSQ 본체에는 **[Hiroshi / X 서큐버스](https://arca.live/b/tullius/90058800)** 변신 리소스가 기본 포함되어 있습니다(별도 다운로드 불필요). 아래 외부 의상은 취향에 따라 선택 설치하면 됩니다(일부 페이지는 로그인 또는 성인 콘텐츠 표시 설정이 필요합니다).
 
 ### 공개 배포처가 있는 지원 의상
 
@@ -120,11 +120,11 @@ PSQ 본체에는 **Hiroshi / X 서큐버스** 변신 리소스가 기본 포함�
 
 다음 의상들도 PSQ 변신 세트로 지원됩니다.
 
-- **Dragon Princess (용의 공주)**
-- **Ageha Abyss (봉접심연)**
-- **TERA Succubus 2 (TERA 9DM)**
-- **SW Vampire (흡혈귀)**
-- **WeiLong (위룡)**
+- **[Dragon Princess (용의 공주)](https://github.com/StoneAR-Tank/PSQ_Reburn/blob/v0.53/main/native/StandaloneCatalog53.inc#L47)** · [검색](https://www.google.com/search?q=Skyrim+%22BBP_Dragon_Princess.esp%22+OR+%22Dragon+Princess%22) `BBP_Dragon_Princess.esp`
+- **[Ageha Abyss (봉접심연)](https://github.com/StoneAR-Tank/PSQ_Reburn/blob/v0.53/main/native/StandaloneCatalog53.inc#L70)** · [검색](https://www.google.com/search?q=Skyrim+%22C5Kev%27s+Ageha+Abyss+Armor.esp%22+OR+%22C5Kev+Ageha+Abyss%22) `C5Kev's Ageha Abyss Armor.esp`
+- **[TERA Succubus 2 (TERA 9DM)](https://github.com/StoneAR-Tank/PSQ_Reburn/blob/v0.53/main/native/StandaloneCatalog53.inc#L93)** · [검색](https://www.google.com/search?q=Skyrim+%22TR9DmRxSS_HR.esp%22+OR+%22TERA+%E9%AD%85%E9%AD%94+2%22) `TR9DmRxSS_HR.esp`
+- **[SW Vampire (흡혈귀)](https://github.com/StoneAR-Tank/PSQ_Reburn/blob/v0.53/main/native/StandaloneCatalog53.inc#L138)** · [검색](https://www.google.com/search?q=Skyrim+%22%28SSE%29+SW+vampire.esp%22+OR+%22SW+Vampire%22) `(SSE) SW vampire.esp`
+- **[WeiLong (위룡)](https://github.com/StoneAR-Tank/PSQ_Reburn/blob/v0.53/main/native/WeiLong.inc#L6)** · [검색](https://www.google.com/search?q=Skyrim+%22WeiLong.esp%22+OR+%22%E4%B8%BA%E9%BE%99%22) `WeiLong.esp`
 
 설치 후 PSQ MCM 호환 페이지에서 인식을 확인하고, BodySlide에서 체형 프리셋에 맞춰 **Build Morphs**를 체크해 빌드하세요.
 
@@ -150,13 +150,39 @@ PSQ 본체에는 **Hiroshi / X 서큐버스** 변신 리소스가 기본 포함�
 - **ojanen** — 원작 [PSQ PlayerSuccubusQuest for SexLab](https://www.loverslab.com/files/file/667-psq-playersuccubusquest-for-sexlab/) 제작자.
 - **기존 PSQ 중국어 번역 및 통합본 제작자·기여자** — 기반을 다져 주신 노고에 감사드립니다.
 - **零式** — 초기 PSQ 중국어 번역.
+- **[Gunslicer · Patreon](https://www.patreon.com/Gunslicer)** — PSQ 양손 주문 시전 및 파괴 마법 점프 모션 · [Destruction](https://www.patreon.com/Gunslicer/posts/destruction-74472339)
+- **[meppel](https://www.nexusmods.com/skyrimspecialedition/mods/69697)** — Immersive Lap Sitting (모션 제작 i77 & [Billyy](https://www.loverslab.com/files/file/3999-billyys-slal-animations/))
+- **[YY](https://www.nexusmods.com/skyrimspecialedition/mods/28463)** — YY Anim Replacer · Lovely Shout.
 - **[Body Change NG](https://github.com/compilecraftworks/Body-Change-NG) 제작자 및 기여자** — 형태별 체형·스킨 전환 프레임워크.
-- **TRX Futanari SOS Addon 제작자 및 기여자** — 후타나리 장비 및 텍스처 리소스.
+- **[TRX Futanari SOS Addon](https://www.nexusmods.com/skyrimspecialedition/mods/113455) 제작자 및 기여자** — 후타나리 장비 및 텍스처 리소스.
 - **모든 의상, 애니메이션, 메쉬, 텍스처, 사운드, 프레임워크 및 호환 모드 제작자** — 훌륭한 작품에 감사드립니다.
 - **[yuboge](https://github.com/yuboge) 및 [DouerGan](https://github.com/DouerGan)** — 버그 제보, 분석, 수정 제안에 깊이 감사드리며, 문제를 제보해 주신 모든 플레이어께도 감사드립니다.
 - **StoneAR-Tank** — PSQ Reburn 리워크 개발, 통합 및 배포(진화 문양은 AI 보조 디자인 적용).
 
 *각 리소스의 권리와 라이선스는 해당 원작자에게 귀속됩니다.*
+
+### 모드 및 리소스 링크
+
+선택 연동 모드도 포함되어 있습니다. 사용하는 기능에 필요한 선행 모드만 설치하세요. 일부 페이지는 로그인 또는 성인 콘텐츠 표시 설정이 필요합니다.
+
+| 분류 | 프로젝트 및 배포 페이지 |
+| --- | --- |
+| 실행 환경 | [SKSE64](https://skse.silverlock.org/) · [Address Library for SKSE Plugins](https://www.nexusmods.com/skyrimspecialedition/mods/32444) · [SkyUI](https://www.nexusmods.com/skyrimspecialedition/mods/12604) · [PapyrusUtil](https://www.nexusmods.com/skyrimspecialedition/mods/13048) · [Heels Sound](https://www.nexusmods.com/skyrimspecialedition/mods/62502) · [Mod Organizer 2](https://www.nexusmods.com/skyrimspecialedition/mods/6194) |
+| 프레임워크 | [SexLab SE](https://www.loverslab.com/files/file/20058-sexlab-se-sex-animation-framework-v166b-01182024/) · [SexLab 1.63](https://www.loverslab.com/topic/91861-sexlab-framework-se/) · [SexLab P+](https://www.loverslab.com/files/file/25318-sexlab-p/) · [SexLab P+ Docs](https://slp-community.github.io/SexLab-Wiki/slp/installation/) · [OStim Standalone](https://www.nexusmods.com/skyrimspecialedition/mods/98163) |
+| 모션 | [Open Animation Replacer](https://www.nexusmods.com/skyrimspecialedition/mods/92109) · [Behavior Data Injector](https://www.nexusmods.com/skyrimspecialedition/mods/78146) · [Nemesis](https://www.nexusmods.com/skyrimspecialedition/mods/60033) · [Pandora](https://www.nexusmods.com/skyrimspecialedition/mods/133232) · [YY Lovely Shout](https://www.nexusmods.com/skyrimspecialedition/mods/28463) · [Immersive Lap Sitting](https://www.nexusmods.com/skyrimspecialedition/mods/69697) |
+| 체형 및 피부 | [Body Change NG](https://github.com/compilecraftworks/Body-Change-NG) · [OBody NG](https://www.nexusmods.com/skyrimspecialedition/mods/77016) · [OSkin NG](https://www.nexusmods.com/skyrimspecialedition/mods/199146) · [RaceMenu](https://www.nexusmods.com/skyrimspecialedition/mods/19080) · [BodySlide](https://www.nexusmods.com/skyrimspecialedition/mods/201) · [CBBE](https://www.nexusmods.com/skyrimspecialedition/mods/198) · [CBBE 3BA](https://www.nexusmods.com/skyrimspecialedition/mods/30174) · [UBE](https://www.nexusmods.com/skyrimspecialedition/mods/92989) · [BHUNP](https://www.nexusmods.com/skyrimspecialedition/mods/31126) · [HIMBO](https://www.nexusmods.com/skyrimspecialedition/mods/46311) |
+| 뼈대 및 물리 | [XPMSSE](https://www.nexusmods.com/skyrimspecialedition/mods/1988) · [CBPC](https://www.nexusmods.com/skyrimspecialedition/mods/21224) · [FSMP](https://www.nexusmods.com/skyrimspecialedition/mods/57339) · [GT Softbody](https://www.nexusmods.com/skyrimspecialedition/mods/152103) |
+| 외형 및 종족 | [BDOR Hairstyles](https://www.patreon.com/dint999/posts/wip-bdor-hair-se-67159749) · [Tullius Eyes](https://gall.dcinside.com/mgallery/board/view/?id=tullius&no=454007) · [Pei Style Horns](https://www.loverslab.com/files/file/19056-daedric-peisexybono-style-horn-pack/) · [Daedra Seducers Redux](https://www.nexusmods.com/skyrimspecialedition/mods/117278) · [RaceCompatibility](https://www.nexusmods.com/skyrimspecialedition/mods/2853) · [Mannaz](https://www.nexusmods.com/skyrimspecialedition/mods/87219) · [SlaveTats](https://www.loverslab.com/files/file/619-slavetats/) |
+| 날개 및 비행 | [Animated Wings Ultimate](https://www.nexusmods.com/skyrimspecialedition/mods/34571) · [Animated Fairy Wings](https://www.nexusmods.com/skyrimspecialedition/mods/5942) · [Wingflight](https://www.nexusmods.com/skyrimspecialedition/mods/194587) · [OSYRN](https://www.nexusmods.com/skyrimspecialedition/mods/196155) |
+| 의상 및 외형 변경 | [X Succubus Set](https://arca.live/b/tullius/90058800) · [DX Succubus](https://www.nexusmods.com/skyrimspecialedition/mods/36642) · [Helena Succubus](https://rektas.wixsite.com/website/post/helena-succubus) · [SucubusSister Shinano](https://www.patreon.com/u11199437/posts/free-shinano-117275572) · [TERA Succubus Armor](https://www.patreon.com/posts/tera-succubus-18130754) · [Cosplay Pack](https://www.patreon.com/Caenarvon/posts/skyrim-mod-pack-117110958) · [Outfit Gallery](https://www.nexusmods.com/skyrimspecialedition/mods/193410) |
+| 마법 및 UI | [Mysticism](https://www.nexusmods.com/skyrimspecialedition/mods/27839) · [Strange Runes](https://www.nexusmods.com/skyrimspecialedition/mods/19456) · [powerofthree's Papyrus Extender](https://www.nexusmods.com/skyrimspecialedition/mods/22854) · [UIExtensions](https://www.nexusmods.com/skyrimspecialedition/mods/17561) |
+| 흥분 및 상호작용 | [SLO Aroused NG](https://www.nexusmods.com/skyrimspecialedition/mods/151502) · [OSL Aroused](https://www.nexusmods.com/skyrimspecialedition/mods/65454) · [SLSO](https://www.loverslab.com/files/file/5929-sexlab-separate-orgasm-se/) · [TDF Enhanced Prostitution](https://www.loverslab.com/files/file/19593-tdf-enhanced-prostitution/) · [Apropos 2](https://www.loverslab.com/files/file/7289-apropos-2/) · [Apropos 2 SE](https://www.loverslab.com/topic/136768-apropos-2-for-sse/) · [Apropos patches](https://www.loverslab.com/files/file/41804-crajjjj-patches-hub/) |
+| 신체 연동 | [SOS](https://www.loverslab.com/files/file/5355-schlongs-of-skyrim-se/) · [TRX Futanari SOS Addon](https://www.nexusmods.com/skyrimspecialedition/mods/113455) · [FHU](https://www.loverslab.com/files/file/14920-fill-her-up-baka-edition/) · [SLIF](https://www.loverslab.com/files/file/6938-sexlab-inflation-framework-se/) · [Fertility Mode Reloaded](https://www.nexusmods.com/skyrimspecialedition/mods/165569) |
+| 동료 및 게임플레이 | [EFF](https://www.nexusmods.com/skyrimspecialedition/mods/7003) · [NFF](https://www.nexusmods.com/skyrimspecialedition/mods/55653) · [iNeed](https://www.nexusmods.com/skyrimspecialedition/mods/645) · [Alternate Start](https://www.nexusmods.com/skyrimspecialedition/mods/272) |
+
+아래 의상은 원본 배포처가 확인되지 않아 플러그인 파일명으로 검색합니다.
+
+[Dragon Princess](https://www.google.com/search?q=Skyrim+%22BBP_Dragon_Princess.esp%22+OR+%22Dragon+Princess%22) · [Ageha Abyss](https://www.google.com/search?q=Skyrim+%22C5Kev%27s+Ageha+Abyss+Armor.esp%22+OR+%22C5Kev+Ageha+Abyss%22) · [TERA 9DM](https://www.google.com/search?q=Skyrim+%22TR9DmRxSS_HR.esp%22+OR+%22TERA+%E9%AD%85%E9%AD%94+2%22) · [SW Vampire](https://www.google.com/search?q=Skyrim+%22%28SSE%29+SW+vampire.esp%22+OR+%22SW+Vampire%22) · [WeiLong](https://www.google.com/search?q=Skyrim+%22WeiLong.esp%22+OR+%22%E4%B8%BA%E9%BE%99%22)
 
 ---
 
