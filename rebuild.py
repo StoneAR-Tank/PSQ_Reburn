@@ -1,6 +1,6 @@
-"""Offline v0.52 release from one empty checkout. Never uses a deployed DLL, PEX,
+"""Offline v0.53 release from one empty checkout. Never uses a deployed DLL, PEX,
 co-save, user preset, a compiled old PSQ archive or a game executable as input."""
-import os,sys,shutil,subprocess as sp,hashlib,json,re
+import os,sys,shutil,subprocess as sp,hashlib,json,re,tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import compile_psc as base
@@ -31,7 +31,7 @@ def layer():
     emit(out/'dsr/replay.json',js({'source_ir_cases':count,'engine':'simulated'}))
     files={'scripts/'+f.name:f.read_bytes() for f in p.glob('*.pex')}
     assert len(files)==5
-    files[inst.flag]=b'PSQ Reburn 0.52 | DSR 1.4.1 | API 69\r\n'
+    files[inst.flag]=b'PSQ Reburn 0.53 | DSR 1.4.1 | API 69\r\n'
     modules={}
     for path,label,values in ((inst.bridge,'DSR52',files),(inst.stock,'DSR52-Mesh',overrides)):
         result=component(label,inst.manifest(values,label))
@@ -45,6 +45,13 @@ def assemble(assets,scripts,adapter):
     layout={name:load(name+'.json') for name in ('FOMOD','Complete')}
     f=layout['FOMOD']
     by_id={k:assets/name for k,name in recipe['files'].items()}
+    # The inputs remain the immutable G018 templates. Refresh these two
+    # release labels before recomputing the manifest dependency graph.
+    for name in ('00_Core/Docs/PSQ-GraphGuard/PACKAGE-MANIFEST.json','20_Options/60-UBE/Group001/PSQ-UBE服装说明.md'):
+        key=f[name]
+        data=by_id[key].read_bytes()
+        assert data.count(b'0.52')==1
+        by_id[key]=emit(out/'labels'/key,data.replace(b'0.52',b'0.53'))
     def register(key,path):
         assert path.is_file(),path
         if key in by_id:assert sha_file(by_id[key])==sha_file(path),(key,path)
@@ -73,9 +80,14 @@ def assemble(assets,scripts,adapter):
         assert file.read_bytes()[:2]==b'MZ'
         register(h,file)
     for k,p in adapter.items():register(f[k],p)
-    for script in ('audio.py','masks.py'):run(sys.executable,'-B',script,cwd=root/'aura51')
+    run(sys.executable,'-B','masks.py',cwd=root/'aura51')
     data=root/'aura51/Data'
     masks=load('aura51/files.json')
+    for k,h in masks.items():
+        if k.endswith('.wav'):
+            supplied=assets/'atelier'/k
+            assert sha_file(supplied)==h
+            emit(data/k,supplied.read_bytes())
     assert len(masks)==85 and sum(k.startswith('textures/') for k in masks)==77
     verify(data,masks)
     for k,h in masks.items():
@@ -106,9 +118,14 @@ def assemble(assets,scripts,adapter):
     return {n:{k:by_id[h] for k,h in mapping.items()} for n,mapping in layout.items()}
 
 
-def pack(name,files,expected):
-    target=longpath(out/'stage'/name)
-    target.mkdir(parents=True)
+def pack(name,files,expected,readback_root):
+    # On volumes without hardlink support the stage alone may exceed 9 GiB.
+    # Discard this private temporary tree before extracting the archive.
+    with tempfile.TemporaryDirectory(prefix='stage-'+name+'-',dir=out) as directory:
+        file=compress(name,files,expected,longpath(Path(directory)))
+    return extract(name,file,expected,readback_root)
+
+def compress(name,files,expected,target):
     # Keep duplicates adjacent in the solid block. Original names are
     # restored in the archive header only. Never write through a hardlink.
     groups={};dirs={}
@@ -132,17 +149,21 @@ def pack(name,files,expected):
             except OSError:shutil.copyfile(p,d)
             pairs.extend([label,k])
     names=emit(out/(name+'.paths'),('\n'.join(pairs)+'\n').encode('utf8'))
-    file=out/('PSQ-Reburn-v0.52-'+name+'.7z')
+    file=out/('PSQ-Reburn-v0.53-'+name+'.7z')
     assert not file.exists()
     z=os.environ['SEVENZIP']
     print('Packing',file.name,flush=True)
     run(z,'a','-t7z','-mx=5','-md=96m','-ms=1g','-mmt=2','-bso0',file,'.',cwd=target)
     run(z,'rn','-scsUTF-8','-bso0',file,'@'+str(names))
+    return file
+
+def extract(name,file,expected,readback_root):
+    z=os.environ['SEVENZIP']
     details=sp.check_output([z,'l','-slt','-ba','-sccUTF-8',file]).decode('utf8')
     entries=[line[7:].replace('\\','/') for line in details.splitlines() if line.startswith('Path = ')]
     assert len(entries)==len(expected) and set(entries)==set(expected)
     run(z,'t','-bso0',file)
-    sub=longpath(out/'readback'/name)
+    sub=longpath(readback_root/name)
     sub.mkdir(parents=True)
     run(z,'x','-o'+str(sub),'-bso0',file)
     got={p.relative_to(sub).as_posix():p for p in sub.rglob('*') if p.is_file()}
@@ -159,7 +180,7 @@ def build():
     os.environ['PSQ_COMMONLIB52']=str(lib)
     # MSVC stores the call site of source_location in optimized DLLs too.
     # Map the release tree and SDKs at compile time. Never rewrite a DLL.
-    paths={root:'PSQ',deps:'Deps',Path(os.environ['COMMONLIB_ROOT']).resolve():'SDK',
+    paths={Path(os.environ['PSQ_MSVC']).resolve():'MSVC',root:'PSQ',deps:'Deps',Path(os.environ['COMMONLIB_ROOT']).resolve():'SDK',
            Path(os.environ['OSTIM_ROOT']).resolve():'OStimSDK'}
     maps=['/pathmap:'+str(p)+'='+paths[p] for p in sorted(paths,key=lambda p:-len(str(p)))]
     os.environ['CL']=sp.list2cmdline(['/experimental:deterministic',*maps])
@@ -170,25 +191,34 @@ def build():
     run('cmd','/d','/c','dsr52\\check.cmd',out/'unit')
     adapter=layer()
     run(sys.executable,'-B','native.py')
-    run('cmd','/d','/c','extra.cmd')
-    return finish(assemble(assets,scripts,adapter))
+    run(sys.executable,'-B','extra.py')
+    from atelier.artwork import build as build_art
+    art=build_art(assets,out/'atelier')
+    return finish(assemble(assets,scripts,adapter),art)
 
-def finish(sets):
+def finish(sets,art):
+    from release52 import compose
+    from release_audit import delivery
     specs={name:{k:sha_file(p) for k,p in rows.items()} for name,rows in sets.items()}
     original=audit(specs['FOMOD'],specs['Complete'],sets['FOMOD'],{})
     assert all(v==[800,0,5,0] for v in original.values())
-    tests=check(sets,specs)
-    for name in sets:emit(out/(name+'-v052.files.json'),js(specs[name]))
+    dsr=load(out/'dsr/contracts.json')
+    check_pex(sets,load('contracts.json')|load(out/'g018/contracts.json'),dsr)
+    baseline=check(sets,specs)
+    sets=compose(sets,out,art)
+    specs={name:{k:sha_file(p) for k,p in rows.items()} for name,rows in sets.items()}
+    tests=delivery(sets,specs,dsr)
+    for name in sets:emit(out/(name+'-v053.files.json'),js(specs[name]))
     readback={};archives={}
-    with ThreadPoolExecutor(2) as workers:
-        work={name:workers.submit(pack,name,files,specs[name]) for name,files in sets.items()}
-        for name,job in work.items():
-            readback[name],archives[name]=job.result()
-    check_pex(readback,load('contracts.json')|load(out/'g018/contracts.json'),load(out/'dsr/contracts.json'))
-    assert check(readback,specs)==tests
-    proof={'release':'0.52','offline':True,'prior_contracts':original,'delivery':tests,
+    with tempfile.TemporaryDirectory(prefix='readback-',dir=out) as directory:
+        with ThreadPoolExecutor(2) as workers:
+            work={name:workers.submit(pack,name,files,specs[name],Path(directory)) for name,files in sets.items()}
+            for name,job in work.items():
+                readback[name],archives[name]=job.result()
+        assert delivery(readback,specs,dsr)==tests
+    proof={'release':'0.53','offline':True,'prior_contracts':original,'baseline':baseline,'delivery':tests,
             'dsr':load(out/'dsr/contracts.json'),'replays':load(out/'dsr/replay.json'),'plugin':load(out/'DSR-plugin.json'),'stock':load(out/'DSR-stock.json'),'archives':archives}
-    emit(out/'report-v052.json',js(proof))
-    emit(out/'SHA256SUMS-v052.txt',''.join(d['sha256']+'  '+d['file']+'\n' for d in archives.values()).encode())
-    print('0.52 PASS',tests,flush=True)
+    emit(out/'report-v053.json',js(proof))
+    emit(out/'SHA256SUMS-v053.txt',''.join(d['sha256']+'  '+d['file']+'\n' for d in archives.values()).encode())
+    print('0.53 PASS',tests,flush=True)
 if __name__=='__main__':build()

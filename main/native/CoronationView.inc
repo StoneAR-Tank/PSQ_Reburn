@@ -22,7 +22,8 @@ static bool dynamicCover{};
 static std::array<RE::BGSSoundDescriptorForm*,std::size(rc::cues)> sounds{};
 static Ref<RE::NiTexture> white,transfer;
 static Ref<Node> reference;
-static bool ready{},returnReady{};
+static bool ready{},returnReady{},privateTree{};
+#include "atelier/MeshRead.inc"
 static double ms(Clock::time_point t){return std::chrono::duration<double,std::milli>(Clock::now()-t).count();}
 static bool field(const ScriptObject& o,const char* name){
     auto* f=o?AutoField(o,name):nullptr;return f&&f->IsBool()&&f->GetBool();
@@ -60,7 +61,7 @@ static unsigned readAhead(const char* relative,unsigned blocks) noexcept {
         return done;
     }catch(...){return 0;}
 }
-// Cache the read-only template. Clone only at the start of a valid, manual, third-person entry.
+// Keep one exclusive, detached performance tree. Only the original fallback is cloned.
 static void warm() try {
     if(!installed||ready)return;
     if(!external33::HasResource("Data/meshes/PSQ/FX/Coronation/Rosette.nif")||
@@ -73,8 +74,14 @@ static void warm() try {
     RE::BSShaderManager::GetTexture(porcelain,true,white,false);
     if(external33::HasResource("Data/textures/PSQ/Coronation/Afterglow.dds"))
         RE::BSShaderManager::GetTexture("textures\\PSQ\\Coronation\\Afterglow.dds",true,transfer,false);
-    SKSE::log::info("{} director=v0.5 projection={} duration=6200 return=2550 wardrobe=tide-v2",trace,bool(transfer));
-    if(!white||RE::BSModelDB::Demand(filename,reference,{})!=RE::BSResource::ErrorCode::kNone||!reference){
+    SKSE::log::info("{} director=Atelier-52.6 projection={} duration=6200 return=2500 wardrobe=live-worn",trace,bool(transfer));
+    // A single referenced, unparented graph is reserved for the player's cast.
+    // No magic effect, NPC armor or other PSQ version requests this path.
+    privateTree=white&&external33::HasResource("Data/meshes/PSQ/FX/Coronation/Atelier52.nif")&&
+        RE::BSModelDB::Demand("PSQ\\FX\\Coronation\\Atelier52.nif",reference,{})==RE::BSResource::ErrorCode::kNone&&
+        reference&&reference->GetObjectByName(Name("PSQ_AtelierStage"));
+    if(privateTree)SKSE::log::info("{} private drawing graph=Atelier52",trace);
+    if(!white||(!privateTree&&RE::BSModelDB::Demand(filename,reference,{})!=RE::BSResource::ErrorCode::kNone)||!reference){
         SKSE::log::warn("{} missing white texture or NIF, using short entry",trace);return;
     }
     ready=true;
@@ -143,9 +150,12 @@ static void move(AV* shape,const rc::Draw& x){
     r[1][0]=x.x.y;r[1][1]=x.y.y;r[1][2]=x.z.y;
     r[2][0]=x.x.z;r[2][1]=x.y.z;r[2][2]=x.z.z;
 }
+#include "atelier/Canvas.inc"
+static bool sensitive(Geo*,Property*);
 #include "Aura51.inc"
 struct Rosette : rc::adapter::Fit {
     Aura51 aura;
+    Canvas52 canvas;
     Ref<Node> art;
     rc::adapter::Contacts contacts;
     struct Layer {Ref<Geo> g;const void* shader{};const void* material{};};
@@ -159,16 +169,21 @@ struct Rosette : rc::adapter::Fit {
         "NPC L UpperArm [LUar]","NPC R UpperArm [RUar]"};
     bool prepare(){
         if(!reference)return false;
-        Ref<RE::NiObject> clone(reference->Clone());
-        if(!clone||clone.get()==reference.get()||!clone->AsNode())return false;
-        art.reset(clone->AsNode());
+        if(privateTree){
+            if(reference->parent)return false;
+            art=reference;
+        }else{
+            Ref<RE::NiObject> clone(reference->Clone());
+            if(!clone||clone.get()==reference.get()||!clone->AsNode())return false;
+            art.reset(clone->AsNode());
+        }
         art->SetAppCulled(true);
         unsigned shared=0,missing=0,seal=0;
         for(unsigned i=0;i<rc::count;i++){
             Name name(rc::nodeNames[i]);auto* src=reference->GetObjectByName(name);auto* n=art->GetObjectByName(name);
             // A shared object cannot be animated in a private performance.
             // A missing petal, ray or dust layer need not disable all others.
-            if(src&&src==n)return false;
+            if(!privateTree&&src&&src==n)return false;
             if(!n){++missing;continue;}
             if(!src||!src->AsGeometry()||!n->AsGeometry())return false;
             auto* property=n->AsGeometry()->GetGeometryRuntimeData().shaderProperty.get();
@@ -176,7 +191,7 @@ struct Rosette : rc::adapter::Fit {
             n->SetAppCulled(true);
             if(!property||!property->material){++missing;continue;}
             auto& l=layers[i];l.g.reset(n->AsGeometry());
-            if(original&&original!=property&&original->material!=property->material){
+            if(privateTree||(original&&original!=property&&original->material!=property->material)){
                 l.shader=property;l.material=property->material;
             }else ++shared;
             if(i<6)++seal;
@@ -187,17 +202,19 @@ struct Rosette : rc::adapter::Fit {
     }
     void detach(){
         aura.release();if(!art)return;
+        canvas.stop();
         art->SetAppCulled(true);
         if(auto* p=art->parent)p->DetachChild(art.get());
     }
     bool mount(Node* host){
         if(!host||!art)return false;
-        if(art->parent==host)return true;
+        if(art->parent==host){if(!canvas.armed&&privateTree)canvas.open(art.get());return true;}
         // Preserve the last reliable fit during an asynchronous root swap.
         // A fresh Rosette has no observations yet.
         detach();
         host->AttachChild(art.get(),true);
         if(art->parent!=host)return false;
+        canvas.open(art.get());
         art->SetAppCulled(false);
         return true;
     }
@@ -280,6 +297,10 @@ struct Rosette : rc::adapter::Fit {
             }
             contacts.resolve(poses,t);
         }
+        // Feet, not shin contact points, bound the rising ribbon during levitation.
+        auto leftFoot=bone(6,{0,0,16},{}),rightFoot=bone(7,{0,0,16},{});
+        canvas.sole54=std::clamp((std::min)(leftFoot.z,rightFoot.z)-15.f,1.f,50.f);
+        canvas.observe(poses,fit,floor);
         rc::Frame frame{};
         auto& wave=suit.director.wave;
         if(!wave.calibrated&&t>=0.f&&(reverse||t>=1.30f)){
@@ -293,6 +314,7 @@ struct Rosette : rc::adapter::Fit {
         frame[103]={};
         aura.draw(p,root,t,suit,frame,poses,fit,floor);
         drawZ=frame[0].offset.z;
+        if(canvas.cast(root,t,mask,suit.director,poses,frame,drawn))drawZ=canvas.crown.z;
         for(unsigned k=0;k<rc::none;++k)aimZ[k]=.5f*(poses[k][0].z+poses[k][1].z);
         for(unsigned i=0;i<rc::count;i++){
             auto& l=layers[i];auto& d=frame[i];auto* n=l.g.get();

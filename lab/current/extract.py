@@ -37,10 +37,24 @@ for label,filename,begin,end in [
     ('Wardrobe','CoronationCloth.inc','struct Wardrobe {','}'),
     ('Audio','CoronationView.inc','struct Audio {','static void move(')]:
     code=(src.parent/filename).read_text('utf-8')
+    if label=='Leaf':
+        # These old engine fixtures exercise the live non-geometry fallback.
+        # The skinned surface, seams and GPU path have dedicated Atelier tests.
+        surface=(N/'atelier/SurfacePass.inc').read_text('utf8')
+        reveal=surface[surface.index('    void reveal()'):surface.index('    bool conceal()')]
+        code=code.replace('#include "atelier/BodyLight.inc"','')
+        code=code.replace('#include "atelier/SurfacePass.inc"',reveal+"""
+    bool readOnly{},proxy{},waistLight{};float warmAt{};
+    struct {void reset(){}} read;
+    bool divide(auto*){return false;}
+    void play(auto*,float t,float at,const rc::Director& d){apply(t,at,&d);}
+""")
     f=d/'validation'/(label+'UnderTest.inc')
     f.write_text(code[code.index(begin):code.rindex(end)].rstrip()+'\n',encoding='utf8',newline='\n')
 print('Fresh controller fixture from' ,hashlib.sha256(src.read_bytes()).hexdigest())
 
+catalog=(N/'GameplayFlow.inc').read_text('utf8')
+(T/'inkcatalog.inc').write_text(catalog[catalog.index('std::string InkFileV5'):catalog.index('RE::BSFixedString TattooTexture')],'utf8')
 src=(N/'TattooPaint22.inc').read_text('utf8')
 assert 'const String texture{std::string(a.texture)},label{std::string(a.node)};' in src
 def extract(a,b):return src[src.index(a):src.index(b,src.index(a))]

@@ -15,6 +15,7 @@ struct Daily {
 };
 static std::map<std::string,Daily> breathing;
 void clearDaily(){
+    flow::clear();
     for(auto& [_,v]:breathing)v.release();
     breathing.clear();
 }
@@ -28,7 +29,7 @@ void dailyFrame(std::uint64_t){
     auto* player=RE::PlayerCharacter::GetSingleton();
     float t=std::chrono::duration<float>(Clock::now().time_since_epoch()%std::chrono::seconds(600)).count();
     for(auto& [_,v]:breathing)v.used=false;
-    bool again=false;
+    bool again=flow::tick(player);
     {
         std::scoped_lock g(nativeInk::mutex);
         for(const auto& [key,e]:nativeInk::leases){

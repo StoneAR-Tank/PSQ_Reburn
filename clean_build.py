@@ -28,7 +28,7 @@ def main():
     compare(target,index)
     if args.prepare:return
     env=os.environ.copy()
-    spec=dict(PSQ_DEPS=deps,PSQ_ASSETS=assets,COMMONLIB_ROOT=deps/'common',OSTIM_ROOT=deps/'ostim',
+    spec=dict(PSQ_INKV5=Path(os.environ.get("PSQ_INKV5",root.parent/"InkV5")).resolve(),PSQ_DEPS=deps,PSQ_ASSETS=assets,COMMONLIB_ROOT=deps/'common',OSTIM_ROOT=deps/'ostim',
               CAPRICA=deps/'Caprica.exe',PSQ_PAPYRUS_SDK=deps/'papyrus-sdk',PSQ_DSR141=deps/'dsr141/00 Core',
               PSQ_COMMON_SRC=deps/'common/source/third_party/CommonLibSSE-NG/src',PSQ_HDE_SRC=deps/'hde',
               PSQ_COMMONLIB52=args.sdk.resolve(strict=True) if args.sdk else work/'sdk/commonlibsse-ng.lib',

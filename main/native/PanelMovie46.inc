@@ -91,6 +91,7 @@ struct Menu final : RE::IMenu {
     spellpanel::Nodes spellNodes;
     std::string spellMessage;
     panel46::Report visibleReport;
+#include "atelier/PanelHelp.inc"
     void Paint() {
         auto paintStarted=Clock::now();
         std::string message;bool learning=false,recordsReady=true,recordsAvailable=true;
@@ -124,11 +125,7 @@ struct Menu final : RE::IMenu {
         constexpr std::array tabs{"$PSQPanel_Overview","$PSQPanel_Transform","$PSQPanel_Drain","$PSQPanel_Thralls","$PSQPanel_Other"};
         constexpr std::array ids{90,91,93,94,95};
         const auto prefs=scarlet::get();
-        constexpr panel46::Grid nav{282,818,8,5};
-        if(!purchaseChoice && !soulDialog){
-            ops.push_back({"option",1120,20,39,40,Settings::menuMute,"","","audio"+std::to_string(prefs.audio && prefs.volume>0)});
-            ops.push_back({"option",1160,20,39,40,Settings::fitScreen,"","","fit"});
-        }
+        constexpr panel46::Grid nav{282,893,10,5};
         uiMovie->SetVariable("_root.sgMotion",Value(prefs.effects));
         uiMovie->SetVariable("_root.sgTips",Value(prefs.tips));
         uiMovie->SetVariable("_root.sgGlint",Value(prefs.glints));
@@ -139,6 +136,10 @@ struct Menu final : RE::IMenu {
         if(soulDialog)souls37::dialog(ops,soulCount,soulLimit,visibleReport);
         std::vector<std::string> roles;
         roles.reserve(ops.size()+2);
+        // Match tooltips against authored labels, even when the player sees a translation.
+        std::vector<std::string> captions;
+        const bool remember=prefs.tips && psq::localization::LanguageIndex()!=0;
+        if(remember)captions.reserve(ops.size());
         const bool pendingPurchase = [&]{
             std::scoped_lock guard(mutex);
             return data->purchase!=0;
@@ -146,7 +147,7 @@ struct Menu final : RE::IMenu {
         for(auto& op:ops){
             if(transform && settings.typing() && op.id>=0 && op.id<Settings::cancelEntry && op.id!=92)op.id=-1;
             if(op.role=="close"){op.x=1203;op.y=20;op.w=43;op.h=40;op.a.clear();op.b.clear();}
-            const bool settingsAction=transform && op.kind!="tab" && op.id!=92 && op.id!=209 && op.id!=Settings::menuMute && op.id!=Settings::fitScreen &&
+            const bool settingsAction=transform && op.kind!="tab" && op.id!=92 && op.id!=209 &&
                 !(transform==4 && (settings.category==3 || settings.category==1) && op.id>=130 && op.id<130+panelKeys::count);
             if(panel46::controlKind(op.kind) && op.id>=0 &&
                ((settingsAction && !settings.accepts(op.id)) || (purchaseChoice && op.id!=73 && op.id!=74) ||
@@ -160,6 +161,7 @@ struct Menu final : RE::IMenu {
                 op.b=op.kind=="toggleOn"?"$PSQPanel_On":"$PSQPanel_Off";
                 op.kind="option";
             }
+            if(remember)captions.emplace_back(op.id>=0?op.a:std::string{});
             op.a=psq::paneltext::Resolve(op.a);
             op.b=psq::paneltext::Resolve(op.b);
             roles.push_back(op.role+"|"+op.key);
@@ -212,6 +214,7 @@ struct Menu final : RE::IMenu {
             fields=ops.size()*8;
         }
         previousRows=std::move(ops);
+        authoredCaptions=std::move(captions);
         args[0]=movieRows;args[1]=Value(focus);args[2]=Value(transform==1?6:soulDialog||transform?4:spellPage?5:int(state.page));
         auto presentStart=Clock::now();
         args[4]=movieRoles;
@@ -331,8 +334,11 @@ struct Menu final : RE::IMenu {
         auto flipSpells=[&](int step){
             spellTree.flip(step);spellMessage.clear();Sound(panel46::Sound::flip);
         };
-        if(known(hover)&&click<0)Sound(panel46::Sound::focus);
-        bool toolbarDirty=false;
+        if(click>=0 || press>=0)uiMovie->Invoke("_root.uxHideTip",nullptr,nullptr,0);
+        else if(known(hover)){
+            Sound(panel46::Sound::focus);
+            describeButton(hover);
+        }
         auto activate=[&](int id,bool mouse){
             if(!known(id))return;
             pointer(id);
@@ -340,12 +346,6 @@ struct Menu final : RE::IMenu {
                 if(id==92)id=Settings::cancelEntry;
                 if(id<Settings::cancelEntry)return;
                 Sound(settings.choose(id));return;
-            }
-            if(id==Settings::menuMute){
-                settings.editPref(id);toolbarDirty=true;Sound(panel46::Sound::accept);return;
-            }
-            if(id==Settings::fitScreen){
-                uiMovie->Invoke("_root.scarletFit",nullptr,nullptr,0);Sound(panel46::Sound::accept);return;
             }
             if(transform==4 && settings.prefPage() && id>=Settings::cueFirst && id<Settings::cueFirst+7){
                 using S=panel46::Sound;
@@ -610,8 +610,8 @@ struct Menu final : RE::IMenu {
             }
         }
         if(state.close){Sound(panel46::Sound::closePanel);closing=true;Close();return;}
-        
-        bool refresh=toolbarDirty||previousSouls!=soulDialog||previousCount!=soulCount||previousChoice!=purchaseChoice||wasTransform!=transform||(transform&&settings.dirty)||page!=state.page||group!=state.group||sheet!=state.sheet||spellPage!=previousSpellPage||(spellPage && previousSpell!=spellTree.selected);
+
+        bool refresh=previousSouls!=soulDialog||previousCount!=soulCount||previousChoice!=purchaseChoice||wasTransform!=transform||(transform&&settings.dirty)||page!=state.page||group!=state.group||sheet!=state.sheet||spellPage!=previousSpellPage||(spellPage && previousSpell!=spellTree.selected);
         int learned=0, learnedIndex=-1;
         {
             std::scoped_lock guard(mutex);

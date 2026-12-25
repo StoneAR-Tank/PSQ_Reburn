@@ -61,6 +61,7 @@ bool Park(RE::StaticFunctionTag*,RE::TESQuest* q,RE::Actor* a,int kind,int ticke
     int epoch;
     if(!Valid(kind) || !a || a!=RE::PlayerCharacter::GetSingleton() || !Epoch(number,epoch))return false;
     auto obj=GameplayQuest(q);
+    if(kind==transformSkin&&skinCue52::allow(q,a,ticket))return false;
     auto* busy=obj?AutoField(obj,"AppearanceEditBusy"):nullptr;
     auto* dir=obj?AutoField(obj,"AppearanceTransformDirection"):nullptr;
     auto* owner=obj?AutoField(obj,"AppearanceOperationId"):nullptr;
@@ -103,6 +104,7 @@ void Note(RE::StaticFunctionTag*,RE::TESQuest* q,RE::Actor* a,int kind,int ticke
         }
         snapshot=r;
     }
+    if(kind==transformSkin)skinCue52::note(q,a,owner,epoch,ticket,phase);
     if(snapshot.diagnostics){
         constexpr std::array labels{"queued","started","apply-call","processed","returned","accepted","timeout"};
         if(phase<0 || phase>=int(labels.size()))return;
@@ -122,6 +124,7 @@ bool NeedsDelay(RE::StaticFunctionTag*,RE::TESQuest* q,RE::Actor* a,int kind){
     if(!q || !a || a!=RE::PlayerCharacter::GetSingleton() || !a->Is3DLoaded() || !Valid(kind))return true;
     auto obj=GameplayQuest(q);
     if(!obj)return true;
+    if(kind==transformSkin&&skinCue52::allow(q,a))return false;
     for(const auto* name:{"AppearanceEditBusy","IsHenshinchu","AppearanceRecoveryPending","BodySelectionRefreshBusy"}){
         auto* field=AutoField(obj,name);
         if(!field)field=obj->GetVariable(name);

@@ -1,4 +1,5 @@
 bool SkinReady(Job& j,RE::Actor* target,bool futa) {
+    if(!futa&&skinCue52::allow(j.quest,target))return true;
     return target && target->Is3DLoaded() && !j.flag("AppearanceEditBusy") && !j.flag("IsHenshinchu")
         && !j.flag("BodySelectionRefreshBusy") && (!futa || !j.flag("AppearanceRecoveryPending"));
 }

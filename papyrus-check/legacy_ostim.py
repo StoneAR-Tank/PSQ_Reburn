@@ -1,30 +1,8 @@
-"""Legacy frontend policies for standard clothing and standalone scripts."""
+"""Standalone scene and menu code generation. No clothing or renderer policy."""
 from scene_ir import *
 from legacy_backend import functions
 from standalone import standalone
 import copy,json
-def standard_effect(key,fn):
- seq=fn.get('code',[])
- ops,_=indexed(seq)
- def branch(i,label,code):
-  assert ops[i][0]=='RETURN'
-  ops[i][:]=['JUMP',label]
-  seq.extend([[label+':'],*code])
- def notice(i,t,v):
-  branch(i,'report'+str(i),[['CALLSTATIC','Debug','Trace','::nonevar','"[PSQ-STANDARD] '+t+'"','1'],['RETURN',v]])
- if key=='/captureentryoutfitresult':
-  notice(14,'outfit selection failed before snapshot; entering recovery','-1')
-  notice(32,'snapshot refused to protect pending equipment','0')
-  for i,stage in [(19,'validate.after-selection'),(34,'capture.equipment'),(39,'validate.after-equipment'),(49,'validate.after-hair')]:
-   if ops[i]!=['RETURN','-1']:i=next(j for j in range(46,55) if ops[j]==['RETURN','-1'])
-   notice(i,'failedAt='+stage,'-1')
- if key=='/oneffectstart':notice(46,'request declined before equipment or appearance','None')
- if key=='/runentryflow':
-  fn['local'].append(['StandardActorForm','Form'])
-  branch(116,'release',[['CAST','StandardActorForm','Succu'],['CALLSTATIC','StorageUtil','SetIntValue','::temp0','StandardActorForm','"PSQ_SuccubusON"','0'],['CALLMETHOD','EndAppearanceEdit','::PSQ_var','::nonevar','OperationOwner'],['RETURN','False']])
- for row in seq:
-  if [a.lower() for a in row[:3]]==['callstatic','skse','getpluginversion'] and row[4:]==['"PSQ Appearance"']:row[:]=['ASSIGN',row[3],'-1']
-
 def legacy_bridge(tree):
  fs=dict(functions(tree))
  def remake(f,offset):

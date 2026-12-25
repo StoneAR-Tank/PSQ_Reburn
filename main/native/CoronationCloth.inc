@@ -87,11 +87,12 @@ struct Leaf {
     std::array<float,4> originalGlow{},writtenGlow{};
     bool emitting{};
     bool matches()const{
+        if(readOnly)return true;
         if(!tint)return prop->effectData.get()==shell.get();
         auto* p=emission(prop.get());
         return p&&p->emissiveColor==tint&&prop->effectData.get()==priorFx;
     }
-    bool glowing()const{return (emitting||shell)&&matches();}
+    bool glowing()const{return proxy||((emitting||shell)&&matches());}
     void restoreGlow(){
         if(!emitting)return;
         emitting=false;
@@ -127,18 +128,19 @@ struct Leaf {
         restoreGlow();
         if(shell&&prop&&prop->effectData.get()==shell.get())prop->SetEffectShaderData({});
         if(hidden&&geom&&geom->GetAppCulled()&&!ownership.Contains(geom.get()))geom->SetAppCulled(false);
-        retired=true;
+        proxy=false;read.reset();retired=true;
     }
-    void apply(float t,float firstAttach=0.f,const rc::Director* d=nullptr){
+#include "atelier/SurfacePass.inc"
+    void apply(float t,float firstAttach=0.f,const rc::Director* d=nullptr,const rc::adapter::Surface* forced=nullptr){
         if(retired)return;
         if(prop.get()!=geom->GetGeometryRuntimeData().shaderProperty.get() ||
            !matches()||ownership.Contains(geom.get())){
             retire();return;
         }
-        const auto cue=rc::adapter::surface(t,group,original,gentle,delay,firstAttach,d);
+        const auto cue=forced?*forced:rc::adapter::surface(t,group,original,gentle,delay,firstAttach,d);
         holding=bodyPart&&cue.hide;
         const auto stage=holding?rc::adapter::bodyLight(cue,original,gentle,d&&d->reverse,t):cue;
-        if(tint){light(stage);return;}
+        if(tint){if(!stage.hide)reveal();light(stage);return;}
         if(stage.hide&&!bodyPart){
             // Retain no effect on an outward, already dissolved piece. Its
             // geometry may immediately be recycled by the equipment queue.
@@ -179,7 +181,10 @@ struct Leaf {
         }
     }
 };
+#include "atelier/BodyLight.inc"
 struct Wardrobe {
+    Canvas52* canvas{};
+    Seams52 seams;
     using Armor=RE::TESObjectARMO;
     struct Slot {Ref<AV> model;Form item{};unsigned group{rc::none};bool old{},bodyPart{};};
     // The biped root often survives an asynchronous mesh replacement. Keep
@@ -283,6 +288,13 @@ struct Wardrobe {
         chosen=Convert(selected);
         if(auto* list=j.prop<RE::BGSListForm>("OrgArmorList"))before=Convert(appearance22::ListContents(list));
         stripIds=Convert(strip);
+        auto locks=reserved52::current(j.actor);
+        for(auto& item:locks.actor)if(locks.protects(item.id,item.slots))protectedIds.insert(item.id);
+        for(auto* f:selected)if(auto* a=f?f->As<Armor>():nullptr){
+            auto id=a->GetFormID();
+            if(reserved52::device(a)||locks.protects(id,unsigned(a->GetSlotMask().underlying()))||
+               (before.contains(id)&&!stripIds.contains(id)))protectedIds.insert(id);
+        }
         policy.hideAccessories=j.roseHide;
         for(auto* f:selected)if(auto* item=f?f->As<Armor>():nullptr)
             if(!protectedIds.contains(item->GetFormID()))
@@ -364,6 +376,8 @@ struct Wardrobe {
         for(auto id:protectedIds){outgoingIDs.erase(id);chosen.erase(id);}
     }
     void release(){
+        if(canvas)canvas->clear();
+        seams={};
         for(auto& leaf:leases)leaf.retire();
         director.mounted=0;
         leases.clear();branches.clear();watched.clear();withheld.clear();handedOff=false;slots={};visible=0;
@@ -377,6 +391,7 @@ struct Wardrobe {
     // Report the real attachment and last applied frame, independent of the
     // nominal score. All of these are read-only observations of the last model.
     void report(rc::Key key,float lag)const{
+        seams.report(key);
         SKSE::log::info("{} emission owner={} epoch={} binds={} incoming={:02X} outgoing={:02X} mounted={:02X}",
             trace,key.owner,key.epoch,emissionBinds,emissionLit,emissionOld,director.mounted);
         SKSE::log::info("{} coverage owner={} epoch={} dcf={} oldHeld={:02X} newHeld={:02X} selfCull={:02X} otherCull={:02X} blockedOnBind={:02X}",
@@ -428,10 +443,13 @@ struct Wardrobe {
                 // Retain excluded roots in the blocked set, including skin shared by several slots.
                 const auto bits=static_cast<std::uint32_t>(item->GetSlotMask().underlying());
                 const bool saved=before.contains(s.item),selected=chosen.contains(s.item);
+                if(slots[i].item!=s.item&&item!=skin&&reserved52::device(item))protectedIds.insert(s.item);
                 const bool keep=protectedIds.contains(s.item)||item==skin;
                 const bool switching=policy.outgoing(saved,stripIds.contains(s.item),
                     psq::visibility::Eligible(bits,saved,selected,keep,item==skin),gallery&&!stripIssued&&galleryForms.contains(s.item),selected,bits);
                 auto role=rc::roleOf(item==skin,i,keep,selected,switching,false,stripIssued);
+                if(!director.reverse&&saved&&selected&&!stripIds.contains(s.item))
+                    role=rc::OutfitLeaf::skip;
                 if(director.reverse){
                     role=rc::OutfitLeaf::skip;
                     if(!keep&&!rc::adapter::skipSlot(i)){
@@ -456,7 +474,10 @@ struct Wardrobe {
         // that property for its disappearance. Rebuilds reuse firstAttach.
         if(!changed)for(auto& part:leases){
             if(!part.retired && (!part.matches()||
-                part.prop->GetRefCount()!=part.references)){
+                part.geom->GetGeometryRuntimeData().shaderProperty.get()!=part.prop.get()||
+                part.prop->material!=part.leasedMaterial||
+                (part.prop->material&&part.prop->GetBaseTexture()!=part.leasedDiffuse)||
+                (!part.readOnly&&part.prop->GetRefCount()!=part.references))){
                 changed=true;break;
             }
         }
@@ -498,8 +519,8 @@ struct Wardrobe {
                         // changed form must pass the original eligibility tests.
                         reused=!old.retired&&p&&p==old.prop.get()&&p->material&&
                             p->material==old.leasedMaterial&&p->GetBaseTexture()==old.leasedDiffuse&&
-                            p->GetRefCount()==old.references&&old.matches()&&
-                            (old.tint||p->AcceptsEffectData())&&old.item==s.item&&old.original==s.old&&old.sourceGroup==s.group&&
+                            (old.readOnly||p->GetRefCount()==old.references)&&old.matches()&&
+                            (old.readOnly||old.tint||p->AcceptsEffectData())&&old.item==s.item&&old.original==s.old&&old.sourceGroup==s.group&&
                             old.bodyPart==(s.bodyPart||(dynamicCover&&old.group!=s.group))&&
                             (old.hidden||!g->GetAppCulled())&&!sensitive(g,p);
                         if(!reused){
@@ -515,12 +536,14 @@ struct Wardrobe {
                     }
                     if(g->GetAppCulled())return;
                     if(!p||!p->material){++skips;++unusable;return;}
-                    if(p->GetRefCount()!=1){++skips;++sharedSkips;return;}
+                    const bool shared=p->GetRefCount()!=1;
+                    const bool proxyOK=canvas&&canvas->armed&&g->AsTriShape()!=nullptr;
+                    if(shared&&!proxyOK){++skips;++sharedSkips;return;}
                     const rc::Policy rule{true,sensitive(g,p),false,protectedIds.contains(s.item),s.group<6,bool(p->effectData),false,false};
                     if(rule.body||rule.protectedPart||!rule.eligible){++skips;++maskedSkips;return;}
                     const bool borrow=!rule.canMask()||!p->AcceptsEffectData();
-                    auto* lamp=borrow?emission(p):nullptr;
-                    if(borrow&&!lamp){++skips;if(p->effectData)++foreignSkips;else ++unusable;return;}
+                    auto* lamp=borrow&&!shared?emission(p):nullptr;
+                    if(!proxyOK&&borrow&&!lamp){++skips;if(p->effectData)++foreignSkips;else ++unusable;return;}
                     const auto suggested=static_cast<rc::Group>(s.group);
                     // A "Cuff" in a known ear/veil composite is an ear cuff,
                     // even if an unrelated outfit uses that name for sleeves.
@@ -534,6 +557,8 @@ struct Wardrobe {
                     const bool keep=s.bodyPart||(dynamicCover&&k!=s.group);
                     leases.push_back({Ref<Geo>(g),Ref<Property>(p),{},k,s.old,false,false,delay,s.item,keep});
                     auto& fresh=leases.back();
+                    fresh.readOnly=shared||(borrow&&!lamp);
+                    fresh.warmAt=(director.reverse?.01f:.05f)+(director.reverse?.14f:.31f)*float((leases.size()-1)%14)/14.f;
                     fresh.references=p->GetRefCount();fresh.sourceGroup=s.group;
                     fresh.leasedMaterial=p->material;fresh.leasedDiffuse=p->GetBaseTexture();
                     if(lamp){
@@ -565,8 +590,15 @@ struct Wardrobe {
             if(director.reverse&&s.old&&outgoingIDs.contains(s.item))leaving|=rc::nth(s.group);
             if(!director.reverse&&!s.old&&chosen.contains(s.item))mounted|=rc::nth(s.group);
         }
-        director.observeMounts(t,mounted,leaving);
-        unsigned present=0,received=0;
+        if(canvas)canvas->begin(root,t,director.reverse);
+        unsigned extraPanel=0;
+        if(!director.reverse)for(auto& leaf:leases)if(leaf.divide(canvas)){
+            extraPanel=rc::nth(rc::belt);
+            if(!(seen&extraPanel))firstAttach[rc::belt]=t;
+            seen|=extraPanel;mask|=extraPanel;director.wave.mask|=extraPanel;
+        }
+        director.observeMounts(t,mounted|extraPanel,leaving);
+        unsigned present=extraPanel,received=0;
         for(const auto& leaf:leases)if(!leaf.original&&!leaf.retired&&
             (leaf.hidden||!leaf.geom->GetAppCulled())&&!ownership.Contains(leaf.geom.get())){
             present|=rc::nth(leaf.group);
@@ -597,7 +629,7 @@ struct Wardrobe {
         visible=0;
         for(auto& leaf:leases){
             auto* row=leaf.original?nullptr:dressing.find(leaf.item,leaf.group);
-            leaf.apply(t,row&&row->attached>=0.f?row->attached:firstAttach[leaf.group],&director);
+            leaf.play(canvas,t,row&&row->attached>=0.f?row->attached:firstAttach[leaf.group],director);
             if(leaf.retired)continue;
             if(leaf.bodyPart){
                 const auto bit=rc::nth(leaf.group);
@@ -608,7 +640,7 @@ struct Wardrobe {
                     continue; // standing light is not a contact, sound or shatter receipt
                 }
             }
-            if(leaf.hidden||!leaf.glowing()||leaf.geom->GetAppCulled())continue;
+            if(!leaf.glowing()||(!leaf.proxy&&(leaf.hidden||leaf.geom->GetAppCulled())))continue;
             if(leaf.emitting)(leaf.original?emissionOld:emissionLit)|=rc::nth(leaf.group);
             if(leaf.original){originalLit|=rc::nth(leaf.group);outgoingFrame|=rc::nth(leaf.group);continue;}
             if(row&&!row->lit&&row->attached>=0.f){
@@ -617,6 +649,12 @@ struct Wardrobe {
                     trace,key.owner,key.epoch,row->form,row->group,row->attached*1000,t*1000,(t-row->attached)*1000);
             }
             visible|=rc::nth(leaf.group);
+            if(leaf.waistLight)visible|=rc::nth(rc::belt);
+        }
+        if(canvas&&canvas->allow){
+            auto start=Clock::now();
+            seams.paint(actor,root,slots,leases,canvas,changed);
+            canvas->seamMs+=Canvas52::elapsed(start);
         }
         for(unsigned i=0;i<6;i++)if(outgoingFrame&rc::nth(i)){
             if(!outgoingPasses[i]||lastOutgoing[i]!=local)++outgoingPasses[i];

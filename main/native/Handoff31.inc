@@ -141,6 +141,9 @@ Task PublishSnapshot31(Job& j,StripInputs52 inputs) {
         std::find(split+1,j.packet.end(),nullptr)!=j.packet.end() || !PlanCurrent31(j)) co_return -1;
     Published31 next{j.quest,j.race,j.owner,j.epoch,j.family,j.option,
         Forms(j.packet.begin(),split),Forms(split+1,j.packet.end())};
+    // Apply the same reservation before publishing either ledger. Keep the
+    // fixed-size SMP/UBE protection cache and the UI selection untouched.
+    if(coronation::installed)reserved52::filter(j.actor,next.parts,next.strip);
     auto* holder=static_cast<RE::TESForm*>(j.quest);
     next.roseMode=j.roseMode;next.roseRevision=j.roseRevision;
     next.inputs=inputs;
@@ -498,7 +501,10 @@ Task Stages31(Job& j) {
         if (phase==flow20::reject) co_return -2;
         if (phase<0) co_return -1;
         if (phase==0 || phase==flow20::refused) {
-            if(!entering && phase==0)exit41::Exit();
+            if(phase==0){
+                if(!entering)exit41::Exit();
+                coronation::finishFace53(j);
+            }
             co_return 1;
         }
         if (entering) {
@@ -507,8 +513,10 @@ Task Stages31(Job& j) {
                 if(!j.race)co_return -1;
                 exit41::nodeTiming.reset();
                 exit41::Enter(j.quest->GetFormID(),j.race->GetFormID(),j.epoch,j.owner);
+                coronation::startFace53(j);
                 coronation::acknowledge(j);
                 result=co_await Pump31(j,1,0);
+                if(result==1&&!j.flag("TransformInventoryLedgerReady"))coronation::decline53(j,"ledger-unavailable");
                 if(result==1 && coronation::ready && j.current() && j.flag("TransformInventoryLedgerReady") && coronation::worthPreparing(j)){
                     if(auto plan=CurrentPlan31(j.actor,j.quest,j.owner,j.epoch,true)){
                         j.roseHide=plan->hide;j.roseSelected=plan->parts;j.roseStrip=plan->strip;j.roseArmed=true;
@@ -521,6 +529,15 @@ Task Stages31(Job& j) {
                 j.roseDeferred=j.roseArmed;
                 result=co_await Finish31(j,0); break;
             case 3: {
+                // Re-evaluate once after the inventory commit, before any clothing changes.
+                if(!j.roseArmed&&!galleryCompat::installed&&coronation::ready&&j.current()&&j.flag("TransformInventoryLedgerReady")&&coronation::worthPreparing(j)){
+                    if(auto plan=CurrentPlan31(j.actor,j.quest,j.owner,j.epoch,true)){
+                        j.roseHide=plan->hide;j.roseSelected=plan->parts;j.roseStrip=plan->strip;
+                        j.roseMode=plan->roseMode;j.roseRevision=plan->roseRevision;
+                        coronation::planModels(j,plan->family);
+                        j.roseArmed=true;
+                    }else coronation::decline53(j,"no-inventory-plan");
+                }
                 if(j.roseArmed && (!coronation::ready || !coronation::worthPreparing(j) ||
                    !CurrentPlan31(j.actor,j.quest,j.owner,j.epoch,true))){
                     // The player may have lost the model or changed camera
@@ -537,12 +554,14 @@ Task Stages31(Job& j) {
                     result=co_await Pump31(j,0,0,0.f,&prelude);
                     if (result!=1 || !j.current()) { result=-1; break; }
                 }
+                if(!j.rosePlayed)SKSE::log::info("[PSQ-ROSE] short owner={} armed={} ledger={} gallery={}",j.owner,j.roseArmed,j.flag("TransformInventoryLedgerReady"),bool(galleryCompat::installed));
                 if(j.rosePlayed&&coronation::matches(coronation::id(j)))
                     coronation::live->shedding.job=j.id;
-                if(j.rosePlayed && (co_await coronation::gate(j,1.119f))!=1)co_return -1;
+                if(j.rosePlayed && (co_await coronation::gate(j,psq::ritual::sheet::strip.end))!=1)co_return -1;
                 coronation::beforeStrip(j);
                 auto* clock=j.fx->GetVariable("TransformStageClock");
                 result=co_await Pump31(j,3,0,clock && clock->IsFloat()?clock->GetFloat():0.f);
+                if(result==1&&j.rosePlayed)coronation::requestSkin52(j,true);
                 if(result==1&&dsr52::active(j.actor)){
                     if(j.rosePlayed&&PlanRose31(j,false,0,0,true)<0)co_return -1;
                     if((co_await DaedraStage52(j,true,false))<0)co_return -1;
@@ -584,10 +603,19 @@ Task Stages31(Job& j) {
                     j.integer("AppearanceTransformDirection")==2&&j.flag("AppearanceSnapshotReady");
                 // Play against the outgoing ownership before exitEffects clears
                 // IsHenshined and releases the AWU spell. No gate on quick exits.
+                coronation::startFace53(j);
                 if(j.roseReturn)coronation::openReturn(j,execution21::property<RE::TESIdleForm>(j.fx,"IdleDisHenshin"));
                 result=(co_await Pump31(j,0,30))>=0; break;
             }
-            case 2: result=co_await Pump31(j,0,40); break;
+            case 2: {
+                // Pump 40 starts with human scale/body/skin before release52.
+                // Wait here, not after it, or the player changes while fully dressed.
+                if(j.roseReturn&&j.rosePlayed&&coronation::matches(coronation::id(j))){
+                    if((co_await coronation::gate(j,psq::ritual::sheet::revert.start))!=1)co_return -1;
+                    coronation::requestSkin52(j,false);
+                }
+                result=co_await Pump31(j,0,40); break;
+            }
             case 3:
                 if(j.roseReturn&&j.rosePlayed){
                     if((co_await coronation::gate(j,coronation::handbackTime(j)))!=1)co_return -1;

@@ -60,7 +60,7 @@ void ReconcileTransformTattoo(bool afterLoad=false){
         std::scoped_lock lock(jobsLock);
         ++tattooRequests.modelEvent;
     }
-    if(afterLoad || tattooVisibility42::transformOnly)
+    if(afterLoad || tattooVisibility42::transformOnly || inkV5Armed.load())
         QueueSatietyPaint(nullptr,weilong::form<RE::TESQuest>(0xD62));
     else WakeDeferredTattoo();
 }

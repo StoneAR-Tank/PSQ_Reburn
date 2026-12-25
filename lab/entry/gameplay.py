@@ -33,7 +33,7 @@ def compile_fixture(out):
     (out/'gameplay-live.inc').write_text(fragment,encoding='utf-8')
     (out/'build.cmd').write_text(
         '@echo off\n'
-        'call "%ProgramFiles(x86)%\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Auxiliary\\Build\\vcvars64.bat" >nul || exit /b 1\n'
+        'if not defined PSQ_TOOLCHAIN_READY exit /b 2\n'
         'cl.exe /nologo /std:c++latest /O2 /EHsc /permissive- /utf-8 /I. /I"..\\..\\..\\main\\native" /I"..\\..\\..\\main\\queue" /Fegameplay.exe ..\\gameplay.cpp\n',encoding='ascii')
     subprocess.run(['cmd.exe','/d','/c','build.cmd'],cwd=out,check=True)
     return sha256(fragment.encode()).hexdigest()

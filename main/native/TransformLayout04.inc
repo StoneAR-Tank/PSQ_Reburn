@@ -196,6 +196,7 @@
             return true;
         }
         if(id>=inkAreaFirst && id<inkAreaFirst+5 && transformSide==TransformSide::tattoo){
+            if(fullInkActive()&&id!=inkAreaFirst&&(!tattooSection||(id!=inkAreaFirst+2&&id!=inkAreaFirst+3)||!inkOn(id-inkAreaFirst)))return false;
             inkArea=id-inkAreaFirst;sheet=0;notice.clear();focus=id;dirty=true;return true;
         }
         if(id==sideToggle){
@@ -210,7 +211,10 @@
             if(transformSide==TransformSide::advanced){
                 if(id-subsectionFirst>=int(advancedCategories.size()))return false;
                 advancedSection=id-subsectionFirst;
-            }else if(transformSide==TransformSide::tattoo && id-subsectionFirst<3)tattooSection=id-subsectionFirst;
+            }else if(transformSide==TransformSide::tattoo && id-subsectionFirst<3){
+                tattooSection=id-subsectionFirst;
+                if(!tattooSection)inkArea=0;
+            }
             else if(transformSide==TransformSide::part){
                 constexpr std::array sectionCount{3,0,0,2,0,5,0,0,2};
                 if(id-subsectionFirst>=sectionCount[transformPart])return false;
@@ -335,19 +339,26 @@
             add("option",x,554,w,33,"调节加成","›",subsectionFirst);
         }else{
             if(transformSide==TransformSide::tattoo){
-                constexpr std::array tabs{"纹身图案","颜色与发光","动态变化"};
-                const int mark=bellyIcon();
-                add("sgMark",x,168,39,39,std::to_string(inkArea?19+inkArea:mark));
-                add("sgTitle",x+49,170,w/3-49,32,transform47::ink50::areas[inkArea]);
-                for(int i=0;i<3;++i){add("tab",x+w/3+(2*w/3)*i/3,171,2*w/9-3,34,tabs[i],i==tattooSection?"active":"",subsectionFirst+i);out.back().role="sgSub";}
-                c.divider(x,206,w);
-                for(int i=0;i<5;++i){
-                    const auto enabled=std::any_of(rows.begin(),rows.end(),[i](auto& r){return r.slot==i && r.key=="Ink:active" && r.toggleState.value_or(false);});
-                    add("option",x+w*i/5,225,w/5-4,77,transform47::ink50::areas[i],std::to_string(i?19+i:mark),inkAreaFirst+i);
-                    out.back().role=std::string("ink")+(inkArea==i?"Chosen":"Area")+(enabled?"On":"Off");
+                constexpr std::array tabs{"图案与显示","颜色与发光","能量变化"};
+                panel46::Grid sections{x,w,8,3};
+                for(int i=0;i<3;++i){
+                    add("tab",sections.x(i),172,sections.width(i),34,tabs[i],i==tattooSection?"active":"",subsectionFirst+i);
+                    out.back().role="sgSub";
                 }
+                if(rows.empty()){add("centerSmall",x,315,w,32,pending?"正在读取纹身设置":"暂时无法读取纹身设置");return;}
+                if(!tattooSection){paintInkPatterns(c,x,w);return;}
+                const bool full=fullInkActive();
+                const int count=full?1+int(inkOn(3))+int(inkOn(2)):5;
+                panel46::Grid parts{x,w,7,count};
+                int at=0;
+                for(int i:{0,1,2,3,4}){
+                    if(full&&i&&((i!=2&&i!=3)||!inkOn(i)))continue;
+                    std::string name=i?transform47::ink50::areas[i]:full?"身体":"主图案";
+                    add("tab",parts.x(at),225,parts.width(at),35,name,i==inkArea?"active":"",inkAreaFirst+i);
+                    out.back().role="sgSub";++at;
+                }
+                add("centerSmall",x,274,w,26,full?"全身进化会覆盖其他所有 PSQ 纹身":inkOn(inkArea)?"单独调整当前部位":"请先在图案与显示中启用此部位");
                 y=311;
-                if(!tattooSection && !rows.empty()){paintInkPatterns(c,x,w);return;}
                 if(tattooSection==2 && !rows.empty()){paintEnergyInk(c,x,w);return;}
             }else if(transformSide==TransformSide::advanced){
                 add("head",x,186,w,34,"进阶设置");
@@ -478,7 +489,10 @@
                 const int index=choicesPage+i;
                 add("option",0,186+i*35,w,31,dialog.options[index],index==int(dialog.start)?"$PSQPanel_Selected":"",rowId(i));
                 if(index==int(dialog.start))out.back().role="choice";
-                if(selected.key=="Ink:design" && index>0 && index<int(std::size(scarlet::designs)))out.back().role="sgMark"+std::to_string(index);
+                if(selected.key=="Ink:design"){
+                    int art=psq::inkChoice::fromMenu(index,dialog.options.size()==std::size(scarlet::designs)+1);
+                    if(art>0 && art<=psq::inkChoice::last)out.back().role="sgMark"+std::to_string(art);
+                }
                 if(eyeList() && index!=int(dialog.start))out.back().b=eyeId(dialog.options[index]);
                 if(wingList() && index!=int(dialog.start))out.back().b="#"+std::to_string(index+1);
                 out.back().key="list:choice:"+std::to_string(index);

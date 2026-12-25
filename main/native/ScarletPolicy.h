@@ -12,7 +12,15 @@ using I=std::int32_t;
 constexpr I version=2;
 constexpr I lastMark=18;
 constexpr I removedMark=19; // A retired save ID, never renumbered or clamped to rank ten.
-constexpr bool validMark(I mark){return mark>=0 && mark<=lastMark;}
+constexpr I inkV5=20; // 19 remains retired. The classic catalogue and thrall IDs stay unchanged.
+constexpr bool validMark(I mark){return (mark>=0 && mark<=lastMark)||mark==inkV5;}
+constexpr int inkMaskV5(int rank){return (rank>=2?2:0)|(rank>=3?8:0);}
+constexpr int inkPartV5(int area,int rank){
+    rank=std::clamp(rank,1,10);
+    if(area==1 && rank>=2)return rank<4?2:4;
+    if(area==3 && rank>=3)return rank<5?3:rank;
+    return 0;
+}
 template<class Job>bool retireOldMark(Job& job){
     if(job.integer("SuccubusTattooSelection")!=removedMark)return false;
     // Disable before returning to the automatic index so no rank texture is painted.

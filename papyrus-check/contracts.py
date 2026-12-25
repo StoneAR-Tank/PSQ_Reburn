@@ -1,7 +1,7 @@
 from pathlib import Path
 import hashlib,struct,json
 def digest(v):return hashlib.sha256(repr(v).encode()).hexdigest()
-def inspect(data, sample=None, frames=None):
+def inspect(data, sample=None, frames=None, resume=None):
  pos=0
  def take(n):
   nonlocal pos
@@ -26,6 +26,8 @@ def inspect(data, sample=None, frames=None):
     t,c=value();assert t==3
     vals.extend(value() for _ in range(int.from_bytes(c,'big')))
    ops.append((k,vals))
+  if resume is not None and key:
+   resume[key]=[digest((typ,flags,args)),digest(loc),len(ops),bool(ops) and all(o==26 for o,_ in ops)]
   if frames is not None and key:frames[key]=(typ,flags,args,loc)
   if sample is not None and key:sample[key]=ops
   return digest((typ,flags,args,loc,ops))
@@ -58,15 +60,12 @@ def calls(ops):
  return digest([(pc,k,a[:1 if k==24 else 2]) for pc,(k,a) in enumerate(ops) if k in (23,24,25)])
 
 
-def resume_contract(data):
-    sample={};frames={}
-    inspect(data,sample,frames)
-    result={}
-    for key,(ret,flags,args,loc) in frames.items():
-        ops=sample[key]
-        result[key]=[digest((ret,flags,args)),digest(loc),len(ops),
-                     bool(ops) and all(o==26 for o,_ in ops)]
-    return result
+def analyze(data):
+    """Semantic contract and suspended VM frame layout from the same parse."""
+    resume={}
+    return inspect(data,resume=resume),resume
+
+def resume_contract(data):return analyze(data)[1]
 
 def debug_lines(data):
     """Normalize string-pool indices solely for verifying line mappings."""
@@ -93,7 +92,6 @@ def verify_frontend(asm):
     from legacy_backend import source_image
     emitted=source_image(asm)
     reference=asm.with_suffix('.pex').read_bytes()
-    assert inspect(emitted)==inspect(reference),asm
-    assert resume_contract(emitted)==resume_contract(reference),asm
+    assert analyze(emitted)==analyze(reference),asm
     assert debug_lines(emitted)==debug_lines(reference),asm
     return emitted

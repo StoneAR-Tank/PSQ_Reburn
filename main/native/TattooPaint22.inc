@@ -15,6 +15,10 @@ bool Same(const Value& a,const Value& b,Kind kind){
 enum class PaintPhase40 : unsigned { check, backup, write, apply };
 struct PaintInvalidated40 {};
 psq::tattoo::EditCycle inkCycle;
+static std::atomic_bool inkV5Armed{false};
+static bool transformInkOnly(Job& j){
+    return tattooVisibility42::transformOnly || (tattooVisibility42::effective(j.actor,j.integer("SuccubusTattooSelection"))==psq::scarlet::inkV5 && j.flag("EnableDragonbornSuccubusTattoo"));
+}
 struct PaintPass40 {
     const unsigned long long stampID=inkCycle.epoch.load();
     const bool editing=stampID&1,repair=inkCycle.pending(stampID);
@@ -48,14 +52,14 @@ struct PaintPass40 {
     }
     explicit PaintPass40(Job& job) : j(job), root(job.actor->Get3D(false)),
         revision(job.integer("TattooPresentationRevision")),
-        visible(!editing && psq::tattoo::visible(tattooVisibility42::transformOnly, job.flag("IsHenshined"))) {
+        visible(!editing && psq::tattoo::visible(transformInkOnly(job), job.flag("IsHenshined"))) {
         {std::scoped_lock guard(jobsLock);mountToken=mountRetry.generation;}
         if(j.diagnostics)since=Clock::now();
     }
     void validate() const {
         if(!j.actor || !root || j.actor->Get3D(false)!=root.get() ||
            j.integer("TattooPresentationRevision")!=revision ||
-           stampID!=inkCycle.epoch.load() || visible!=(!editing && psq::tattoo::visible(tattooVisibility42::transformOnly, j.flag("IsHenshined"))))throw PaintInvalidated40{};
+           stampID!=inkCycle.epoch.load() || visible!=(!editing && psq::tattoo::visible(transformInkOnly(j), j.flag("IsHenshined"))))throw PaintInvalidated40{};
     }
     bool hasNode(const std::string& name) {
         validate();
@@ -310,6 +314,7 @@ struct Overlay : PaintData {
         co_return 1;
     }
     Task release(bool owned,String marker={},const char* legacyActive=nullptr){
+        inkPulse::flow::drop(prefix);
         {std::scoped_lock g(inkNative::mutex);inkNative::leases.erase(prefix);}
         if(owned)owned=co_await exclusive(marker);
         PaintPass40::Scope phase(pass,PaintPhase40::write);
@@ -336,6 +341,10 @@ struct Overlay : PaintData {
         }
         // Keep receipts until every original value has been restored.
         co_await unset("UnsetIntValue",legacyActive?std::string(legacyActive):prefix+"_Active");
+        if(inkIndex==2 || inkIndex==3){
+            co_await unset("UnsetStringValue",prefix+"_InkPath");
+            co_await unset("UnsetStringValue",prefix+"_InkNext");
+        }
         for(const auto a:attributes){
             auto key=prefix+"_"+std::to_string(a.key);
             co_await unset("UnsetIntValue",key+"_Present");
@@ -372,16 +381,29 @@ struct Overlay : PaintData {
             co_return -1;
         }
         changed|=textureResult!=0;
+        bool remount=false;
         if(active && !textureResult){
             // A rebuilt mesh can still be blank while the stored override
             // already equals the requested texture.
             auto live=co_await pass.global("NiOverride","GetNodePropertyString",j.ref(),false,String(node),9,0);
-            if(EmptyTexture(live.GetString()))j.field("TattooPresentationNeedsApply").SetBool(true);
+            if(!live.IsString())co_return -1;
+            if(EmptyTexture(live.GetString())){
+                // This mesh was rebuilt. Re-apply ONLY the leased layer. The
+                // ordinary RaceMenu AddNodeOverride calls also update live 3D.
+                if(!(co_await exclusive(texture))||!pass.hasNode(node))co_return -1;
+                PaintPass40::Scope phase(pass,PaintPhase40::write);
+                co_await write(attributes[0],Text(texture));
+                changed=remount=true;
+            }
             else if(!psq::tattoo::sameTexture(live.GetString(),texture) &&
                     (!expectedTexture || !psq::tattoo::sameTexture(live.GetString(),*expectedTexture))) co_return -1;
         }
         TattooStyle49 style(j,glow,ratio,inkIndex);
         auto publish=[&]{
+            if(pass.stampID==inkCycle.epoch.load()){
+                if(inkV5Armed.load())inkPulse::flow::bind(prefix,node,texture.c_str(),style.opacity);
+                else inkPulse::flow::drop(prefix);
+            }
             if(!prepared)return;
             entry.energy=ratio;
             auto& v=entry.expected;
@@ -393,6 +415,7 @@ struct Overlay : PaintData {
         // Compare the four independent overrides in one VM dispatch. The live
         // texture check remains separate from PSQ's saved ownership receipt.
         auto mask=co_await style.differences(pass,female,String(node),texture);
+        if(remount)mask.SetSInt(15);
         const Value values[]={Color(style.tint),Amount(style.opacity),Color(style.glow),Amount(style.intensity)};
         if(!mask.IsInt() || mask.GetSInt()<0 || mask.GetSInt()>15){
             // An older or absent read helper may not recognize a normalized
@@ -428,7 +451,18 @@ struct Overlay : PaintData {
         if(!psq::tattoo::sameTexture(stored.path,texture.c_str()))return false;
         return stored.matches(a.read(0,true));
     }
-    Task drawBuiltin(bool show,String texture,int glow,float ratio,const char* area,int slot){
+    Task drawBuiltin(bool show,String texture,int glow,float ratio,const char* area,int slot,String original){
+        String previous=original;
+        const bool variable=inkIndex==2 || inkIndex==3;
+        const auto receipt=prefix+"_InkPath";
+        const auto pending=prefix+"_InkNext";
+        auto validPath=[&](String path){
+            if(path.empty())return false;
+            if(psq::tattoo::sameTexture(path,original))return true;
+            for(int rank=2;rank<=10;++rank)
+                if(psq::tattoo::sameTexture(path,InkRegionV5(inkIndex==3?1:3,rank)))return true;
+            return false;
+        };
         bool active=(co_await getInt(prefix+"_Active")).GetSInt()==1;
         const std::string region=area;
         int preferred=slot;
@@ -439,12 +473,27 @@ struct Overlay : PaintData {
             node=std::format("{} [Ovl{}]",region,slot);
             // Older builtin layers always used the female override table.
             const bool oldFemale=psq::tattoo::receiptFemale((co_await getInt(prefix+"_Sex",1)).GetSInt());
+            if(variable){
+                const bool desiredSex=female;female=oldFemale;
+                auto saved=co_await getString(receipt);
+                if(saved.IsString() && validPath(String(saved.GetString())))previous=String(saved.GetString());
+                auto live=co_await read(attributes[0]);
+                if(!live.IsString())co_return -1;
+                if(!psq::tattoo::sameTexture(live.GetString(),previous)){
+                    auto next=co_await getString(pending);
+                    if(next.IsString() && validPath(String(next.GetString())) && psq::tattoo::sameTexture(live.GetString(),next.GetString())){
+                        previous=String(next.GetString());
+                        co_await setString(receipt,previous);
+                    }
+                }
+                female=desiredSex;
+            }
             if(oldFemale!=female || !show){
                 const bool desiredFemale=female;
                 female=oldFemale;
                 int released;
-                if(confirmedBuiltin18(texture))released=co_await release(true,texture);
-                else released=co_await draw(false,texture,glow,ratio);
+                if(confirmedBuiltin18(previous))released=co_await release(true,previous);
+                else released=co_await draw(false,previous,glow,ratio);
                 female=desiredFemale;
                 if(!show)co_return released;
                 active=false;
@@ -460,29 +509,43 @@ struct Overlay : PaintData {
         }
         if(active){
         auto current=co_await read(attributes[0]);
-        if(slot<0 || slot>=limit || !psq::tattoo::sameTexture(current.GetString(),texture)){
+        if(slot<0 || slot>=limit || !psq::tattoo::sameTexture(current.GetString(),previous)){
             // Another writer acquired the slot. Dispose only of PSQ's receipt.
-            co_await release(psq::tattoo::sameTexture(current.GetString(),texture),texture);
+            co_await release(psq::tattoo::sameTexture(current.GetString(),previous),previous);
             active=false;
         }
-        if(active && !(co_await exclusive(texture))){
+        if(active && !(co_await exclusive(previous))){
             co_await release(false);
             active=false;
         }
-        if(active)co_return co_await draw(true,texture,glow,ratio,&texture,true);
+        if(active){
+            if(!variable || psq::tattoo::sameTexture(previous,texture))
+                co_return co_await draw(true,texture,glow,ratio,&texture,true);
+            co_await setString(pending,texture);
+            int changed=co_await draw(true,texture,glow,ratio,&previous,true);
+            if(changed>=0){
+                co_await setString(receipt,texture);
+                co_await unset("UnsetStringValue",pending);
+            }
+            co_return changed;
+        }
         }
         bool missing=false,found=false;
         for(int i=limit;i>0;){
             slot=--i;
             node=std::format("{} [Ovl{}]",region,slot);
             if(!pass.hasNode(node)){missing=true;if(region=="Body")pass.body.reject(slot,psq::tattoo::Rejection::missingNodes,node,"n/a");if(j.diagnostics)transformCaller::Report(std::format("[PSQ-TATTOO] {} slot={} missingNode",area,slot));continue;}
-            
+
             if(co_await freeSlot(area,slot)){found=true;break;}
         }
         if(!found)co_return missing?-2:-3;
         co_await setInt(prefix+"_Slot",slot);
         co_await setString(prefix+"_Node",String(node));
         co_await setInt(prefix+"_Sex",psq::tattoo::receiptSex(female));
+        if(variable){
+            co_await unset("UnsetStringValue",pending);
+            co_await setString(receipt,texture);
+        }
         const String empty;
         co_return co_await draw(true,texture,glow,ratio,&empty,false,area,slot);
     }
@@ -578,7 +641,7 @@ static bool hasPaintDDS(const char* file){
 // Keep writes independent of the cache path. The parent owns all references
 // for the lifetime of this nested task, including on cancellation.
 Task PaintLayersB02(Job& j,PaintPass40& pass,bool confirmed,bool builtin,bool selected,bool female,
-                    int mask,int glow,String texture,bool& missingAsset,std::string& node,
+                    int mask,int glow,String texture,int v5Rank,bool& missingAsset,std::string& node,
                     String& committed,String& observed,bool& ready){
     Overlay legacy{{j,pass},"Body [Ovl5]","PSQ_DefaultTattoo",true};
     // ConfirmPlayerSlot49 also rejects both legacy receipts and uncommitted writes.
@@ -591,7 +654,6 @@ Task PaintLayersB02(Job& j,PaintPass40& pass,bool confirmed,bool builtin,bool se
     constexpr const char* textures[]{"PSQ\\Overlays\\body_0.dds","PSQ\\Overlays\\hand_0.dds","PSQ\\Overlays\\feet_0.dds","PSQ\\Overlays\\face_0.dds"};
     constexpr const char* areas[]{"Body","Hands","Feet","Face"};
     constexpr int slots[]{5,2,2,2};
-    bool changed=false;
     // Old saves can still own any one of these nodes. Read all four receipts
     // in one provider dispatch when the builtin set is off, including on UBE.
     int releaseMask=15;
@@ -616,13 +678,13 @@ Task PaintLayersB02(Job& j,PaintPass40& pass,bool confirmed,bool builtin,bool se
     for(int i=0;i<4;++i){
         if(!(releaseMask & (1<<i)))continue;
         bool use=builtin && (mask&(1<<i));
-        if(use&&!hasPaintDDS(textures[i])){missingAsset=true;use=false;}
+        const std::string path=use && v5Rank?InkRegionV5(i,v5Rank):std::string(textures[i]);
+        if(use&&!hasPaintDDS(path.c_str())){missingAsset=true;use=false;}
         Overlay region{{j,pass},nodes[i],prefixes[i],female,scarlet::receiptToRegion[i]};
-        const int result=co_await region.drawBuiltin(use,String(textures[i]),glow,j.ratio,areas[i],slots[i]);
+        const int result=co_await region.drawBuiltin(use,String(path),glow,j.ratio,areas[i],slots[i],String(textures[i]));
         if(use && result>=0){if(!pass.activeNodes.empty())pass.activeNodes+=", ";pass.activeNodes+=region.node;}
         if(i==0 && use)reserveFive=region.node=="Body [Ovl5]" && result!=-3;
         pass.regions.record(i,result);
-        changed |= result>0;
     }
     if(confirmed){
         Overlay verified{{j,pass},node,"PSQ_PlayerTattoo",female};
@@ -648,16 +710,14 @@ Task PaintLayersB02(Job& j,PaintPass40& pass,bool confirmed,bool builtin,bool se
             if(!pass.activeNodes.empty())pass.activeNodes+=", ";
             pass.activeNodes+=node;
         }else pass.regions.record(4,playerResult);
-        changed|=playerResult>0;
         PaintPass40::Scope phase(pass,PaintPhase40::write);
         if(ready && changingReceipt)co_await player.setString("PSQ_PlayerTattoo_Texture",texture);
         if(ready && (!confirmed || changingReceipt))
             co_await player.unset("UnsetStringValue","PSQ_PlayerTattoo_PendingTexture");
     }
-    if(changed || j.flag("TattooPresentationNeedsApply")){
-        PaintPass40::Scope phase(pass,PaintPhase40::apply);
-        co_await pass.global("NiOverride","ApplyNodeOverrides",j.ref());
-    }
+    // Never replay unrelated overrides (including hidden face overlays)
+    // when a body tattoo is acquired, refreshed or released.
+    pass.validate();
     co_return 1;
 }
 static unsigned finishPaintB02(PaintPass40& pass,bool builtin,bool selected,bool succubus,bool missingAsset,bool& ready){
@@ -757,16 +817,21 @@ Task PaintFrame40(Job& j,PaintPass40& pass){
     bool female=static_cast<int>(base->GetSex())==1;
     if(pass.repair)co_await RecoverInk(j,pass,female);
     const auto config=scarlet::get();
-    const int mask=config.validMask(j.flag("HenshinTattoo"));
-    const int pattern=j.integer("SuccubusTattooSelection");
+    int mask=config.validMask(j.flag("HenshinTattoo"));
+    const int pattern=tattooVisibility42::effective(j.actor,j.integer("SuccubusTattooSelection"));
+    const bool v5=pattern==psq::scarlet::inkV5 && j.flag("EnableDragonbornSuccubusTattoo");
+    inkV5Armed.store(v5);
+    if(v5)mask=ube||!female?0:psq::scarlet::inkMaskV5(level);
     auto [builtin,selected]=psq::tattoo::layers(pass.visible,succubus,ube,female,
         mask!=0,j.flag("EnableDragonbornSuccubusTattoo") && psq::scarlet::validMark(pattern));
+    if(v5 && (ube||!female))selected=false;
     String texture(TattooCatalogPath(pattern,level,ube && selected));
     // Missing option assets must never replace live textures with the purple
     // placeholder. Release only the affected ownership receipts, retaining all
     // other independent regions and the saved selection.
     bool missingAsset=selected && !hasPaintDDS(texture.c_str());
     selected=selected && !missingAsset;
+    if(!selected||!v5)inkPulse::flow::clear();
     auto feedback=[&](const std::string& label){
         if(!selected || missingAsset){inkPulse::reset();return;}
         inkPulse::observe(j,label,texture,pattern,level,config.effects!=0);
@@ -863,7 +928,7 @@ Task PaintFrame40(Job& j,PaintPass40& pass){
             j.field("TattooPresentationKey").SetString(String(key));remember();feedback(node);
         }co_return 1;}
     }
-    co_await PaintLayersB02(j,pass,confirmed,builtin,selected,female,mask,glow,texture,missingAsset,node,committed,observed,ready);
+    co_await PaintLayersB02(j,pass,confirmed,builtin,selected,female,mask,glow,texture,v5?level:0,missingAsset,node,committed,observed,ready);
     const auto retryMs=finishPaintB02(pass,builtin,selected,succubus,missingAsset,ready);
     if(ready)key=signature(node);
     if(ready){

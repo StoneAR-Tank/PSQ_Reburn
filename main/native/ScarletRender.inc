@@ -78,12 +78,26 @@ struct Canvas {
         }
         tray(c,x,w,previousPrefs.has_value(),true);
     }
+    bool inkOn(int slot)const{
+        for(const auto& r:rows)if(r.slot==slot&&r.key=="Ink:active")return r.toggleState.value_or(false);
+        return false;
+    }
+    bool fullInkActive()const{
+        const auto* row=byKey("Ink:design");
+        return row&&row->member=="full"&&inkOn(0);
+    }
     std::string inkFeedback()const{
-        std::string state,nodes;
-        {std::scoped_lock guard(appearance22::jobsLock);state=appearance22::tattooStatus;nodes=appearance22::tattooNodes;}
-        if(!external33::HasNiOverride(nullptr))state="Missing";
-        if(state=="Active")return nodes.empty()?psq::paneltext::Resolve("生效中"):psq::paneltext::Format("生效中 · {}",nodes);
-        return psq::paneltext::Resolve("$PSQPanel_Ink"+state)+(state=="Full" && !nodes.empty()?" · "+nodes:"");
+        std::string state;
+        {std::scoped_lock guard(appearance22::jobsLock);state=appearance22::tattooStatus;}
+        if(!external33::HasNiOverride(nullptr))return "纹身功能暂不可用";
+        if(state=="Full")return "纹身位置已满";
+        if(state=="Missing")return "纹身功能暂不可用";
+        if(state=="Changed")return "图案未加载，请刷新";
+        if(state=="Hidden")return "变身后可见";
+        if(state=="Covered")return "请检查衣物遮挡";
+        if(state=="Active")return "纹身已生效";
+        if(state=="Pending")return "正在更新纹身";
+        return "当前未显示纹身";
     }
     std::string observedInk;
     const Row* gearUndo()const{
@@ -107,13 +121,13 @@ struct Canvas {
         });
     }
     void inkTray(Canvas c,int x,int w)const{
-        tray(c,x,w,!pending && inkUndo(),!pending && inkReset(),tattooSection?"重置本页":"关闭本部位");
+        tray(c,x,w,!pending && inkUndo(),!pending && inkReset(),tattooSection?"重置本页":"重置图案");
     }
     static constexpr int toneHigh=350,toneLow=351;
     bool canSaveTone()const{
         if(screen!=Screen::rows || tab!=1 || sidebarClosed || transformSide!=TransformSide::tattoo || tattooSection!=2)return false;
         for(auto& row:rows)if(row.key=="Ink:active" && row.slot==inkArea)
-            return !(row.flags&1) && row.toggleState.value_or(false);
+            return row.toggleState.value_or(false) && (!(row.flags&1) || fullInkActive());
         return false;
     }
     void paintEnergyInk(Canvas c,int x,int w)const{
@@ -127,48 +141,18 @@ struct Canvas {
         c.draw("option",x+w/2+4,559,w/2-4,36,"当前配色设为低能量","",canSaveTone()?toneLow:-1,"sgAction");
         inkTray(c,x,w);
     }
-    void paintInkPatterns(Canvas c,int x,int w) const{
-        const auto data=filtered();
-        auto at=[&](std::string_view key)->const Row*{
-            for(auto* r:data)if(r->key==key)return r;return nullptr;
-        };
-        auto place=[&](std::string_view key,int ox,int top,int aw,std::string label={}){
-            if(auto* r=at(key))c.edit(buttonFor(key),ox,top,aw,34,*r,label);
-        };
-        const int mark=inkArea?19+inkArea:bellyIcon();
-        c.draw("sgMark",x+6,315,114,103,std::to_string(mark));
-        place("Ink:active",x+136,316,w-136);
-        if(auto* d=at("Ink:design")){
-            c.draw("option",x+136,359,w-136,37,d->value,"",(d->flags&1)?-1:buttonFor(d->key),"sgSelector",d->key);
-            c.draw("small",x+136,399,w-136,25,psq::paneltext::Format("腹部图案 · {} 款",std::size(scarlet::designs)-1));
-        }else{
-            if(auto* d=at("Ink:only"))c.draw("small",x+136,360,w-136,35,d->value);
-            if(auto* d=at("Ink:compat"))c.draw("small",x+136,399,w-136,25,d->value);
-        }
-        c.divider(x,420,w);
-        place("Ink:evolve",x,441,w/2-9);
-        place("TattooTransformOnly",x+(inkArea?0:w/2),441,inkArea?w:w/2,"仅变身时显示");
-        c.divider(x,477,w);
-        place("Ink:all",x,495,w,"原版套组 · 身体／面部／双手／双脚");
-        c.divider(x,529,w);
-        if(auto* r=at("InkRepair"))
-            c.draw("option",x+w-260,550,120,36,r->label,"",(r->flags&1)?-1:buttonFor(r->key),"sgAction");
-        if(auto* r=at("InkRefresh"))
-            c.draw("option",x+w-132,550,132,36,r->label,"",(r->flags&1)?-1:buttonFor(r->key),"sgAction");
-        c.draw("helpText",x,545,w-268,63,notice.empty()?psq::paneltext::Format("纹身状态 · {}",inkFeedback()):notice);
-        inkTray(c,x,w);
-    }
+#include "atelier/InkPanel.inc"
     void describeSheet(){
         std::string msg;
         if(tab==1){
             if(transformSide==TransformSide::tattoo)
-                msg="腹部与身体各占一个身体覆层。面部、双手、双脚各自分配槽位。原版套组只开关后四个部位，保留各自配色。能量影响透明度时最低为 15%。";
+                msg="全身进化会覆盖其他所有 PSQ 纹身。关闭后恢复各部位的设置。腹部进化可搭配其他部位，固定图案不随等级变化。";
             else if(scalePage())msg="将鼠标放在滑轨或数值上滚动。按住 Ctrl 细调，按住 Shift 快调，右键/中键恢复 1.00。人类和魅魔分别选择装备，主动调整后共用尺寸。关闭缩放会保留上次的设定。";
             else if(transformSide==TransformSide::part && transformPart==5)msg="为龙的龙角放在恶魔角中。头冠、耳饰、面纱与眼罩可分别设置。不同耳饰互斥，清空头饰保留恶魔角。";
             else if(transformSide==TransformSide::part)msg="胸甲、手套和鞋靴各选一款，为龙套装与其他服装列在一起。配套饰件随主件切换。龙角在头部的恶魔角中选择，其他头饰可以单独搭配。";
             else msg="手动变身按设置扣费，外部形态结束后的自动恢复免费。原有配件选项只影响人类形态的饰品。";
         }else if(tab==2)msg="每积累 50 点原料可领取一瓶，余量结转。浓缩按实际库存扣除原料。吸取效率为魅魔等级成长与吸取倍率的乘积，实际收益另受目标状态与能量上限影响。技能及属性吸取按等级自动结算。";
         else if(tab==3)msg="选择左侧眷属，再调整纹身和眼睛材质。外观不可用时请检查对应资源与 RaceMenu。解除关系需要再次确认。";
-        else msg="设置跟随当前存档保存。音效试听使用绯夜回响的七个提示音。语言沿用安装时的选择。按 F1 可查看选中项说明。";
+        else msg="设置跟随当前存档保存。音效试听使用绯夜回响的七个提示音。语言沿用安装时的选择。将鼠标停在按钮上可查看说明。";
         selected={};selected.label="选项说明";helpReturn=screen;screen=Screen::help;notice=msg;focus=29;dirty=true;
     }

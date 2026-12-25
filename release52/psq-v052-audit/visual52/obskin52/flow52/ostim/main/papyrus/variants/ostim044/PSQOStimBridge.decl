@@ -1,8 +1,0 @@
-ScriptName PSQOStimBridge
-Bool Function Active(Actor Person) Global Native
-Playersuccubusquestscript Function GetPSQ() Global Native
-Bool Function Installed() Global Native
-Bool Function PrepareFurniture047(Actor[] People, Actor Excluded, Actor[] Prepared) Global Native
-Function ReleaseFurniture047(Actor[] Prepared) Global Native
-Bool Function WaitForLaunch044(Int Thread, String Request, Actor[] People) Global Native
-Bool Function CanPrepare044(Actor Person) Global Native

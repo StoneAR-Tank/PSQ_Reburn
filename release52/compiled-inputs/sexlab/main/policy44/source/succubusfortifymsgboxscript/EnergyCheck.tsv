@@ -1,5 +1,0 @@
-pc	entry	before	cpp	if_true	next
-0	normal		CopyObject(c.local(1,"::temp0"),QuestProperty(c.field("::PSQ_var"),"SuccubusEnergy","::succubusenergy_var"));		goto 1
-1			write(c.local(2,"::temp1"),Object<RE::TESGlobal>(c.local(1,"::temp0"))->value);		goto 2
-2			write(c.local(3,"::temp2"),(F(c.local(2,"::temp1")) >= F(c.local(0,"Value"))));		goto 3
-3			if(!(B(c.local(3,"::temp2"))))	yield 6	yield 4

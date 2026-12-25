@@ -1,6 +1,11 @@
+"""Standard outfit recovery and diagnostic branches only.
+Never bypass SKSE capability, player visibility or scene checks to choose a wardrobe."""
 from legacy_backend import tokens
+from dispatch44 import indexed
+HANDLERS={'changeoutfitpartfrommenu40','equiptransformpartsphase','applysuccubusoutfitselectioncorecompat39'}
+
 def standard(n,f):
- if n not in ('changeoutfitpartfrommenu40','equiptransformpartsphase','applysuccubusoutfitselectioncorecompat39'):return
+ if n not in HANDLERS:return
  seq=f['code'];ops=[r for r in seq if not r[0].endswith(':')]
  def label(i):
   s='std'+str(i)
@@ -111,3 +116,24 @@ JUMPT ::temp0 end{i}
 fail{i}:""")
    fail('required-model.'+slots[i]);seq.append(ops[160][:]);emit(f'end{i}:')
   seq.append(['JUMP',label(162)])
+
+def standard_effect(key,fn):
+ if key not in ('/captureentryoutfitresult','/oneffectstart','/runentryflow'):return
+ seq=fn['code']
+ ops,_=indexed(seq)
+ def branch(i,label,code):
+  assert ops[i][0]=='RETURN'
+  ops[i][:]=['JUMP',label]
+  seq.extend([[label+':'],*code])
+ def notice(i,t,v):
+  branch(i,'report'+str(i),[['CALLSTATIC','Debug','Trace','::nonevar','"[PSQ-STANDARD] '+t+'"','1'],['RETURN',v]])
+ if key=='/captureentryoutfitresult':
+  notice(14,'outfit selection failed before snapshot; entering recovery','-1')
+  notice(32,'snapshot refused to protect pending equipment','0')
+  for i,stage in [(19,'validate.after-selection'),(34,'capture.equipment'),(39,'validate.after-equipment'),(49,'validate.after-hair')]:
+   if ops[i]!=['RETURN','-1']:i=next(j for j in range(46,55) if ops[j]==['RETURN','-1'])
+   notice(i,'failedAt='+stage,'-1')
+ if key=='/oneffectstart':notice(46,'request declined before equipment or appearance','None')
+ if key=='/runentryflow':
+  fn['local'].append(['StandardActorForm','Form'])
+  branch(116,'release',[['CAST','StandardActorForm','Succu'],['CALLSTATIC','StorageUtil','SetIntValue','::temp0','StandardActorForm','"PSQ_SuccubusON"','0'],['CALLMETHOD','EndAppearanceEdit','::PSQ_var','::nonevar','OperationOwner'],['RETURN','False']])

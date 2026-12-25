@@ -98,7 +98,7 @@ def morphs(b):
     return out
 def build(core):
     data=inputs(core)
-    result={anchor:b'PSQ 0.52 - DSR Redux 1.4.1 stock 3BA only\r\n'}
+    result={anchor:b'PSQ 0.53 - DSR Redux 1.4.1 stock 3BA only\r\n'}
     report={}
     for k,b in data.items():
         if not k.endswith('.nif'):continue

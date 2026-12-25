@@ -2,14 +2,13 @@ import json,sys,os,shutil,subprocess,copy
 from pathlib import Path
 root=Path(__file__).resolve().parent
 sys.path[:0]=[str(root/'papyrus-check')]
-from legacy_backend import lower_ir,functions,assemble,parse,LAYOUT,unquote
+from legacy_backend import lower_ir,functions,assemble,parse,LAYOUT
 from contracts import inspect,digest,verify_frontend
 def sign(v):return digest((v["schema"],sorted(v["functions"].items())))
-from standard import standard
+from standard import standard,standard_effect,HANDLERS
+from variant_ir import localized,language,fork
 def read(n):return json.loads((root/n).read_bytes())
 A=read('recipe.json')['scriptIds'];C=read('contracts.json');rows=read('catalog.json')
-ward=set(read('ward.json'))
-hide={'striptransformaccessories','buildequipmentswapplanlegacy29','applyoriginalequipmentvisibility'}
 out=root/'out/scripts';out.mkdir(parents=True,exist_ok=True)
 asm=root/'out/frontend';asm.mkdir(exist_ok=True)
 sdk=Path(os.environ['PSQ_PAPYRUS_SDK'])
@@ -22,16 +21,16 @@ def compile(d,files,imports,loc,extra=[]):
  subprocess.run(cmd,cwd=d,check=True)
 # G018 is a source IR pass. The reference export remains immutable.
 # Source trees are assembled twice. Never load instructions from a PEX.
-import legacy_backend
+import legacy_backend,provider_ir
 from flow_ir import graph,finish,redirect,F,jf,jt,goto
-from contracts import resume_contract
+from contracts import analyze
 newdir=root/'out/g018';newdir.mkdir()
 updated={}
 def emit18(v,tree):
  old=legacy_backend.assemble(tree)
- assert emit(v,old),v
- before=inspect(old)
- tree=copy.deepcopy(tree)
+ before,prior=analyze(old)
+ assert emit(v,old,before),v
+ tree=fork(tree,{'acquireappearanceeditticket','endappearanceedit'})
  for name,fn in functions(tree):
   if name not in ('/acquireappearanceeditticket','/endappearanceedit'):continue
   ops=graph(fn)
@@ -54,15 +53,15 @@ def emit18(v,tree):
   finish(fn,ops)
   assert graph(fn)==ops
  blob=legacy_backend.assemble(tree)
- after=inspect(blob)
+ after,frames=analyze(blob)
  assert before['schema']==after['schema']
  assert set(before['functions'])==set(after['functions'])
  assert {k for k,vv in before['functions'].items() if after['functions'][k]!=vv}=={'/acquireappearanceeditticket','/endappearanceedit'}
- frames=resume_contract(blob)
- for k,prior in resume_contract(old).items():
-  assert prior[:2]==frames[k][:2] and prior[2]<=frames[k][2],(k,prior,frames[k])
+ for k,frame in prior.items():
+  assert frame[:2]==frames[k][:2] and frame[2]<=frames[k][2],(k,frame,frames[k])
  updated[v]=sign(after)
  (newdir/v).write_bytes(blob)
+ provider_ir.bind(v,tree,(after,frames),quest=True)
  return True
 def flow18():
  key=next(k for k in A if k.lower().endswith('/psqflow50.pex'))
@@ -79,31 +78,30 @@ def flow18():
  assert len(updated)==16,len(updated)
  (newdir/'contracts.json').write_text(json.dumps(updated,sort_keys=True,indent=1),'utf8')
  print('G018 verified 15 quest layouts + flow API, all prior frames preserved')
-def emit(v,blob):
- if sign(inspect(blob))!=C[v]:return False
+def emit(v,blob,info=None):
+ if sign(info if info is not None else inspect(blob))!=C[v]:return False
  (out/v).write_bytes(blob);return True
+def emit_menu(v,tree):
+ blob=assemble(tree)
+ info,frames=analyze(blob)
+ assert emit(v,blob,info),v
+ provider_ir.bind(v,tree,(info,frames))
 def run():
  names=sorted({base[n].stem+'.psc' for n,t,cat in rows.values() if t!='default'})
  compile(root/'main/papyrus',names,[sdk/'legacy'],asm)
  cache={}
  for v,(n,t,cat) in rows.items():
-  if t=='default' and n!='playersuccubusquestscript.pex':assert emit(v,base[n].read_bytes()),n;continue
+  if t=='default' and n not in ('playersuccubusquestscript.pex','playersuccubusmenu.pex'):assert emit(v,base[n].read_bytes()),n;continue
   if n not in cache:
    p=asm/(base[n].stem+'.pas')
    cache[n]=lower_ir(p) if n in LAYOUT else parse(p.read_text('utf8'))
-  ir=copy.deepcopy(cache[n])
-  for key,fn in functions(ir):
-   m=key.split('/')[-1]
-   for row in fn.get('code',[]):
-    if t=='standard':
-     op=[s.lower() for s in row]
-     if m in ward and op[:3]==['callstatic','skse','getpluginversion'] and op[4:]==['"psq appearance"']:row[:]=['ASSIGN',row[3],'-1']
-     elif (m in hide and op[:2]==['callmethod','getoriginalequipmenthideenabled']) or (m=='endappearanceedit' and op[:3]==['callstatic','psqvis50','available']):row[:]=['ASSIGN',row[3],'False']
-    for j,s in enumerate(row):
-     if s.startswith('"') and unquote(s) in cat.get(key,{}):row[j]=json.dumps(cat[key][unquote(s)],ensure_ascii=False)
-   if t=='standard':standard(m,fn)
+  ir=localized(cache[n],cat)
+  if t=='standard':
+   ir=fork(ir,HANDLERS)
+   for key,fn in functions(ir):standard(key.rsplit('/',1)[-1],fn)
   if n=='playersuccubusquestscript.pex':emit18(v,ir);continue
-  if not emit(v,assemble(ir)):print('not matched',n,t,v[:8])
+  if n=='playersuccubusmenu.pex':emit_menu(v,ir)
+  else:assert emit(v,assemble(ir)),(n,t,v)
  assert set(rows)<=set(p.name for p in out.iterdir())
 def plus():
  dest=root/'out/plus'
@@ -165,10 +163,7 @@ def adapters():
   else:
    assert name=='psqaproposrepairscript.pex'
    ir=lower_ir(asm/'psqaproposrepairscript.pas',repair_morphs=False)
-   for key,fn in functions(ir):
-    for row in fn.get('code',[]):
-     for j,x in enumerate(row):
-      if x.startswith('"') and unquote(x) in cat.get(key,{}):row[j]=json.dumps(cat[key][unquote(x)],ensure_ascii=False)
+   ir=localized(ir,cat)
    assert emit(h,assemble(ir)),h
  print('verified 6 TDF + 6 Apropos from sources')
 def build_standalone():
@@ -208,13 +203,7 @@ def build_standalone():
   h=next(v for k,v in A.items() if k.lower()=='11_ostim/scripts/'+name+'.pex')
   assert emit(h,assemble(trees[name])),name
  for h,(name,template,words) in jobs.items():
-  ir=copy.deepcopy(trees[name[:-4]])
-  cat=rows[template][2] if template else {}
-  for key,fn in functions(ir):
-   terms=cat.get(key,{})|words
-   for row in fn.get('code',[]):
-    for j,x in enumerate(row):
-     if x.startswith('"') and unquote(x) in terms:row[j]=json.dumps(terms[unquote(x)],ensure_ascii=False)
+  ir=localized(trees[name[:-4]],rows[template][2] if template else {},words)
   assert emit(h,assemble(ir)),(name,h)
  print('verified standalone',len(jobs)+2)
 def add_callbacks(trees):
@@ -270,16 +259,13 @@ def npc44():
   tree=parse((dest/(name+'.pas')).read_text('utf8'))
   if k.startswith('20_Options/'):
    index=int(k.split('/')[2][-1])-1
-   for _,fn in functions(tree):
-    for row in fn.get('code',[]):
-     for j,x in enumerate(row):
-      if x.startswith('"') and unquote(x) in terms:row[j]=json.dumps(terms[unquote(x)][index],ensure_ascii=False)
+   tree=localized(tree,{},language(terms,index))
   assert emit(h,assemble(tree)),k
   count+=1
  print('verified NPC and lure',count)
  assert count==7
 def final_routes():
- from legacy_ostim import legacy_bridge,legacy_spell,standalone_menu,standard_effect
+ from legacy_ostim import legacy_bridge,legacy_spell,standalone_menu
  v=root/'main/papyrus/variants/ostim044'
  d=root/'out/bridge-src';d.mkdir(exist_ok=True)
  for name,lines in json.loads((v/'bridge-api.json').read_bytes()).items():
@@ -314,18 +300,12 @@ def final_routes():
  for path in (root/'out/standalone-ir').glob('*.pas'):
   removed[path.stem.lower()]={x['header'][0].lower() for x in parse(path.read_text('utf8'))['object'][0].get('property',[]) if unavailable(x['header'][1])}
  standalone_menu(ir,removed)
- assert emit(A['11_OStim/scripts/'+menu+'.pex'],assemble(ir))
+ emit_menu(A['11_OStim/scripts/'+menu+'.pex'],ir)
  extra=json.loads((v/'ui-terms.json').read_bytes())
  for i in range(4):
   h=next(v for k,v in A.items() if k.lower()=='20_options/ostim/group00'+str(i+1)+'/scripts/'+menu+'.pex')
   cat=[c for name,t,c in rows.values() if name==menu+'.pex' and t=='locale'][-i-1]
-  tree=copy.deepcopy(ir)
-  for key,fn in functions(tree):
-   terms=cat.get(key,{})|{k:v[i] for k,v in extra.items()}
-   for r in fn.get('code',[]):
-    for j,x in enumerate(r):
-     if x.startswith('"') and unquote(x) in terms:r[j]=json.dumps(terms[unquote(x)],ensure_ascii=False)
-  assert emit(h,assemble(tree))
+  emit_menu(h,localized(ir,cat,language(extra,i)))
  print('verified OStim menu x5')
  import quest_ostim
  quest_ostim.build(sys.modules[__name__],removed)
@@ -333,3 +313,4 @@ def final_routes():
 if __name__=='__main__':
  if not __debug__:raise SystemExit('Assertions required')
  run();plus();optional();adapters();build_standalone();npc44();final_routes();flow18()
+ provider_ir.relay(compile,sdk,out/A['00_Core_Shared/Group002/scripts/BCNGPSQBridge.pex'])

@@ -1,3 +1,0 @@
-Scriptname PSQOStimNPCOrderEffect Extends ActiveMagicEffect
-Event OnEffectStart(Actor Target, Actor Caster)
-EndEvent

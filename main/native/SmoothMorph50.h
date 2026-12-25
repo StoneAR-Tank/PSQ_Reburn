@@ -10,6 +10,7 @@
 #include <fstream>
 #include <limits>
 #include <map>
+#include "atelier/core/CueSheet.h"
 #include <optional>
 #include <string>
 #include <string_view>
@@ -36,8 +37,9 @@ struct Window {
 struct Timing { Window shape, height; };
 // Same authored seconds as the normal-speed studio clock. Local time
 // starts at successful PlayIdle; the studio preroll is never imported.
-constexpr Timing enter{{.79f,3.86f},{.70f,3.94f}};
-constexpr Timing leave{{.62f,2.10f},{.39f,2.00f}};
+constexpr Timing fromSheet(psq::ritual::Span s){return {{s.start,s.end},{s.start,s.end}};}
+constexpr Timing enter=fromSheet(psq::ritual::sheet::transition);
+constexpr Timing leave=fromSheet(psq::ritual::sheet::revert);
 constexpr Timing timing(bool reverse) { return reverse ? leave : enter; }
 
 constexpr float blend(float start, float finish, float t) {

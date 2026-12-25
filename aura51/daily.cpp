@@ -22,6 +22,13 @@ std::map<std::string,Item> leases;
 namespace psq::tattoo{bool sameTexture(const char* a,const char*b){return std::string(a)==b;}}
 namespace psq::feedback{bool owns(float x,float y){return std::abs(x-y)<.00001f;}}
 namespace inkPulse{
+// Exercise the scheduler boundary without renderer dependencies. The V5
+// animation has independent state and must be stopped on odd epochs too.
+namespace flow{
+ unsigned ticks{},clears{};
+ bool tick(RE::PlayerCharacter* actor){assert(actor);++ticks;return false;}
+ void clear(){++clears;}
+}
 using Clock=std::chrono::steady_clock;
 template<auto fn,int time>struct Wake{void schedule(int){}};
 struct Light{
@@ -46,5 +53,6 @@ int main(){
  r.expected[4].amount=2;dailyFrame(1);assert(live.emissiveMult<.32f);
  appearance22::inkNative::leases.clear();dailyFrame(1);assert(live.emissiveMult==2);
  live.tex.name="foreign";dailyFrame(1);assert(live.emissiveMult==2);
+ assert(flow::ticks==7&&flow::clears==2);
  puts("PASS Daily51 simulated shader, RaceMenu restoration, off, foreign edits, release");
 }

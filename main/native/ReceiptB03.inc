@@ -88,7 +88,11 @@ void FinishSkin06(int owner,int epoch){
         auto* vm=RE::BSScript::Internal::VirtualMachine::GetSingleton();
         if(!p||p->GetFormID()!=s.actor||!q||!vm||GuardTransformWrite(p,q,nullptr,s.owner,s.epoch,false)!=1)return;
         vis50::Callback cb(new Live06(s));
+#if defined(PSQ_PROVIDER_OBSKIN)
+        if(!vm->DispatchStaticCall("PSQOSkinRelay","GetSkinApplicationState",
+#else // PSQ_PROVIDER_OBSKIN
         if(!vm->DispatchStaticCall("BCNGPSQBridge","GetSkinApplicationState",
+#endif // PSQ_PROVIDER_OBSKIN
             RE::MakeFunctionArguments(static_cast<RE::Actor*>(p),RE::BSFixedString(s.wanted)),cb)&&cb)(*cb)(RE::BSScript::Variable{});
     });
 }
@@ -102,7 +106,11 @@ static void checkSelection(Skin copy){
         if(!p||p->GetFormID()!=copy.actor||!q||!vm||
             GuardTransformWrite(p,q,nullptr,copy.owner,copy.epoch,false)!=1)return;
         vis50::Callback cb(new Selected(copy));
+#if defined(PSQ_PROVIDER_OBSKIN)
+        if(!vm->DispatchStaticCall("PSQOSkinRelay","GetSkinSelectionId",
+#else // PSQ_PROVIDER_OBSKIN
         if(!vm->DispatchStaticCall("BCNGPSQBridge","GetSkinSelectionId",
+#endif // PSQ_PROVIDER_OBSKIN
             RE::MakeFunctionArguments(static_cast<RE::Actor*>(p)),cb)&&cb)(*cb)(RE::BSScript::Variable{});
     });
 }
@@ -165,7 +173,11 @@ static void schedule(unsigned generation){
         }
         auto* vm=RE::BSScript::Internal::VirtualMachine::GetSingleton();
         vis50::Callback cb(new State(s));
+#if defined(PSQ_PROVIDER_OBSKIN)
+        if(!vm||!vm->DispatchStaticCall("PSQOSkinRelay","GetSkinApplicationState",
+#else // PSQ_PROVIDER_OBSKIN
         if(!vm||!vm->DispatchStaticCall("BCNGPSQBridge","GetSkinApplicationState",
+#endif // PSQ_PROVIDER_OBSKIN
             RE::MakeFunctionArguments(static_cast<RE::Actor*>(actor),RE::BSFixedString(s.wanted)),cb)){
             if(cb)(*cb)(RE::BSScript::Variable{});
         }

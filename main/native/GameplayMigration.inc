@@ -808,7 +808,10 @@ void Submit(Request request, Completion done) {
                 Trace(request,"hair.repair58",1);
             }
             Trace(request,"mesh.begin",1);
+            const bool hair52=request.slot==3u;
+            if(hair52)coronation::hairEdge52(actor,request.owner,request.epoch,false);
             actor->ChangeHeadPart(from,to);
+            if(hair52)coronation::hairEdge52(actor,request.owner,request.epoch,true);
             return 1;
         };
         const int result=execute();

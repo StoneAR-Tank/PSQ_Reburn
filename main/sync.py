@@ -1,4 +1,4 @@
-"""PSQ v0.52. Materialize byte-stable compiler inputs from one source tree."""
+"""PSQ v0.53. Materialize byte-stable compiler inputs from one source tree."""
 from pathlib import Path
 import hashlib
 import json
@@ -15,7 +15,13 @@ OFF=b"#if !defined("+FLAG+b")"
 OTHER=b"#else // "+FLAG
 END=b"#endif // "+FLAG
 
-def split(name,data):
+PROVIDER=b"PSQ_PROVIDER_OBSKIN"
+def split(name,data,flag=FLAG):
+    FLAG=flag
+    ON=b"#if defined("+FLAG+b")"
+    OFF=b"#if !defined("+FLAG+b")"
+    OTHER=b"#else // "+FLAG
+    END=b"#endif // "+FLAG
     """Ordinary C++ selectors. Refuse nesting, orphan markers and hidden #if's."""
     if FLAG not in data:
         return data,data
@@ -32,7 +38,7 @@ def split(name,data):
             has_else=True
         elif tag==END and active is not None:
             active=None
-        elif FLAG in tag or active is not None and tag.startswith(b'#'):
+        elif FLAG in tag or active is not None and tag.startswith(b'#') and not tag.startswith(b'#include "'):
             raise ValueError(f"{name}:{n} unexpected framework directive")
         else:
             for i in (0,1) if active is None else (active,):
@@ -63,10 +69,15 @@ def check(write=False):
     policy=build()
     if digest(policy)!=POLICY_SHA:
         raise ValueError("Policy44 changed. Recheck the VM signatures, continuations and hotfixes.")
-    target=('sexlab','ostim')
+    target=('sexlab','ostim','sexlab-obskin','ostim-obskin')
     src={p.relative_to(root).as_posix():p.read_bytes() for p in root.rglob('*') if p.is_file()}
     src[POLICY]=policy
-    trees={name:split(name,raw) for name,raw in sorted(src.items())}
+    trees={}
+    for name,raw in sorted(src.items()):
+        bc,ob=split(name,raw,PROVIDER)
+        trees[name]=(*split(name,bc),*split(name,ob))
+        if any(PROVIDER in text or FLAG in text for text in trees[name]):
+            raise ValueError('Unresolved branch '+name)
     for fw in target:
         folder=ROOT/fw/'native'
         unknown={p.relative_to(folder).as_posix() for p in folder.rglob('*') if p.is_file()}-src.keys()
@@ -80,7 +91,7 @@ def check(write=False):
             materialize(ROOT/fw/'native'/name,pair[i],write)
             index[fw][name]=digest(pair[i])
     materialize(HERE/'source-index.json',json.dumps(index,indent=2).encode(),write)
-    print('Verified',len(src),'native files per target,',sum(a!=b for a,b in trees.values()),'framework-specific files.')
+    print('Verified',len(src),'native files per target,',sum(a!=b for a,b,c,d in trees.values()),'framework and',sum(a!=c for a,b,c,d in trees.values()),'provider differences.')
     return index
 
 if __name__=='__main__':

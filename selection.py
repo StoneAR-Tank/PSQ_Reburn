@@ -19,11 +19,11 @@ def destination(target,tail):
     assert path!='.' and '..' not in target.parts and ':' not in path
     return path.casefold(),path
 
-def resolve(folder,lang='CN',framework='legacy',options=None):
+def resolve(folder,lang='CN',framework='legacy',options=None,*,prior_flags=None,observe_flags=None):
     global active
     xml=doc
     steps=xml.findall('installSteps/installStep')
-    flags={}
+    flags=dict(prior_flags or {})
     def applies(node):
         if node is None:return True
         if node.tag=='flagDependency':return flags.get(node.get('flag'))==node.get('value')
@@ -70,6 +70,7 @@ def resolve(folder,lang='CN',framework='legacy',options=None):
                     if r>rank:continue
                     if r==rank and source!=alt:assert fom[source.as_posix()]==fom[alt.as_posix()],(k,source,alt)
                 result[k]=(rank,path,source)
+    if observe_flags is not None:observe_flags.update(flags)
     return result,selected
 
 @lru_cache(None)

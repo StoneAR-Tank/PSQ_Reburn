@@ -11,10 +11,9 @@ struct Aura51 {
         }
     };
     std::vector<Binding> effects;
-    std::array<Ref<RE::NiTexture>,7> tex;
-    std::array<std::string,5> names;
     RE::BSSoundHandle sound[2];
     bool started[2]{},paused[2]{},attempted[2]{},armed{},reverse{};
+    #include "atelier/SkinLight.inc"
     unsigned inkSeen{},wingFrames{},traces{};
     const char* kind="none";
     void pause(bool value){
@@ -45,50 +44,24 @@ struct Aura51 {
         release();
         if(!armed)return;
         armed=false;
+        if(!reverse&&rankEligible)SKSE::log::info("[PSQ-ATELIER] inkResult catalog={} rank={} verified={:02X} highlighted={:02X} dailyYield={} temporary={:02X} masks={:02X} unavailableAtLeastOnce={:02X}",
+            choice52,level52,seenSlots,drawnSlots,dailyYields,temporary54,ready54,blocked54);
         if(interrupted)for(int i=0;i<2;++i)if(started[i]&&sound[i].IsValid())
             if(!sound[i].FadeOutAndRelease(48))sound[i].Stop();
         SKSE::log::info("[PSQ-AURA51] return={} interrupted={} inkMask={:02X} wing={} frames={} trails={} inkSound={} wingSound={}",
             reverse,interrupted,inkSeen,kind,wingFrames,traces,started[0],started[1]);
     }
     ~Aura51(){stop(true);}
-    void configure(Job& j,int rank,bool out){
-        armed=true;reverse=out;
-        auto* npc=j.actor->GetActorBase();
-        int family=IsUBEActor(nullptr,j.actor);
-        if(!npc||family<0)return;
-        int mask=scarlet::get().validMask(j.flag("HenshinTattoo"));
-        int choice=j.integer("SuccubusTattooSelection");
-        auto [body,mark]=psq::tattoo::layers(true,true,family==1,int(npc->GetSex())==1,mask!=0,
-            j.flag("EnableDragonbornSuccubusTattoo")&&psq::scarlet::validMark(choice));
-        auto read=[&](int i,const std::string& path){
-            std::string file="textures\\"+path;
-            if(external33::HasResource(("Data\\"+file).c_str()))RE::BSShaderManager::GetTexture(file.c_str(),true,tex[i],false);
-        };
-        if(mark)names[0]=TattooCatalogPath(choice,rank,family==1);
-        static constexpr const char* region[]={"body","hand","feet","face"};
-        for(int i=0;i<4;i++)if(body&&(mask&(1<<i)))names[i+1]=std::string("PSQ\\Overlays\\")+region[i]+"_0.dds";
-        for(int i=0;i<5;i++)if(!names[i].empty()){
-            if(!external33::HasResource(("Data\\textures\\"+names[i]).c_str()))continue;
-            auto stem=std::filesystem::path(names[i]).stem().string();
-            read(i,std::string("PSQ\\Aura51\\")+(family==1?"U_":"N_")+stem+".dds");
-            if(!tex[i])read(i,names[i]);
-        }
-        if(tex[1]){
-            std::string stem=tex[0]?std::filesystem::path(names[0]).stem().string():"";
-            read(5,"PSQ\\Aura51\\"+stem+"Arms.dds");
-            if(tex[0])read(6,"PSQ\\Aura51\\"+stem+"All.dds");
-        }
-        SKSE::log::info("[PSQ-AURA51] choice={} rank={} family={} mask={} abdomen={} body={} composite={}",choice,rank,family,mask,bool(tex[0]),bool(tex[1]),bool(tex[6]));
-    }
     template<class F> static void walk(AV* n,F& action,int depth=0){
         if(!n||depth>20||n->GetAppCulled())return;
         if(auto* g=n->AsGeometry())action(g);
         else if(auto* b=n->AsNode())for(auto& c:b->GetChildren())walk(c.get(),action,depth+1);
     }
-    bool light(Geo* g,const Ref<RE::NiTexture>& texture,float value,bool wing){
+    bool lightWing(Geo* g,const Ref<RE::NiTexture>& texture,float value){
         if(!texture||value<.002f||!g||g->GetAppCulled())return false;
         auto* p=g->GetGeometryRuntimeData().shaderProperty.get();
-        if(!p||!p->material||!p->AcceptsEffectData()||ownership.Contains(g))return false;
+        // A mod can pack an embedded body in the same ARMA as static wings.
+        if(!p||!p->material||!p->AcceptsEffectData()||ownership.Contains(g)||sensitive(g,p))return false;
         auto it=std::find_if(effects.begin(),effects.end(),[&](auto& b){return b.prop.get()==p;});
         if(it==effects.end()){
             if(p->effectData||p->GetRefCount()!=1)return false;
@@ -96,61 +69,16 @@ struct Aura51 {
             it=effects.end()-1;
         }else if(it->material!=p->material||it->layer.get()!=p->effectData.get())return false;
         auto& s=it->layer;
-        bool changed=s->baseTexture.get()!=texture.get();s->baseTexture=texture;s->ignoreTextureAlpha=wing;s->ignoreBaseGeomTexAlpha=!wing;
-        s->zTestFunc=wing?RE::BSGraphics::DepthStencilDepthMode::kTest:RE::BSGraphics::DepthStencilDepthMode::kDisabled;
+        bool changed=s->baseTexture.get()!=texture.get();s->baseTexture=texture;s->ignoreTextureAlpha=true;s->ignoreBaseGeomTexAlpha=false;
+        s->zTestFunc=RE::BSGraphics::DepthStencilDepthMode::kTest;
         s->textureClampMode=RE::BSGraphics::TextureAddressMode::kClampSClampT;
         s->fillColor=RE::NiColorA(1.f,.21f+.24f*value,.56f,1.f);
         s->rimColor=RE::NiColorA(1.f,.42f,.70f,1.f);s->edgeExponent=2.f;
-        s->baseFillAlpha=value*(gentle?.43f:1.f);s->baseRimAlpha=wing?s->baseFillAlpha:0.f;
-        s->baseFillScale=wing?1.4f:2.25f;
+        s->baseFillAlpha=value*(gentle?.43f:1.f);s->baseRimAlpha=s->baseFillAlpha;
+        s->baseFillScale=1.4f;
         if(!p->effectData||changed)p->SetEffectShaderData(s);
         it->used=true;
         return true;
-    }
-    void paint(Player* p,Node* root,float t){
-        if(appearance22::inkCycle.epoch.load()&1)return;
-        std::array<Name,5> nodes{};
-        {
-            std::scoped_lock lock(appearance22::inkNative::mutex);
-            for(auto& [_,entry]:appearance22::inkNative::leases)
-                for(int i=0;i<5;i++)if(tex[i]&&psq::tattoo::sameTexture(names[i],entry.expected[0].path))nodes[i]=Name(entry.node);
-        }
-        unsigned done=0;
-        float a=light51::ink(t,reverse,0),b=light51::ink(t,reverse,1),c=light51::ink(t,reverse,2);
-        bool arms=reverse?t>1.80f:t<.83f;
-        auto biped=p->GetBiped(false);
-        for(int i=0;i<5;i++){
-            if(!tex[i]||(done&(1u<<i)))continue;
-            float gain=i==0?a:(i==2||(i==1&&arms))?b:c;
-            if(gain<=.002f)continue;
-            auto texture=i==1&&arms?tex[5]:tex[i];
-            if(!nodes[i].empty()&&!(i==1&&arms&&tex[0])&&!(i==0&&arms&&tex[1]&&b>.01f)){
-                auto* n=root->GetObjectByName(nodes[i]);
-                auto* g=n?n->AsGeometry():nullptr;
-                auto* prop=g?g->GetGeometryRuntimeData().shaderProperty.get():nullptr;
-                auto* base=prop&&prop->material?prop->GetBaseTexture():nullptr;
-                if(base&&base->name.c_str()&&psq::tattoo::sameTexture(base->name.c_str(),names[i])&&light(g,texture,gain,false)){
-                    done|=1u<<i;continue;
-                }
-            }
-            if(!biped)continue;
-            int slot=i<2?2:i==2?3:i==3?7:0;
-            bool combined=i==0&&tex[1]&&b>.01f&&tex[arms?5:6];
-            if(combined)texture=tex[arms?5:6];
-            auto attach=[&](Geo* g){
-                auto* shader=g->GetGeometryRuntimeData().shaderProperty.get();
-                if(!shader||!shader->material||shader->material->GetType()!=RE::BSShaderMaterial::Type::kLighting)return;
-                auto* base=shader->GetBaseTexture();
-                if(!base||!base->name.c_str())return;
-                const char* part=i<2?"body":i==2?"hand":i==3?"feet":"head";
-                const char* path=base->name.c_str();
-                if(!_strnicmp(path,"textures\\psq\\overlays",21))return;
-                if(!contains(path,part)||(!contains(path,"male")&&!contains(path,"ube")))return;
-                if(light(g,texture,gain,false))done|=combined?3u:1u<<i;
-            };
-            walk(biped->objects[slot].partClone.get(),attach);
-        }
-        inkSeen|=done;
     }
     static bool contains(const char* path,const char* word){
         for(;path&&*path;++path)if(!_strnicmp(path,word,std::strlen(word)))return true;
@@ -159,10 +87,7 @@ struct Aura51 {
     void draw(Player* player,Node* root,float t,auto& suit,rc::Frame& f,const rc::Targets& poses,float fit,float floor){
         if(!armed||t<0)return;
         for(auto& e:effects)e.used=false;
-        if(std::any_of(tex.begin(),tex.begin()+5,[](auto& x){return bool(x);})){
-            play(player,0,"Ink");
-            paint(player,root,t);
-        }
+        highlight(player,root,t);
         float energy=light51::wing(t,reverse);
         if(energy>0||(!reverse&&t>=4.58f&&t<4.59f))wings(player,root,t,suit,f,poses,fit,floor,energy);
         std::erase_if(effects,[](Binding& b){if(b.used)return false;b.release();return true;});
@@ -190,7 +115,7 @@ struct Aura51 {
         bool lit=false;
         auto shine=[&](Geo* g){
             extent=(std::max)(extent,g->worldBound.radius/(fit*root->world.scale));
-            if(light(g,white,energy*.62f,true))lit=true;
+            if(lightWing(g,white,energy*.62f))lit=true;
         };
         if(model&&model.get()!=root)walk(model.get(),shine);
         else {

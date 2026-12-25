@@ -70,10 +70,20 @@ bool HasFairyWings(Tag*) {
         InstalledResource("Data/meshes/[Anton] mods/Animated Fairy Wings/AnimatedFairyWings.nif");
 }
 bool ExternalBodyInstalled(Tag*) {
+#if defined(PSQ_PROVIDER_OBSKIN)
+    return PluginLoaded(nullptr,"OBody.esp") &&
+        PluginVersion(nullptr,"OBody")>=0x05030020 &&
+        PluginVersion(nullptr,"OSkin")>=0x01030000;
+#else // PSQ_PROVIDER_OBSKIN
     return PluginVersion(nullptr,"Body Change NG")>=0;
+#endif // PSQ_PROVIDER_OBSKIN
 }
 int BodyCandidate(Tag*) {
+#if defined(PSQ_PROVIDER_OBSKIN)
+    return ExternalBodyInstalled(nullptr) ? 4 : 0;
+#else // PSQ_PROVIDER_OBSKIN
     return BodyBridgeLevel(PluginVersion(nullptr,"Body Change NG"));
+#endif // PSQ_PROVIDER_OBSKIN
 }
 int OSLVersion(Tag*) {
     if (!PluginLoaded(nullptr,"OSLAroused.esp")) return -1;

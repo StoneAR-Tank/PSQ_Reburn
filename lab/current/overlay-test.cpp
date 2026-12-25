@@ -122,8 +122,11 @@ struct PaintData{
     Value setString(const String& k,String v){return pass.db[k]=Text(v);}
     Value unset(const char*,const String& k){pass.db.erase(k);return {};}
 };
+#include "ScarletPolicy.h"
+#include "inkcatalog.inc"
+namespace inkPulse::flow {int drops{};void drop(const String&){++drops;}}
 struct Overlay:PaintData{
-    String node,prefix;bool female;
+    String node,prefix;bool female;int inkIndex=0;
     Value has(Attribute a){if(a.key==9)return Color(!read(a).str.empty());assert(a.key==6&&a.index==-1);return Color(pass.explicitTx);}
     Value read(Attribute a){return pass.nio[{female,node,a.key}];}
     Value write(Attribute a,Value v){
@@ -244,9 +247,9 @@ int main(){fixedNames();repairTests();
     }
     inkNative::legacy=inkNative::modern=false;
     o.setInt(o.prefix+"_Active",1);o.female=true;o.write(attributes[0],Text("textures/PSQ/body.dds"));o.female=false;
-    assert(o.drawBuiltin(true,"PSQ/body.dds",0,1,"Body",5).await_resume()==1);
+    assert(o.drawBuiltin(true,"PSQ/body.dds",0,1,"Body",5,"PSQ/body.dds").await_resume()==1);
     assert(o.read(attributes[0]).str=="PSQ/body.dds" && o.getInt(o.prefix+"_Sex").num==2);
-    o.female=true;assert(emptyTexture(o.read(attributes[0]).str));o.drawBuiltin(false,"PSQ/body.dds",0,1,"Body",5).await_resume();
+    o.female=true;assert(emptyTexture(o.read(attributes[0]).str));o.drawBuiltin(false,"PSQ/body.dds",0,1,"Body",5,"PSQ/body.dds").await_resume();
     o.female=false;assert(emptyTexture(o.read(attributes[0]).str));assert(!o.getInt(o.prefix+"_Active").num);
     std::istringstream ini("[Other]\nsDefaultTexture=wrong.dds\n[Overlays/Data]\nsDefaultTexture=textures/custom/blank_skin.dds ; provider default\n");
     auto blank=readBlank(ini);
@@ -260,12 +263,12 @@ int main(){fixedNames();repairTests();
     assert(PlayerSlot(actor,fresh,true,false,true,label,saved,seen).await_resume()==1 && label=="Body [Ovl5]");
     fresh.material.clear();fresh.limit=4;
     Overlay builtin{{actor,fresh},"Body [Ovl5]","PSQ_BuiltinBody",true};
-    assert(builtin.drawBuiltin(true,"PSQ/body.dds",0,1,"Body",5).await_resume()==1);
+    assert(builtin.drawBuiltin(true,"PSQ/body.dds",0,1,"Body",5,"PSQ/body.dds").await_resume()==1);
     assert(builtin.node=="Body [Ovl3]" && fresh.db["PSQ_BuiltinBody_Node"].str==builtin.node);
     builtin.node="Body [Ovl5]";
-    assert(builtin.drawBuiltin(false,"PSQ/body.dds",0,1,"Body",5).await_resume()==1);
+    assert(builtin.drawBuiltin(false,"PSQ/body.dds",0,1,"Body",5,"PSQ/body.dds").await_resume()==1);
     fresh.limit=6;fresh.material["Body [Ovl5]"]="foreign.dds";
-    assert(builtin.drawBuiltin(true,"PSQ/body.dds",0,1,"Body",5).await_resume()==1 && builtin.node=="Body [Ovl4]");
+    assert(builtin.drawBuiltin(true,"PSQ/body.dds",0,1,"Body",5,"PSQ/body.dds").await_resume()==1 && builtin.node=="Body [Ovl4]");
     std::istringstream bom("\xEF\xBB\xBF[Overlays/Data]\r\nsDefaultTexture=textures/custom/skin_blank.dds\r\n");
     assert(readBlank(bom)=="custom/skin_blank.dds");
     assert(!availableTexture("Textures/psq/DEFAULT.dds","PSQ/DEFAULT.dds"));

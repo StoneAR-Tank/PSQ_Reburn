@@ -5,14 +5,17 @@
 #include <cstdint>
 #include <cmath>
 #include <utility>
+#include "atelier/core/CueSheet.h"
 #include <unordered_map>
 
 namespace psq::coronation {
 constexpr unsigned all=63;
 enum Group : unsigned { crown=0,wing=1,chest=2,wrist=3,belt=4,boots=5,none=6 };
-inline constexpr float land=4.20f,release=4.55f,finish=6.20f,returnEnd=2.55f;
-inline constexpr std::array strike{1.96f,2.36f,2.76f,3.16f,3.56f,4.00f};
-inline constexpr std::array burst{5.23f,5.38f,4.93f,5.08f,4.78f,4.63f};
+namespace score52=psq::ritual::sheet;
+inline constexpr float land=score52::seal.start,release=score52::seal.end,finish=score52::duration,returnEnd=score52::restoreDuration;
+inline constexpr auto strike=[](){std::array<float,6> v{};for(unsigned k=0;k<6;++k)v[k]=score52::beats[k].strike;return v;}();
+inline constexpr auto burst=[](){std::array<float,6> v{};for(unsigned k=0;k<6;++k)v[k]=score52::beats[k].shatter;return v;}();
+static_assert(unsigned(psq::ritual::Slot::Boots)==boots&&psq::ritual::count==none);
 inline constexpr Group pieceToGroup[]{chest,boots,wrist,crown,belt,wing};
 inline constexpr std::array dissolve{1.19f,1.13f,1.09f,1.03f,.97f,.89f};
 struct Cue {float start;unsigned form,required;const char* name;float gain=1.f;};
@@ -53,9 +56,9 @@ struct Wave {
     bool calibrated{},fitted{};
     std::array<float,6> cross=strike;
     std::array<float,6> layers{149.f,121.f,112.f,102.f,85.f,32.f};
-    static constexpr float approach=.093f,flight=.188f;
-    static constexpr float riseBegin=.143f,riseEnd=1.605f;
-    static constexpr float riseRate=(land-1.66f)/(riseEnd-riseBegin);
+    static constexpr float approach=score52::flight,flight=approach;
+    static constexpr float riseBegin=score52::returnStrip.start,riseEnd=score52::returnStrip.end;
+    static constexpr float riseRate=(land-score52::descent.start)/(riseEnd-riseBegin);
     static constexpr float up(float t){return land-(t-riseBegin)*riseRate;}
     static constexpr float back(float cue){return riseBegin+(land-cue)/riseRate;}
     static float height(float t,bool backtrack){
@@ -97,7 +100,8 @@ struct Wave {
         constexpr std::array high{162.f,143.f,137.f,135.f,116.f,64.f};
         for(unsigned k=0;k<none;++k){
             const float z=std::isfinite(pose[k])&&pose[k]>=low[k]&&pose[k]<=high[k]?pose[k]:layers[k];
-            anchor(k,z);
+            // Measured heights steer the seal. They cannot move the authored beat.
+            cross[k]=strike[k];
             const float weight=mask&(1u<<k)?1.f:.025f;
             blocks[used++]={k,k,weight*(z+k*separation),weight};
             while(used>1){
@@ -257,6 +261,7 @@ struct Director {
     static constexpr float lead=.208f,limit=5.46f;
     static constexpr unsigned order[6]{boots,belt,chest,wrist,crown,wing};
     void finishAt(float t,unsigned k,float hit){
+        if(wave.mask&&hit<=strike[k]+.060f)return; // normal dispatch jitter must not push the six reveals
         const float hold=lerp(.655f,.285f,ramp(4.24f,5.03f,hit));
         const float settle=(std::max)(burst[boots],hit+hold);
         if(t<shatter[boots]-.09f&&settle>shatter[boots]){
@@ -417,7 +422,7 @@ struct Dressing {
         for(unsigned i=0;i+1<cursor;++i)if(rows[i].group==r.group&&rows[i].issued>=0.f)return;
         d.sent&=~bit;
         d.guided&=~bit;
-        for(unsigned i=cursor;i<count;++i)if(rows[i].group==r.group){d.guide(r.group,rows[i].due);break;}
+        for(unsigned i=cursor;i<count;++i)if(rows[i].group==r.group){d.guide(r.group,d.wave.mask?(std::max)(rows[i].due,d.wave.cross[r.group]):rows[i].due);break;}
     }
     bool add(int id,unsigned form,unsigned slots,unsigned k,bool headOnly){
         if(!id||!form||!slots||k>=none||count>=rows.size()||(job&&id!=job))return false;
@@ -442,7 +447,7 @@ struct Dressing {
                                    (std::max)({strike[k],at,now+Director::lead});
             }
             if(r.due>Director::limit){count=i;break;}
-            d.guide(r.group,r.due);
+            d.guide(r.group,d.wave.mask?(std::max)(r.due,d.wave.cross[r.group]):r.due);
             if(d.wave.mask)d.launch[r.group]=d.wave.begin(r.group);
             at=r.due+spacing;
         }
@@ -458,7 +463,7 @@ struct Dressing {
             const auto k=r.group,bit=1u<<k;
             r.due=(std::max)(at,d.wave.begin(k));
             if(!((aligned|d.sent|d.assigned|d.expired)&bit)){
-                d.launch[k]=d.wave.begin(k);d.contact[k]=r.due;
+                d.launch[k]=d.wave.begin(k);d.contact[k]=(std::max)(r.due,d.wave.cross[k]);
                 aligned|=bit;
             }
             at=r.due+spacing;
@@ -488,7 +493,7 @@ struct Dressing {
         auto& r=rows[cursor++];
         r.issued=now;
         earliest=now+spacing;
-        if(!((d.sent|d.assigned)&(1u<<r.group)))d.contact[r.group]=now;
+        if(!((d.sent|d.assigned)&(1u<<r.group)))d.contact[r.group]=d.wave.mask?(std::max)(now,d.wave.cross[r.group]):now;
         d.sent|=1u<<r.group;
         return r;
     }

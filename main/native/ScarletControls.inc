@@ -3,9 +3,9 @@
     static constexpr int scaleID=260,scaleReset=262,scaleBoth=264,scaleGate=265,scaleMinus=267;
     static constexpr std::array scaleKeys{"SuccubusGenitals","SuccubusScrotum"};
     static constexpr std::array gateKeys{"EnableGenitalsChangeSuccubus","EnableScrotumChangeSuccubus"};
-    static constexpr int menuMute=280, panelMotion=281, panelHints=282, panelGlint=283, panelReverse=284, panelStep=285;
+    static constexpr int panelMotion=281, panelHints=282, panelGlint=283, panelReverse=284, panelStep=285;
     static constexpr int soundMain=286, soundHover=287, soundGain=288, wheelDevice=289, cueFirst=290, resetPrefs=297;
-    static constexpr int fitScreen=298, helpGlobal=299, undoID=300, resetSection=301;
+    static constexpr int helpGlobal=299, undoID=300, resetSection=301;
     std::optional<scarlet::State> previousPrefs;
     int playing=-1;
     int scaleInFlight=-1;
@@ -106,10 +106,10 @@
     }
     bool prefPage()const{return tab==4 && screen==Screen::rows && category>=4;}
     bool editPref(int id,double ratio=-1,int direction=1,bool reset=false){
-        if(id!=menuMute && !prefPage())return false;
+        if(!prefPage())return false;
         auto s=scarlet::get();
         auto old=s;
-        if(id==menuMute || id==soundMain)s.audio=!s.audio;
+        if(id==soundMain)s.audio=!s.audio;
         else if(id==soundHover && s.audio)s.hover=!s.hover;
         else if(id==soundGain && s.audio && ratio>=0)s.volume=std::clamp(int(std::round(ratio*100)),0,100);
         else if(id==panelMotion)s.effects=!s.effects;

@@ -13,6 +13,10 @@
 #include <optional>
 #include <stdexcept>
 #include <RE/Skyrim.h>
+#if defined(PSQ_TARGET_OSTIM)
+#include "sdk/skse/src/PluginInterface/InterfaceMap.h"
+#include "sdk/skse/src/PluginInterface/Threading/ThreadInterface.h"
+#endif // PSQ_TARGET_OSTIM
 #include <RE/N/NativeLatentFunction.h>
 #include <SKSE/SKSE.h>
 #include <SKSE/Events.h>
@@ -37,6 +41,8 @@
 #include "LoadPolicy.h"
 #include "GameplayRules.h"
 #include "ScarletPolicy.h"
+#include "atelier/InkChoice.h"
+static_assert(psq::inkChoice::full==psq::scarlet::inkV5 && psq::inkChoice::last==psq::scarlet::lastMark);
 #include "Panel46.h"
 #include "PanelRowChanges.h"
 #include "PotionReserve.h"
@@ -51,11 +57,26 @@
 #include "MatchedBootB04.h"
 #include <cctype>
 #include "../../flight/FlightRuntime.h"
+#include "atelier/core/EvolutionInk.h"
+#include "atelier/core/Beam.h"
+#include "atelier/Gpu.h"
+#include "atelier/Corona.h"
+#include "atelier/Radiance.h"
+#include "atelier/PatchSkin.h"
+#include "atelier/SurfaceBasis.h"
+#include "atelier/FaceBoundary.h"
+#include "atelier/ShellEvidence53.h"
+#include "atelier/SkinCue.h"
+#include "atelier/Panels.h"
+#include "atelier/Reserved.h"
 #include "Rosette.h"
 #include "Aura51.h"
 #include <RE/I/ID.h>
 #include "CoronationSlots.h"
 #include "SmoothPose50.h"
+#if defined(PSQ_PROVIDER_OBSKIN)
+#include "atelier/ProviderCurve.h"
+#endif // PSQ_PROVIDER_OBSKIN
 #include "BoneRouteB04.h"
 #include "RitualLanes.h"
 #include "RoseModels.h"
@@ -75,6 +96,7 @@ using IDs=std::unordered_set<RE::FormID>;
 IDs Convert(const std::vector<RE::TESForm*>& forms) {
  IDs out;for(auto* form:forms)if(form)out.insert(form->GetFormID());return out;
 }
+#include "atelier/Reserved.inc"
 namespace galleryCompat { extern std::atomic_bool installed; void select(bool); void record(const IDs&,const IDs&,const IDs&); }
 namespace coronation { static void handover(RE::NiAVObject*); }
 namespace weilong { static RE::TESObjectARMO* selectedHead(); }
@@ -91,7 +113,7 @@ void Apply(RE::Actor* actor,const IDs& originals,const IDs& protectedItems,const
    const auto& entry=biped->objects[slot];auto* node=entry.partClone.get();if(!node)continue;
    const auto* armor=entry.item?entry.item->As<RE::TESObjectARMO>():nullptr;
    const auto id=armor?armor->GetFormID():0U;
-   if(armor && psq::visibility::Eligible(static_cast<std::uint32_t>(armor->GetSlotMask().underlying()),originals.contains(id),selected.contains(id),protectedItems.contains(id),armor==skin))candidates.push_back(entry.partClone);
+   if(armor && !reserved52::device(armor) && psq::visibility::Eligible(static_cast<std::uint32_t>(armor->GetSlotMask().underlying()),originals.contains(id),selected.contains(id),protectedItems.contains(id),armor==skin))candidates.push_back(entry.partClone);
    else blocked.insert(node);
   }
  }
@@ -256,6 +278,7 @@ int SatiationTier(RE::StaticFunctionTag*, int previous, float ratio) {
 #undef GetObject
 #include "EquipmentLedger.inc"
 #include "GameplayActions.inc"
+namespace coronation { static void hairEdge52(RE::PlayerCharacter*,int,int,bool); }
 #include "GameplayMigration.inc"
 namespace potion42 { float Route(float amount, bool eligible); }
 #include "GameplayFlow.inc"
@@ -341,9 +364,23 @@ namespace coronation { static void cancel(int,int,const char*); }
 #include "External33.inc"
 #include "UBEFuta038.inc"
 namespace potion42 { float Ratio(appearance22::Job& job); }
+#include "atelier/SkinCue.inc"
 #include "Runtime34.inc"
 namespace tattooVisibility42 {
 std::atomic_bool transformOnly{};
+std::atomic_bool flowOn{true};
+constexpr auto flowRecord='V5FL';
+// A pre-upgrade zero cannot distinguish the old default from an explicit
+// choice. Save the opt-out separately, never edit a quest just by opening UI.
+constexpr auto bellyRecord='V5AB';
+std::atomic_bool preferBelly{false};
+static bool canUseFull(RE::Actor* actor){
+    auto* base=actor?actor->GetActorBase():nullptr;
+    return base && actor->GetRace() && psq::inkChoice::eligible(int(base->GetSex()),IsUBEActor(nullptr,actor));
+}
+static int effective(RE::Actor* actor,int id){
+    return id==0 ? psq::inkChoice::resolve(id,canUseFull(actor),preferBelly.load()) : id;
+}
 constexpr auto record = 'TDSH';
 }
 #include "PotionPanel42.inc"
@@ -781,7 +818,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* skse) {
  const auto version=skse->RuntimeVersion().string();
  ready=psq::address::ready();
  // Do not register game-facing natives and listeners on an unsupported runtime.
- if(!ready){SKSE::log::error("PSQ v0.52 needs the SE/AE Address Library for {}",version);return false;}
+ if(!ready){SKSE::log::error("PSQ v0.53 needs the SE/AE Address Library for {}",version);return false;}
  auto* papyrus=SKSE::GetPapyrusInterface();auto* messages=SKSE::GetMessagingInterface();
  auto* serialization=SKSE::GetSerializationInterface();
  if(!papyrus || !messages || !SKSE::GetTaskInterface() || !serialization ||
@@ -792,7 +829,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* skse) {
  serialization->SetSaveCallback(potion42::Save);
  serialization->SetLoadCallback(potion42::Load);
  serialization->SetRevertCallback(potion42::Revert);
- SKSE::log::info("PSQ v0.52 API {} loaded", kAppearanceAPI);
+ SKSE::log::info("PSQ v0.53 API {} loaded", kAppearanceAPI);
  return true;
 }
 

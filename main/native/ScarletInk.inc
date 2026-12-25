@@ -1,6 +1,6 @@
 namespace ink50 {
-constexpr std::array areas{"腹部","身体","面部","双手","双脚"};
-constexpr std::array original{"","原版 · 身体纹","原版 · 面纹","原版 · 手纹","原版 · 足纹"};
+constexpr std::array areas{"方案","身体","面部","双手","双脚"};
+constexpr std::array original{"","身体纹身","面部纹身","手部纹身","足部纹身"};
 constexpr std::array glowNames{"关闭","原色发光","自定义色发光"};
 using Job=snapshot50::Job;
 using Ink=scarlet::Ink;
@@ -40,6 +40,9 @@ bool blocked(int i,Job& j){
     auto* a=j.actor;auto* base=a?a->GetActorBase():nullptr;
     return IsUBEActor(nullptr,a)==1 && (i!=0 || !base || int(base->GetSex())==0);
 }
+bool supportsV5(Job& j){
+    return tattooVisibility42::canUseFull(j.actor);
+}
 bool allowed(const Ink& v,std::string_view id){
     if(id=="glow" || id=="glowEnergy")return v.mode==2;
     if(id=="intensity"||id=="powerEnergy")return v.mode!=0;
@@ -48,7 +51,7 @@ bool allowed(const Ink& v,std::string_view id){
     return true;
 }
 scarlet::InkSnapshot capture(Job& j,const scarlet::State& cfg){
-    return {cfg,j.integer("SuccubusTattooSelection"),j.flag("HenshinTattoo"),j.flag("EnableDragonbornSuccubusTattoo")};
+    return {cfg,tattooVisibility42::effective(j.actor,j.integer("SuccubusTattooSelection")),j.flag("HenshinTattoo"),j.flag("EnableDragonbornSuccubusTattoo")};
 }
 void rows(Job& j,std::vector<Row>& list){
     const auto cfg=scarlet::get();
@@ -58,10 +61,14 @@ void rows(Job& j,std::vector<Row>& list){
     const auto now=capture(j,cfg);
     const int pattern=now.mark;
     const int lv=std::clamp(runtime34::Rank(j),1,10);
+    const bool chosen=pattern==scarlet::inkV5;
+    const bool v5=chosen && now.active;
+    const int linked=scarlet::inkMaskV5(lv);
     Ink init=defaults(j);
     for(int i=0;i<5;++i){
         bool enabled=i?bool(mask&scarlet::maskByRegion[i]):now.active;
         const bool incompatible=blocked(i,j);
+        if(v5 && i)enabled=bool(linked&scarlet::maskByRegion[i]);
         if(incompatible)enabled=false;
         const auto& style=cfg.ink[i].active?cfg.ink[i]:init;
         auto add=[&](std::string k,const char* type,std::string label,std::string value,int page=0,bool disabled=false)->Row&{
@@ -70,13 +77,15 @@ void rows(Job& j,std::vector<Row>& list){
         auto toggle=[&](std::string k,std::string label,bool on,int section,bool disabled){
             auto& r=add(k,"toggle",label,on?"$PSQPanel_On":"$PSQPanel_Off",section,disabled);r.toggleState=on;
         };
-        toggle("active","启用本部位",enabled,0,!skee || incompatible);
-        if(incompatible)add("compat","read","当前身形",i?"原版套组须使用匹配的非 UBE 身形":"此身形暂不支持",0,true);
+        toggle("active",i?"启用本部位":chosen?"启用全身纹身":!pattern?"启用腹部进化":"启用固定图案",enabled,0,!skee || incompatible || (v5 && i));
+        if(incompatible)add("compat","read","当前身形",i?"当前身形不支持此纹身":"此身形暂不支持",0,true);
         if(i==0){
-            auto& mark=add("design","menu","纹身图案",!enabled&&!pattern?"关闭":scarlet::designs[pattern?pattern:8+lv],0,!skee || incompatible);
-            mark.sliderValue=pattern?pattern:enabled?8+lv:0;
-            toggle("evolve","根据等级变化",!pattern,0,!skee||incompatible);
-        }else add("only","read","纹身图案",original[i],0,true);
+            auto& mark=add("design","menu","纹身图案",chosen?"全身进化":!pattern?"腹部进化":std::string("固定 · ")+scarlet::designs[pattern],0,!skee || incompatible);
+            mark.member=chosen?"full":pattern?"fixed":"belly";
+            mark.sliderValue=chosen?0:pattern?pattern:8+lv;
+            if(chosen)toggle("evolve","逐纹流光",tattooVisibility42::flowOn,0,!skee||incompatible||!v5);
+            else toggle("evolve",!pattern?"腹部随等级变化":supportsV5(j)?"启用全身进化":"启用腹部进化",!pattern,0,!skee||incompatible);
+        }else add("only","read","纹身图案",v5?(i==1?"请在身体页调整配色":i==2?"3 级开启面纹":i==3?"2 级开启手纹":"不显示足纹"):original[i],0,true);
         for(auto& f:fields){
             int v=style.*f.member;
             std::string_view kind=f.type;
@@ -91,8 +100,8 @@ void rows(Job& j,std::vector<Row>& list){
     auto common=[&](const char* key,const char* label,bool on,bool disabled){
         list.push_back({key,"toggle",label,on?"$PSQPanel_On":"$PSQPanel_Off",disabled?1:0});list.back().toggleState=on;
     };
-    common("TattooTransformOnly","全身仅变身时显示",tattooVisibility42::transformOnly,!skee);
-    common("Ink:all","原版套组 · 身体／面部／双手／双脚",!ube && mask==15,!skee||ube);
+    common("TattooTransformOnly","全身仅变身时显示",v5||tattooVisibility42::transformOnly,!skee||v5);
+    common("Ink:all","同时启用身体、面部、双手和双脚",!v5 && !ube && mask==15,!skee||ube||v5);
     if(skee){
         auto& h=scarlet::inkHistory;
         if(h.area>=0 && h.area<5 && h.available(now,h.area,h.section) && !blocked(h.area,j))
@@ -113,6 +122,16 @@ bool run(Job& j,Task t,const Row& row,double value,Dialog& d){
        !external33::HasNiOverride(nullptr)||j.flag("UninstallPrepared")||j.flag("UninstallCleanupBusy"))return false;
     if(blocked(i,j) || (t!=Task::open && t!=Task::commit))return false;
     const auto prior=capture(j,cfg);
+    const bool linked=prior.active && prior.mark==inkV5;
+    if(linked && k=="evolve" && !i){
+        if(t!=Task::commit)return false;
+        tattooVisibility42::flowOn=!tattooVisibility42::flowOn.load();
+        appearance22::Invalidate(j);
+        appearance22::QueueSatietyPaint(nullptr,j.quest);
+        return true;
+    }
+    if(linked && (k=="all" || (i && (k=="active" || (k=="reset" && row.settingsCategory==0)))))return false;
+    const int liveMask=linked?inkMaskV5(runtime34::Rank(j)):cfg.validMask(j.flag("HenshinTattoo"));
     const int area=k=="all"?std::clamp(row.slot,0,4):i;
     const int section=std::clamp(row.settingsCategory,0,2);
     auto& style=cfg.ink[i];
@@ -124,6 +143,7 @@ bool run(Job& j,Task t,const Row& row,double value,Dialog& d){
         h.before.apply(cfg);
         j.field("HenshinTattoo").SetBool(h.before.legacy);
         j.field("EnableDragonbornSuccubusTattoo").SetBool(h.before.active);
+        tattooVisibility42::preferBelly=h.before.mark==0 && supportsV5(j);
         j.field("SuccubusTattooSelection").SetSInt(h.before.mark);
     }else if(k=="reset"){
         if(t!=Task::commit)return false;
@@ -131,6 +151,7 @@ bool run(Job& j,Task t,const Row& row,double value,Dialog& d){
         if(section==0){
             if(i==0){
                 cfg.manualMark=0;
+                tattooVisibility42::preferBelly=false;
                 j.field("SuccubusTattooSelection").SetSInt(0);
                 j.field("EnableDragonbornSuccubusTattoo").SetBool(false);
             }else{
@@ -145,7 +166,7 @@ bool run(Job& j,Task t,const Row& row,double value,Dialog& d){
         }
     }else if(k=="captureHigh"||k=="captureLow"){
         if(t!=Task::commit || section!=2)return false;
-        if(i?!(cfg.validMask(j.flag("HenshinTattoo"))&maskByRegion[i]):!prior.active)return false;
+        if(i?!(liveMask&maskByRegion[i]):!prior.active)return false;
         if(k=="captureHigh"){style.high=style.tint;style.shineHigh=style.glow;}
         else{style.low=style.tint;style.shineLow=style.glow;}
         style.active=1;
@@ -162,25 +183,31 @@ bool run(Job& j,Task t,const Row& row,double value,Dialog& d){
     }else if(k=="evolve"||k=="design"){
         if(i)return false;
         if(t==Task::open){
-            d.options.push_back("根据等级变化");
-            for(int l=1;l<int(std::size(scarlet::designs));++l)d.options.push_back(scarlet::designs[l]);
-            d.start=mark;
+            const bool full=supportsV5(j);
+            if(full)d.options.push_back("全身进化（默认）");
+            d.options.push_back("腹部进化");
+            for(int l=1;l<int(std::size(scarlet::designs));++l)d.options.push_back(std::string("固定 · ")+scarlet::designs[l]);
+            d.start=psq::inkChoice::menuIndex(mark,full);
             return true;
         }
         if(k=="evolve"){
-            if(mark){cfg.manualMark=mark;mark=0;}
+            if(mark==inkV5)return false;
+            if(mark){cfg.manualMark=mark;mark=supportsV5(j)?inkV5:0;}
             else mark=cfg.manualMark && validMark(cfg.manualMark)?cfg.manualMark:8+std::clamp(runtime34::Rank(j),1,10);
-            if(!prior.active)j.field("EnableDragonbornSuccubusTattoo").SetBool(false);
+            if(!prior.active && (mark==inkV5||mark==0))j.field("EnableDragonbornSuccubusTattoo").SetBool(true);
         }else{
             mark=int(value);
-            if(!validMark(mark) || value!=double(mark))return false;
-            if(mark)cfg.manualMark=mark;
-            else if(prior.mark)cfg.manualMark=prior.mark;
+            if(value!=double(mark))return false;
+            mark=psq::inkChoice::fromMenu(mark,supportsV5(j));
+            if(!validMark(mark))return false;
+            if(mark && mark!=inkV5)cfg.manualMark=mark;
+            else if(prior.mark && prior.mark!=inkV5)cfg.manualMark=prior.mark;
             j.field("EnableDragonbornSuccubusTattoo").SetBool(true);
         }
+        tattooVisibility42::preferBelly=mark==0 && k=="design";
         j.field("SuccubusTattooSelection").SetSInt(mark);
     }else{
-        if(i?!(cfg.validMask(j.flag("HenshinTattoo"))&maskByRegion[i]):!prior.active)return false;
+        if(i?!(liveMask&maskByRegion[i]):!prior.active)return false;
         auto* f=std::find_if(std::begin(fields),std::end(fields),[&](auto& field){return k==field.key;});
         if(f==std::end(fields)||!allowed(style,k))return false;
         int& v=style.*f->member;
@@ -221,7 +248,7 @@ void handle(int id,Task t,const Row& row,double value){
         if(!ok)r.message="当前身形或纹身接口不可用。";
         if(t==Task::open)r.dialog=std::move(d);
         if(t==Task::draw)r.rows=std::move(rowsOut);
-        if(t==Task::info)r.message="腹部与身体分别占用一个身体覆层。面部、双手、双脚使用独立覆层。原版套组只切换后四项，保留各自配色。能量影响透明度时最低可见度为 15%。";
+        if(t==Task::info)r.message="全身进化会覆盖其他所有 PSQ 纹身。关闭后恢复各部位的设置。腹部进化只改变腹纹，固定图案不随等级变化。";
     });
 }
 }

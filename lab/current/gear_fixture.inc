@@ -92,7 +92,7 @@ bool matches(int i){return i!=0;}
 float actorMs(const Job&){return 0;}
 void observeBatch(Job&){}
 }
-namespace externalFormCompat{bool SceneBlocked(Player*){return false;}}
+bool sceneBusy53(Player*){return false;}
 struct Snapshot{int race=42,family=1;Forms parts;};
 Snapshot snap;
 Forms protectedItems;

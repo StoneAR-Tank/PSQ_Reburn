@@ -1,17 +1,18 @@
-# PSQ Reburn v0.52 · 正式版源码
+# PSQ Reburn v0.53
 
-本分支长期保存各版本源码。v0.52 正式版的增量代码和最终编译输入在 [release52](release52/)，根目录保留原构建工程和纹身槽位修复。仅执行根目录旧构建流程不会包含后续全部更新。
+此版以 v0.52 为构建基线，在 G-018 上合入本机的变身、纹身、面部保护及两套外观方案，沿用 v0.53。这里没有玩家可安装的文件。完整构建需要同级私有目录 `assets`、`deps`、`InkV5`，也可设置 `PSQ_ASSETS`、`PSQ_DEPS`、`PSQ_INKV5`。三个 V5 母包的文件名和摘要见 `atelier/inputs.json`。
 
-- [最终编译输入](release52/compiled-inputs/) 含 ostim 和 sexlab（P+）两套原生源码，build-proof.json 记录源码及 DLL 的 SHA-256。
-- [外观与变身](release52/psq-atelier/live/) 包含差异实现、测试及构建工具。另见 [实机验证说明](release52/psq-atelier/docs/Live52.md)。
-- [脚本与适配](release52/psq-v052-audit/) 保留 Papyrus 修复、OBody / OSkin 适配、V5 纹身生成和构建脚本。历史部署工具含本机路径，使用前须先调整。源码分发仅校验上游源码指纹，不依赖旧 DLL。
-- [打包脚本](release52/package.py) 从 MO2 当前两个配置生成 FOMOD，需自行准备素材、已编译的模组、对应配置及 outputs 目录。两个 JSON 清单记录各安装选项的文件散列。SDK、私人素材库和游戏本体不随源码分发。
-- 在根目录运行 `python -B source_index.py` 校验源码。正式安装包通过逐文件验证，尚未完成游戏内验收。
+## 发布版本
 
-## 基础工程
+v0.53 包含动态法阵、分区重构和首次变身时的纹身高亮交接。输入资源与安装器基线仍为 v0.52，投影到玩家包后按 v0.53 校验。接口版本保留 69。
 
+## 完整变身与换装选项
 
-本目录保存当前可编译源码和构建清单。将私有的 `assets` 与 `deps` 放到和 `src` 同级的位置。使用自定义路径时，设置 `PSQ_ASSETS` 和 `PSQ_DEPS` 即可。只需要一份命名素材库，两种安装包根据清单引用同一份内容。
+普通换装与加速换装均保留 SKSE 对 PSQ Appearance 的版本查询。脚本先确认 API 和就绪状态，再选择变身或恢复流程。OStim 的独立依赖由场景适配层处理。不要用固定的版本值或固定关闭装备隐藏来实现框架隔离。外观插件的 OStim 分支与场景队列使用同一份 OSTIM_ROOT 头文件。
+
+`papyrus-check/standard.py` 仅处理普通换装的校验、诊断和失败恢复。`ward.json` 列出的 30 个方法用于验证实际生成的指令。`papyrus-check/appearance_route.py` 在脚本生成后和发布包解压后检查施法、进入、退出、低版本、无插件、取消和过期请求。在更换 API 时先检查入口和门槛，再复核签名清单。不要用打包结果本身重置测试预期。
+
+`lab/atelier/gate.cpp` 测试两种环境下的镜头、场景和飞行条件。`lab/atelier/face.cpp` 使用实际编译的面部保护逻辑检查重复面部、玩家头模与已有纹身。以上检查不能代替游戏内验收。
 
 ## 日常入口
 
@@ -29,10 +30,19 @@ python -X utf8 -B library.py
 
 ### 环境
 
-- Windows x64，Visual Studio 2022 Build Tools，MSVC 14.44 和 Windows SDK。
-- 验证使用 CPython 3.13、Pillow 12.3、NumPy 2.3.4 和 7-Zip 26.01。可设 `SEVENZIP` 指向命令行程序，`PSQ_NUMPY` 指向适配当前 Python 的 site-packages。另支持已安装的 Blender 5.2 中的 NumPy。请保持 Python 断言开启。
+- Windows x64。自动查找 VS 2022 的 MSVC 14.44 x64 工具。独立工具链可设 `PSQ_MSVC` 到 `VC/Tools/MSVC/14.44.x`，`PSQ_WINDOWS_SDK` 到 Windows Kits/10，`PSQ_SDK_VERSION` 到实际 SDK 版本。此轮使用 14.44.35207 和 10.0.19041.0。测试需 x64 AddressSanitizer，单独布局可将 `PSQ_ASAN_ROOT` 指向含 include、lib/x64 和 bin/Hostx64/x64 的匹配目录。
+- 本轮使用 CPython 3.12.1 x64、Pillow 12.3.0、NumPy 2.3.4、pefile 2024.8.26 和 7-Zip 24.09。可在源码树外的虚拟环境执行 `python -m pip install -r requirements.txt`。可设 `SEVENZIP` 指向命令行程序，`PSQ_NUMPY` 指向适配当前 Python 的 site-packages。另支持已安装的 Blender 5.2 中的 NumPy。请保持 Python 断言开启。
 - 工具、授权依赖和用于回归的少量测试数据都在本地 `deps`，其中包括 Caprica、Papyrus SDK、CommonLib 及所需 C++ 依赖、Java 和 FFDec、DSR 1.4.1 的适配输入。版本由 `dependencies.json` 核验。
+- `lab/atelier` 使用真实发布头文件，检查形态、脸部保护、装备、纹身、提示、资源生命周期与 D3D11 离屏读写。两份个人网格样本只在设置 `PSQ_TEST_ATELIER_FIXTURES` 后参与额外测试，未随工程分发。无样本时仍运行其余测试。
 - 为测试图变量保护的特定组合，可将 `PSQ_TEST_OAR` 和 `PSQ_TEST_BDI` 设为两份已知兼容 DLL 的路径，并安装 pefile。测试在输出目录提取临时样本，只读文件，不加载插件。预期测试包含 354 项变量以及正常编译和地址消毒两轮。没有这两个可选样本时会打印跳过提示。
+
+## 两层选择
+
+- 互动框架有 SexLab 1.63、SexLab P+、OStim Standalone。前两者使用同一套原生实现，框架适配脚本不同。外观方案独立二选一。四套原生输出由 `main/sync.py` 展开，再由 `native.py` 编译。
+- `main/papyrus` 保留与原始脚本对应的输入。`provider_ir.py` 在源代码降级后的指令树上替换调用，验证保存布局和续执行位置，随后汇编。原始 593 号分支的文本不代表发布 PEX 的最终调用。入口 35 的正常恢复流程已在 `Flows35.inc` 调整，原续点只恢复 PSQ 纹身。旧 DLL 的 34 兼容分支独立保留。
+- `main/variants/obskin` 内两个外部接口文件仅供编译，发行时只带 PSQ 自有的桥接脚本。OBody 与 OSkin 本体、预设及皮肤包需另装。Body Change NG 选项保留原包的接口 DLL 与许可。
+- 先还原 G-018 预布局，再在 `release52.py` 生成最终安装器和手动版。原 FOMOD.json 和 Complete.json 描述中间布局。分支后的文件以输出的 `*-v052.files.json` 为准。两条发布路线均解压、逐项校验、重新模拟选项。将安装项转为条件文件时保留来源页面的框架和语言限制。`lab/wizard_replay.py` 额外模拟返回上一步重选时残留的标记，分别检查 60 组直接选择和 1,740 次跨选项切换后的文件来源及优先级。临时压缩目录与解压目录由本次构建自动释放。
+- 使用完整私有工程时，`python -B transfer.py pack ..\handoff-out` 只收录索引中的源码、素材、依赖和指定交接文件。校验使用 `python -B transfer.py check 路径`，可在末尾加 `--extract 全新目录`。私有包只限授权的本地交接。校验后编辑源码，请重新生成索引和交接包。
 
 ## 哪些文件需要编辑
 
@@ -41,13 +51,13 @@ python -X utf8 -B library.py
 | 双框架原生实现、队列和共享脚本 | `main/native`、`main/queue`、`main/papyrus`、`main/variants` |
 | 旧存档布局、调用分派、不同框架的脚本生成 | `papyrus-check`、`compile_psc.py`、`scripts.py` |
 | DSR 双形态和原配身形兼容 | `dsr52`，另见 `dsr52/GUIDE.md` |
-| 翅膀、纹身发光和变身音效 | `aura51` 与 `main/native`，共用当前覆层贴图 |
+| 翅膀、纹身发光和变身音效 | `main/native/atelier`、`atelier` 与 `aura51`，固定音效由本地素材库读取，V5 单独生成 |
 | 主文件记录合并 | `records` 和素材库的 `records` |
 | 主面板布局和绘制 | `ui/as`、`ui/panel.py`、`ui/layout.json` |
 | 面板图形 | 素材库的 `ui/panel/art`，按图标、标题、纹样、法术、成长、变身、吸取和材质分类 |
 | 运行控件和字体 | 素材库的 `ui/panel/runtime` 与 `ui/panel/type` |
 | 独立 HUD 能量条 | 素材库的 `ui/hud` |
-| 安装与分发 | `recipe.json`、`FOMOD.json`、`Complete.json`、`rebuild.py`、`selection.py`、`verify.py` |
+| 安装与分发 | `recipe.json`、`FOMOD.json`、`Complete.json`、`rebuild.py`、`release52.py`、`selection.py`、`verify.py`、`release_audit.py` |
 | 离线回归 | `lab`、`aura51`、`dsr52`、`test.cmd` |
 
 面板从 152 张 PNG 生成全部五语四尺寸版本。韩文另有 13 张标题。显示层由当前 AS 源码编译，保留的 43 个 AVM1 控件及语言块、嵌入字库和两个 HUD 组件是固定二进制输入。主面板不读取旧 SWF、旧演示网页、旧项目路径或已安装的目录。不要仅因图片名较旧就删除它，有些图形由嵌入控件在运行时引用。

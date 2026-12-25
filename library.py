@@ -55,7 +55,11 @@ def inventory(root,deps):
     need(len(used)==len(recipe['files']),'one path maps to multiple resources')
     for k,h in used.items():need(ref.get(k)==h,'asset mapping',k)
     requested={'ui/panel/'+k for k in inputs(load(root/'ui/layout.json'))}
-    need(ref.keys()==requested|used.keys(),'orphaned artwork or asset pointer')
+    sound={'atelier/'+k:h for k,h in load(root/'aura51/files.json').items() if k.endswith('.wav')}
+    need(len(sound)==8 and all(ref.get(k)==h for k,h in sound.items()),'fixed sound inputs')
+    need(ref.keys()==requested|used.keys()|sound.keys(),'orphaned artwork or asset pointer')
+    from atelier.artwork import inputs as v5_inputs
+    v5_inputs()
     check=set()
     for name in ['FOMOD','Complete']:
         layout=load(root/(name+'.json'))

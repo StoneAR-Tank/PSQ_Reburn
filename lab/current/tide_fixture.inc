@@ -46,13 +46,16 @@ static void bandTests(){
                 CHECK(age>0&&age<Wave::flight+.12f);
                 if(start&nth(k)){
                     auto before=back?(all&~(nth(k+1)-1)):(nth(k)-1);
-                    CHECK((seen&before)==before);
+                    // Two adjacent reverse beams can start in the same rendered frame.
+                    CHECK(((seen|now)&before)==before);
                     CHECK(age<1.01f/fps+.012f);
                     // No late shower of rays from below the actor.
                     CHECK(k==boots||f[0].offset.z>63.f);
                     ++segments;
                 }
-                if(age<Wave::flight-.055f){
+                // An initial sub-pixel chord can be culled at 240 Hz while
+                // the next segment is visible. Only sample a drawn origin.
+                if(age<Wave::flight-.055f && f[base+3].enabled()){
                     auto origin=f[base+3].offset;
                     CHECK(std::abs(origin.z-(back?aim[k][0].z:f[0].offset.z+.52f))<.001f);
                 }
@@ -97,7 +100,11 @@ static void logReplay(){
                 equip(a,k);fresh|=nth(k);mounted|=nth(k);mesh[k]=t;
             }
             w.dressing=gc::schedule;a.sample(t,gallery);gc::schedule=w.dressing;
-            CHECK(!a.hidden()&&!w.selfCull&&!(w.visible&~mounted)&&(fresh&w.visible)==fresh);
+            CHECK(!a.hidden()&&!w.selfCull&&!(w.visible&~mounted));
+            for(auto k:ids)if((mounted&nth(k))&&!(lit&nth(k))){
+                // A physical mount may arrive before the ray. Do not light it early.
+                CHECK(bool(w.visible&nth(k))==(t>=d.contact[k]));
+            }
             Frame f;sample(f,t,mask,fallback(),0,1.f,7,w.visible,&d);
             unsigned now=beams(f);
             CHECK(!(now&~mask)&&!((now&~prior)&fired));
@@ -115,7 +122,7 @@ static void logReplay(){
         }
         CHECK(sent==mask&&mounted==mask&&lit==mask&&fade==mask&&fired==mask&&!d.expired);
         for(auto k:ids){
-            CHECK(mesh[k]==hot[k]&&cold[k]>=hot[k]+.2f);
+            CHECK(hot[k]>=mesh[k]&&hot[k]==d.contact[k]&&cold[k]>=hot[k]+.2f);
             if(gallery&&dcf)out<<"enter\t"<<fps<<'\t'<<bodyAt*1000<<'\t'<<k<<'\t'<<ray[k]*1000<<'\t'<<z[k]<<'\t'<<issue[k]*1000<<'\t'<<mesh[k]*1000<<'\t'<<hot[k]*1000<<'\t'<<cold[k]*1000<<'\n';
         }
         a.clean();++runs;

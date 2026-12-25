@@ -51,6 +51,8 @@ struct Geo {
  struct RT {Ref<Property> shaderProperty=std::make_shared<Property>();}rt;
  RT& GetGeometryRuntimeData(){return rt;}bool GetAppCulled(){return hidden;}
 };
+bool personal=false;
+bool sensitive(Geo*,Property*){return personal;}
 struct {bool Contains(Geo*){return false;}} ownership;
 struct Player{
  unsigned GetHandle(){return 14;}bool HasSpell(auto){return true;}
@@ -76,13 +78,15 @@ int main(){
  Probe p;Geo g;auto& s=g.rt.shaderProperty;
  // Mock properties are stack-owned via the RT. Do not construct a second owning pointer.
  auto ink=std::make_shared<RE::NiTexture>();
- s->refs=2;assert(!p.light(&g,ink,.9f,false));s->refs=1;
- assert(p.light(&g,ink,.9f,false));
+ personal=true;assert(!p.lightWing(&g,ink,.9f)&&!s->effectData);personal=false;
+ assert(!p.lightWing(&g,{},.9f)&&!p.lightWing(&g,ink,0.f)&&!s->effectData);
+ s->refs=2;assert(!p.lightWing(&g,ink,.9f));s->refs=1;
+ assert(p.lightWing(&g,ink,.9f));
  auto a=s->effectData;
- assert(a->baseTexture==ink&&!a->ignoreTextureAlpha&&a->zTestFunc==RE::BSGraphics::DepthStencilDepthMode::kDisabled);
+ assert(a->baseTexture==ink&&a->ignoreTextureAlpha&&!a->ignoreBaseGeomTexAlpha&&a->zTestFunc==RE::BSGraphics::DepthStencilDepthMode::kTest);
  auto foreign=std::make_shared<RE::BSEffectShaderData>();s->effectData=foreign;p.release();
- assert(s->effectData==foreign&&!p.light(&g,ink,.9f,false));
- s->effectData.reset();assert(p.light(&g,ink,.9f,false));p.release();assert(!s->effectData);
+ assert(s->effectData==foreign&&!p.lightWing(&g,ink,.9f));
+ s->effectData.reset();assert(p.lightWing(&g,ink,.9f));p.release();assert(!s->effectData);
  RE::Art art{"Feathered wings/Old wings black.nif"};RE::Base b{&art};RE::Effect e{&b};RE::SpellItem spell{{&e}};
  RE::TESForm::spell=&spell;auto& fx=RE::ProcessLists::GetSingleton()->fx;fx={false,18,&art,&g};
  Suit suit;Player player;AV root;suit.wingSpell=1;

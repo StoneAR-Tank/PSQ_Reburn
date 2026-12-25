@@ -1,4 +1,0 @@
-ScriptName OActor
-Int Function GetThreadID(Actor Act) Global Native
-Bool Function VerifyActors(Actor[] Actors) Global Native
-Bool Function IsInOStim(Actor Act) Global Native

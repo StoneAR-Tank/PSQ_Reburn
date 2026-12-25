@@ -147,6 +147,7 @@ void timeTests(){
         m::Cadence rate;
         bloom::Dial dial;dial.target=pct;
         float last=0;
+        unsigned active=0;
         for(int n=0;n<=(reverse?3:7)*fps;++n){
             const float sec=float(n)/fps;
             float u=w.shape.at(sec),v=w.height.at(sec);
@@ -159,11 +160,17 @@ void timeTests(){
             same(shaped,demo.shape);
             same(1+(pct-100)*.01f*(reverse?1-v:v),demo.height);
             const bool rebind=(sec>w.shape.begin&&n%37==0);
-            if(rate.due(u,sec,rebind,1.5f))rate.record(u,sec,n%120==0?13.:1.,rebind);
+            if(rate.due(u,sec,rebind,1.5f)){
+                if(rate.previous<1.f)++active;
+                rate.record(u,sec,n%120==0?13.:1.,rebind);
+            }
             if(rebind)require(rate.previous==u);
             ++clocks;
         }
-        require(last==1&&rate.previous==1&&rate.samples>=15);
+        // Count only in-window updates (plus the exact endpoint), never later rebinds.
+        // At 15 Hz the new 350 ms return has just five full frames.
+        const unsigned target=unsigned((w.shape.end-w.shape.begin)*std::min(fps,30));
+        require(last==1 && rate.previous==1 && active>=target && target>=5);
         draws+=rate.samples;
     }
     m::Attachments<65> t;m::Attachments<65>::Ids ids{};
@@ -314,7 +321,7 @@ int main()try{
         }
     }
     std::ostringstream summary;
-    summary<<R"({"status":"ok","checks":)"<<checks<<R"(,"directorTests":53,"realPresetPairs":)"<<pairs
+    summary<<R"({"status":"ok","checks":)"<<checks<<R"(,"directorTests":68,"realPresetPairs":)"<<pairs
         <<R"(,"demoSamples":)"<<clocks<<R"(,"maxTimeCurveError":)"<<maxDiff
         <<R"(,"adaptiveSamples":)"<<draws<<R"(,"bodyCalls":)"<<sampled<<"}\n";
     std::ofstream("validation/morph-lab.json")<<summary.str();

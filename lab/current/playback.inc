@@ -16,7 +16,8 @@ struct World{
     int owner=101,epoch=44;
     bool valid=true, third=true,alive=true,mounted=false,killing=false,combat=false,external=false,scene=false,air=false;
     bool root=true,free=false,paused=false,safe=true,loaded=true,canMount=true,canPrepare=true,canPlay=true,uninstall=false;
-    bool recovery=false,skinBusy=false;
+    bool recovery=false,skinBusy=false,canWarm=false;
+    int warmCalls=0,faceChecks=0;
     int created=0,attached=0,marks=0,starts=0,audio=0,pausedAudio=0,leaves=0,culls=0,schedules=0,artFrames=0;
     int acknowledges=0,arrivals=0,replies=0,menu=0,stopped=0;
     unsigned rank=7,frame=0;
@@ -44,6 +45,7 @@ struct PlayerCamera{
     bool IsInFreeCameraMode(){return false;}
 };
 struct UI{
+    bool IsMenuOpen(const char*){return false;}
     static UI* GetSingleton(){static UI ui;return &ui;}
     bool GameIsPaused(){return w.paused;}
 };
@@ -59,10 +61,43 @@ struct Player{
     bool IsInKillMove(){return w.killing;}bool IsInCombat(){return w.combat;}
     bool Is3DLoaded(){return w.root;}RE::TESForm* GetParentCell(){return &cell;}
     RE::TESForm* GetRace(){return &race;}
+    Player* AsActorState(){return this;}
+    bool GetCharController(){return w.root;}
+    bool IsInMidair(){return w.air;}
+    bool IsFlying(){return w.air;}
+    bool IsSwimming(){return false;}
     Player& GetActorRuntimeData(){return *this;}
     Node* Get3D(bool){return w.root?&node:nullptr;}
 };
-struct ScriptObject{};
+struct ScriptObject{explicit operator bool()const{return w.valid;}};
+namespace RE {
+struct RaceSexMenu{static constexpr auto MENU_NAME="RaceSex Menu";};
+inline int MakeFunctionArguments(){return 0;}
+namespace BSScript::Internal {
+struct VirtualMachine{
+    static VirtualMachine* GetSingleton(){static VirtualMachine vm;return &vm;}
+    bool DispatchMethodCall(auto&&...){return false;}
+};
+}
+}
+struct FaceBoundary52{
+    bool armed{};float settleAt=-1;
+    static bool allowed(Player*){return true;}
+    bool take(Player*){return armed=true;}
+    void inspect(auto&&...){}
+    void discard(){armed=false;}
+};
+struct FaceLayers52{static void checkpoint(Player*,Key,const FaceBoundary52&){++w.faceChecks;}};
+struct LateFaceFixture{int window{};void begin(auto&&...){}void follow(auto&&...){}};
+static LateFaceFixture lateFace52;
+namespace skinCue52{
+struct Identity{int direction;bool valid(){return true;}};
+struct Receipt{Identity key{};int ticket{},stages{};};
+Receipt finish(int,int){return {};}
+Identity identity(auto*,Player*,int,int,int n){return {n};}
+void arm(Identity){}
+}
+struct Canvas52{bool armed{};};
 bool field(ScriptObject,std::string_view name){
     if(name=="AppearanceRecoveryInProgress")return w.recovery;
     if(name=="UninstallPrepared")return w.uninstall;
@@ -89,6 +124,7 @@ namespace SKSE::log{
 }
 constexpr auto trace="[lab]";
 bool white=true,installed=true,ready=true;
+void warm(){++w.warmCalls;ready=installed&&w.canWarm;}
 struct Value{};
 using Callback=std::shared_ptr<std::function<void(Value)>>;
 #include "TaskUnderTest.inc"
@@ -102,6 +138,7 @@ struct Job{
     RE::TESForm* race=actor->GetRace();
     Clock::time_point created=Clock::now();
     template<class T>T* prop(const char*){static T v;return &v;}
+    bool flag(const char*){return !roseReturn;}
     bool current(){return w.valid&&owner==w.owner&&epoch==w.epoch;}
     bool waiting=false;
     struct Request{
@@ -128,7 +165,9 @@ struct Markers{
     unsigned read(uint64_t){return 0;}
 }markerSink;
 struct Rosette{
+    Canvas52 canvas;
     struct Silent {
+        void validateInk(auto&&){}
         bool started[3]{};
         void pause(bool) {}
         void release() {}
@@ -151,7 +190,7 @@ void reportBook(rc::model::Book*,Key){}
 void forgetModels(){}
 void warmModel(Key){}
 rc::model::Book* identifyModels(Job&,const auto&){return nullptr;}
-struct Wardrobe{bool wingSpell{};
+struct Wardrobe{bool wingSpell{};Canvas52* canvas{};
     rc::adapter::Plan policy{};
     rc::model::Book* recipe{};
     unsigned mask=63,seen=0,late=0,visible=0,bound=0,skips=0,rebuilds=0;
@@ -213,6 +252,13 @@ bool begin(Job& j){
     return open(j,&idle,{},{});
 }
 void verify(){
+    // First manual cast before the renderer has warmed its templates.
+    {
+        resetFixture();Job j;ready=false;w.canWarm=true;
+        acknowledge(j);
+        CHECK(ready&&w.warmCalls==1&&live&&begin(j)&&w.starts==1);
+        resetFixture();
+    }
     for(int i=0;i<18;i++){
         resetFixture();Job j;
         switch(i){

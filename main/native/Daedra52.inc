@@ -247,6 +247,6 @@ void install(){
         ds<Quest>(0x818)&&ds<Quest>(0x808)&&psqQuest();
     stockReady=present&&stockMeshes();
     loaded=present;
-    if(installed)SKSE::log::info("[PSQ-DSR] v0.52 marker=1 controllers={} stock3BA={} edition=1.4.1",present,stockReady.load());
+    if(installed)SKSE::log::info("[PSQ-DSR] v0.53 marker=1 controllers={} stock3BA={} edition=1.4.1",present,stockReady.load());
 }
 }

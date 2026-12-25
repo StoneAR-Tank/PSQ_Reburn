@@ -1,6 +1,11 @@
 p.add("HenshinCaution","$PSQ_HenshinCaution","",0,"text");
+#if defined(PSQ_PROVIDER_OBSKIN)
+p.add("BodySelection","OBody NG",labels[0].c_str(),0,"menu");
+p.add("BCNGTransformSkin","OSkin NG",labels[1].c_str(),!modes[0],"menu");
+#else // PSQ_PROVIDER_OBSKIN
 p.add("BodySelection","$PSQ_TransformBodySelection",labels[0].c_str(),0,"menu");
 p.add("BCNGTransformSkin","变身皮肤",labels[1].c_str(),!modes[0],"menu");
+#endif // PSQ_PROVIDER_OBSKIN
 p.toggle("HenshinSkin","$PSQ_EnableHenshinSkin",j.flag("HenshinSkin"));
 p.toggle("HideOriginalAccessories","隐藏原有附加装备",modes[2]!=0,!modes[1]);
 p.color("PSQSkinColor","$PSQ_HenshinSkinColor",j.integer("PSQSkinColor"));

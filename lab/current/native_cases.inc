@@ -159,7 +159,10 @@ void returns(){
         for(auto* a:j.ledger){j.actor->clothes.insert(a);j.actor->qty[a]=1;}
         coronation::Wardrobe w;rc::Unweave u;coronation::prepareReturn(j,w,u);
         CHECK(!coronation::independentReturn(j));
-        const auto request=u.take(w.director.wave,.35f);CHECK(request.form==foot.id);
+        const auto cue=w.director.wave.reverseAt(u.list[0].k);
+        CHECK(cue>=rc::Wave::riseBegin && cue<=rc::Wave::riseEnd);
+        CHECK(!u.take(w.director.wave,cue-.001f).form && u.cursor==0);
+        const auto request=u.take(w.director.wave,cue);CHECK(request.form==foot.id);
         CHECK(u.count==4&&u.cursor==1&&u.job==j.id);
         j.ledger.pop_back();j.baseline.pop_back();j.added.pop_back();
         CHECK(coronation::independentReturn(j));

@@ -9,6 +9,8 @@ unsigned world{};
 std::atomic_uint changes{};
 
 void Revert(SKSE::SerializationInterface*) {
+    tattooVisibility42::flowOn=true;
+    tattooVisibility42::preferBelly=false;
     dsr52::reset();
     scarlet::set({});
     std::scoped_lock guard(reserveLock);
@@ -21,6 +23,10 @@ void Revert(SKSE::SerializationInterface*) {
     psq::drain::resetState();
 }
 void Save(SKSE::SerializationInterface* serialization) {
+    if(tattooVisibility42::preferBelly && !serialization->WriteRecord(tattooVisibility42::bellyRecord,1,std::uint8_t{1}))
+        SKSE::log::warn("[PSQ-InkChoice] Could not save classic selection");
+    if(!tattooVisibility42::flowOn && !serialization->WriteRecord(tattooVisibility42::flowRecord,1,std::uint8_t{0}))
+        SKSE::log::warn("[PSQ-InkFlow] could not save preference");
     const auto ds=dsr52::get();
     if((ds.profile||ds.grants||ds.parts!=psq::seducer::Settings{}.parts) &&
        !serialization->WriteRecord(dsr52::record,1,ds))SKSE::log::warn("[PSQ-DSR] settings not saved");
@@ -41,6 +47,20 @@ void Load(SKSE::SerializationInterface* serialization) {
     Revert(serialization);
     std::uint32_t type, version, length;
     while (serialization->GetNextRecordInfo(type, version, length)) {
+        if(type==tattooVisibility42::bellyRecord){
+            std::uint8_t flag{};
+            if(version==1 && length==1){
+                auto n=serialization->ReadRecordData(&flag,1);
+                tattooVisibility42::preferBelly=psq::inkChoice::loadLegacy(version,length,n,flag);
+            }
+            continue;
+        }
+        if(type==tattooVisibility42::flowRecord){
+            std::uint8_t flag=1;
+            if(version==1&&length==1&&serialization->ReadRecordData(&flag,1)==1&&flag<=1)
+                tattooVisibility42::flowOn=flag!=0;
+            continue;
+        }
         if(type==dsr52::record){
             psq::seducer::Settings state{};
             if(version==1&&length==sizeof(state)&&serialization->ReadRecordData(&state,length)==length&&state.valid())

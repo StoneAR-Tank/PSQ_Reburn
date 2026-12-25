@@ -114,6 +114,7 @@ class Input final : public RE::BSTEventSink<RE::InputEvent*> {
             if(!button)continue;
             if(e->GetDevice()==RE::INPUT_DEVICE::kKeyboard){
                 const auto sc=button->GetIDCode();
+                if(sc==59)continue; // Leave F1 to other input sinks, including during key capture.
                 unsigned bit=sc==42 ? 1u : sc==54 ? 2u : sc==29 ? 4u : sc==157 ? 8u : 0u;
                 if(bit){
                     if(button->IsUp())keyModifiers.fetch_and(~bit);
@@ -150,7 +151,7 @@ class Input final : public RE::BSTEventSink<RE::InputEvent*> {
             if(e->GetDevice()==RE::INPUT_DEVICE::kKeyboard){
                 if(code==44 && (keyModifiers.load()&12u)!=0 && !held)key="undo";
                 else if(code==199 && !held)key="homeKey";
-                else switch(code){case 59:key="help";break;case 1:case 15:key="back";break;case 16:key="prevTab";break;case 18:key="nextTab";break;case 28:key="ok";break;
+                else switch(code){case 1:case 15:key="back";break;case 16:key="prevTab";break;case 18:key="nextTab";break;case 28:key="ok";break;
                   case 200:key="up";break;case 208:key="down";break;
                   case 203:case 201:key="left";break;case 205:case 209:key="right";break;}
             }else if(e->GetDevice()==RE::INPUT_DEVICE::kMouse){

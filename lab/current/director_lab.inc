@@ -303,7 +303,7 @@ struct Case{
     }
     ~Case(){live=nullptr;Player::current=nullptr;morphRace50::api=nullptr;lateBody50.reset();}
 };
-void labNormal(bool reverse,int fps,int late){
+void labNormal(bool reverse,int fps,int late,bool slowRemoval=false){
     Case c(reverse);
     auto& j=c.j;auto& d=c.run.morph;
     c.begin();require(d.admit.active&&d.activeScale);
@@ -314,7 +314,7 @@ void labNormal(bool reverse,int fps,int late){
     bool switched=false,done=false;
     for(int n=0;n<=std::ceil(duration*fps);++n){
         const float seconds=float(n)/fps;
-        if(!switched&&seconds>=(reverse?.85f:1.15f)){
+        if(!switched&&seconds>=(reverse?.85f:slowRemoval?1.34f:1.15f)){
             c.change(false,c.b);
             if(!d.pose[0].started)c.change(reverse,c.b);
             c.p.graph=&c.b.root;switched=true;
@@ -326,7 +326,7 @@ void labNormal(bool reverse,int fps,int late){
         c.frame(seconds);
         auto roots18=d.rootUpdates;
         auto count=d.rate.samples;
-        if(n==fps){
+        if(n==int(fps*(reverse?1.60f:1.50f))){
             morph54::outfitRevision50.fetch_add(1);
             d.rebind(&c.p,c.p.graph,seconds);
             require(d.rate.samples==count+1);
@@ -352,9 +352,16 @@ void labNormal(bool reverse,int fps,int late){
         }
     }
     require(j.signals==1&&d.admit.submitted&&req.done()&&d.deferrals==1);
-    require(d.rate.samples>15&&d.rate.previous==1&&d.rate.rebound>=2);
+    const auto interval=m::timing(reverse).shape;
+    const unsigned minDraws=unsigned((interval.end-interval.begin)*std::min(fps,30));
+    if(d.rate.samples<minDraws+1||d.rate.previous!=1||d.rate.rebound<2)
+        std::printf("rate reverse=%d fps=%d actual=%u goal=%u final=%f rebound=%u\n",int(reverse),fps,d.rate.samples,minDraws+1,d.rate.previous,d.rate.rebound);
+    require(d.rate.samples>=minDraws+1&&minDraws>=5&&d.rate.previous==1&&d.rate.rebound>=2);
     if(late==0)std::printf("G018 reverse=%d fps=%d samples=%u calls=%u roots=%u stacked=%u\n",int(reverse),fps,unsigned(d.rate.samples),d.nodeCalls,d.rootUpdates,d.stackedUpdates);
-    require(c.body.attached>0&&c.body.attached==d.royalSamples);
+    // The outgoing outfit is normally gone before the first body sample.
+    // A late detach and a returning outfit must exercise the temporary TRI.
+    require((c.body.attached>0)==(reverse||slowRemoval));
+    require(c.body.attached==d.royalSamples);
     d.end(c.run.key,false,true,duration);
     require(bool(lateBody50)==bool(late));
     const auto paints=c.body.paints;
@@ -416,7 +423,7 @@ void interrupts(){
         if(scenario==3)c.p.rig.objects[2].item=c.p.GetSkin();
         if(scenario==4)c.plate.children.pop_back();
         if(scenario==5)c.plate.children[1]=c.plate.children[0];
-        c.begin();c.frame(1.2f);
+        c.begin();c.frame(1.50f);
         require(d.royalSamples==(scenario==4?1u:0u));
         const bool safe=scenario==2||scenario==3||scenario==4;
         require(d.safePreview==safe);
@@ -442,7 +449,10 @@ void testAll(){
         fs::copy_file(studio/name,data/name,fs::copy_options::overwrite_existing);
     fs::current_path(dir);
     for(bool reverse:{false,true})for(int fps:{15,30,60,90,144})for(int late:{0,1,2})
+    {
         labNormal(reverse,fps,late);
+        if(!reverse)labNormal(false,fps,late,true);
+    }
     interrupts();
     fs::current_path(cwd);
 }

@@ -34,13 +34,32 @@ class Pulse {
         }
     }};
 public:
-    void schedule(uint64_t n,bool paused){
-        {std::scoped_lock g(mutex);pending=n;delay=paused?28:1;}
+    void schedule(uint64_t n,bool paused){later(n,paused?28:1);}
+    void later(uint64_t n,int ms){
+        {std::scoped_lock g(mutex);pending=n;delay=ms;}
         changed.notify_one();
     }
 };
 static Pulse& pulse(){static Pulse queue;return queue;}
+#include "atelier/FaceBoundary.inc"
+#include "atelier/InkSurface.inc"
+#include "atelier/FaceLayers.inc"
 struct Live {
+    FaceBoundary52 face;
+    bool skinPending{};
+    void finishSkin(bool cancelled){
+        if(!skinPending)return;
+        skinPending=false;
+        auto k=session.key;
+        auto receipt=skinCue52::finish(k.owner,k.epoch);
+        SKSE::log::info("[PSQ-ATELIER] skinCue owner={} epoch={} direction={} ticket={} stages={:02X} time={:.3f} cancelled={}",
+            k.owner,k.epoch,receipt.key.direction,receipt.ticket,receipt.stages,timing.local,cancelled);
+        if(!cancelled&&receipt.ticket>0&&(receipt.stages&0x2Eu)){
+            auto* p=Player::GetSingleton();
+            face.inspect(p,k,"skin",false,true);
+            FaceLayers52::checkpoint(p,k,face);
+        }
+    }
     rc::Session session;
     rc::Alignment alignment;
     rc::CueTrack authored;
@@ -54,6 +73,7 @@ struct Live {
     Audio sound;
     Rosette rose;
     Wardrobe suit;
+    Live(){suit.canvas=&rose.canvas;}
     rc::ShedWindow shedding;
     rc::Unweave reverseGear;
     unsigned flightSeen{},missed{};
@@ -96,6 +116,7 @@ struct Live {
         if(cb)(*cb)(Value{});
     }
     void cleanup(bool interrupted){
+        finishSkin(true);
         if(!interrupted&&!anticipating)suit.report(session.key,suit.director.lag);
         reportBook(suit.recipe,session.key);rose.aura.stop(interrupted);
         markerSink.disarm(number);suit.release();rose.detach();
@@ -184,6 +205,61 @@ struct Live {
 };
 static std::unique_ptr<Live> live;
 static bool matches(Key key){return live&&live->session.owns(key);}
+static FaceBoundary52 fallbackFace53;
+static Key fallbackKey53{};
+static void hairEdge52(Player* p,int owner,int epoch,bool after){
+    const Key k{owner,epoch};
+    if(owner<0||epoch<0||p!=Player::GetSingleton())return;
+    if(!matches(k)){
+        if(live||fallbackKey53!=k)return;
+        try{
+            if(!after){
+                fallbackFace53={};
+                fallbackFace53.take(p);
+            }else if(fallbackKey53.owner==owner&&fallbackKey53.epoch==epoch){
+                if(fallbackFace53.armed)fallbackFace53.inspect(p,k,"short-hair",true,false);
+                fallbackFace53.discard();
+                if(!live)lateFace52.begin(k,++serial);
+            }
+        }catch(...){fallbackFace53.discard();}
+        return;
+    }
+    try{
+        auto& face=live->face;
+        if(!after){
+            // A restore operation may have done its skin pass first.
+            face={};
+            if(!face.take(p))SKSE::log::info("[PSQ-ATELIER] faceCheck owner={} epoch={} step=hair unavailable",owner,epoch);
+        }else if(face.armed){
+            face.inspect(p,k,"hair",true,false);
+            if(matches(k))FaceLayers52::checkpoint(p,k,live->face);
+            if(matches(k)&&live->face.armed)live->face.settleAt=live->timing.local+.09f;
+        }
+    }catch(const std::exception&){
+        if(matches(k))live->face.armed=false;
+    }
+}
+static void requestSkin52(Job& j,bool entering){
+    const auto k=id(j);
+    if(!j.rosePlayed||!matches(k)||live->reversing==entering||live->anticipating||
+       !j.current()||j.flag("IsHenshined")!=entering||!j.q||!j.quest||live->skinPending)return;
+    auto span=entering?rc::score52::transition:rc::score52::revert;
+    if(live->timing.local<span.start-.006f||live->timing.local>=span.end)return;
+    auto* p=Player::GetSingleton();
+    auto* vm=RE::BSScript::Internal::VirtualMachine::GetSingleton();
+    auto key=skinCue52::identity(j.quest,p,j.owner,j.epoch,entering?1:2);
+    if(!vm||p!=j.actor||!key.valid()||!FaceBoundary52::allowed(p))return;
+    live->face.take(p);
+    skinCue52::arm(key);
+    live->skinPending=true;
+    Callback none;
+    if(!vm->DispatchMethodCall(j.q,"QueueBCNGTransformSkin",RE::MakeFunctionArguments(),none)){
+        if(matches(k))live->finishSkin(true);
+        return;
+    }
+    if(matches(k))SKSE::log::info("[PSQ-ATELIER] skinQueue owner={} epoch={} direction={} time={:.3f}",
+        k.owner,k.epoch,key.direction,live->timing.local);
+}
 static float actorMs(const Job& j){return matches(id(j))?live->timing.local*1000.f:-1.f;}
 #include "MorphBoundary50.inc"
 static bool stagePart(Job& j,unsigned form,unsigned slots,bool headOnly){
@@ -204,6 +280,7 @@ static void close(Key key,bool cancel,const char* reason,bool wake=true){
     owner->prayer.release(wake);
     if(!owner->anticipating)owner->morph.end(key,cancel,wake,owner->timing.local);
     owner->cleanup(cancel);
+    if(!cancel&&wake&&!live&&!owner->anticipating)lateFace52.begin(key,serial);
     if(wake)owner->notify();
 }
 static void cancel(int owner,int epoch,const char* reason){
@@ -212,8 +289,21 @@ static void cancel(int owner,int epoch,const char* reason){
 }
 static void reset(){
     if(live)close(live->session.key,true,"world",false);
+    lateFace52.window={};fallbackFace53.discard();fallbackKey53={};++serial;
     lateBody50.reset();
     forgetModels();
+}
+static void startFace53(Job& j){
+    fallbackKey53=id(j);
+    fallbackFace53.discard();
+    lateFace52.window={};
+    if(!live)++serial;
+}
+static void finishFace53(Job& j){
+    if(fallbackKey53!=id(j))return;
+    fallbackKey53={};fallbackFace53.discard();
+    if(!live&&!j.rosePlayed&&j.current()&&j.owner>=0&&j.epoch>=0&&j.actor==Player::GetSingleton())
+        lateFace52.begin(id(j),++serial);
 }
 static bool cameraOK(){
     auto* camera=RE::PlayerCamera::GetSingleton();
@@ -229,16 +319,12 @@ static bool manual(const Job& j){
     std::scoped_lock guard(externalFormCompat::stateMutex);
     return !externalFormCompat::machine.isFree(j.owner,j.epoch);
 }
-static bool worthPreparing(Job& j){
-    if(!installed||!j.quest||!j.race||!manual(j)||!cameraOK())return false;
-    auto* p=Player::GetSingleton();auto* ui=RE::UI::GetSingleton();
-    if(!p||p!=j.actor||!p->GetParentCell()||!ui||ui->GameIsPaused()||restricted(p)||!p->Is3DLoaded()||!p->Get3D(false))return false;
-    return !externalFormCompat::SceneBlocked(p)&&external33::Airborne(nullptr,j.quest)==0;
-}
+#include "atelier/RitualGate.inc"
 // During the real ledger/cost work keep the original clothes and graph intact.
 // This is a passive visual. It never suspends the job or marks any gear ready.
 static void acknowledge(Job& j) try {
-    if(!ready||!j.current()||!worthPreparing(j))return;
+    if(!ready)warm();
+    if(!j.current()||!worthPreparing(j))return;
     const auto key=id(j);
     if(matches(key))return;
     if(live)close(live->session.key,true,"next request");
@@ -251,7 +337,7 @@ static void acknowledge(Job& j) try {
     auto& run=*next;
     run.begin=Clock::now();
     run.questID=j.quest->GetFormID();run.raceID=j.race->GetFormID();run.cellID=p->GetParentCell()->GetFormID();
-    if(!run.rose.prepare()||!run.rose.mount(host))return;
+    if(!run.rose.prepare()||!run.rose.mount(host)){decline53(j,"prepare-graph");return;}
     run.session.restart(key,0);run.anticipating=true;
     run.anticipation=.045f;
     run.rose.draw(p,host,-.555f,0u,1u,0u,run.suit);
@@ -273,15 +359,21 @@ static void acknowledge(Job& j) try {
     SKSE::log::warn("{} skipping wrist seals: {}",trace,e.what());
 }
 static void tick(uint64_t n){
-    if(!live||n!=serial||n!=live->number)return;
+    if(n!=serial)return;
+    if(!live){lateFace52.follow(n);return;}
+    if(n!=live->number)return;
     auto& run=*live;auto key=run.session.key;
     try{
         auto now=Clock::now();
         float dt=std::chrono::duration<float>(now-run.last).count();run.last=now;
         auto* ui=RE::UI::GetSingleton();
         if(!ui){close(key,true,"no UI");return;}
+        if((appearance22::inkCycle.epoch.load()&1)||ui->IsMenuOpen(RE::RaceSexMenu::MENU_NAME)){
+            run.rose.aura.release();
+            if(run.face.armed)run.face.discard();
+            run.finishSkin(true);
+        }
         if(ui->GameIsPaused()){
-            if(appearance22::inkCycle.epoch.load()&1)run.rose.aura.release();
             if(!run.session.paused){run.sound.pause(true);run.rose.aura.pause(true);}
             run.session.paused=true;pulse().schedule(n,true);return;
         }
@@ -296,7 +388,18 @@ static void tick(uint64_t n){
             field(object,"UninstallCleanupBusy")||field(object,"AppearanceRecoveryInProgress")){
             close(key,true,"interruption");return;
         }
-        const auto blockedNow=[&](){return restricted(p)||externalFormCompat::SceneBlocked(p)||external33::Airborne(nullptr,q)!=0;};
+        run.rose.aura.validateInk(object);
+        if(run.skinPending&&run.timing.local>=(run.reversing?rc::score52::revert.end:rc::score52::transition.end)){
+            run.finishSkin(false);
+            if(!live||n!=serial||n!=live->number)return;
+        }
+        if(!run.anticipating&&run.face.settleAt>=0.f&&run.timing.local>=run.face.settleAt){
+            run.face.settleAt=-1.f;
+            run.face.inspect(p,key,"hair-settle",true,true);
+            if(matches(key))FaceLayers52::checkpoint(p,key,live->face);
+            if(!live||n!=serial||n!=live->number)return;
+        }
+        const auto blockedNow=[&](){return restricted(p)||sceneBusy53(p)||offGround53(p);};
         if(!run.anticipating&&run.frames>0){
             run.work.interval(double(dt)*1000.);
             if(dt>.1f&&run.work.gap100<=5)SKSE::log::info("[PSQ-B06] gap owner={} frame={} local={:.3f} dtMs={:.2f} morphPeak={:.2f} postPeak={:.2f}",key.owner,run.frames,run.timing.local,dt*1000.,run.work.morph.peak,run.work.post.peak);
@@ -326,7 +429,7 @@ static void tick(uint64_t n){
         dt=run.alignment.correct(run.timing.local,dt,bits);
         dt=run.pose.adjust(run.timing.local,dt,run.reversing,run.rose.wristSpan,
             run.rose.wristHeight,bits!=0||std::abs(run.alignment.residual)>.0001f);
-        if(run.reversing&&!run.suit.stripIssued){
+        if(run.reversing&&!run.suit.stripIssued&&!run.rose.canvas.armed){
             auto next=run.timing;next.advance(dt,true);
             const auto item=run.reverseGear.take(run.suit.director.wave,next.local);
             if(item.form){
@@ -337,8 +440,8 @@ static void tick(uint64_t n){
                     trace,key.owner,key.epoch,item.form,item.k,next.local*1000.f,sent);
             }
         }
-        if(!run.reversing&&!run.suit.stripIssued&&run.shedding.open(run.timing.local)&&
-           run.timing.local+dt<1.111f){
+        if(!run.rose.canvas.armed&&!run.reversing&&!run.suit.stripIssued&&run.shedding.open(run.timing.local)&&
+           run.timing.local+dt<rc::score52::strip.end){
             if(auto form=run.suit.readyToShed(run.shedding)){
                 if(run.frames%6&&blockedNow()){close(key,true,"undress interrupted");return;}
                 run.shedding.mark(form,run.timing.local);
@@ -416,7 +519,9 @@ static Task joinDressing(Job& j,unsigned slots=~0u){
     co_return j.current()?1:-1;
 }
 static bool open(Job& j,RE::TESIdleForm* idle,const std::vector<RE::TESForm*>& selected,const std::vector<RE::TESForm*>& strip){
-    if(!j.roseArmed||!idle||j.rosePlayed||!ready||!worthPreparing(j))return false;
+    if(!j.roseArmed||j.rosePlayed)return false;
+    if(!idle)return decline53(j,"entry-idle-missing");
+    if(!worthPreparing(j))return false;
     const auto key=id(j);
     if(matches(key)&&!live->anticipating)return true;
     if(live&&!matches(key))close(live->session.key,true,"superseded");
@@ -427,7 +532,7 @@ static bool open(Job& j,RE::TESIdleForm* idle,const std::vector<RE::TESForm*>& s
     auto* av=p->Get3D(false);auto* root=av?av->AsNode():nullptr;
     auto* rank=j.prop<RE::TESGlobal>("SuccubusRank");
     rc::Admission permission{installed,manual(j),cameraOK(),j.current(),bool(idle&&process),bool(root&&ready&&white&&rank)};
-    if(!permission.canStart())return false;
+    if(!permission.canStart())return decline53(j,"process-rank-root");
     try{
         const bool prepared=matches(key)&&live->anticipating;
         auto next=prepared?std::move(live):std::make_unique<Live>();
@@ -438,14 +543,14 @@ static bool open(Job& j,RE::TESIdleForm* idle,const std::vector<RE::TESForm*>& s
         run.suit.recipe=identifyModels(j,selected);
         run.suit.configure(j,selected,strip);
         run.rose.aura.configure(j,run.rank,false);
-        if(!run.suit.safe||(!prepared&&!run.rose.prepare())||!run.rose.mount(root)){run.rose.detach();return false;}
+        if(!run.suit.safe||(!prepared&&!run.rose.prepare())||!run.rose.mount(root)){run.rose.detach();return decline53(j,run.suit.safe?"entry-graph":"wardrobe");}
         run.session.restart(key,run.suit.mask);
         // Probe leaves while the player is fully dressed, then play exactly once.
         run.suit.refresh(p,0,key);
         run.number=++serial;
         const bool listening=markerSink.arm(p,run.number);
         if(!j.current()||!process->PlayIdle(p,idle,nullptr)){
-            run.suit.release();run.rose.detach();return false;
+            run.suit.release();run.rose.detach();return decline53(j,"entry-idle");
         }
         j.rosePlayed=true;
         run.last=run.begin=Clock::now();
@@ -489,10 +594,10 @@ static bool openReturn(Job& j,RE::TESIdleForm* idle){
         run.questID=j.quest->GetFormID();run.raceID=j.race->GetFormID();run.cellID=p->GetParentCell()->GetFormID();
         prepareReturn(j,run.suit,run.reverseGear);
         run.suit.wingSpell=actualWing(j);run.rose.aura.configure(j,run.rank,true);
-        if(!run.suit.safe||!run.rose.prepare()||!run.rose.mount(root))return false;
+        if(!run.suit.safe||!run.rose.prepare()||!run.rose.mount(root)){run.rose.detach();return decline53(j,run.suit.safe?"return-graph":"return-wardrobe");}
         run.session.restart(key,run.suit.mask);
         run.number=++serial;
-        if(!j.current()||!process->PlayIdle(p,idle,nullptr))return false;
+        if(!j.current()||!process->PlayIdle(p,idle,nullptr)){run.rose.detach();return decline53(j,"return-idle");}
         j.rosePlayed=true;run.last=run.begin=Clock::now();
         live=std::move(next);run.preparing=false;
         SKSE::log::info("{} return owner={} epoch={} mask={:02X} idle=accepted",trace,key.owner,key.epoch,run.suit.mask);
@@ -518,7 +623,7 @@ static bool openReturn(Job& j,RE::TESIdleForm* idle){
 static float handbackTime(const Job& j){
     if(!matches(id(j))||!live->reversing)return 0.f;
     const auto& wave=live->suit.director.wave;
-    return (wave.mask&rc::nth(rc::crown))?(std::max)(1.46f,wave.reverseAt(rc::crown)+.012f):1.46f;
+    return (wave.mask&rc::nth(rc::crown))?(std::max)(rc::score52::revert.start,wave.reverseAt(rc::crown)+.012f):rc::score52::revert.start;
 }
 static void beforeRestore(Job& j){
     if(matches(id(j))&&live->reversing)live->suit.stripIssued=true;

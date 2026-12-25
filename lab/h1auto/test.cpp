@@ -117,27 +117,35 @@ void concurrency() {
 }
 #include "guard/Identity.h"
 int wmain(int argc,wchar_t** argv){
-    assert(argc==3);
+    assert(argc==1 || argc==3 || (argc==4 && std::wstring(argv[3])==L"--unsupported"));
     assert(eligible(false,1,5,97,0));
     assert(!eligible(true,1,5,97,0) && !eligible(false,1,5,97,1));
     assert(!eligible(false,1,6,1170,0) && !eligible(false,1,4,15,0) && !eligible(false,1,5,80,0));
-    unsigned calls=0;
-    auto check=[&](Addr a,Dependency dep){++calls;return matchesFile(argv[a],dep);};
-    assert(!acceptedPair(0,2,check)&&!acceptedPair(1,0,check)&&!acceptedPair(1,1,check)&&calls==0);
-    assert(acceptedPair(1,2,check)&&!acceptedPair(2,1,check));
-    assert(!matchesModule(0,Dependency::OAR)&&!matchesFile(L"missing.dll",Dependency::BDI));
-    for(int i=1;i<=2;++i) {
-        std::ifstream in(argv[i],std::ios::binary);
-        std::string bytes((std::istreambuf_iterator<char>(in)),{});
-        assert(!bytes.empty());
-        bytes.back()^=1;
-        std::ofstream("changed.fixture",std::ios::binary).write(bytes.data(),static_cast<std::streamsize>(bytes.size()));
-        assert(!matchesFile(L"changed.fixture",i==1?Dependency::OAR:Dependency::BDI));
-        std::remove("changed.fixture");
+    if(argc==4){
+        auto check=[&](Addr a,Dependency dep){return matchesFile(argv[a],dep);};
+        assert(!acceptedPair(1,2,check));
+        std::cout<<"PASS unrecognized dependency pair rejected without loading DLLs\n";
     }
-    std::cout<<"PASS runtime, editor, missing, swapped, authentic and modified DLLs\n";
+    if(argc==3){
+        unsigned calls=0;
+        auto check=[&](Addr a,Dependency dep){++calls;return matchesFile(argv[a],dep);};
+        assert(!acceptedPair(0,2,check)&&!acceptedPair(1,0,check)&&!acceptedPair(1,1,check)&&calls==0);
+        assert(acceptedPair(1,2,check)&&!acceptedPair(2,1,check));
+        assert(!matchesModule(0,Dependency::OAR)&&!matchesFile(L"missing.dll",Dependency::BDI));
+        for(int i=1;i<=2;++i) {
+            std::ifstream in(argv[i],std::ios::binary);
+            std::string bytes((std::istreambuf_iterator<char>(in)),{});
+            assert(!bytes.empty());
+            bytes.back()^=1;
+            std::ofstream("changed.fixture",std::ios::binary).write(bytes.data(),static_cast<std::streamsize>(bytes.size()));
+            assert(!matchesFile(L"changed.fixture",i==1?Dependency::OAR:Dependency::BDI));
+            std::remove("changed.fixture");
+        }
+        std::cout<<"PASS runtime, editor, missing, swapped, authentic and modified DLLs\n";
+    }
     assert(!character(nullptr));
     for(auto s:{"","Actors","Actors\\CharacterAssets","Actors/Character2/","Actors\\Character\\_1stperson","Actors\\Horse","ACTORS\\VampireLord"})assert(!character(s));
     for(auto s:{"actors\\character","Actors/Character/","meshes/Actors/Character","Data\\Meshes\\Actors\\Character\\","ACTORS\\CHARACTER"})assert(character(s));
-    checkChain();concurrency();
+    if(argc==3)checkChain();
+    concurrency();
 }

@@ -7,7 +7,7 @@ def run(*cmd,cwd=root):
  sp.run(cmd,cwd=cwd,check=True)
 def compile_variant(args):
  d,fw,queue=args
- for phase in ['--compile','--link']:run('cmd','/d','/c','build.cmd',phase,fw,*(['--queue'] if queue else []),cwd=d)
+ for phase in ['--compile','--link']:run(sys.executable,'-B','build.py',phase,fw,*(['--queue'] if queue else []),cwd=d)
 if __name__=='__main__':
  deps=Path(os.environ['PSQ_DEPS'])
  out=root/'out'
@@ -20,5 +20,7 @@ if __name__=='__main__':
  run(sys.executable,'-B','main/sync.py','--sync',cwd=dst)
  run(sys.executable,'-B','main/sync.py','--check',cwd=dst)
  # Bound peak memory by compiling one appearance or queue translation unit at a time.
- for queue in (False,True):
-  for fw in ('sexlab','ostim'):compile_variant((dst,fw,queue))
+ for fw in ('sexlab','ostim','sexlab-obskin','ostim-obskin'):
+  compile_variant((dst,fw,False))
+ for fw in ('sexlab','ostim'):
+  compile_variant((dst,fw,True))

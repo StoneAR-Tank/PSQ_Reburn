@@ -108,8 +108,13 @@ bool Transform(Tag*,int id,RE::TESQuest* quest,String skin,bool skinAPI,bool hid
         }else if(key=="Look"){
             labels[0]=body(j);labels[1]=skin;labels[2]=eyes(j,eyeLabel);labels[9]=hair(j);
 p.add("HenshinCaution","$PSQ_HenshinCaution","",0,"text");
+#if defined(PSQ_PROVIDER_OBSKIN)
+p.add("BodySelection","OBody NG",labels[0].c_str(),0,"menu");
+p.add("BCNGTransformSkin","OSkin NG",labels[1].c_str(),!skinAPI,"menu");
+#else // PSQ_PROVIDER_OBSKIN
 p.add("BodySelection","$PSQ_TransformBodySelection",labels[0].c_str(),0,"menu");
 p.add("BCNGTransformSkin","变身皮肤",labels[1].c_str(),!skinAPI,"menu");
+#endif // PSQ_PROVIDER_OBSKIN
 p.toggle("HenshinSkin","$PSQ_EnableHenshinSkin",j.flag("HenshinSkin"));
 p.color("PSQSkinColor","$PSQ_HenshinSkinColor",j.integer("PSQSkinColor"));
 p.slider("HenshinSkinColorfulness","$PSQ_HenshinSkinAlpha",float(j.integer("PSQSkinColorAlpha")));

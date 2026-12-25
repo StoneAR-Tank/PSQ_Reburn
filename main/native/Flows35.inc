@@ -762,16 +762,22 @@ line584:
         const auto energy=runtime34::Global(j,"SuccubusEnergy");
         if(energy>0 && energy<=j.field("MaxEnergy").GetFloat()){
             SKSE::log::info("[PSQ-PERF] reload queued entry owns satiety refresh epoch={}",i[0]);
-            goto line590;
+            goto line599;
         }
     }
     return 585;
 resume585:
     b[0] = false;
-line590:
-    if (!(b[2])) goto line599;
-    return 593;
+    // Never replay all RaceMenu overrides after the player's face has settled.
+    // A queued transformation owns its own ink. The deferred path coalesces
+    // normal loads and yields to the editor, unloads and appearance recovery.
+    if (b[2] && j.quest && !j.flag("UninstallPrepared") && !j.flag("UninstallCleanupBusy")) {
+        appearance22::QueueSatietyPaint(nullptr,j.quest);
+        SKSE::log::info("[PSQ-TATTOO] load epoch={} reconcile owned layers",i[0]);
+    }
+    goto line599;
 resume593:
+    // Saved continuations from the original load flow may still return here.
     b[0] = false;
 line598:
     goto line599;

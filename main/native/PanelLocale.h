@@ -15,9 +15,17 @@ inline constexpr Entry scarletEntries[]{
 #include "ScarletLocale.inc"
 };
 
+inline constexpr Entry inkEntries[]{
+#include "atelier/InkLocale.inc"
+};
+
 inline std::string Resolve(std::string_view key){
     // Keep IDs, gear paths and actor names intact. Only full, authored labels match.
     if(key.empty())return {};
+    const auto ink=std::lower_bound(std::begin(inkEntries),std::end(inkEntries),key,
+        [](const Entry& e,std::string_view v){return e.key<v;});
+    if(ink!=std::end(inkEntries) && ink->key==key)
+        return ink->values[localization::LanguageIndex()];
     const auto item=std::lower_bound(std::begin(scarletEntries),std::end(scarletEntries),key,
         [](const Entry& e,std::string_view v){return e.key<v;});
     if(item!=std::end(scarletEntries) && item->key==key)

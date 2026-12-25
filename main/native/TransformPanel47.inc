@@ -216,11 +216,16 @@ struct Snapshot18 final : RE::BSScript::IStackCallbackFunctor{
 
 static const char* BodyReadMessage(unsigned reason){
  switch(reason){
+#if defined(PSQ_PROVIDER_OBSKIN)
+case 0: case 1: case 2: return psq::localization::Display("请启用 OBody NG 5.3.2、OSkin NG 1.3.0 或更新版本，并检查 PSQ 外观分支。","Enable OBody NG 5.3.2+ and OSkin NG 1.3.0+. Check the PSQ appearance provider.","OBody NG 5.3.2+ / OSkin NG 1.3.0+ を確認してください。","請確認 OBody NG 5.3.2+ 與 OSkin NG 1.3.0+ 已啟用。","OBody NG 5.3.2+ / OSkin NG 1.3.0+ 확인");
+case 3: case 4: return psq::localization::Display("未读取到可用身形，请检查 OBody 的角色预设列表。","No presets available. Check the OBody preset list.","OBody プリセットを確認してください。","請確認 OBody 的預設清單。","OBody 프리셋 확인");
+#else // PSQ_PROVIDER_OBSKIN
 case 0: return psq::localization::Display("Body Change NG 未加载。请确认已在 MO2 启用。","Body Change NG is not loaded. Enable it in MO2.","Body Change NG が読み込まれていません。MO2 で有効にしてください。","Body Change NG 未載入。請確認已在 MO2 啟用。", "Body Change NG가 로드되지 않았습니다. MO2에서 활성화하세요.");
 case 1: return psq::localization::Display("无法连接 Body Change。请确认 PSQ 安装时选择了 Body Change 兼容选项，并检查 DLL 的覆盖顺序。","Cannot connect to Body Change. Select the PSQ compatibility option and check which mod supplies its DLL.","Body Change に接続できません。PSQ の互換オプションと DLL の優先順位を確認してください。","無法連接 Body Change。請確認已選 PSQ 相容選項，並檢查 DLL 的覆蓋順序。", "Body Change에 연결할 수 없습니다. PSQ 호환 옵션과 DLL 우선순위를 확인하세요.");
 case 2: return psq::localization::Display("Body Change 尚未就绪。请在 F7 打开身形页，再重新打开此列表。","Body Change is not ready. Open the body tab in F7, then reopen this list.","Body Change の準備ができていません。F7 の体型タブを開いてから一覧を開き直してください。","Body Change 尚未就緒。請在 F7 開啟身形頁，再重新開啟此清單。", "Body Change가 아직 준비되지 않았습니다. F7에서 체형 탭을 연 뒤 목록을 다시 여세요.");
 case 3: return psq::localization::Display("无法读取当前角色的身形预设。请检查 Body Change 兼容选项后重新打开列表。","Could not read this character’s presets. Check the Body Change compatibility option and reopen the list.","現在のキャラクターのプリセットを読み込めません。互換オプションを確認してください。","無法讀取目前角色的身形預設。請檢查 Body Change 相容選項後重新開啟清單。", "현재 캐릭터의 프리셋을 읽을 수 없습니다. 호환 옵션을 확인하고 다시 여세요.");
 case 4: return psq::localization::Display("Body Change 为当前角色返回了空列表。请在 F7 身形页确认此角色有可用预设。","Body Change returned no presets for this character. Check the body tab in F7.","現在のキャラクターのプリセットは 0 件です。F7 の体型タブを確認してください。","Body Change 為目前角色傳回空清單。請在 F7 身形頁確認可用預設。", "현재 캐릭터의 프리셋이 없습니다. F7 체형 탭을 확인하세요.");
+#endif // PSQ_PROVIDER_OBSKIN
 } return "";
 }
 
@@ -246,7 +251,11 @@ public:
                 if(!value.IsBool()){BodyReadFailed(id,1);return;}
                 if(!value.GetBool()){BodyReadFailed(id,2);return;}
                 cb.reset(new BodyListRead(id,true));
+#if defined(PSQ_PROVIDER_OBSKIN)
+                if(!vm->DispatchStaticCall("PSQOSkinRelay","GetPresetIds",RE::MakeFunctionArguments(static_cast<RE::Actor*>(player)),cb))BodyReadFailed(id,3);
+#else // PSQ_PROVIDER_OBSKIN
                 if(!vm->DispatchStaticCall("BCNGPSQBridge","GetPresetIds",RE::MakeFunctionArguments(static_cast<RE::Actor*>(player)),cb))BodyReadFailed(id,3);
+#endif // PSQ_PROVIDER_OBSKIN
                 return;
             }
             if(!value.IsArray() || !value.GetArray()){BodyReadFailed(id,3);return;}
@@ -324,7 +333,11 @@ int send(Task task,const Row& row,double val=0,int tab=1,bool confirmed=false){
             if(!external33::ExternalBodyInstalled(nullptr)){BodyReadFailed(id,0);return;}
             if(!external33::BodyCandidate(nullptr) || !vm){BodyReadFailed(id,1);return;}
             Link cb;cb.reset(new BodyListRead(id,false));
+#if defined(PSQ_PROVIDER_OBSKIN)
+            if(!vm->DispatchStaticCall("PSQOSkinRelay","IsReady",RE::MakeFunctionArguments(),cb))BodyReadFailed(id,1);
+#else // PSQ_PROVIDER_OBSKIN
             if(!vm->DispatchStaticCall("BCNGPSQBridge","IsReady",RE::MakeFunctionArguments(),cb))BodyReadFailed(id,1);
+#endif // PSQ_PROVIDER_OBSKIN
             return;
         }
         if(task==Task::commit && (row.key=="InkRefresh" || row.key=="InkRepair" || row.key=="TattooTransformOnly" || row.key=="DragonbornSuccubusTattoo" ||

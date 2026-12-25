@@ -100,10 +100,11 @@ struct FitWindow {
     float releaseAt=-1.f;
     void start(bool back,std::uint32_t initial,bool worn){
         enabled=true;reverse=back;source=initial;
-        eligible=back?.83f:1.09f;
-        latest=back?1.29f:1.64f;
+        const auto limits=timing(back).shape;
+        eligible=limits.begin;
+        latest=limits.end-(back?.18f:.27f);
         opened=!worn;fallback=false;releaseAt=opened?0.f:-1.f;
-        motion={eligible,back?1.94f:2.515f};
+        motion=limits;
     }
     void observe(float time,std::uint32_t item,bool attached,bool armor){
         if(!enabled||opened||!std::isfinite(time))return;

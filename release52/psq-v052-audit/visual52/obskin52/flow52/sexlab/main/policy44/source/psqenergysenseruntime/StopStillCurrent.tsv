@@ -1,9 +1,0 @@
-pc	entry	before	cpp	if_true	next
-1	normal		write(c.local(3,"::temp1"),(Form(c.local(0,"Player")) == Form(c.local(2,"::temp0"))));		goto 2
-2			write(c.local(3,"::temp1"),!B(c.local(3,"::temp1")));		goto 3
-3			write(c.local(3,"::temp1"),B(c.local(3,"::temp1")));		goto 4
-4			if(!(B(c.local(3,"::temp1"))))	goto 9	yield 5
-7	normal		write(c.local(3,"::temp1"),(I(c.local(5,"::temp3")) == 1));		goto 8
-8			write(c.local(3,"::temp1"),B(c.local(3,"::temp1")));		goto 9
-9			write(c.local(3,"::temp1"),B(c.local(3,"::temp1")));		goto 10
-10			if(!(B(c.local(3,"::temp1"))))	yield 15	yield 11

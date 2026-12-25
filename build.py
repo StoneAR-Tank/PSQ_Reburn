@@ -13,7 +13,7 @@ def build_library():
     subprocess.run([sdk/'xmake/xmake.exe','-j','4','commonlibsse-ng'],cwd=sdk/'source',env=env,check=True)
 
 def build(variant,phase,queue=False):
-    if variant not in ('sexlab','ostim'):
+    if variant not in (('sexlab','ostim') if queue else ('sexlab','ostim','sexlab-obskin','ostim-obskin')):
         raise ValueError(variant)
     if not queue:subprocess.run([sys.executable,root/'main/sync.py','--check'],check=True)
     out = root/variant
@@ -30,11 +30,11 @@ def build(variant,phase,queue=False):
         flags='/nologo /c /std:c++23preview /MD /EHsc /O2 /bigobj /utf-8 /DNDEBUG /Zc:preprocessor /Zc:enumTypes /permissive-'.split()
         macros='HAS_SKYRIM_MULTI_TARGETING=1 ENABLE_SKYRIM_SE=1 ENABLE_SKYRIM_AE=1 SKSE_SUPPORT_XBYAK=1 SKSE_SUPPORT_PATCH_SAFETY=1 SPDLOG_COMPILED_LIB SPDLOG_USE_STD_FORMAT SPDLOG_WCHAR_TO_UTF8_SUPPORT'.split()
         inc=[sdk/'source/third_party/CommonLibSSE-NG/include',packages[0]/'directxmath',*packages[1:]]
+        if variant.startswith('ostim'):
+            inc.append(Path(os.environ['OSTIM_ROOT']))
         if queue:
             native=root/'main/queue'
-            if variant=='ostim':
-                macros.append('PSQ_QUEUE_OSTIM=1')
-                inc.append(Path(os.environ['OSTIM_ROOT']))
+            if variant=='ostim':macros.append('PSQ_QUEUE_OSTIM=1')
         else:
             run(['cl',*flags,root/'vendor/pugixml.cpp','/Fo'+str(out/'pugixml.obj')])
         run(['cl',*flags,*('/D'+s for s in macros),*('/I'+str(p) for p in inc),native/obj.with_suffix('.cpp').name,'/Fo'+str(obj)])

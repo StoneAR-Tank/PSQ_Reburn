@@ -1,4 +1,4 @@
-# PSQ Reburn v0.52 · Daedra Seducers Redux 1.4.1
+# PSQ Reburn v0.53 · Daedra Seducers Redux 1.4.1
 
 ## 安装与升级
 

@@ -1,6 +1,9 @@
 #include <json.hpp>
 #include "Daedra52.h"
+namespace psq::flight { bool flag(auto*,std::string_view){return false;} }
 namespace dsr52 {
+bool playerRace(auto*){return false;}
+bool flying(){return false;}
 struct Null {template<class T> operator T*()const{return nullptr;}};
 bool active(auto*){return false;}
 int classify(auto*){throw "unexpected inactive classification";}

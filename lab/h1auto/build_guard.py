@@ -1,7 +1,7 @@
 from pathlib import Path
 import os, subprocess
 here=Path(__file__).resolve().parent
-vs=Path(os.environ['ProgramFiles(x86)'])/'Microsoft Visual Studio/2022/BuildTools/VC/Auxiliary/Build/vcvars64.bat'
+assert os.environ.get('PSQ_TOOLCHAIN_READY')=='1'
 sdk=Path(os.environ['COMMONLIB_ROOT'])
 common=sdk/'source/third_party/CommonLibSSE-NG'
 lib=Path(os.environ['PSQ_COMMONLIB52'])
@@ -12,9 +12,9 @@ macros='HAS_SKYRIM_MULTI_TARGETING=1 ENABLE_SKYRIM_SE=1 ENABLE_SKYRIM_AE=1 SKSE_
 inc=[common/'include',packages[0]/'directxmath',*packages[1:]]
 libs='advapi32 bcrypt d3d11 d3dcompiler dbghelp dxgi ole32 shell32 user32 version'.split()
 flags='/nologo /std:c++23preview /MD /EHsc /O2 /Z7 /bigobj /utf-8 /DNDEBUG /Zc:preprocessor /Zc:enumTypes /permissive- /guard:cf /LD'.split()
-line=subprocess.list2cmdline(['cl',*flags,*('/D'+s for s in macros),*('/I'+str(f) for f in inc),here/'guard/PSQGraphGuard.cpp',here/'guard/Identity.cpp','/link','/DLL','/machine:x64','/out:PSQGraphGuard.dll','/guard:cf','/DEBUG:FULL','/OPT:REF,ICF','/INCREMENTAL:NO','/PDBALTPATH:PSQGraphGuard.pdb',lib,packages[1].parent/'lib/DirectXTK.lib',packages[2].parent/'lib/spdlog.lib',*(s+'.lib' for s in libs)])
-(out/'build.cmd').write_text(f'@echo off\ncall "{vs}" >nul || exit /b 1\n{line} || exit /b 1\ndumpbin /exports PSQGraphGuard.dll\n',encoding='ascii')
+args=(['cl',*flags,*('/D'+s for s in macros),*('/I'+str(f) for f in inc),here/'guard/PSQGraphGuard.cpp',here/'guard/Identity.cpp','/link','/DLL','/machine:x64','/out:PSQGraphGuard.dll','/guard:cf','/DEBUG:FULL','/OPT:REF,ICF','/INCREMENTAL:NO','/PDBALTPATH:PSQGraphGuard.pdb',lib,packages[1].parent/'lib/DirectXTK.lib',packages[2].parent/'lib/spdlog.lib',*(s+'.lib' for s in libs)])
 with (out/'compile.log').open('wb') as fp:
-    result=subprocess.run(['cmd','/d','/c','build.cmd'],cwd=out,stdout=fp,stderr=subprocess.STDOUT)
-print((out/'compile.log').read_bytes().decode('utf-8','replace')[:2000])
+    result=subprocess.run(args,cwd=out,stdout=fp,stderr=subprocess.STDOUT)
+    if result.returncode==0:result=subprocess.run(['dumpbin','/exports','PSQGraphGuard.dll'],cwd=out,stdout=fp,stderr=subprocess.STDOUT)
+print((out/'compile.log').read_bytes().decode('utf-8','replace')[-2000:])
 raise SystemExit(result.returncode)

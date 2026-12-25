@@ -21,23 +21,29 @@ def compile_scripts():
  run(sys.executable,'-B','scripts.py')
  sys.path.insert(0,str(root/'papyrus-check'))
  from contracts import inspect,digest
+ from appearance_route import verify_route
  refs=load('contracts.json')
- sources={}
- for h,sig in refs.items():
-  p=out/'scripts'/h
-  if not p.exists():continue
-  v=inspect(p.read_bytes())
-  assert digest((v['schema'],sorted(v['functions'].items())))==sig
-  sources[h]=p
  fom=load('recipe.json')['scriptIds']
+ names={h:k for k,h in fom.items()}
+ def checked(folder,expect,required=True):
+  result={}
+  for key,signature in expect.items():
+   p=folder/key
+   if not required and not p.exists():continue
+   ops={}
+   report=inspect(p.read_bytes(),ops)
+   assert digest((report['schema'],sorted(report['functions'].items())))==signature,p
+   verify_route(names.get(key,key),ops)
+   result[key]=p
+  return result
+ sources=checked(out/'scripts',refs,False)
  gaps={k:h for k,h in fom.items() if h in refs and h not in sources}
  print('PSC',len(sources),'of',len(refs),'gaps',len(gaps),flush=True)
  (out/'missing.json').write_text(json.dumps(gaps,indent=1,ensure_ascii=False),'utf8')
  updated=load(out/'g018/contracts.json')
  assert len(updated)==16 and set(updated)<=set(refs) and updated==load('contracts18.json')
- for h,sig in updated.items():
-  p=out/'g018'/h
-  v=inspect(p.read_bytes())
-  assert digest((v['schema'],sorted(v['functions'].items())))==sig
-  sources[h]=p
+ sources.update(checked(out/'g018',updated))
+ providers=load(out/'unified/contracts.json')
+ assert providers==load('contracts-unified.json')
+ for name,index in providers.items():checked(out/'unified'/name,index)
  return sources,refs,fom,gaps

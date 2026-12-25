@@ -83,10 +83,6 @@ def build(s,removed):
  fs=dict(s.functions(tree))
  for k,f in fs.items():
   m=k[1:]
-  for r in f.get('code',[]):
-   op=[x.lower() for x in r]
-   if m in s.ward and op[:3]==['callstatic','skse','getpluginversion'] and op[4:]==['"psq appearance"']:r[:]=['ASSIGN',r[3],'-1']
-   elif (m in s.hide and op[:2]==['callmethod','getoriginalequipmenthideenabled']) or (m=='endappearanceedit' and op[:3]==['callstatic','psqvis50','available']):r[:]=['ASSIGN',r[3],'False']
   s.standard(m,f)
   if m in ('getsceneframeworkmode','setsceneframeworkmode','getvictimrace','issexlabpplus'):
    f['local']=[];f['code']=[['RETURN',{'getsceneframeworkmode':'2','getvictimrace':'"None"'}.get(m,'False')]]
@@ -122,12 +118,6 @@ def build(s,removed):
  for i in range(4):
   h=next(v for k,v in s.A.items() if k.lower()=='20_options/ostim/group00'+str(i+1)+'/scripts/'+n+'.pex')
   cat=[c for name,t,c in s.rows.values() if name==n+'.pex' and t=='locale'][-i-1]
-  ir=copy.deepcopy(tree)
-  for key,fn in s.functions(ir):
-   terms=cat.get(key,{})|{a:b[i] for a,b in extra.items()}
-   for r in fn.get('code',[]):
-    for j,x in enumerate(r):
-     if x.startswith('"') and s.unquote(x) in terms:r[j]=json.dumps(terms[s.unquote(x)],ensure_ascii=False)
-
+  ir=s.localized(tree,cat,s.language(extra,i))
   assert s.emit18(h,ir),i
  print('verified OStim quest x5')

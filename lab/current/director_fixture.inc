@@ -43,7 +43,7 @@ void returnTest(){
         resetFixture();Job j;j.roseReturn=true;j.option=false;
         RE::TESIdleForm idle;
         CHECK(openReturn(j,&idle)&&openReturn(j,&idle)&&live->reversing&&w.starts==1&&!w.marks);
-        CHECK(handbackTime(j)>=1.46f&&handbackTime(j)<=1.51f);
+        CHECK(handbackTime(j)>=rc::score52::revert.start && handbackTime(j)<rc::score52::revert.start+.07f);
         CHECK(actorMs(j)==0.f);auto task=gate(j,.83f);task.frame.resume();CHECK(j.waiting);
         for(int i=0;i<fps&&j.waiting;++i)step(1./fps);
         CHECK(!j.waiting&&live&&live->timing.local>=.83f);

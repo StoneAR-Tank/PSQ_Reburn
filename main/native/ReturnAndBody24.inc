@@ -283,7 +283,11 @@ Task ReadBodyReceipt(Job& j,int request,bool wait){
     constexpr unsigned maxReads=32; // Also bounded if a timer provider returns prematurely.
     for(unsigned reads=1;valid();++reads){
         Value result;
+#if defined(PSQ_PROVIDER_OBSKIN)
+        try{result=co_await j.global("PSQOSkinRelay","GetRequestStatus",j.actor,request);}
+#else // PSQ_PROVIDER_OBSKIN
         try{result=co_await j.global("BCNGPSQBridge","GetRequestStatus",j.actor,request);}
+#endif // PSQ_PROVIDER_OBSKIN
         catch(const Job::DispatchRejected&){result=Value{};}
         if(!valid())co_return settledElsewhere()?1:-1;
         if(!result.IsInt()){
@@ -317,7 +321,11 @@ Task BodyCapability33(Job& j) {
     if (j.epoch>0 && j.integer("BCNGBodyAPIVerifiedLoad")==j.epoch) co_return 1;
     int candidate=external33::BodyCandidate(nullptr);
     if (!candidate) co_return 0;
+#if defined(PSQ_PROVIDER_OBSKIN)
+    auto actual=co_await j.global("PSQOSkinRelay","GetVersion");
+#else // PSQ_PROVIDER_OBSKIN
     auto actual=co_await j.global("BCNGPSQBridge","GetVersion");
+#endif // PSQ_PROVIDER_OBSKIN
     if (!actual.IsInt() || actual.GetSInt()!=candidate || j.integer("PSQLoadEpoch")!=j.epoch) co_return 0;
     j.field("BCNGBodyAPIVerifiedLoad").SetSInt(j.epoch);
     co_return 1;
@@ -338,7 +346,11 @@ Task BodyRequest(Job& j){
         j.field("BCNGBodyStatus").SetSInt(-2);j.field("BCNGBodyNeedsSync").SetBool(true);co_return 0;
     }
     if(apply){
+#if defined(PSQ_PROVIDER_OBSKIN)
+        auto ready=co_await j.global("PSQOSkinRelay","IsReady");
+#else // PSQ_PROVIDER_OBSKIN
         auto ready=co_await j.global("BCNGPSQBridge","IsReady");
+#endif // PSQ_PROVIDER_OBSKIN
         if(!ready.IsBool() || !ready.GetBool()){
             j.field("BCNGBodyStatus").SetSInt(0);j.field("BCNGBodyNeedsSync").SetBool(true);co_return 0;
         }
@@ -355,7 +367,11 @@ Task BodyRequest(Job& j){
         }
         if(apply){
             if(!j.flag("TransformBodyCatalogReady")){
+#if defined(PSQ_PROVIDER_OBSKIN)
+                auto ids=co_await j.global("PSQOSkinRelay","GetPresetIds",j.actor);
+#else // PSQ_PROVIDER_OBSKIN
                 auto ids=co_await j.global("BCNGPSQBridge","GetPresetIds",j.actor);
+#endif // PSQ_PROVIDER_OBSKIN
                 if(!ids.IsArray() || !ids.GetArray() || !ids.GetArray()->type_info().IsString()){
                     j.field("BCNGBodyStatus").SetSInt(-3);co_return 0;
                 }
@@ -372,7 +388,11 @@ Task BodyRequest(Job& j){
             if(j.preset.empty() || std::find(ids.begin(),ids.end(),j.preset)==ids.end()){
                 j.field("BCNGBodyStatus").SetSInt(-3);co_return 0;
             }
+#if defined(PSQ_PROVIDER_OBSKIN)
+            auto name=co_await j.global("PSQOSkinRelay","GetPresetName",j.preset);
+#else // PSQ_PROVIDER_OBSKIN
             auto name=co_await j.global("BCNGPSQBridge","GetPresetName",j.preset);
+#endif // PSQ_PROVIDER_OBSKIN
             if(!name.IsString() || name.GetString().empty()){j.field("BCNGBodyStatus").SetSInt(-3);co_return 0;}
         }
         if((co_await coronation::bodyWindow50(j))<0)co_return 0;
@@ -385,9 +405,22 @@ Task BodyRequest(Job& j){
         j.field("BCNGBodyAppliedLoad").SetSInt(-1);
         if(apply)j.field("BCNGBodyOwned").SetBool(true);
         Value submitted;
+#if defined(PSQ_PROVIDER_OBSKIN)
+        if(coronation::matches(coronation::id(j))&&!coronation::live->anticipating&&
+            coronation::live->reversing!=apply&&j.actor==RE::PlayerCharacter::GetSingleton()){
+            auto& run=*coronation::live;
+            try{run.morph.obBefore(RE::PlayerCharacter::GetSingleton(),run.timing.local);}
+            catch(const std::exception&){run.morph.ob.pending=false;}
+        }
+#endif // PSQ_PROVIDER_OBSKIN
         try{
+#if defined(PSQ_PROVIDER_OBSKIN)
+            if(apply)submitted=co_await j.global("PSQOSkinRelay","ApplyTemporaryPreset",j.actor,j.preset);
+            else submitted=co_await j.global("PSQOSkinRelay","ClearTemporaryPreset",j.actor);
+#else // PSQ_PROVIDER_OBSKIN
             if(apply)submitted=co_await j.global("BCNGPSQBridge","ApplyTemporaryPreset",j.actor,j.preset);
             else submitted=co_await j.global("BCNGPSQBridge","ClearTemporaryPreset",j.actor);
+#endif // PSQ_PROVIDER_OBSKIN
         }catch(const Job::DispatchRejected&){submitted=Value{};}
         if(!j.current())co_return 0;
         request=submitted.IsInt()?submitted.GetSInt():-4;
@@ -395,6 +428,10 @@ Task BodyRequest(Job& j){
         if(request<=0 && apply)j.field("BCNGBodyOwned").SetBool(wasOwned);
         int recorded=RecordBodyChange(nullptr,j.quest,j.owner,j.epoch,j.busy,request,apply,j.preset,real.GetFloat());
         coronation::dispatchResult50(j,recorded==1);
+#if defined(PSQ_PROVIDER_OBSKIN)
+        if(coronation::matches(coronation::id(j))&&coronation::live->reversing!=apply)
+            coronation::live->morph.obResult(recorded==1&&request>0);
+#endif // PSQ_PROVIDER_OBSKIN
         if(j.flag("EnableEquipmentDiagnostics"))transformCaller::Report(std::format("[PSQ-PERF] body.prepare24 owner={} epoch={} request={} apply={} prepareMs={:.1f} submitMs={:.1f}",j.owner,j.epoch,request,apply,Millis24(start,sent),Millis24(sent,returned)));
         if(recorded!=1)co_return 0;
         {std::scoped_lock guard(bodyTimeLock);bodyTime={}; if(j.flag("EnableEquipmentDiagnostics"))bodyTime={j.quest->GetFormID(),j.owner,j.epoch,request,sent};}

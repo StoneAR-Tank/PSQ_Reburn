@@ -2,6 +2,7 @@ namespace dsr52{inline bool editing=false;void menu(bool open){editing=open;}}
 #include "InkABI.h"
 #include "InkRepair.h"
 #include <algorithm>
+#include <atomic>
 #include <cassert>
 #include <cmath>
 #include <cstdint>
@@ -47,6 +48,7 @@ namespace external33 {bool HasNiOverride(void*){return true;}}
 namespace tattooVisibility42 {bool transformOnly=false;}
 namespace runtime34 {template<class T>float EnergyRatio(T&){return 0.4f;}}
 namespace inkPulse {void reset(){}}
+std::atomic_bool inkV5Armed{};
 namespace appearance22 {
 psq::tattoo::EditCycle inkCycle;void resetPlayerReceipt(){}
 namespace inkNative {using V2=psq::ink_abi::IOverrideInterfaceV2;
@@ -204,6 +206,12 @@ int main(){
     KickSatietyPaint();scheduler->runOne();assert(starts==5);
     tattooVisibility42::transformOnly=true;
     tattooEquipmentSettled.ProcessEvent(&swap,nullptr);scheduler->runOne();assert(starts==6);
+    tattooVisibility42::transformOnly=false;
+    inkV5Armed=true;
+    tattooEquipmentSettled.ProcessEvent(&swap,nullptr);
+    QueueSatietyPaint(nullptr,quest);QueueSatietyPaint(nullptr,quest);
+    assert(scheduler->events.size()==1);scheduler->runOne();assert(starts==7);
+    inkV5Armed=false;tattooVisibility42::transformOnly=true;
     tattooRequests={};mountRetry.cancel();auto first=mountRetry.generation;
     DeferTattooPaint(42);assert(mountRetry.delay(true,true)==250);
     int pre=starts;ResumeMount(42,first);scheduler->runOne();assert(starts==pre+1);

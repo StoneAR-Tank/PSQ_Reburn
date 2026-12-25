@@ -1,1 +1,3 @@
 * -text
+*.cmd whitespace=cr-at-eol
+*.as whitespace=cr-at-eol

@@ -27,7 +27,7 @@ static Task prepare52(Job& j){
     j.roseSkipTRX=false;
     if(!j.current())co_return -1;
     if(!j.rosePlayed||!j.option||j.action!=stages31||!manual(j)||j.actor!=Player::GetSingleton()||
-       j.actor!=j.prop<RE::Actor>("PlayerRef")||externalFormCompat::SceneBlocked(Player::GetSingleton()))co_return 0;
+       j.actor!=j.prop<RE::Actor>("PlayerRef")||sceneBusy53(Player::GetSingleton()))co_return 0;
     auto begin=Clock::now();
     auto stamp=begin;
     auto lap=[&](){auto t=Clock::now();double d=std::chrono::duration<double,std::milli>(t-stamp).count();stamp=t;return d;};
@@ -82,7 +82,7 @@ static Task prepare52(Job& j){
             constexpr unsigned covering=(1u<<2)|(1u<<19);
             if((co_await joinDressing(j,covering))<0||!j.current())co_return -1;
             if(!j.flag("HenshinPenis")){j.roseSkipTRX=true;co_return 1;}
-            if(externalFormCompat::SceneBlocked(Player::GetSingleton()))co_return 0;
+            if(sceneBusy53(Player::GetSingleton()))co_return 0;
             direct=co_await tide52::enter(j);
         }
         if(direct<0)co_return -1;

@@ -8,6 +8,12 @@ static constexpr int rosterRefresh=302;
             for(const auto& r:rows)if(r.key==key && r.slot==-1)return r.value;
             return {};
         };
+        if(!rosterDetail() && overview("$PSQ_ThrallCapacity")=="0 / 0"){
+            c.header(x,139,w,"眷属契约");
+            c.divider(x,188,w);
+            c.draw("centerSmall",x,284,w,44,psq::localization::Display("魅魔等级达到 7 级后解锁眷属功能。","Thralls unlock at succubus level 7.","魅魔レベル7で眷属が解放されます。","魅魔等級達到 7 級後解鎖眷屬功能。","서큐버스 레벨 7에 권속 기능이 해금됩니다."));
+            return;
+        }
         if(!rosterDetail()){
             c.draw("row",64,230,341,32,"眷属数量／容量",overview("$PSQ_ThrallCapacity"));
             c.draw("centerSmall",53,277,358,28,"7 级 1 名，8 级 2 名，9 级 3 名，10 级 4 名");

@@ -3,8 +3,9 @@
 // Angular motion and contacts come from the SE HKX files, not from the camera.
 namespace bloom {
 constexpr float startBack=7.4f, landBack=startBack+2.5f, length=12.f, pre=.6f;
-constexpr float enterStart=.79f,enterEnd=3.86f, riseStart=.70f,riseEnd=3.94f;
-constexpr float shrinkStart=.39f,shrinkEnd=2.00f, backStart=.62f,backEnd=2.10f;
+// Independent retiming reference for the approved Atelier sequence.
+constexpr float enterStart=1.24f,enterEnd=1.76f, riseStart=1.24f,riseEnd=1.76f;
+constexpr float shrinkStart=1.445f,shrinkEnd=1.795f, backStart=1.445f,backEnd=1.795f;
 constexpr float studioStart=.74f,studioEnd=5.26f,studioBack=6.74f,studioRest=11.26f;
 inline float unit(float x){return (std::clamp)(x,0.f,1.f);}
 inline float ramp(float a,float b,float x){return unit((x-a)/(b-a));}

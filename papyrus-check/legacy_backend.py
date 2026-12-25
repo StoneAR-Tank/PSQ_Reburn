@@ -1,8 +1,10 @@
 """Skyrim 3.2 compiler backend for Caprica --dump-asm from PSC. No PEX input."""
 import os,re,struct,json
+from functools import cache
 from pathlib import Path
 OPS="""NOP IADD FADD ISUBTRACT FSUBTRACT IMULTIPLY FMULTIPLY IDIVIDE FDIVIDE IMOD NOT INEGATE FNEGATE ASSIGN CAST COMPAREEQ COMPARELT COMPARELTE COMPAREGT COMPAREGTE JUMP JUMPT JUMPF CALLMETHOD CALLPARENT CALLSTATIC RETURN STRCAT PROPGET PROPSET ARRAYCREATE ARRAYLENGTH ARRAYGETELEMENT ARRAYSETELEMENT ARRAYFINDELEMENT ARRAYRFINDELEMENT""".split()
 ARITY=(0,3,3,3,3,3,3,3,3,3,2,2,2,2,2,3,3,3,3,3,1,2,2,3,2,3,1,3,3,3,2,2,3,3,4,4)
+OPCODE={op:i for i,op in enumerate(OPS)}
 u=lambda n:struct.pack('>H',n)
 i=lambda n:struct.pack('>I',n)
 def string(s):
@@ -44,6 +46,8 @@ def parse(s,source_lines=False):
 def assemble(root):
  pool={}
  def ref(s):return u(pool.setdefault(s,len(pool)))
+ # Only cache within this file. String indices are private to this assembly.
+ @cache
  def val(s):
   if s.lower()=='none':return bytes([0])
   if s.lower() in ('true','false'):return bytes([5,s.lower()=='true'])
@@ -60,7 +64,7 @@ def assemble(root):
     labels[row[0][:-1]]=len(ops)
    else:ops.append(row)
   for pc,(name,*args) in enumerate(ops):
-   op=OPS.index(name)
+   op=OPCODE[name]
    if 20<=op<=22:args[-1]=str(labels[args[-1]]-pc)
    n=ARITY[op]
    if 23<=op<=25:

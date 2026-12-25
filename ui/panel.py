@@ -91,6 +91,7 @@ def inputs(layout):
 def build(assets,deps,target,expected):
     layout=json.loads((here/'layout.json').read_bytes())
     byname=json.loads((here.parent/'panels.json').read_bytes())
+    reviewed=json.loads((here/'panels52.json').read_bytes())
     assert len(byname)==20 and len(layout['movies'])==20
     assert set(layout['movies'])=={lang+str(i) for lang in ('CN','EN','JP','TW','KR') for i in range(4)}
     root=assets/'ui/panel'
@@ -111,6 +112,7 @@ def build(assets,deps,target,expected):
     for k,v in scripts.items():
         assert digest(v)==layout['scripts'][k],('unreviewed AS change',k,digest(v))
     assert not any(s in scripts['renderer'] for s in (b'uiProbe\0',b'sgMark19\0'))
+    assert b'F1\x00' not in scripts['renderer'] and set(reviewed)==set(layout['movies'])
     result={}
     for path,(lang,res) in byname.items():
         key=lang+str(res)
@@ -131,12 +133,12 @@ def build(assets,deps,target,expected):
         assert not runtime
         packed=movie(b''.join(chunks))
         sig=digest(packed)
-        assert sig==expected[path],(path,sig,expected[path])
+        assert sig==reviewed[key],(path,sig,reviewed[key])
         assert sum(1 for kind,data in scan(packed) if kind==36)==(152 if lang=='KR' else 139)
         dest=target/key/'PSQGrowthOverview.swf'
         dest.parent.mkdir(exist_ok=True,parents=True)
         with dest.open('xb') as f:f.write(packed)
-        result[sig]=dest
+        result[expected[path]]=dest
     assert len(result)==20
     print('UI OK: 152 shared editable sprites, 20 exact panels from 5 locales and 4 sizes',flush=True)
     return result

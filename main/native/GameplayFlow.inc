@@ -530,8 +530,16 @@ int CommitOriginalLedger(RE::StaticFunctionTag* tag, RE::Actor* player, RE::TESQ
     return 1 + static_cast<int>(pending.size());
 }
 
+std::string InkFileV5(const char* part,int rank){
+    return std::format(R"(PSQ\Overlays\InkV5\{}{:02}.dds)",part,std::clamp(rank,1,10));
+}
+std::string InkRegionV5(int area,int rank){
+    int n=psq::scarlet::inkPartV5(area,rank);
+    return n?InkFileV5(area==1?"Hand":"Face",n):std::string{};
+}
 std::string TattooCatalogPath(int choice, int rank, bool ube) {
     if(!psq::scarlet::validMark(choice))return {};
+    if(choice==psq::scarlet::inkV5)return ube?std::string{}:InkFileV5("Rank",rank);
     bool mark = choice >= 1 && choice <= 8;
     int number = mark ? choice : choice >= 9 && choice <= 18 ? choice - 8 : std::clamp(rank, 1, 10);
     std::string path = ube ? "PSQ\\Overlays\\UBE\\" : "PSQ\\Overlays\\";
@@ -551,6 +559,7 @@ bool OwnsTattooTexture(RE::StaticFunctionTag*, RE::BSFixedString texture) {
     if (texture.empty()) return false;
     // Read-only migration for old ownership receipts. Never offered or drawn again.
     if(psq::tattoo::sameTexture(texture,R"(PSQ\Overlays\DragonbornSuccubus_Pink.dds)"))return true;
+    for(int i=1;i<=10;++i)if(psq::tattoo::sameTexture(texture,InkFileV5("Rank",i)))return true;
     for (bool ube : {false, true}) for (int i = 1; i <= psq::scarlet::lastMark; ++i) {
         if (psq::tattoo::sameTexture(texture,TattooCatalogPath(i,1,ube))) return true;
     }

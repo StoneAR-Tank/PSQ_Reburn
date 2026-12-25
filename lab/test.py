@@ -47,12 +47,13 @@ for name in ['policy','daily','probe']:
     run('cl',*flags,'/O2',aura/(name+'.cpp'),'/Feaura-'+name+'.exe')
     run(d/('aura-'+name+'.exe'))
     print('PASS Aura51',name,flush=True)
+pair=[]
+q=source/'lab/h1auto'
+shutil.copyfile(v/'fixtures/graph/live-vars.txt',d/'live-vars.txt')
 if 'PSQ_TEST_OAR' in os.environ or 'PSQ_TEST_BDI' in os.environ:
     pair=[Path(os.environ['PSQ_TEST_'+k]).resolve(strict=True) for k in ['OAR','BDI']]
-    q=source/'lab/h1auto'
     # Read the two exact reference images as offline data. Never load the modules.
     import re,pefile
-    shutil.copyfile(v/'fixtures/graph/live-vars.txt',d/'live-vars.txt')
     config=(q/'guard/VerifiedChain.h').read_text('utf8')
     for tag,path in zip(['oar','bdi'],pair):
         entry=int(re.search(r'Build '+tag+r'[{][^,]+,[^,]+,(0x[a-f0-9]+),',config).group(1),16)
@@ -61,9 +62,11 @@ if 'PSQ_TEST_OAR' in os.environ or 'PSQ_TEST_BDI' in os.environ:
         with path.open('rb')as h:header=h.read(4096)
         assert len(page)==16 and len(header)==4096
         (d/(tag+'.fixture')).write_bytes(header+page)
-    for opt in (['/O2'],['/Zi','/MD','/fsanitize=address','/O1']):
-        run('cl','/nologo','/utf-8','/EHsc','/W4','/WX','/std:c++20',*opt,
-            q/'test.cpp',q/'guard/Identity.cpp','bcrypt.lib','/Fegraph.exe')
-        run(d/'graph.exe',*pair)
-    print('PASS graph identity and dispatch',flush=True)
-else:print('Optional exact OAR and BDI fixtures not provided, graph identity test not run')
+else:
+    print('Optional exact OAR and BDI fixtures not supplied, identity and chain tests not run')
+for opt in (['/O2'],['/Zi','/MD','/fsanitize=address','/O1']):
+    run('cl','/nologo','/utf-8','/EHsc','/W4','/WX','/std:c++20',*opt,
+        q/'test.cpp',q/'guard/Identity.cpp','bcrypt.lib','/Fegraph.exe')
+    run(d/'graph.exe',*pair)
+    if pair:print('PASS graph identity and dispatch',flush=True)
+run(sys.executable,'-X','utf8','-B',source/'lab/atelier/run.py',d/'atelier')

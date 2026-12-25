@@ -79,16 +79,28 @@ static void playbackCase(const Scenario& s,int fps,bool gallery,bool dcf,bool so
         const float sweep=score.descent(t);
         CHECK(sweep>=prevSweep&&sweep<=t&&t-sweep<.21f);
         prevSweep=sweep;
-        CHECK(!a.hidden()&&!w.selfCull&&!w.heldNew);
+        CHECK(!a.hidden()&&!w.selfCull);
+        // heldNew is a cumulative diagnostic, not the current visibility.
+        CHECK(!(w.heldNew&~arrived));
+        for(auto& leaf:w.leases)if(!leaf.original&&leaf.holding){
+            CHECK(leaf.bodyPart && !leaf.hidden && t<score.contact[leaf.group]);
+            CHECK(!(w.visible&nth(leaf.group)));
+        }
         CHECK(!(w.visible&~arrived)&&!(score.assigned&~arrived));
-        CHECK((fresh&w.visible)==fresh);
+        // First eligible frame: both the contact cue and the mesh must be present.
+        unsigned due=0;
+        for(auto k:ids)if((arrived&nth(k))&&!(hits&nth(k))){
+            if(t>=score.contact[k])due|=nth(k);
+            else CHECK(!(w.visible&nth(k)));
+        }
+        CHECK((due&w.visible)==due);
         // Confirm the shader on the geometry, not only the reported mask.
         for(auto& leaf:w.leases){
-            if(leaf.original||!(fresh&nth(leaf.group)))continue;
+            if(leaf.original||!(due&nth(leaf.group)))continue;
             CHECK(!leaf.hidden&&!leaf.holding&&leaf.shell&&leaf.prop->effectData.get()==leaf.shell.get());
             CHECK(leaf.shell->baseFillAlpha>=(soft?.73f:.99f)&&leaf.shell->baseRimAlpha>0.f);
         }
-        for(auto k:ids)if(fresh&nth(k))CHECK(score.contact[k]==t&&score.has(k));
+        for(auto k:ids)if(due&nth(k))CHECK(score.contact[k]==t&&score.has(k));
         Frame picture{};
         rc::sample(picture,t,mask,fallback(),0.f,1.f,7,w.visible,&score);
         for(auto k:ids)if(t>score.wave.begin(k)&&t<score.wave.begin(k)+Wave::flight){
@@ -115,7 +127,7 @@ static void playbackCase(const Scenario& s,int fps,bool gallery,bool dcf,bool so
     CHECK((gear::writes==std::vector<unsigned>{o.head.id,o.top.id,o.arm.id,o.tail.id,o.shoe.id}));
     CHECK(!w.visible&&!a.hidden());
     for(auto k:ids){
-        CHECK(start[k]==arrival[k]&&remove[k]>start[k]+.2f&&remove[k]<finish);
+        CHECK(start[k]>=arrival[k]&&start[k]==score.contact[k]&&remove[k]>start[k]+.2f&&remove[k]<finish);
         CHECK(audio&nth(3+k));
         if(report){
            const auto z=ringHeight(score.wave.begin(k)+Wave::approach);

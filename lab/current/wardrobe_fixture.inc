@@ -67,6 +67,7 @@ struct Node:AV{
     }
 };
 struct Geo:AV{
+    Geo* AsTriShape(){return nullptr;}
     Property mat;
     Ref<Property> shaderProperty{&mat};
     std::string name,texture="textures/armor/outfit.dds";
@@ -139,6 +140,18 @@ float shapeSpan(Geo*){return 90.f;}
 float shapeDelay(AV*,Geo*,unsigned){return .02f;}
 #include "LeafUnderTest.inc"
 namespace weilong{RE::TESObjectARMO* proxy{};RE::TESObjectARMO* selectedHead(){return proxy;}}
+struct Canvas52{bool armed{},allow{};float seamMs{};static float elapsed(auto){return 0;}void clear(){}void begin(auto&&...){}};
+struct Seams52{void report(auto&&...)const{}void paint(auto&&...){}};
+using Clock=std::chrono::steady_clock;
+namespace reserved52{
+struct Locks{
+    struct Item{unsigned id,slots;};
+    std::array<Item,0> actor{};
+    bool protects(unsigned,unsigned){return false;}
+};
+Locks current(auto*){return {};}
+bool device(auto*){return false;}
+}
 #include "WardrobeUnderTest.inc"
 void resumeOwnedRoot(){
     for(bool light:{false,true})for(bool installed:{false,true}){
@@ -244,6 +257,10 @@ void verify(){
     Wardrobe delayed;
     delayed.chosen=sw.chosen;delayed.ids=sw.ids;delayed.mask=sw.mask;
     delayed.gallery=true;delayed.before=sw.chosen;delayed.protectedIds=sw.protectedIds;
+    // The same item can be chosen and already worn. A retained piece is protected.
+    delayed.refresh(&player,.47f,{37,12});CHECK(!delayed.seen&&!second.mat.effectData);
+    delayed.release();
+    delayed.stripIds=delayed.before;
     delayed.refresh(&player,.47f,{37,12});CHECK(!delayed.seen&&second.mat.effectData);
     delayed.refresh(&player,1.17f,{37,12});CHECK(!second.hidden&&second.mat.effectData&&!delayed.visible);
     delayed.stripIssued=true;delayed.refresh(&player,3.1f,{37,12});delayed.refresh(&player,3.13f,{37,12});

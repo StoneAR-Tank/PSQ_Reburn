@@ -181,7 +181,11 @@ struct MorphPerformance50 {
     }
     const char* setupBody(Job& j,Player* p){
         auto* api=morphRace50::api;
+#if defined(PSQ_PROVIDER_OBSKIN)
+        if(!api || external33::BodyCandidate(nullptr)==4)return "obody-observe-relay"; // No BCNG preview morph layer for this provider.
+#else // PSQ_PROVIDER_OBSKIN
         if(!api||external33::BodyCandidate(nullptr)!=4)return "no-morph-provider";
+#endif // PSQ_PROVIDER_OBSKIN
         if(j.integer("BCNGBodyRequest")>0)return "existing-request";
         if(auto* ui=RE::UI::GetSingleton();!ui||ui->IsMenuOpen(RE::RaceSexMenu::MENU_NAME))return "editing";
         m50::Values desired,providerFinal;
@@ -351,7 +355,13 @@ struct MorphPerformance50 {
         fast.reset();
         canonical50(p);
     }
+#if defined(PSQ_PROVIDER_OBSKIN)
+#include "atelier/OBody.inc"
+#endif // PSQ_PROVIDER_OBSKIN
     void drawBody(Player* p,AV* host,float time){
+#if defined(PSQ_PROVIDER_OBSKIN)
+        if(ob.pending){obFrame(p,host,time);return;}
+#endif // PSQ_PROVIDER_OBSKIN
         if(!admit.active||admit.accepted)return;
         if(!morphRace50::api){admit.reject();return;}
         auto& api=*morphRace50::api;
@@ -425,6 +435,9 @@ struct MorphPerformance50 {
         const auto before=rate.samples;
         try{drawBody(p,host,time);}
         catch(const std::exception& e){
+#if defined(PSQ_PROVIDER_OBSKIN)
+            if(ob.pending){ob.pending=false;restoreGeometry(p);}
+#endif // PSQ_PROVIDER_OBSKIN
             admit.reject();
             SKSE::log::warn("[PSQ-MORPH] sample stopped {}",e.what());
         }
